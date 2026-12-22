@@ -29,6 +29,20 @@ const STATUS_WEIGHT = {
   mastered: 1,
 };
 
+const EXAM_TARGET_MS = new Date("2027-01-20T00:00:00+05:30").getTime();
+
+function getCountdownParts() {
+  const diff = Math.max(0, EXAM_TARGET_MS - Date.now());
+  const totalSec = Math.floor(diff / 1000);
+  return {
+    done: diff === 0,
+    days: Math.floor(totalSec / 86400),
+    hours: Math.floor((totalSec % 86400) / 3600),
+    mins: Math.floor((totalSec % 3600) / 60),
+    secs: totalSec % 60,
+  };
+}
+
 const defaultState = () => ({
   theme: "light",
   nightInvert: false,
@@ -41,7 +55,7 @@ const defaultState = () => ({
   notes: {}, // { P21: "text" }
   recentPages: [], // [{ page, chapterId, ts }]
   sessionsToday: { date: new Date().toISOString().slice(0, 10), count: 0 },
-  plannerDays: 45,
+  plannerDays: Math.max(1, getCountdownParts().days || 29),
   plannerTier: "AB",
   plannerSort: "roi",
 });
@@ -631,16 +645,33 @@ function renderHub() {
   const ringCirc = 2 * Math.PI * 26;
   const ringOffset = ringCirc * (1 - m.overallPct / 100);
 
+  const cd = getCountdownParts();
+  const pad2 = (n) => String(n).padStart(2, "0");
+
   const view = document.getElementById("view-hub");
   view.innerHTML = `
     <div class="page-wrap">
+      <div class="countdown-strip" id="examCountdownStrip" aria-label="Countdown to JEE Main 2027 January 20">
+        <div class="cd-info">
+          <span class="cd-kicker">JEE Main 2027 · Session 1 Countdown</span>
+          <span class="cd-title">${cd.done ? "Exam Day is Here — Best of Luck!" : "Target Date: 20 January 2027"}</span>
+          <span class="cd-sub">Live timer in IST · focus on Tier A &amp; high-ROI chapters first</span>
+        </div>
+        <div class="cd-units tabular">
+          <div class="cd-box"><span class="cd-num" id="cdDays">${pad2(cd.days)}</span><span class="cd-lbl">Days</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdHours">${pad2(cd.hours)}</span><span class="cd-lbl">Hrs</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdMins">${pad2(cd.mins)}</span><span class="cd-lbl">Min</span></div>
+          <div class="cd-box"><span class="cd-num" id="cdSecs">${pad2(cd.secs)}</span><span class="cd-lbl">Sec</span></div>
+        </div>
+      </div>
+
       <div class="hub-hero">
         <div class="card hero-main">
           <div>
-            <div class="hero-eyebrow">Free · Open · Local-First · Zero Login</div>
+            <div class="hero-eyebrow">Free · Open · Offline-Ready · Zero Login</div>
             <h1 class="hero-title">JEE Main 2027 Study Studio</h1>
             <p class="hero-desc">
-              Your complete 474-page vector Master Revision Handbook united with actual 2024–2026 NTA chapter-wise weightage rankings. Every formula, concept map, and diagram stays razor sharp—searchable in milliseconds and prioritized by exam ROI.
+              Every active formula, concept, and vector diagram from the 474-page Master Revision Handbook — paired with 54 accuracy-checked unit notes, 83 syllabus-aligned Drive PDFs, and 2024–2026 NTA weightage rankings.
             </p>
           </div>
           <div class="hero-actions">
@@ -648,14 +679,14 @@ function renderHub() {
               Resume ${lastCh.code}: ${esc(lastCh.title)} (p.${state.lastPage || 3}) →
             </button>
             <button class="btn-subtle" data-go="notes">Formula Notes (54/54)</button>
-            <button class="btn-subtle" data-go="library">Theory Library (${DRIVE_DATA.meta.driveFiles || 96} PDFs)</button>
+            <button class="btn-subtle" data-go="library">Theory Library (${DRIVE_DATA.meta.driveFiles || 83} PDFs)</button>
             <button class="btn-subtle" data-go="syllabus">2027 Syllabus</button>
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>${DATA.meta.handbookPages}</strong> handbook pages</span>
-            <span><strong>${DRIVE_DATA.meta.driveFiles || 96}</strong> Drive theory PDFs</span>
-            <span><strong>54</strong> official 2027 units</span>
-            <span><strong>${DATA.meta.totalQuestionsAnalyzed.toLocaleString()}</strong> 2024–26 PYQs</span>
+            <span><strong>54</strong> verified formula units</span>
+            <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> active Drive PDFs</span>
+            <span><strong>${DATA.meta.weightageRows || 85}</strong> active weightage ranks</span>
           </div>
         </div>
 
@@ -1890,6 +1921,20 @@ function init() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => renderPdfPage(currentPage, currentDocName), 180);
   });
+
+  // Live countdown ticker to 20 January 2027 (00:00 IST)
+  const tickCountdown = () => {
+    const dEl = document.getElementById("cdDays");
+    if (!dEl) return;
+    const c = getCountdownParts();
+    const p2 = (n) => String(n).padStart(2, "0");
+    dEl.textContent = p2(c.days);
+    document.getElementById("cdHours").textContent = p2(c.hours);
+    document.getElementById("cdMins").textContent = p2(c.mins);
+    document.getElementById("cdSecs").textContent = p2(c.secs);
+  };
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
 
   // Register offline Service Worker on HTTPS hosts (Netlify Drop, Cloudflare Pages, GitHub Pages)
   if ("serviceWorker" in navigator && location.protocol === "https:") {
