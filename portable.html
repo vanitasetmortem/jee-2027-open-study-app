@@ -1705,7 +1705,7 @@ window.JEE_MASTER_NOTES = {"meta":{"totalUnits":54,"verifiedChecks":54,"gapFille
       + '<div class="card hero-main"><div>'
       + '<div class="hero-eyebrow">Portable Single-File · Chrome, iPhone &amp; iPad Ready</div>'
       + '<h1 class="hero-title">JEE Main 2027 Study Studio</h1>'
-      + '<p class="hero-desc">Works directly in Google Chrome, iPhone, and iPad with zero server or login. Includes all 54 verified formula &amp; concept units, 96 Google Drive Theory PDF links, 2024–2026 NTA weightage rankings, and the official Oct 24, 2026 NTA 2027 syllabus.</p>'
+      + '<p class="hero-desc">Works directly in Google Chrome, iPhone, and iPad with zero server or login. Includes all 54 verified formula &amp; concept units, 83 syllabus-aligned Google Drive Theory PDF links, 2024–2026 NTA weightage rankings, and the official Oct 24, 2026 NTA 2027 syllabus.</p>'
       + '</div><div class="hero-actions">'
       + '<button class="btn-primary" data-go="notes">Formula Notes (54/54) →</button>'
       + '<button class="btn-subtle" data-go="library">Theory PDFs (83)</button>'
@@ -1796,7 +1796,7 @@ window.JEE_MASTER_NOTES = {"meta":{"totalUnits":54,"verifiedChecks":54,"gapFille
     });
     const v = document.getElementById('view-library');
     v.innerHTML = '<div class="page-wrap"><div class="section-head" style="margin-top:0"><div><h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Theory Library (83 Active 2027 PDFs)</h1><div class="section-sub">Tap any PDF to open in Google Chrome, Safari, or the Google Drive app on phone &amp; iPad</div></div></div>'
-      + '<div class="lib-folder-grid"><button class="lib-folder-card '+(libFilter.folder==='all'?'active':'')+'" data-lf="all"><div class="lib-folder-name">All 5 Folders</div><div class="lib-folder-meta tabular">96 PDFs · '+(counts.active+counts.partial)+' in 2027</div></button>'
+      + '<div class="lib-folder-grid"><button class="lib-folder-card '+(libFilter.folder==='all'?'active':'')+'" data-lf="all"><div class="lib-folder-name">All 5 Folders</div><div class="lib-folder-meta tabular">83 PDFs · '+(counts.active+counts.partial)+' in 2027</div></button>'
       + folders.map(f => { const ok=f.files.filter(x=>x.status!=='removed').length; return '<button class="lib-folder-card '+(libFilter.folder===f.id?'active':'')+'" data-lf="'+f.id+'"><div class="lib-folder-name">'+esc(f.label)+'</div><div class="lib-folder-meta tabular">'+ok+'/'+f.count+' in 2027</div></button>'; }).join('') + '</div>'
       + '<div class="toolbar-row"><div class="filter-group">'
       + [['2027','2027 Aligned ('+(counts.active+counts.partial)+')'],['active','Full ('+counts.active+')'],['partial','Partial ('+counts.partial+')'],['removed','Removed ('+counts.removed+')'],['all','All (83)']].map(([k,l])=>'<button class="chip '+(libFilter.status===k?'active':'')+'" data-ls="'+k+'">'+l+'</button>').join('')
