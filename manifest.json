@@ -1,0 +1,25 @@
+{
+  "name": "JEE Main 2027 — Open Study Studio",
+  "short_name": "JEE 2027",
+  "description": "Free, open, offline-ready JEE Main 2027 study app with the 474-page handbook, 54 verified formula units, 96 Drive PDF links, 2024–2026 weightage, and official NTA 2027 syllabus.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAF8F4",
+  "theme_color": "#1C1917",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>JEE Main 2027 — Open Study Studio</title>
+  <meta name="description" content="Free, open, zero-login JEE Main 2027 study companion uniting the 474-page Master Revision Handbook with 2024–2026 NTA chapter-wise weightage analysis." />
+  <meta name="theme-color" content="#1C1917" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="JEE 2027" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C1917'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%23FAF8F4'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button class="brand" data-nav="hub" id="brandBtn" aria-label="Go to Study Hub">
+          <span class="brand-mark" aria-hidden="true">∫</span>
+          <span class="brand-text">
+            <span class="brand-title">JEE 2027</span>
+            <span class="brand-sub">Open Study Studio</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-tab active" data-nav="hub" id="navHub">Hub</button>
+        <button class="nav-tab" data-nav="reader" id="navReader">Reader</button>
+        <button class="nav-tab" data-nav="notes" id="navNotes">Notes</button>
+        <button class="nav-tab" data-nav="library" id="navLibrary">Theory</button>
+        <button class="nav-tab" data-nav="weightage" id="navWeightage">Weightage</button>
+        <button class="nav-tab" data-nav="syllabus" id="navSyllabus">Syllabus</button>
+        <button class="nav-tab" data-nav="planner" id="navPlanner">Planner</button>
+        <button class="nav-tab" data-nav="saved" id="navSaved">Saved</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="search-trigger" id="searchOpenBtn" title="Search handbook & chapters (Ctrl+K or /)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-label">Search 474 pages…</span>
+          <kbd>/</kbd>
+        </button>
+
+        <button class="timer-pill" id="timerToggleBtn" title="Focus timer (Pomodoro)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
+          <span id="timerDisplay" class="tabular">25:00</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle light/dark theme" title="Toggle theme (D)">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Views -->
+    <main class="workspace" id="workspace">
+      <!-- 1. STUDY HUB VIEW -->
+      <section class="view active" id="view-hub" aria-label="Study Hub"></section>
+
+      <!-- 2. HANDBOOK READER VIEW -->
+      <section class="view reader-view" id="view-reader" aria-label="Handbook Reader">
+        <aside class="toc-drawer" id="tocDrawer" aria-label="Chapters and Sections">
+          <div class="toc-header">
+            <div class="toc-tabs" role="tablist">
+              <button class="toc-subj-btn active" data-toc-subj="All">All</button>
+              <button class="toc-subj-btn" data-toc-subj="Physics">Phy</button>
+              <button class="toc-subj-btn" data-toc-subj="Chemistry">Chem</button>
+              <button class="toc-subj-btn" data-toc-subj="Mathematics">Math</button>
+            </div>
+            <div class="toc-filter-row">
+              <input type="search" id="tocSearchInput" class="toc-search" placeholder="Filter 74 chapters…" aria-label="Filter chapters" />
+              <select id="tocPriorityFilter" class="toc-select" aria-label="Filter by priority">
+                <option value="All">All</option>
+                <option value="A">Tier A</option>
+                <option value="B">Tier B</option>
+                <option value="C">Tier C</option>
+                <option value="T">Toolkit</option>
+              </select>
+            </div>
+          </div>
+          <div class="toc-list" id="tocList"></div>
+        </aside>
+
+        <div class="reader-main">
+          <div class="reader-toolbar">
+            <div class="reader-toolbar-group">
+              <button class="icon-btn" id="toggleTocBtn" title="Toggle contents sidebar (T)" aria-label="Toggle contents sidebar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+              </button>
+              <div class="reader-doc-switch" role="group" aria-label="Switch PDF document">
+                <button class="doc-btn active" data-doc="handbook" id="docHandbookBtn">Handbook</button>
+                <button class="doc-btn" data-doc="weightage" id="docWeightageBtn">Weightage PDF</button>
+              </div>
+              <div class="reader-ch-meta" id="readerChMeta">
+                <span class="reader-ch-badge" id="readerChCode">P1</span>
+                <span class="reader-ch-title" id="readerChTitle">Units, Dimensions and Errors</span>
+              </div>
+            </div>
+
+            <div class="reader-toolbar-group reader-page-controls">
+              <button class="icon-btn" id="prevPageBtn" title="Previous page (← or k)" aria-label="Previous page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <label class="page-jump-wrap">
+                <input type="number" id="pageJumpInput" min="1" max="474" value="3" aria-label="Page number" class="tabular" />
+                <span class="page-total tabular" id="pageTotalLabel">/ 474</span>
+              </label>
+              <button class="icon-btn" id="nextPageBtn" title="Next page (→ or j)" aria-label="Next page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+
+            <div class="reader-toolbar-group">
+              <select id="chapterStatusSelect" class="status-select" aria-label="Chapter mastery status" title="Update chapter revision status">
+                <option value="not_started">Not started</option>
+                <option value="reading">Reading</option>
+                <option value="revised">Revised</option>
+                <option value="mastered">Mastered</option>
+              </select>
+
+              <div class="zoom-controls">
+                <button class="icon-btn" id="zoomOutBtn" title="Zoom out (-)" aria-label="Zoom out">−</button>
+                <button class="zoom-label tabular" id="zoomResetBtn" title="Fit width">Fit</button>
+                <button class="icon-btn" id="zoomInBtn" title="Zoom in (+)" aria-label="Zoom in">+</button>
+              </div>
+
+              <button class="icon-btn" id="nightInvertBtn" title="Night-invert PDF page for dark reading" aria-label="Invert PDF colors">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+              </button>
+              <button class="icon-btn" id="bookmarkPageBtn" title="Bookmark this page (B)" aria-label="Bookmark page">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+              </button>
+              <button class="icon-btn" id="toggleNotesBtn" title="Chapter notes & weightage (N)" aria-label="Open chapter notes">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+              </button>
+              <button class="icon-btn" id="zenModeBtn" title="Focus mode (F)" aria-label="Toggle focus mode">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="reader-stage" id="readerStage">
+            <div class="pdf-canvas-wrap" id="pdfCanvasWrap">
+              <div class="pdf-loading" id="pdfLoading">
+                <span class="spinner"></span>
+                <span>Loading vector handbook page…</span>
+              </div>
+              <canvas id="pdfCanvas"></canvas>
+              <div class="pdf-search-banner" id="pdfSearchBanner" style="display:none"></div>
+            </div>
+            <div class="reader-bottom-nav">
+              <button class="btn-subtle" id="prevChapterBtn">← Previous Chapter</button>
+              <span class="reader-footer-hint" id="readerFooterHint">Use ← / → keys to flip pages · / to search all 474 pages · B to bookmark</span>
+              <button class="btn-subtle" id="nextChapterBtn">Next Chapter →</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="notes-drawer" id="notesDrawer" aria-label="Chapter Notes and Weightage Details">
+          <div class="notes-drawer-inner" id="notesDrawerContent"></div>
+        </aside>
+      </section>
+
+      <!-- 2b. VERIFIED FORMULA & CONCEPT NOTES (54 UNITS) VIEW -->
+      <section class="view" id="view-notes" aria-label="Master Formula and Concept Notes"></section>
+
+      <!-- 3. THEORY LIBRARY (GOOGLE DRIVE) VIEW -->
+      <section class="view" id="view-library" aria-label="Theory PDF Library"></section>
+
+      <!-- 4. WEIGHTAGE EXPLORER VIEW -->
+      <section class="view" id="view-weightage" aria-label="Chapter-Wise Weightage Explorer"></section>
+
+      <!-- 5. OFFICIAL 2027 SYLLABUS VIEW -->
+      <section class="view" id="view-syllabus" aria-label="Official NTA JEE Main 2027 Syllabus"></section>
+
+      <!-- 6. SMART STUDY PLANNER VIEW -->
+      <section class="view" id="view-planner" aria-label="Smart Study Planner"></section>
+
+      <!-- 7. SAVED: BOOKMARKS, NOTES & BACKUP VIEW -->
+      <section class="view" id="view-saved" aria-label="Saved Bookmarks and Notes"></section>
+    </main>
+  </div>
+
+  <!-- Instant Global Search Modal -->
+  <div class="modal-backdrop" id="searchModal" style="display:none" role="dialog" aria-modal="true" aria-label="Search handbook and weightage">
+    <div class="search-modal">
+      <div class="search-modal-head">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="globalSearchInput" placeholder="Search formulas, reactions, theorems, chapters across all 474 pages…" autocomplete="off" />
+        <button class="btn-xs" id="searchCloseBtn">Esc</button>
+      </div>
+      <div class="search-filter-bar">
+        <button class="chip active" data-sf="all">All</button>
+        <button class="chip" data-sf="Physics">Physics</button>
+        <button class="chip" data-sf="Chemistry">Chemistry</button>
+        <button class="chip" data-sf="Mathematics">Mathematics</button>
+        <span class="search-count tabular" id="searchResultCount">Type 2+ characters to search</span>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Floating Pomodoro Timer Popover -->
+  <div class="timer-popover" id="timerPopover" style="display:none" role="dialog" aria-label="Focus timer">
+    <div class="timer-pop-head">
+      <strong>Focus Timer</strong>
+      <button class="icon-btn-sm" id="timerCloseBtn" aria-label="Close timer">×</button>
+    </div>
+    <div class="timer-mode-row">
+      <button class="chip active" data-tmode="25">25m Focus</button>
+      <button class="chip" data-tmode="50">50m Deep</button>
+      <button class="chip" data-tmode="5">5m Break</button>
+    </div>
+    <div class="timer-big tabular" id="timerBigDisplay">25:00</div>
+    <div class="timer-actions">
+      <button class="btn-primary" id="timerStartBtn">Start</button>
+      <button class="btn-subtle" id="timerResetBtn">Reset</button>
+    </div>
+    <div class="timer-stats tabular" id="timerStats">0 focus sessions completed today</div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Local zero-CDN datasets & PDFs -->
+  <script src="data/study-data.js"></script>
+  <script src="data/search-index.js"></script>
+  <script src="data/drive-and-syllabus.js"></script>
+  <script src="data/master-notes.js"></script>
+  <script src="data/handbook-pdf.js"></script>
+  <script src="data/weightage-pdf.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

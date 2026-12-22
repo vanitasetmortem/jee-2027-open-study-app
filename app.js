@@ -1,0 +1,1900 @@
+import * as pdfjsLib from "./lib/pdf.min.mjs";
+import * as pdfjsWorker from "./lib/pdf.worker.min.mjs";
+
+globalThis.pdfjsWorker = pdfjsWorker;
+
+const DATA = window.JEE_STUDY_DATA;
+const SEARCH_INDEX = window.JEE_SEARCH_INDEX || [];
+const DRIVE_DATA = window.JEE_DRIVE_SYLLABUS || { meta: {}, folders: [], units: {}, deletions2027: {} };
+const MASTER_NOTES = window.JEE_MASTER_NOTES || { meta: {}, units: [] };
+const driveByHandbookId = new Map();
+for (const folder of (DRIVE_DATA.folders || [])) {
+  for (const file of (folder.files || [])) {
+    if (!driveByHandbookId.has(file.handbookId)) driveByHandbookId.set(file.handbookId, []);
+    driveByHandbookId.get(file.handbookId).push({ ...file, folderLabel: folder.label });
+  }
+}
+
+const STORAGE_KEY = "jee2027_open_studio_v1";
+const STATUS_LABELS = {
+  not_started: "Not started",
+  reading: "Reading",
+  revised: "Revised",
+  mastered: "Mastered",
+};
+const STATUS_WEIGHT = {
+  not_started: 0,
+  reading: 0.25,
+  revised: 0.7,
+  mastered: 1,
+};
+
+const defaultState = () => ({
+  theme: "light",
+  nightInvert: false,
+  lastPage: 3,
+  lastDoc: "handbook",
+  zoomMode: "fit", // "fit" or numeric multiplier
+  zoomScale: 1.0,
+  chapterStatus: {}, // { P21: "mastered" }
+  bookmarks: [], // [{ doc, page, chapterId, label, ts }]
+  notes: {}, // { P21: "text" }
+  recentPages: [], // [{ page, chapterId, ts }]
+  sessionsToday: { date: new Date().toISOString().slice(0, 10), count: 0 },
+  plannerDays: 45,
+  plannerTier: "AB",
+  plannerSort: "roi",
+});
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const today = new Date().toISOString().slice(0, 10);
+    const sessionsToday = parsed.sessionsToday?.date === today
+      ? parsed.sessionsToday
+      : { date: today, count: 0 };
+    return { ...defaultState(), ...parsed, sessionsToday };
+  } catch {
+    return defaultState();
+  }
+}
+
+let state = loadState();
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+// Fast lookups
+const chapterById = new Map(DATA.chapters.map((c) => [c.id, c]));
+const weightageById = new Map(DATA.weightage.map((w) => [w.id, w]));
+
+function getChapterForPage(page) {
+  for (const ch of DATA.chapters) {
+    if (page >= ch.startPage && page <= ch.endPage) return ch;
+  }
+  return DATA.chapters[0];
+}
+
+function getStatus(chId) {
+  return state.chapterStatus[chId] || "not_started";
+}
+
+function esc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function trendInfo(w) {
+  if (!w.q2025 && !w.q2026) return { cls: "trend-flat", label: "Flat" };
+  const diff = w.q2026 - w.q2025;
+  if (diff >= 5) return { cls: "trend-up", label: `↑ +${diff}` };
+  if (diff <= -5) return { cls: "trend-down", label: `↓ ${diff}` };
+  return { cls: "trend-flat", label: diff > 0 ? `+${diff}` : `${diff}` };
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+// Theme
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  const sun = document.getElementById("themeIconSun");
+  const moon = document.getElementById("themeIconMoon");
+  sun.style.display = state.theme === "dark" ? "none" : "block";
+  moon.style.display = state.theme === "dark" ? "block" : "none";
+  updateInvertUI();
+}
+function updateInvertUI() {
+  const wrap = document.getElementById("pdfCanvasWrap");
+  const btn = document.getElementById("nightInvertBtn");
+  wrap.classList.toggle("inverted", !!state.nightInvert);
+  btn.classList.toggle("active", !!state.nightInvert);
+}
+
+// Analytics
+function computeMetrics() {
+  const totalShare = DATA.chapters.reduce((s, c) => s + (c.isToolkit ? 0 : c.aggregateShare), 0) || 300;
+  let weightedDone = 0;
+  let masteredCount = 0;
+  let revisedCount = 0;
+  let readingCount = 0;
+  const byTier = { A: { done: 0, total: 0 }, B: { done: 0, total: 0 }, C: { done: 0, total: 0 } };
+  const bySubject = {
+    Physics: { done: 0, share: 0, count: 0, mastered: 0 },
+    Chemistry: { done: 0, share: 0, count: 0, mastered: 0 },
+    Mathematics: { done: 0, share: 0, count: 0, mastered: 0 },
+  };
+
+  for (const ch of DATA.chapters) {
+    const st = getStatus(ch.id);
+    const w = STATUS_WEIGHT[st] || 0;
+    if (st === "mastered") masteredCount++;
+    else if (st === "revised") revisedCount++;
+    else if (st === "reading") readingCount++;
+
+    if (!ch.isToolkit) {
+      weightedDone += ch.aggregateShare * w;
+      if (byTier[ch.priority]) {
+        byTier[ch.priority].total += ch.aggregateShare;
+        byTier[ch.priority].done += ch.aggregateShare * w;
+      }
+      bySubject[ch.subject].share += ch.aggregateShare;
+      bySubject[ch.subject].done += ch.aggregateShare * w;
+      bySubject[ch.subject].count++;
+      if (st === "mastered") bySubject[ch.subject].mastered++;
+    }
+  }
+
+  return {
+    overallPct: Math.round((weightedDone / totalShare) * 100),
+    masteredCount,
+    revisedCount,
+    readingCount,
+    totalChapters: DATA.chapters.length,
+    byTier,
+    bySubject,
+  };
+}
+
+// Navigation
+let activeView = "hub";
+function switchView(name) {
+  activeView = name;
+  document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+  document.getElementById(`view-${name}`).classList.add("active");
+  document.querySelectorAll(".nav-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.nav === name);
+  });
+  if (name === "hub") renderHub();
+  if (name === "notes") renderMasterNotes();
+  if (name === "library") renderLibrary();
+  if (name === "weightage") renderWeightage();
+  if (name === "syllabus") renderSyllabus();
+  if (name === "planner") renderPlanner();
+  if (name === "saved") renderSaved();
+  if (name === "reader") {
+    ensureReaderInitialized();
+    renderToc();
+  }
+  window.scrollTo(0, 0);
+}
+
+// ==================== PDF READER ENGINE ====================
+const pdfDocs = { handbook: null, weightage: null };
+let currentDocName = state.lastDoc || "handbook";
+let currentPage = state.lastPage || 3;
+let renderTask = null;
+let readerInitialized = false;
+let activeSearchHighlight = "";
+
+function loadScriptOnce(src) {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[data-lazy-src="${src}"]`);
+    if (existing) {
+      if (existing.dataset.loaded === "1") return resolve();
+      existing.addEventListener("load", () => resolve());
+      existing.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)));
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = src;
+    s.dataset.lazySrc = src;
+    s.onload = () => { s.dataset.loaded = "1"; resolve(); };
+    s.onerror = () => reject(new Error(`Failed to load ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
+function base64ToUint8(b64) {
+  const bin = atob(b64);
+  const len = bin.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function getPdfDoc(name) {
+  if (pdfDocs[name]) return pdfDocs[name];
+  const src = name === "handbook" ? "./data/handbook-pdf.js" : "./data/weightage-pdf.js";
+  const varName = name === "handbook" ? "JEE_HANDBOOK_PDF_B64" : "JEE_WEIGHTAGE_PDF_B64";
+  if (!window[varName]) {
+    await loadScriptOnce(src);
+  }
+  const bytes = base64ToUint8(window[varName]);
+  const task = pdfjsLib.getDocument({ data: bytes });
+  pdfDocs[name] = await task.promise;
+  return pdfDocs[name];
+}
+
+async function renderPdfPage(pageNum, docName = currentDocName) {
+  currentDocName = docName;
+  const loading = document.getElementById("pdfLoading");
+  loading.classList.remove("hidden");
+
+  try {
+    const doc = await getPdfDoc(docName);
+    const total = doc.numPages;
+    const clamped = Math.max(1, Math.min(total, Number(pageNum) || 1));
+    currentPage = clamped;
+
+    // Update toolbar controls
+    document.getElementById("pageJumpInput").value = clamped;
+    document.getElementById("pageJumpInput").max = total;
+    document.getElementById("pageTotalLabel").textContent = `/ ${total}`;
+    document.getElementById("prevPageBtn").disabled = clamped <= 1;
+    document.getElementById("nextPageBtn").disabled = clamped >= total;
+    document.getElementById("docHandbookBtn").classList.toggle("active", docName === "handbook");
+    document.getElementById("docWeightageBtn").classList.toggle("active", docName === "weightage");
+
+    const ch = docName === "handbook" ? getChapterForPage(clamped) : null;
+    if (ch) {
+      document.getElementById("readerChMeta").style.visibility = "visible";
+      document.getElementById("readerChCode").textContent = ch.code;
+      document.getElementById("readerChTitle").textContent = ch.title;
+      document.getElementById("chapterStatusSelect").value = getStatus(ch.id);
+      document.getElementById("chapterStatusSelect").style.display = "inline-block";
+      const idx = DATA.chapters.findIndex((x) => x.id === ch.id);
+      document.getElementById("prevChapterBtn").disabled = idx <= 0;
+      document.getElementById("nextChapterBtn").disabled = idx >= DATA.chapters.length - 1;
+      document.getElementById("prevChapterBtn").style.visibility = "visible";
+      document.getElementById("nextChapterBtn").style.visibility = "visible";
+
+      // Update recent pages (handbook only)
+      state.lastPage = clamped;
+      state.lastDoc = "handbook";
+      state.recentPages = [
+        { page: clamped, chapterId: ch.id, ts: Date.now() },
+        ...state.recentPages.filter((r) => r.chapterId !== ch.id),
+      ].slice(0, 8);
+      saveState();
+      highlightActiveToc(ch.id, clamped);
+      if (document.getElementById("notesDrawer").classList.contains("open")) {
+        renderNotesDrawer(ch);
+      }
+    } else {
+      document.getElementById("readerChCode").textContent = "PDF";
+      document.getElementById("readerChTitle").textContent = "Chapter-Wise Weightage Guide (2024–2026)";
+      document.getElementById("chapterStatusSelect").style.display = "none";
+      document.getElementById("prevChapterBtn").style.visibility = "hidden";
+      document.getElementById("nextChapterBtn").style.visibility = "hidden";
+      state.lastDoc = "weightage";
+      saveState();
+    }
+
+    updateBookmarkBtn();
+
+    const banner = document.getElementById("pdfSearchBanner");
+    const skipAlert = docName === "handbook" ? (DATA.meta?.skipPageAlerts?.[String(clamped)] || "") : "";
+    if (activeSearchHighlight && docName === "handbook") {
+      banner.textContent = `Search match for “${activeSearchHighlight}” — p.${clamped}${skipAlert ? " · " + skipAlert : ""}`;
+      banner.style.display = "block";
+    } else if (skipAlert) {
+      banner.textContent = `2027 Syllabus: ${skipAlert}`;
+      banner.style.display = "block";
+    } else {
+      banner.style.display = "none";
+    }
+
+    // Cancel prior render
+    if (renderTask) {
+      try { renderTask.cancel(); } catch {}
+      renderTask = null;
+    }
+
+    const page = await doc.getPage(clamped);
+    const stage = document.getElementById("readerStage");
+    const availW = Math.max(300, Math.min(stage.clientWidth - 40, 1080));
+    const baseVp = page.getViewport({ scale: 1 });
+    const cssScale = state.zoomMode === "fit"
+      ? availW / baseVp.width
+      : state.zoomScale;
+    const clampedCssScale = Math.max(0.45, Math.min(2.6, cssScale));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const viewport = page.getViewport({ scale: clampedCssScale * dpr });
+    const canvas = document.getElementById("pdfCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    canvas.style.width = `${Math.floor(baseVp.width * clampedCssScale)}px`;
+    canvas.style.height = `${Math.floor(baseVp.height * clampedCssScale)}px`;
+
+    document.getElementById("zoomResetBtn").textContent =
+      state.zoomMode === "fit" ? "Fit" : `${Math.round(clampedCssScale * 100)}%`;
+
+    renderTask = page.render({ canvasContext: ctx, viewport });
+    await renderTask.promise;
+    renderTask = null;
+  } catch (err) {
+    if (err?.name !== "RenderingCancelledException") {
+      console.error("PDF render error:", err);
+      toast("Could not render PDF page. Ensure you are serving via HTTP.");
+    }
+  } finally {
+    loading.classList.add("hidden");
+  }
+}
+
+function ensureReaderInitialized() {
+  if (!readerInitialized) {
+    readerInitialized = true;
+    if (window.innerWidth <= 980) {
+      document.getElementById("tocDrawer").classList.add("collapsed");
+    }
+    renderPdfPage(state.lastPage || 3, state.lastDoc || "handbook");
+  }
+}
+
+function openInReader(page, docName = "handbook", highlight = "") {
+  activeSearchHighlight = highlight;
+  switchView("reader");
+  readerInitialized = true;
+  renderPdfPage(page, docName);
+  if (window.innerWidth <= 980) {
+    document.getElementById("tocDrawer").classList.add("collapsed");
+  }
+  document.getElementById("readerStage").scrollTop = 0;
+}
+
+function isPageBookmarked(doc, page) {
+  return state.bookmarks.some((b) => b.doc === doc && b.page === page);
+}
+function updateBookmarkBtn() {
+  const btn = document.getElementById("bookmarkPageBtn");
+  const active = isPageBookmarked(currentDocName, currentPage);
+  btn.classList.toggle("active", active);
+  const svg = btn.querySelector("svg path");
+  if (svg) svg.setAttribute("fill", active ? "currentColor" : "none");
+}
+
+function toggleBookmarkCurrent() {
+  const existsIdx = state.bookmarks.findIndex(
+    (b) => b.doc === currentDocName && b.page === currentPage
+  );
+  if (existsIdx >= 0) {
+    state.bookmarks.splice(existsIdx, 1);
+    toast(`Removed bookmark on p.${currentPage}`);
+  } else {
+    const ch = currentDocName === "handbook" ? getChapterForPage(currentPage) : null;
+    state.bookmarks.unshift({
+      doc: currentDocName,
+      page: currentPage,
+      chapterId: ch ? ch.id : "WEIGHTAGE",
+      label: ch ? `${ch.code} · ${ch.title}` : `Weightage Sheet · Page ${currentPage}`,
+      ts: Date.now(),
+    });
+    toast(`Bookmarked page ${currentPage}`);
+  }
+  saveState();
+  updateBookmarkBtn();
+}
+
+// TOC Sidebar
+let tocSubject = "All";
+let tocPriority = "All";
+let tocQuery = "";
+
+function renderToc() {
+  const list = document.getElementById("tocList");
+  const q = tocQuery.trim().toLowerCase();
+  const activeCh = currentDocName === "handbook" ? getChapterForPage(currentPage) : null;
+
+  const filtered = DATA.chapters.filter((ch) => {
+    if (tocSubject !== "All" && ch.subject !== tocSubject) return false;
+    if (tocPriority !== "All" && ch.priority !== tocPriority) return false;
+    if (q) {
+      const hay = `${ch.code} ${ch.title} ${ch.sections.map((s) => s.title).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">No chapters match this filter.</div>`;
+    return;
+  }
+
+  let html = "";
+  let lastSubj = "";
+  for (const ch of filtered) {
+    if (ch.subject !== lastSubj) {
+      lastSubj = ch.subject;
+      html += `<div class="toc-group-label">${ch.subject}</div>`;
+    }
+    const isActive = activeCh?.id === ch.id;
+    const isExpanded = isActive || !!q;
+    const st = getStatus(ch.id);
+    const metaText = ch.isToolkit
+      ? `Bonus Toolkit · p.${ch.startPage}–${ch.endPage}`
+      : `${ch.aggregateShare.toFixed(1)}% share · ${ch.aggregateQsPerPaper.toFixed(1)} Q/p · p.${ch.startPage}–${ch.endPage}`;
+
+    html += `
+      <div class="toc-ch ${isActive ? "active" : ""} ${isExpanded ? "expanded" : ""}" data-ch-id="${ch.id}">
+        <button class="toc-ch-btn" data-jump-page="${ch.startPage}" data-toggle-ch="${ch.id}">
+          <span class="status-dot toc-ch-dot ${st}" title="${STATUS_LABELS[st]}"></span>
+          <div class="toc-ch-body">
+            <div class="toc-ch-top">
+              <span class="toc-ch-code">${ch.code}</span>
+              <span class="tier-badge tier-${ch.priority}">${ch.priority === "T" ? "Toolkit" : "Tier " + ch.priority}</span>
+            </div>
+            <div class="toc-ch-name">${esc(ch.title)}</div>
+            <div class="toc-ch-submeta tabular">${metaText}</div>
+          </div>
+        </button>
+        ${ch.sections.length ? `
+          <div class="toc-sections">
+            ${ch.sections.map((s) => `
+              <button class="toc-sec-btn" data-jump-page="${s.page}" ${s.skip2027 ? `title="${esc(s.skip2027)}"` : ""}>
+                <span style="${s.skip2027 ? "opacity:0.65" : ""}">${esc(s.title)}${s.skip2027 ? ` <em style="color:var(--warn);font-style:normal;font-size:10px">(skip)</em>` : ""}</span>
+                <span class="toc-sec-pg">${s.page}</span>
+              </button>
+            `).join("")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+  list.innerHTML = html;
+
+  list.querySelectorAll("[data-jump-page]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pg = Number(btn.dataset.jumpPage);
+      activeSearchHighlight = "";
+      renderPdfPage(pg, "handbook");
+      if (window.innerWidth <= 980) {
+        document.getElementById("tocDrawer").classList.add("collapsed");
+      }
+    });
+  });
+}
+
+function highlightActiveToc(chId, page) {
+  document.querySelectorAll(".toc-ch").forEach((el) => {
+    const match = el.dataset.chId === chId;
+    el.classList.toggle("active", match);
+    if (match) el.classList.add("expanded");
+    const dot = el.querySelector(".toc-ch-dot");
+    if (dot) {
+      dot.className = `status-dot toc-ch-dot ${getStatus(el.dataset.chId)}`;
+    }
+  });
+  // Highlight current section
+  const ch = chapterById.get(chId);
+  if (!ch) return;
+  let activeSecPg = -1;
+  for (const s of ch.sections) {
+    if (s.page <= page) activeSecPg = s.page;
+  }
+  document.querySelectorAll(`.toc-ch[data-ch-id="${chId}"] .toc-sec-btn`).forEach((btn) => {
+    btn.classList.toggle("active", Number(btn.dataset.jumpPage) === activeSecPg);
+  });
+}
+
+function renderNotesDrawer(ch) {
+  const container = document.getElementById("notesDrawerContent");
+  if (!ch) {
+    container.innerHTML = `<div class="empty-state">Select a handbook chapter to take notes.</div>`;
+    return;
+  }
+  const linkedW = ch.weightageIds.map((id) => weightageById.get(id)).filter(Boolean);
+  const chBookmarks = state.bookmarks.filter((b) => b.chapterId === ch.id);
+
+  container.innerHTML = `
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+        <span class="subj-tag subj-${ch.subject}">${ch.subject} · ${ch.code}</span>
+        <span class="tier-badge tier-${ch.priority}">${ch.priority === "T" ? "Toolkit" : "Tier " + ch.priority}</span>
+      </div>
+      <h3 style="margin:4px 0 4px;font-size:15px;line-height:1.3">${esc(ch.title)}</h3>
+      <div style="font-size:12px;color:var(--ink-muted)" class="tabular">Pages ${ch.startPage}–${ch.endPage} (${ch.pageCount} pp)</div>
+    </div>
+
+    ${!ch.isToolkit ? `
+      <div class="notes-meta-grid">
+        <div class="mini-stat"><span>Share</span><strong class="tabular">${ch.aggregateShare.toFixed(1)}%</strong></div>
+        <div class="mini-stat"><span>Qs / Paper</span><strong class="tabular">${ch.aggregateQsPerPaper.toFixed(1)}</strong></div>
+        <div class="mini-stat"><span>2024–26</span><strong class="tabular">${ch.aggregateTotal} Qs</strong></div>
+      </div>
+    ` : ""}
+
+    ${linkedW.length ? `
+      <div>
+        <div class="notes-block-title">NTA Weightage Breakdown</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${linkedW.map((w) => {
+            const tr = trendInfo(w);
+            return `
+              <div style="padding:8px 10px;border-radius:6px;background:var(--bg-subtle);font-size:12px">
+                <div style="display:flex;justify-content:space-between;gap:6px;font-weight:600">
+                  <span>#${w.rank} ${esc(w.chapter)}</span>
+                  <span class="${tr.cls}">${tr.label}</span>
+                </div>
+                <div class="tabular" style="color:var(--ink-muted);margin-top:2px">
+                  2024: ${w.q2024} · 2025: ${w.q2025} · 2026: ${w.q2026} (${w.sharePct}%)
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    ` : ""}
+
+    <div>
+      <div class="notes-block-title">Personal Study Notes (Auto-saved locally)</div>
+      <textarea id="chapterNotesInput" class="notes-textarea" placeholder="Write key formulas, silly mistakes, PYQ traps, or reminders for ${esc(ch.code)}…">${esc(state.notes[ch.id] || "")}</textarea>
+    </div>
+
+    <div>
+      <div class="notes-block-title">Theory PDFs (Google Drive · 2027 Check)</div>
+      ${(() => {
+        const linkedDrive = driveByHandbookId.get(ch.id) || [];
+        if (!linkedDrive.length) {
+          return `<div style="font-size:12px;color:var(--ink-muted)">No separate Drive theory PDF mapped to ${ch.code}.</div>`;
+        }
+        return `<div style="display:flex;flex-direction:column;gap:6px">
+          ${linkedDrive.map((f) => {
+            const badge = f.status === "active"
+              ? `<span class="sy-badge sy-active">2027 OK</span>`
+              : f.status === "partial"
+              ? `<span class="sy-badge sy-partial">Partial</span>`
+              : `<span class="sy-badge sy-removed">Removed</span>`;
+            return `
+              <div style="padding:8px 10px;border-radius:6px;background:var(--bg-subtle);font-size:12px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                  <strong style="word-break:break-word">${esc(f.name)}</strong>
+                  ${badge}
+                </div>
+                <div style="color:var(--ink-muted);margin-top:3px;line-height:1.35">${esc(f.note)}</div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
+                  <span class="mono" style="font-size:10.5px;color:var(--ink-muted)">${esc(f.size)}</span>
+                  <a href="${esc(f.url)}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none">Open Drive PDF ↗</a>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>`;
+      })()}
+    </div>
+
+    <div>
+      <div class="notes-block-title">Bookmarks in ${ch.code} (${chBookmarks.length})</div>
+      ${chBookmarks.length ? `
+        <div style="display:flex;flex-direction:column;gap:4px">
+          ${chBookmarks.map((b) => `
+            <button class="btn-subtle" style="justify-content:space-between" data-bm-pg="${b.page}">
+              <span>Page ${b.page}</span>
+              <span style="color:var(--ink-muted)">Jump →</span>
+            </button>
+          `).join("")}
+        </div>
+      ` : `<div style="font-size:12px;color:var(--ink-muted)">Press <b>B</b> or click the bookmark icon to save pages here.</div>`}
+    </div>
+  `;
+
+  const ta = document.getElementById("chapterNotesInput");
+  ta.addEventListener("input", () => {
+    const val = ta.value;
+    if (val.trim()) state.notes[ch.id] = val;
+    else delete state.notes[ch.id];
+    saveState();
+  });
+
+  container.querySelectorAll("[data-bm-pg]").forEach((btn) => {
+    btn.addEventListener("click", () => renderPdfPage(Number(btn.dataset.bmPg), "handbook"));
+  });
+}
+
+// ==================== HUB VIEW ====================
+function renderHub() {
+  const m = computeMetrics();
+  const lastCh = getChapterForPage(state.lastPage || 3);
+  const nextRoi = DATA.chapters
+    .filter((c) => !c.isToolkit && getStatus(c.id) !== "mastered")
+    .sort((a, b) => (b.aggregateShare - a.aggregateShare) || (b.roiPerPage - a.roiPerPage))
+    .slice(0, 6);
+
+  const ringCirc = 2 * Math.PI * 26;
+  const ringOffset = ringCirc * (1 - m.overallPct / 100);
+
+  const view = document.getElementById("view-hub");
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="hub-hero">
+        <div class="card hero-main">
+          <div>
+            <div class="hero-eyebrow">Free · Open · Local-First · Zero Login</div>
+            <h1 class="hero-title">JEE Main 2027 Study Studio</h1>
+            <p class="hero-desc">
+              Your complete 474-page vector Master Revision Handbook united with actual 2024–2026 NTA chapter-wise weightage rankings. Every formula, concept map, and diagram stays razor sharp—searchable in milliseconds and prioritized by exam ROI.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary" id="hubResumeBtn">
+              Resume ${lastCh.code}: ${esc(lastCh.title)} (p.${state.lastPage || 3}) →
+            </button>
+            <button class="btn-subtle" data-go="notes">Formula Notes (54/54)</button>
+            <button class="btn-subtle" data-go="library">Theory Library (${DRIVE_DATA.meta.driveFiles || 96} PDFs)</button>
+            <button class="btn-subtle" data-go="syllabus">2027 Syllabus</button>
+          </div>
+          <div class="hero-meta-strip tabular">
+            <span><strong>${DATA.meta.handbookPages}</strong> handbook pages</span>
+            <span><strong>${DRIVE_DATA.meta.driveFiles || 96}</strong> Drive theory PDFs</span>
+            <span><strong>54</strong> official 2027 units</span>
+            <span><strong>${DATA.meta.totalQuestionsAnalyzed.toLocaleString()}</strong> 2024–26 PYQs</span>
+          </div>
+        </div>
+
+        <div class="card readiness-card">
+          <div class="readiness-top">
+            <div>
+              <div class="hero-eyebrow">Marks-Weighted Readiness</div>
+              <div class="readiness-pct tabular">${m.overallPct}%</div>
+              <div class="readiness-label tabular">${m.masteredCount} mastered · ${m.revisedCount} revised · ${m.readingCount} reading</div>
+            </div>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="var(--bg-subtle)" stroke-width="6"/>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="var(--accent)" stroke-width="6"
+                  stroke-dasharray="${ringCirc.toFixed(1)}" stroke-dashoffset="${ringOffset.toFixed(1)}"
+                  stroke-linecap="round" transform="rotate(-90 32 32)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="progress-stack">
+            ${["A", "B", "C"].map((t) => {
+              const obj = m.byTier[t];
+              const pct = obj.total ? Math.round((obj.done / obj.total) * 100) : 0;
+              const label = t === "A" ? "Tier A · Must-Do (≥1.2 Q/p)" : t === "B" ? "Tier B · High-Yield (0.7–1.1 Q/p)" : "Tier C · Finish Last (<0.7 Q/p)";
+              const color = t === "A" ? "var(--tier-a)" : t === "B" ? "var(--tier-b)" : "var(--ink-muted)";
+              return `
+                <div class="prog-row">
+                  <div class="prog-row-head"><span>${label}</span><span class="tabular">${pct}%</span></div>
+                  <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${color}"></div></div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">Subject Coverage & Class XI / XII Split</h2>
+        <span class="section-sub">Based on 2024–2026 NTA shifts (25 Qs per subject per paper)</span>
+      </div>
+      <div class="subject-grid">
+        ${DATA.subjectSummary.map((s) => {
+          const stat = m.bySubject[s.subject];
+          const pct = stat.share ? Math.round((stat.done / stat.share) * 100) : 0;
+          const color = s.subject === "Physics" ? "var(--phy)" : s.subject === "Chemistry" ? "var(--chem)" : "var(--math)";
+          return `
+            <div class="card subject-card" data-open-subj="${s.subject}">
+              <div class="subject-card-head">
+                <h3 style="color:${color}">${s.subject}</h3>
+                <span class="tabular" style="font-weight:700;font-size:13px">${pct}% ready</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${color}"></div></div>
+              <div class="subject-stat-row tabular">
+                <div><span>Class XI Share</span><strong>${s.class11Share}%</strong></div>
+                <div><span>Class XII Share</span><strong>${s.class12Share}%</strong></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink-muted)">
+                <span>${stat.mastered}/${stat.count} handbook ch. mastered</span>
+                <span style="color:${color};font-weight:600">Open →</span>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="section-head" style="margin-top:0">
+            <h2 class="section-title">Next High-ROI Chapters</h2>
+            <button class="btn-xs" data-go="planner">Full plan →</button>
+          </div>
+          <div class="roi-list">
+            ${nextRoi.map((ch) => `
+              <div class="roi-item">
+                <div class="roi-item-info">
+                  <div class="roi-item-title">${ch.code} · ${esc(ch.title)}</div>
+                  <div class="roi-item-meta tabular">
+                    <span class="tier-badge tier-${ch.priority}">Tier ${ch.priority}</span>
+                    <span>${ch.aggregateShare.toFixed(1)}% share</span>
+                    <span>${ch.aggregateQsPerPaper.toFixed(1)} Q/p</span>
+                    <span>${ch.pageCount} pages</span>
+                  </div>
+                </div>
+                <button class="btn-subtle" data-open-page="${ch.startPage}">Read</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card removed-box">
+          <div class="section-head" style="margin-top:0">
+            <h2 class="section-title">Removed in Official 2027 Syllabus</h2>
+            <div style="display:flex;gap:6px">
+              <button class="btn-xs" data-go="syllabus">Full Check →</button>
+              <button class="btn-xs" id="openWeightagePdfBtn">Weightage PDF</button>
+            </div>
+          </div>
+          <p style="margin:0 0 6px;font-size:12.5px;color:var(--ink-secondary)">
+            Verified against NTA's official JEE Main 2027 Paper 1 Syllabus (released Oct 24, 2026). All 13 removed Drive PDFs are hidden by default in the Theory Library.
+          </p>
+          ${Object.entries(DRIVE_DATA.deletions2027 || {}).map(([subj, info]) => `
+            <div class="removed-group">
+              <strong>${subj}</strong>
+              <div class="removed-pills">${(info.removedChapters || []).map((x) => `<span class="removed-pill">${esc(x)}</span>`).join("")}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      ${state.recentPages.length ? `
+        <div class="section-head">
+          <h2 class="section-title">Recently Read</h2>
+          <span class="section-sub">Pick up right where you left off</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${state.recentPages.slice(0, 6).map((r) => {
+            const ch = chapterById.get(r.chapterId);
+            if (!ch) return "";
+            return `
+              <button class="btn-subtle" data-open-page="${r.page}">
+                <span class="status-dot ${getStatus(ch.id)}"></span>
+                <span>${ch.code} · ${esc(ch.title)}</span>
+                <span class="mono" style="color:var(--ink-muted);font-size:11px">p.${r.page}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      ` : ""}
+    </div>
+  `;
+
+  document.getElementById("hubResumeBtn").addEventListener("click", () => {
+    openInReader(state.lastPage || 3, "handbook");
+  });
+  document.getElementById("openWeightagePdfBtn").addEventListener("click", () => {
+    openInReader(1, "weightage");
+  });
+  view.querySelectorAll("[data-go]").forEach((b) => {
+    b.addEventListener("click", () => switchView(b.dataset.go));
+  });
+  view.querySelectorAll("[data-open-page]").forEach((b) => {
+    b.addEventListener("click", () => openInReader(Number(b.dataset.openPage), "handbook"));
+  });
+  view.querySelectorAll("[data-open-subj]").forEach((card) => {
+    card.addEventListener("click", () => {
+      tocSubject = card.dataset.openSubj;
+      const first = DATA.chapters.find((c) => c.subject === tocSubject);
+      document.querySelectorAll(".toc-subj-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tocSubj === tocSubject);
+      });
+      if (first) openInReader(first.startPage, "handbook");
+    });
+  });
+}
+
+// ==================== VERIFIED FORMULA & CONCEPT NOTES (54 UNITS) ====================
+let mnFilter = { subject: "Physics", gapOnly: false, q: "" };
+
+function renderMasterNotes() {
+  const view = document.getElementById("view-notes");
+  const allUnits = MASTER_NOTES.units || [];
+  const qLower = mnFilter.q.trim().toLowerCase();
+
+  const filtered = allUnits.filter((u) => {
+    if (mnFilter.gapOnly && !u.gapFilled) return false;
+    if (!mnFilter.gapOnly && mnFilter.subject !== "All" && u.subject !== mnFilter.subject) return false;
+    if (qLower) {
+      const text = `${u.subject} Unit ${u.unit} ${u.title} ${u.meta} ${u.bullets.map((b) => b.html + " " + b.sub.join(" ")).join(" ")} ${u.accuracyCheck} ${u.guardrail}`
+        .replace(/<[^>]+>/g, " ")
+        .toLowerCase();
+      if (!text.includes(qLower)) return false;
+    }
+    return true;
+  });
+
+  const countBy = (s) => allUnits.filter((u) => u.subject === s).length;
+  const gapCount = allUnits.filter((u) => u.gapFilled).length;
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Formula &amp; Concept Notes (54 Verified Units)</h1>
+          <div class="section-sub">100% original, accuracy-checked summaries aligned to the official Oct 24, 2026 NTA JEE Main 2027 syllabus — including all ${gapCount} Drive gap-filled units</div>
+        </div>
+        <span class="sy-badge sy-active tabular">${MASTER_NOTES.meta?.verifiedChecks || 54}/${allUnits.length} Accuracy Checks ✓</span>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-group">
+          ${["Physics", "Chemistry", "Mathematics", "All"].map((s) => `
+            <button class="chip ${!mnFilter.gapOnly && mnFilter.subject === s ? "active" : ""}" data-mn-subj="${s}">
+              ${s === "All" ? `All (${allUnits.length})` : `${s} (${countBy(s)})`}
+            </button>
+          `).join("")}
+          <button class="chip ${mnFilter.gapOnly ? "active" : ""}" data-mn-gap="1">Drive Gap-Filled (${gapCount})</button>
+        </div>
+        <input type="search" id="mnSearchInput" class="search-input" placeholder="Search formulas, laws, tests, units…" value="${esc(mnFilter.q)}" />
+      </div>
+
+      ${filtered.length ? `
+        <div class="notes-list">
+          ${filtered.map((u) => `
+            <article class="mn-card" id="mn-${u.subject}-${u.unit}">
+              <div class="mn-head">
+                <div>
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+                    <span class="subj-tag subj-${u.subject}">${u.subject} · Unit ${u.unit}</span>
+                    ${u.gapFilled ? `<span class="sy-badge sy-partial">Drive Gap Filled</span>` : ""}
+                    <span class="sy-badge sy-active">Verified ✓</span>
+                  </div>
+                  <h2 class="mn-title">${esc(u.title)}</h2>
+                  ${u.meta ? `<div class="mn-meta">${esc(u.meta)}</div>` : ""}
+                </div>
+                ${u.startPage ? `<button class="btn-subtle" data-mn-jump="${u.startPage}">Open ${u.handbookId} · p.${u.startPage} →</button>` : ""}
+              </div>
+
+              <ul class="mn-list">
+                ${u.bullets.map((b) => `
+                  <li>
+                    ${b.html}
+                    ${b.sub?.length ? `<ul>${b.sub.map((sb) => `<li>${sb}</li>`).join("")}</ul>` : ""}
+                  </li>
+                `).join("")}
+              </ul>
+
+              ${u.guardrail ? `<div class="mn-guard"><strong>2027 Guardrail:</strong> ${u.guardrail}</div>` : ""}
+              ${u.accuracyCheck ? `<div class="mn-check"><strong>Accuracy Check ✓:</strong> ${u.accuracyCheck}</div>` : ""}
+            </article>
+          `).join("")}
+        </div>
+      ` : `<div class="card empty-state">No unit notes match “${esc(mnFilter.q)}”.</div>`}
+    </div>
+  `;
+
+  view.querySelectorAll("[data-mn-subj]").forEach((b) => {
+    b.addEventListener("click", () => {
+      mnFilter.gapOnly = false;
+      mnFilter.subject = b.dataset.mnSubj;
+      renderMasterNotes();
+    });
+  });
+  view.querySelectorAll("[data-mn-gap]").forEach((b) => {
+    b.addEventListener("click", () => {
+      mnFilter.gapOnly = !mnFilter.gapOnly;
+      renderMasterNotes();
+    });
+  });
+  view.querySelectorAll("[data-mn-jump]").forEach((b) => {
+    b.addEventListener("click", () => openInReader(Number(b.dataset.mnJump), "handbook"));
+  });
+  document.getElementById("mnSearchInput").addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    mnFilter.q = e.target.value;
+    renderMasterNotes();
+    const inp = document.getElementById("mnSearchInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+}
+
+// ==================== THEORY LIBRARY (GOOGLE DRIVE · 2027-ALIGNED) ====================
+let libFilter = { folder: "all", status: "2027", q: "" };
+
+function renderLibrary() {
+  const view = document.getElementById("view-library");
+  const folders = DRIVE_DATA.folders || [];
+  const counts = DRIVE_DATA.meta?.statusCounts || { active: 0, partial: 0, removed: 0 };
+  const allFiles = [];
+  for (const f of folders) {
+    for (const file of f.files) {
+      allFiles.push({ ...file, folderId: f.id, folderLabel: f.label, subject: f.subject });
+    }
+  }
+
+  const qLower = libFilter.q.trim().toLowerCase();
+  const filtered = allFiles.filter((f) => {
+    if (libFilter.folder !== "all" && f.folderId !== libFilter.folder) return false;
+    if (libFilter.status === "2027" && f.status === "removed") return false;
+    if (["active", "partial", "removed"].includes(libFilter.status) && f.status !== libFilter.status) return false;
+    if (qLower) {
+      const ch = chapterById.get(f.handbookId);
+      const hay = `${f.name} ${f.note} ${f.folderLabel} ${f.handbookId} ${ch?.title || ""}`.toLowerCase();
+      if (!hay.includes(qLower)) return false;
+    }
+    return true;
+  });
+
+  const activeFolderObj = folders.find((f) => f.id === libFilter.folder);
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Theory Library (${allFiles.length} Active 2027 PDFs)</h1>
+          <div class="section-sub">Strictly JEE Main 2027-relevant PDFs across all 5 Drive folders (13 deleted-syllabus PDFs removed)</div>
+        </div>
+        ${activeFolderObj ? `<a class="btn-subtle" href="${esc(activeFolderObj.url)}" target="_blank" rel="noopener">Open ${esc(activeFolderObj.label)} Folder ↗</a>` : `<button class="btn-subtle" data-go="syllabus">Official 2027 Syllabus →</button>`}
+      </div>
+
+      <div class="lib-folder-grid">
+        <button class="lib-folder-card ${libFilter.folder === "all" ? "active" : ""}" data-lib-folder="all">
+          <div class="lib-folder-name">All 5 Folders</div>
+          <div class="lib-folder-meta tabular">${allFiles.length} active PDFs</div>
+        </button>
+        ${folders.map((f) => `
+          <button class="lib-folder-card ${libFilter.folder === f.id ? "active" : ""}" data-lib-folder="${f.id}">
+            <div class="lib-folder-name">${esc(f.label)}</div>
+            <div class="lib-folder-meta tabular">${f.count} PDFs (2027 only)</div>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-group">
+          <button class="chip ${libFilter.status === "2027" || libFilter.status === "all" ? "active" : ""}" data-lib-st="2027">All Active (${allFiles.length})</button>
+          <button class="chip ${libFilter.status === "active" ? "active" : ""}" data-lib-st="active">Full Match (${counts.active})</button>
+          <button class="chip ${libFilter.status === "partial" ? "active" : ""}" data-lib-st="partial">Partial — Skip Subtopics (${counts.partial})</button>
+        </div>
+        <input type="search" id="libSearchInput" class="search-input" placeholder="Search PDF, topic, chapter…" value="${esc(libFilter.q)}" />
+      </div>
+
+      ${filtered.length ? `
+        <div class="lib-grid">
+          ${filtered.map((f) => {
+            const ch = chapterById.get(f.handbookId);
+            const badgeCls = f.status === "active" ? "sy-active" : f.status === "partial" ? "sy-partial" : "sy-removed";
+            const badgeLbl = f.status === "active" ? "2027 OK" : f.status === "partial" ? "Partial" : "Removed";
+            return `
+              <div class="lib-card ${f.status === "removed" ? "removed" : ""}">
+                <div class="lib-card-top">
+                  <div class="lib-filename">${esc(f.name)}</div>
+                  <span class="sy-badge ${badgeCls}">${badgeLbl}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-muted)">
+                  <span class="subj-tag subj-${f.subject}">${esc(f.folderLabel)}</span>
+                  ${f.ntaUnit ? `<span class="mono">Unit ${f.ntaUnit}</span>` : ""}
+                  <span class="mono">${esc(f.size)}</span>
+                </div>
+                <div class="lib-note">${esc(f.note)}</div>
+                <div class="lib-card-foot">
+                  ${ch ? `<button class="btn-xs" data-lib-jump="${ch.startPage}">${ch.code} · Handbook p.${ch.startPage} →</button>` : `<span></span>`}
+                  <a class="btn-subtle" style="padding:4px 9px;font-size:11.5px;text-decoration:none" href="${esc(f.url)}" target="_blank" rel="noopener">Open PDF ↗</a>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      ` : `<div class="card empty-state">No theory PDFs match this filter.</div>`}
+    </div>
+  `;
+
+  view.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.go)));
+  view.querySelectorAll("[data-lib-folder]").forEach((b) => b.addEventListener("click", () => { libFilter.folder = b.dataset.libFolder; renderLibrary(); }));
+  view.querySelectorAll("[data-lib-st]").forEach((b) => b.addEventListener("click", () => { libFilter.status = b.dataset.libSt; renderLibrary(); }));
+  view.querySelectorAll("[data-lib-jump]").forEach((b) => b.addEventListener("click", () => openInReader(Number(b.dataset.libJump), "handbook")));
+  document.getElementById("libSearchInput").addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    libFilter.q = e.target.value;
+    renderLibrary();
+    const inp = document.getElementById("libSearchInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+}
+
+// ==================== OFFICIAL NTA 2027 SYLLABUS VIEW ====================
+let syFilter = { subject: "Physics", q: "" };
+
+function renderSyllabus() {
+  const view = document.getElementById("view-syllabus");
+  const allUnits = DRIVE_DATA.units || {};
+  const del = DRIVE_DATA.deletions2027 || {};
+  const unitList = (allUnits[syFilter.subject] || []).filter((u) => {
+    if (!syFilter.q.trim()) return true;
+    return `${u.title} ${u.topics}`.toLowerCase().includes(syFilter.q.trim().toLowerCase());
+  });
+  const subjDel = del[syFilter.subject] || { removedChapters: [], removedSubtopics: [], keptWatchlist: [] };
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Official NTA JEE Main 2027 Syllabus</h1>
+          <div class="section-sub">Paper 1 (B.E./B.Tech.) · 54 official units (20 Physics, 20 Chemistry, 14 Mathematics) released Oct 24, 2026</div>
+        </div>
+        <a class="btn-subtle" href="./assets/nta_syllabus_2027.pdf" target="_blank" rel="noopener">Download Official NTA PDF ↗</a>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-group">
+          ${["Physics", "Chemistry", "Mathematics"].map((s) => `
+            <button class="chip ${syFilter.subject === s ? "active" : ""}" data-sy-subj="${s}">${s} (${(allUnits[s] || []).length} units)</button>
+          `).join("")}
+        </div>
+        <input type="search" id="sySearchInput" class="search-input" placeholder="Search ${syFilter.subject} syllabus topics…" value="${esc(syFilter.q)}" />
+      </div>
+
+      <div class="deletion-grid">
+        <div class="card">
+          <div class="notes-block-title" style="color:var(--bad)">Removed Whole Chapters</div>
+          <ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-secondary);line-height:1.6">
+            ${subjDel.removedChapters.map((x) => `<li>${esc(x)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="card">
+          <div class="notes-block-title" style="color:var(--warn)">Deleted Subtopics (Skip)</div>
+          <ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-secondary);line-height:1.6">
+            ${subjDel.removedSubtopics.map((x) => `<li>${esc(x)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="card">
+          <div class="notes-block-title" style="color:var(--ok)">Confirmed IN 2027 (Watchlist)</div>
+          <ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-secondary);line-height:1.6">
+            ${subjDel.keptWatchlist.map((x) => `<li>${esc(x)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:6px">
+        <h2 class="section-title">${syFilter.subject} — Official Units</h2>
+        <span class="section-sub tabular">Showing ${unitList.length} of ${(allUnits[syFilter.subject] || []).length} units</span>
+      </div>
+
+      <div class="unit-list">
+        ${unitList.length ? unitList.map((u, idx) => `
+          <details class="unit-card" ${idx < 2 || syFilter.q ? "open" : ""}>
+            <summary>
+              <span><span class="mono" style="color:var(--accent);margin-right:8px">Unit ${u.unit}</span>${esc(u.title)}</span>
+              <span class="sy-badge sy-active">Active 2027</span>
+            </summary>
+            <div class="unit-body">${esc(u.topics)}</div>
+          </details>
+        `).join("") : `<div class="card empty-state">No units match “${esc(syFilter.q)}”.</div>`}
+      </div>
+    </div>
+  `;
+
+  view.querySelectorAll("[data-sy-subj]").forEach((b) => b.addEventListener("click", () => { syFilter.subject = b.dataset.sySubj; renderSyllabus(); }));
+  document.getElementById("sySearchInput").addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    syFilter.q = e.target.value;
+    renderSyllabus();
+    const inp = document.getElementById("sySearchInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+}
+
+// ==================== WEIGHTAGE VIEW ====================
+let wFilter = { subject: "All", tier: "All", cls: "All", q: "", sort: "sharePct", dir: "desc" };
+
+function renderWeightage() {
+  const view = document.getElementById("view-weightage");
+  let rows = DATA.weightage.filter((w) => {
+    if (wFilter.subject !== "All" && w.subject !== wFilter.subject) return false;
+    if (wFilter.tier !== "All" && w.priority !== wFilter.tier) return false;
+    if (wFilter.cls !== "All" && w.classLevel !== wFilter.cls) return false;
+    if (wFilter.q) {
+      const hay = `${w.chapter} ${w.handbookTitle} ${w.primaryHandbookId}`.toLowerCase();
+      if (!hay.includes(wFilter.q.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a, b) => {
+    const k = wFilter.sort;
+    let va, vb;
+    if (k === "delta") { va = a.q2026 - a.q2025; vb = b.q2026 - b.q2025; }
+    else if (k === "chapter") { va = a.chapter; vb = b.chapter; }
+    else { va = a[k]; vb = b[k]; }
+    if (typeof va === "string") return wFilter.dir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
+    return wFilter.dir === "asc" ? va - vb : vb - va;
+  });
+
+  const maxBar = Math.max(1, ...rows.map((r) => Math.max(r.q2024, r.q2025, r.q2026)));
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Chapter-Wise Weightage Explorer</h1>
+          <div class="section-sub">Combined Class XI & XII NTA rankings (2024–2026 shifts) · click any chapter to jump straight into the handbook</div>
+        </div>
+        <button class="btn-subtle" id="viewOriginalWeightageBtn">Open Original 5-Page PDF →</button>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="filter-group">
+          ${["All", "Physics", "Chemistry", "Mathematics"].map((s) => `
+            <button class="chip ${wFilter.subject === s ? "active" : ""}" data-ws="${s}">${s}</button>
+          `).join("")}
+        </div>
+        <div class="filter-group">
+          ${["All", "A", "B", "C"].map((t) => `
+            <button class="chip ${wFilter.tier === t ? "active" : ""}" data-wt="${t}">${t === "All" ? "All Tiers" : "Tier " + t}</button>
+          `).join("")}
+          <select id="wClassFilter" class="toc-select" style="padding:5px 8px;font-size:12px">
+            <option value="All" ${wFilter.cls === "All" ? "selected" : ""}>Class XI & XII</option>
+            <option value="XI" ${wFilter.cls === "XI" ? "selected" : ""}>Class XI only</option>
+            <option value="XII" ${wFilter.cls === "XII" ? "selected" : ""}>Class XII only</option>
+          </select>
+          <input type="search" id="wSearchInput" class="search-input" placeholder="Search chapter…" value="${esc(wFilter.q)}" />
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="rank">#</th>
+                <th data-sort="chapter">Chapter</th>
+                <th>Class</th>
+                <th data-sort="priority">Tier</th>
+                <th data-sort="qsPerPaper">Qs / Paper</th>
+                <th data-sort="sharePct">Share %</th>
+                <th>2024 → 2026</th>
+                <th data-sort="delta">25→26</th>
+                <th data-sort="total">Total Qs</th>
+                <th>Handbook</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map((w) => {
+                const tr = trendInfo(w);
+                const h24 = Math.max(3, Math.round((w.q2024 / maxBar) * 20));
+                const h25 = Math.max(3, Math.round((w.q2025 / maxBar) * 20));
+                const h26 = Math.max(3, Math.round((w.q2026 / maxBar) * 20));
+                const chColor = w.subject === "Physics" ? "var(--phy)" : w.subject === "Chemistry" ? "var(--chem)" : "var(--math)";
+                return `
+                  <tr>
+                    <td class="tabular" style="color:var(--ink-muted)">${w.rank}</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <span class="status-dot ${getStatus(w.primaryHandbookId)}"></span>
+                        <div>
+                          <div style="font-weight:600">${esc(w.chapter)}</div>
+                          <div style="font-size:11.5px;color:var(--ink-muted)">${w.subject} · ${w.primaryHandbookId}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="mono" style="font-size:12px">${w.classLevel}</td>
+                    <td><span class="tier-badge tier-${w.priority}">Tier ${w.priority}</span></td>
+                    <td class="tabular" style="font-weight:600">${w.qsPerPaper.toFixed(1)}</td>
+                    <td class="tabular"><strong>${w.sharePct.toFixed(1)}%</strong></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <div class="spark-bars" title="2024: ${w.q2024}, 2025: ${w.q2025}, 2026: ${w.q2026}">
+                          <span class="spark-bar" style="height:${h24}px;background:${chColor}"></span>
+                          <span class="spark-bar" style="height:${h25}px;background:${chColor}"></span>
+                          <span class="spark-bar latest" style="height:${h26}px;background:${chColor}"></span>
+                        </div>
+                        <span class="tabular" style="font-size:11px;color:var(--ink-muted)">${w.q2024}/${w.q2025}/${w.q2026}</span>
+                      </div>
+                    </td>
+                    <td class="${tr.cls} tabular">${tr.label}</td>
+                    <td class="tabular">${w.total}</td>
+                    <td>
+                      <button class="btn-xs" data-open-jump="${w.jumpPage}">
+                        ${w.primaryHandbookId} · p.${w.jumpPage} →
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              }).join("") : `<tr><td colspan="10" class="empty-state">No chapters match those filters.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--ink-muted)" class="tabular">
+        Showing ${rows.length} of ${DATA.weightage.length} active chapters · Source: ${esc(DATA.meta.weightageSource)}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("viewOriginalWeightageBtn").addEventListener("click", () => openInReader(1, "weightage"));
+  view.querySelectorAll("[data-ws]").forEach((b) => b.addEventListener("click", () => { wFilter.subject = b.dataset.ws; renderWeightage(); }));
+  view.querySelectorAll("[data-wt]").forEach((b) => b.addEventListener("click", () => { wFilter.tier = b.dataset.wt; renderWeightage(); }));
+  document.getElementById("wClassFilter").addEventListener("change", (e) => { wFilter.cls = e.target.value; renderWeightage(); });
+  document.getElementById("wSearchInput").addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    wFilter.q = e.target.value;
+    renderWeightage();
+    const inp = document.getElementById("wSearchInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+  view.querySelectorAll("th[data-sort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      if (wFilter.sort === k) wFilter.dir = wFilter.dir === "desc" ? "asc" : "desc";
+      else { wFilter.sort = k; wFilter.dir = k === "chapter" || k === "rank" ? "asc" : "desc"; }
+      renderWeightage();
+    });
+  });
+  view.querySelectorAll("[data-open-jump]").forEach((b) => {
+    b.addEventListener("click", () => openInReader(Number(b.dataset.openJump), "handbook"));
+  });
+}
+
+// ==================== STUDY PLANNER VIEW ====================
+function renderPlanner() {
+  const view = document.getElementById("view-planner");
+  const tiers = state.plannerTier === "A" ? ["A"] : state.plannerTier === "AB" ? ["A", "B"] : ["A", "B", "C"];
+
+  let queue = DATA.chapters.filter((c) => !c.isToolkit && tiers.includes(c.priority));
+  if (state.plannerSort === "roi") queue.sort((a, b) => b.roiPerPage - a.roiPerPage);
+  else if (state.plannerSort === "weight") queue.sort((a, b) => b.aggregateShare - a.aggregateShare);
+  else queue.sort((a, b) => (b.q2026 - b.q2025) - (a.q2026 - a.q2025));
+
+  const remaining = queue.filter((c) => getStatus(c.id) !== "mastered");
+  const remPages = remaining.reduce((s, c) => s + c.pageCount, 0);
+  const pagesPerDay = Math.ceil(remPages / Math.max(1, state.plannerDays));
+  const coveredShare = queue.reduce((s, c) => s + c.aggregateShare, 0);
+
+  const phases = [
+    { title: "Phase 1 · High-Yield Core (First 40%)", items: remaining.slice(0, Math.ceil(remaining.length * 0.4)) },
+    { title: "Phase 2 · Momentum Builder (Next 35%)", items: remaining.slice(Math.ceil(remaining.length * 0.4), Math.ceil(remaining.length * 0.75)) },
+    { title: "Phase 3 · Final Coverage (Last 25%)", items: remaining.slice(Math.ceil(remaining.length * 0.75)) },
+  ];
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Smart ROI Study Planner</h1>
+          <div class="section-sub">Sequences remaining chapters by actual marks share per handbook page so every revision hour counts.</div>
+        </div>
+      </div>
+
+      <div class="card planner-controls">
+        <div class="control-field">
+          <label for="plannerDaysInput">Days until exam: <strong class="tabular">${state.plannerDays} days</strong></label>
+          <input type="range" id="plannerDaysInput" min="7" max="180" value="${state.plannerDays}" />
+        </div>
+        <div class="control-field">
+          <label for="plannerTierSelect">Target priority scope</label>
+          <select id="plannerTierSelect">
+            <option value="A" ${state.plannerTier === "A" ? "selected" : ""}>Tier A only (Must-do core)</option>
+            <option value="AB" ${state.plannerTier === "AB" ? "selected" : ""}>Tier A + B (Recommended high-yield)</option>
+            <option value="ABC" ${state.plannerTier === "ABC" ? "selected" : ""}>Full Active Syllabus (A + B + C)</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="plannerSortSelect">Sort chapters by</label>
+          <select id="plannerSortSelect">
+            <option value="roi" ${state.plannerSort === "roi" ? "selected" : ""}>Best ROI (Share % ÷ Pages)</option>
+            <option value="weight" ${state.plannerSort === "weight" ? "selected" : ""}>Highest Total Weightage</option>
+            <option value="trend" ${state.plannerSort === "trend" ? "selected" : ""}>Fastest Rising (2025 → 2026)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;flex-wrap:wrap;gap:24px;margin-bottom:20px;align-items:center;justify-content:space-between">
+        <div>
+          <div class="hero-eyebrow">Daily Pace Needed</div>
+          <div style="font-size:24px;font-weight:700" class="tabular">${pagesPerDay} handbook pages / day</div>
+        </div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:13px" class="tabular">
+          <div><span style="color:var(--ink-muted);display:block">Remaining chapters</span><strong>${remaining.length} of ${queue.length}</strong></div>
+          <div><span style="color:var(--ink-muted);display:block">Remaining pages</span><strong>${remPages} pages</strong></div>
+          <div><span style="color:var(--ink-muted);display:block">Marks coverage</span><strong>${Math.round((coveredShare / 300) * 100)}% of JEE Main</strong></div>
+        </div>
+      </div>
+
+      ${!remaining.length
+        ? `<div class="card empty-state">You have marked every chapter in this scope as Mastered!</div>`
+        : phases.filter((p) => p.items.length).map((ph) => `
+          <div class="plan-phase">
+            <div class="plan-phase-head">
+              <h2 class="section-title">${ph.title}</h2>
+              <span class="section-sub tabular">${ph.items.length} chapters · ${ph.items.reduce((s, c) => s + c.pageCount, 0)} pp</span>
+            </div>
+            <div class="plan-grid">
+              ${ph.items.map((ch) => `
+                <div class="plan-card">
+                  <div class="plan-card-top">
+                    <span class="subj-tag subj-${ch.subject}">${ch.code}</span>
+                    <span class="tier-badge tier-${ch.priority}">Tier ${ch.priority}</span>
+                  </div>
+                  <div class="plan-card-title">${esc(ch.title)}</div>
+                  <div class="plan-card-meta tabular">
+                    <span>${ch.aggregateShare.toFixed(1)}% share</span>
+                    <span>${ch.pageCount} pp</span>
+                    <span style="color:var(--ok);font-weight:600">${ch.roiPerPage.toFixed(2)}%/p</span>
+                  </div>
+                  <div class="plan-card-foot">
+                    <select class="status-select" data-plan-status="${ch.id}">
+                      ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${getStatus(ch.id) === k ? "selected" : ""}>${v}</option>`).join("")}
+                    </select>
+                    <button class="btn-xs" data-open-page="${ch.startPage}">Read →</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+    </div>
+  `;
+
+  document.getElementById("plannerDaysInput").addEventListener("input", (e) => {
+    state.plannerDays = Number(e.target.value);
+    saveState();
+    renderPlanner();
+  });
+  document.getElementById("plannerTierSelect").addEventListener("change", (e) => {
+    state.plannerTier = e.target.value;
+    saveState();
+    renderPlanner();
+  });
+  document.getElementById("plannerSortSelect").addEventListener("change", (e) => {
+    state.plannerSort = e.target.value;
+    saveState();
+    renderPlanner();
+  });
+  view.querySelectorAll("[data-plan-status]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      state.chapterStatus[sel.dataset.planStatus] = sel.value;
+      saveState();
+      renderPlanner();
+    });
+  });
+  view.querySelectorAll("[data-open-page]").forEach((b) => {
+    b.addEventListener("click", () => openInReader(Number(b.dataset.openPage), "handbook"));
+  });
+}
+
+// ==================== SAVED VIEW (BOOKMARKS, NOTES, BACKUP) ====================
+function renderSaved() {
+  const view = document.getElementById("view-saved");
+  const noteEntries = Object.entries(state.notes).filter(([, v]) => v && v.trim());
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Bookmarks, Notes & Local Backup</h1>
+          <div class="section-sub">Everything is stored locally in your browser—free, private, no account required.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-subtle" id="exportDataBtn">Export Progress JSON</button>
+          <label class="btn-subtle" style="cursor:pointer">
+            Import Backup
+            <input type="file" id="importDataInput" accept="application/json" style="display:none" />
+          </label>
+        </div>
+      </div>
+
+      <div class="saved-grid">
+        <div class="card">
+          <div class="section-head" style="margin-top:0">
+            <h2 class="section-title">Bookmarked Pages (${state.bookmarks.length})</h2>
+          </div>
+          ${state.bookmarks.length ? `
+            <div style="display:flex;flex-direction:column;gap:8px">
+              ${state.bookmarks.map((b, i) => `
+                <div class="saved-item">
+                  <div class="saved-item-head">
+                    <strong>${esc(b.label)}</strong>
+                    <span class="mono" style="font-size:11.5px;color:var(--accent)">p.${b.page}</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:11.5px;color:var(--ink-muted)">${b.doc === "handbook" ? "Master Handbook" : "Weightage PDF"}</span>
+                    <div style="display:flex;gap:6px">
+                      <button class="btn-xs" data-bm-open="${i}">Open →</button>
+                      <button class="btn-xs" data-bm-del="${i}">Remove</button>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : `<div class="empty-state">No bookmarks yet. While reading any page, press <b>B</b> to bookmark it.</div>`}
+        </div>
+
+        <div class="card">
+          <div class="section-head" style="margin-top:0">
+            <h2 class="section-title">Chapter Notes (${noteEntries.length})</h2>
+          </div>
+          ${noteEntries.length ? `
+            <div style="display:flex;flex-direction:column;gap:8px">
+              ${noteEntries.map(([cid, text]) => {
+                const ch = chapterById.get(cid);
+                return `
+                  <div class="saved-item">
+                    <div class="saved-item-head">
+                      <strong>${cid} · ${esc(ch?.title || "")}</strong>
+                      <button class="btn-xs" data-note-open="${ch?.startPage || 3}">Open Notes →</button>
+                    </div>
+                    <div class="note-preview">${esc(text)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          ` : `<div class="empty-state">No chapter notes yet. Click the notes icon in the reader toolbar (or press <b>N</b>) to jot down reminders.</div>`}
+        </div>
+      </div>
+    </div>
+  `;
+
+  view.querySelectorAll("[data-bm-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const b = state.bookmarks[Number(btn.dataset.bmOpen)];
+      openInReader(b.page, b.doc);
+    });
+  });
+  view.querySelectorAll("[data-bm-del]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.bookmarks.splice(Number(btn.dataset.bmDel), 1);
+      saveState();
+      renderSaved();
+    });
+  });
+  view.querySelectorAll("[data-note-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openInReader(Number(btn.dataset.noteOpen), "handbook");
+      document.getElementById("notesDrawer").classList.add("open");
+      renderNotesDrawer(getChapterForPage(Number(btn.dataset.noteOpen)));
+    });
+  });
+  document.getElementById("exportDataBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `jee-2027-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    toast("Exported progress backup JSON");
+  });
+  document.getElementById("importDataInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      state = { ...defaultState(), ...data };
+      saveState();
+      applyTheme();
+      renderSaved();
+      toast("Progress restored from backup");
+    } catch {
+      toast("Invalid JSON backup file");
+    }
+  });
+}
+
+// ==================== GLOBAL INSTANT SEARCH ====================
+let searchSubjFilter = "all";
+
+function openSearchModal() {
+  document.getElementById("searchModal").style.display = "flex";
+  const inp = document.getElementById("globalSearchInput");
+  inp.focus();
+  inp.select();
+  runGlobalSearch(inp.value);
+}
+function closeSearchModal() {
+  document.getElementById("searchModal").style.display = "none";
+}
+
+function makeSnippet(text, query) {
+  const lower = text.toLowerCase();
+  const idx = lower.indexOf(query.toLowerCase());
+  if (idx < 0) return esc(text.slice(0, 140));
+  const start = Math.max(0, idx - 55);
+  const end = Math.min(text.length, idx + query.length + 85);
+  const prefix = start > 0 ? "…" : "";
+  const suffix = end < text.length ? "…" : "";
+  const before = esc(text.slice(start, idx));
+  const match = esc(text.slice(idx, idx + query.length));
+  const after = esc(text.slice(idx + query.length, end));
+  return `${prefix}${before}<mark>${match}</mark>${after}${suffix}`;
+}
+
+function runGlobalSearch(rawQuery) {
+  const q = (rawQuery || "").trim();
+  const qLower = q.toLowerCase();
+  const out = document.getElementById("globalSearchResults");
+  const countEl = document.getElementById("searchResultCount");
+
+  if (q.length < 2) {
+    countEl.textContent = "Type 2+ characters to search";
+    const quick = DATA.chapters.filter((c) => c.priority === "A").slice(0, 8);
+    out.innerHTML = `<div class="sr-group-label">High-Priority Jump Links</div>` + quick.map((ch) => `
+      <button class="sr-item" data-sr-page="${ch.startPage}">
+        <div class="sr-top">
+          <span class="sr-title">${ch.code} · ${esc(ch.title)}</span>
+          <span class="sr-page">p.${ch.startPage}</span>
+        </div>
+        <div class="sr-snippet">${ch.subject} · Tier A · ${ch.aggregateShare.toFixed(1)}% share · ${ch.aggregateQsPerPaper.toFixed(1)} Q/paper</div>
+      </button>
+    `).join("");
+    bindSearchClicks(out, "");
+    return;
+  }
+
+  // 1) Matching chapters & sections
+  const chMatches = [];
+  for (const ch of DATA.chapters) {
+    if (searchSubjFilter !== "all" && ch.subject !== searchSubjFilter) continue;
+    if (`${ch.code} ${ch.title}`.toLowerCase().includes(qLower)) {
+      chMatches.push({ title: `${ch.code} · ${ch.title}`, page: ch.startPage, sub: `${ch.subject} · Chapter (${ch.pageCount} pp)` });
+    } else {
+      for (const s of ch.sections) {
+        if (s.title.toLowerCase().includes(qLower)) {
+          chMatches.push({ title: `${ch.code} · ${s.title}`, page: s.page, sub: `${ch.subject} · ${ch.title}` });
+        }
+      }
+    }
+    if (chMatches.length >= 12) break;
+  }
+
+  // 2) Full-text handbook hits across all 474 pages
+  const pageHits = [];
+  for (const entry of SEARCH_INDEX) {
+    if (entry.t.toLowerCase().includes(qLower)) {
+      const ch = chapterById.get(entry.c);
+      if (searchSubjFilter !== "all" && ch && ch.subject !== searchSubjFilter) continue;
+      pageHits.push({ entry, ch });
+      if (pageHits.length >= 28) break;
+    }
+  }
+
+  countEl.textContent = `${chMatches.length + pageHits.length} results${pageHits.length >= 28 ? "+" : ""}`;
+
+  if (!chMatches.length && !pageHits.length) {
+    out.innerHTML = `<div class="empty-state">No matches found for “${esc(q)}”. Try shorter keywords like <i>gauss</i>, <i>sn1</i>, <i>king</i>, or <i>lorentz</i>.</div>`;
+    return;
+  }
+
+  let html = "";
+  if (chMatches.length) {
+    html += `<div class="sr-group-label">Chapters & Subtopics</div>`;
+    html += chMatches.map((m) => `
+      <button class="sr-item" data-sr-page="${m.page}">
+        <div class="sr-top">
+          <span class="sr-title">${esc(m.title)}</span>
+          <span class="sr-page">p.${m.page}</span>
+        </div>
+        <div class="sr-snippet">${esc(m.sub)}</div>
+      </button>
+    `).join("");
+  }
+  if (pageHits.length) {
+    html += `<div class="sr-group-label">Inside 474-Page Handbook</div>`;
+    html += pageHits.map(({ entry, ch }) => `
+      <button class="sr-item" data-sr-page="${entry.p}">
+        <div class="sr-top">
+          <span class="sr-title">${ch ? `${ch.code} · ${esc(ch.title)}` : `Handbook Frontmatter`}</span>
+          <span class="sr-page">p.${entry.p}</span>
+        </div>
+        <div class="sr-snippet">${makeSnippet(entry.t, q)}</div>
+      </button>
+    `).join("");
+  }
+  out.innerHTML = html;
+  bindSearchClicks(out, q);
+}
+
+function bindSearchClicks(container, query) {
+  container.querySelectorAll("[data-sr-page]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pg = Number(btn.dataset.srPage);
+      closeSearchModal();
+      openInReader(pg, "handbook", query);
+    });
+  });
+}
+
+// ==================== POMODORO FOCUS TIMER ====================
+let timerDuration = 25 * 60;
+let timerLeft = 25 * 60;
+let timerInterval = null;
+
+function formatClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+function updateTimerUI() {
+  const txt = formatClock(timerLeft);
+  document.getElementById("timerDisplay").textContent = txt;
+  document.getElementById("timerBigDisplay").textContent = txt;
+  document.getElementById("timerToggleBtn").classList.toggle("running", !!timerInterval);
+  document.getElementById("timerStartBtn").textContent = timerInterval ? "Pause" : "Start";
+  document.getElementById("timerStats").textContent =
+    `${state.sessionsToday.count} focus session${state.sessionsToday.count === 1 ? "" : "s"} completed today`;
+}
+
+// ==================== WIRE UP EVENTS ====================
+function init() {
+  applyTheme();
+  updateTimerUI();
+  renderHub();
+
+  // Top nav
+  document.querySelectorAll("[data-nav]").forEach((b) => {
+    b.addEventListener("click", () => switchView(b.dataset.nav));
+  });
+
+  // Theme
+  document.getElementById("themeToggleBtn").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState();
+    applyTheme();
+  });
+
+  // Search
+  document.getElementById("searchOpenBtn").addEventListener("click", openSearchModal);
+  document.getElementById("searchCloseBtn").addEventListener("click", closeSearchModal);
+  document.getElementById("searchModal").addEventListener("click", (e) => {
+    if (e.target.id === "searchModal") closeSearchModal();
+  });
+  document.getElementById("globalSearchInput").addEventListener("input", (e) => runGlobalSearch(e.target.value));
+  document.querySelectorAll("[data-sf]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      searchSubjFilter = chip.dataset.sf;
+      document.querySelectorAll("[data-sf]").forEach((c) => c.classList.toggle("active", c === chip));
+      runGlobalSearch(document.getElementById("globalSearchInput").value);
+    });
+  });
+
+  // Timer
+  document.getElementById("timerToggleBtn").addEventListener("click", () => {
+    const p = document.getElementById("timerPopover");
+    p.style.display = p.style.display === "none" ? "flex" : "none";
+  });
+  document.getElementById("timerCloseBtn").addEventListener("click", () => {
+    document.getElementById("timerPopover").style.display = "none";
+  });
+  document.querySelectorAll("[data-tmode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerDuration = Number(btn.dataset.tmode) * 60;
+      timerLeft = timerDuration;
+      document.querySelectorAll("[data-tmode]").forEach((b) => b.classList.toggle("active", b === btn));
+      updateTimerUI();
+    });
+  });
+  document.getElementById("timerStartBtn").addEventListener("click", () => {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    } else {
+      timerInterval = setInterval(() => {
+        timerLeft--;
+        if (timerLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerLeft = timerDuration;
+          if (timerDuration >= 25 * 60) {
+            state.sessionsToday.count++;
+            saveState();
+            toast("Focus session complete! Take a short break.");
+          } else {
+            toast("Break over—ready for the next sprint!");
+          }
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+    updateTimerUI();
+  });
+  document.getElementById("timerResetBtn").addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerLeft = timerDuration;
+    updateTimerUI();
+  });
+
+  // Reader toolbar
+  document.getElementById("toggleTocBtn").addEventListener("click", () => {
+    document.getElementById("tocDrawer").classList.toggle("collapsed");
+  });
+  document.getElementById("docHandbookBtn").addEventListener("click", () => {
+    renderPdfPage(state.lastPage || 3, "handbook");
+  });
+  document.getElementById("docWeightageBtn").addEventListener("click", () => {
+    renderPdfPage(1, "weightage");
+  });
+  document.getElementById("prevPageBtn").addEventListener("click", () => {
+    if (currentPage > 1) renderPdfPage(currentPage - 1, currentDocName);
+  });
+  document.getElementById("nextPageBtn").addEventListener("click", () => {
+    const max = pdfDocs[currentDocName]?.numPages || (currentDocName === "handbook" ? 474 : 5);
+    if (currentPage < max) renderPdfPage(currentPage + 1, currentDocName);
+  });
+  document.getElementById("pageJumpInput").addEventListener("change", (e) => {
+    renderPdfPage(Number(e.target.value), currentDocName);
+  });
+  document.getElementById("prevChapterBtn").addEventListener("click", () => {
+    const ch = getChapterForPage(currentPage);
+    const idx = DATA.chapters.findIndex((c) => c.id === ch.id);
+    if (idx > 0) renderPdfPage(DATA.chapters[idx - 1].startPage, "handbook");
+  });
+  document.getElementById("nextChapterBtn").addEventListener("click", () => {
+    const ch = getChapterForPage(currentPage);
+    const idx = DATA.chapters.findIndex((c) => c.id === ch.id);
+    if (idx < DATA.chapters.length - 1) renderPdfPage(DATA.chapters[idx + 1].startPage, "handbook");
+  });
+  document.getElementById("chapterStatusSelect").addEventListener("change", (e) => {
+    const ch = getChapterForPage(currentPage);
+    state.chapterStatus[ch.id] = e.target.value;
+    saveState();
+    highlightActiveToc(ch.id, currentPage);
+    toast(`${ch.code} marked as ${STATUS_LABELS[e.target.value]}`);
+  });
+  document.getElementById("zoomInBtn").addEventListener("click", () => {
+    state.zoomMode = "custom";
+    state.zoomScale = Math.min(2.4, (state.zoomScale || 1.1) + 0.18);
+    saveState();
+    renderPdfPage(currentPage, currentDocName);
+  });
+  document.getElementById("zoomOutBtn").addEventListener("click", () => {
+    state.zoomMode = "custom";
+    state.zoomScale = Math.max(0.55, (state.zoomScale || 1.1) - 0.18);
+    saveState();
+    renderPdfPage(currentPage, currentDocName);
+  });
+  document.getElementById("zoomResetBtn").addEventListener("click", () => {
+    state.zoomMode = "fit";
+    saveState();
+    renderPdfPage(currentPage, currentDocName);
+  });
+  document.getElementById("nightInvertBtn").addEventListener("click", () => {
+    state.nightInvert = !state.nightInvert;
+    saveState();
+    updateInvertUI();
+  });
+  document.getElementById("bookmarkPageBtn").addEventListener("click", toggleBookmarkCurrent);
+  document.getElementById("toggleNotesBtn").addEventListener("click", () => {
+    const drawer = document.getElementById("notesDrawer");
+    drawer.classList.toggle("open");
+    if (drawer.classList.contains("open") && currentDocName === "handbook") {
+      renderNotesDrawer(getChapterForPage(currentPage));
+    }
+  });
+  document.getElementById("zenModeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("zen-mode");
+    setTimeout(() => renderPdfPage(currentPage, currentDocName), 60);
+  });
+
+  // TOC filters
+  document.querySelectorAll(".toc-subj-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      tocSubject = b.dataset.tocSubj;
+      document.querySelectorAll(".toc-subj-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderToc();
+    });
+  });
+  document.getElementById("tocSearchInput").addEventListener("input", (e) => {
+    tocQuery = e.target.value;
+    renderToc();
+  });
+  document.getElementById("tocPriorityFilter").addEventListener("change", (e) => {
+    tocPriority = e.target.value;
+    renderToc();
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener("keydown", (e) => {
+    const tag = (document.activeElement?.tagName || "").toLowerCase();
+    const typing = tag === "input" || tag === "textarea" || tag === "select";
+
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openSearchModal();
+      return;
+    }
+    if (e.key === "Escape") {
+      closeSearchModal();
+      document.body.classList.remove("zen-mode");
+      document.getElementById("timerPopover").style.display = "none";
+      return;
+    }
+    if (typing) return;
+
+    if (e.key === "/") {
+      e.preventDefault();
+      openSearchModal();
+    } else if (e.key.toLowerCase() === "d") {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    } else if (activeView === "reader") {
+      if (e.key === "ArrowRight" || e.key.toLowerCase() === "j") {
+        const max = pdfDocs[currentDocName]?.numPages || 474;
+        if (currentPage < max) renderPdfPage(currentPage + 1, currentDocName);
+      } else if (e.key === "ArrowLeft" || e.key.toLowerCase() === "k") {
+        if (currentPage > 1) renderPdfPage(currentPage - 1, currentDocName);
+      } else if (e.key.toLowerCase() === "b") {
+        toggleBookmarkCurrent();
+      } else if (e.key.toLowerCase() === "n") {
+        const drawer = document.getElementById("notesDrawer");
+        drawer.classList.toggle("open");
+        if (drawer.classList.contains("open") && currentDocName === "handbook") {
+          renderNotesDrawer(getChapterForPage(currentPage));
+        }
+      } else if (e.key.toLowerCase() === "t") {
+        document.getElementById("tocDrawer").classList.toggle("collapsed");
+      } else if (e.key.toLowerCase() === "f") {
+        document.body.classList.toggle("zen-mode");
+        setTimeout(() => renderPdfPage(currentPage, currentDocName), 60);
+      } else if (e.key === "+" || e.key === "=") {
+        document.getElementById("zoomInBtn").click();
+      } else if (e.key === "-") {
+        document.getElementById("zoomOutBtn").click();
+      }
+    }
+  });
+
+  // Touch swipe left/right to flip pages on phone & iPad
+  const stageEl = document.getElementById("readerStage");
+  let touchStartX = 0;
+  let touchStartY = 0;
+  stageEl.addEventListener("touchstart", (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  stageEl.addEventListener("touchend", (e) => {
+    if (activeView !== "reader" || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+      const max = pdfDocs[currentDocName]?.numPages || (currentDocName === "handbook" ? 474 : 5);
+      if (dx < 0 && currentPage < max) renderPdfPage(currentPage + 1, currentDocName);
+      else if (dx > 0 && currentPage > 1) renderPdfPage(currentPage - 1, currentDocName);
+    }
+  }, { passive: true });
+
+  // Resize re-fit when in fit mode
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    if (activeView !== "reader" || state.zoomMode !== "fit") return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => renderPdfPage(currentPage, currentDocName), 180);
+  });
+
+  // Register offline Service Worker on HTTPS hosts (Netlify Drop, Cloudflare Pages, GitHub Pages)
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+}
+
+init();
