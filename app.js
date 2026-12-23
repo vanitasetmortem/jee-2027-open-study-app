@@ -298,9 +298,12 @@ function computeMetrics() {
 // Navigation
 let activeView = "hub";
 function switchView(name) {
+  if (name === "weightage") { planState.tab = "weightage"; name = "plan"; }
+  else if (name === "syllabus") { planState.tab = "syllabus"; name = "plan"; }
+  else if (name === "planner") { planState.tab = "roadmap"; name = "plan"; }
   activeView = name;
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-  document.getElementById(`view-${name}`).classList.add("active");
+  document.getElementById(`view-${name}`)?.classList.add("active");
   document.querySelectorAll(".nav-tab").forEach((b) => {
     b.classList.toggle("active", b.dataset.nav === name);
   });
@@ -309,9 +312,7 @@ function switchView(name) {
   if (name === "ncert77") renderNcert77();
   if (name === "chem-pyq") renderChemPyqNotes();
   if (name === "library") renderLibrary();
-  if (name === "weightage") renderWeightage();
-  if (name === "syllabus") renderSyllabus();
-  if (name === "planner") renderPlanner();
+  if (name === "plan") renderPlan();
   if (name === "saved") renderSaved();
   if (name === "reader") {
     ensureReaderInitialized();
@@ -1672,28 +1673,344 @@ function renderLibrary() {
 }
 
 // ==================== OFFICIAL NTA 2027 SYLLABUS VIEW ====================
+// ==================== UNIFIED PLAN VIEW (WEIGHTAGE + SYLLABUS + ROI PLANNER) ====================
+const mnBySubjUnit = new Map();
+for (const u of (MASTER_NOTES.units || [])) {
+  mnBySubjUnit.set(`${u.subject}:${u.unit}`, u);
+}
+
+const planState = {
+  tab: "roadmap", // "roadmap" | "weightage" | "syllabus" | "schedule"
+  subject: "All",
+  q: "",
+};
 let syFilter = { subject: "Physics", q: "" };
+let wFilter = { subject: "All", tier: "All", cls: "All", q: "", sort: "sharePct", dir: "desc" };
 
-function renderSyllabus() {
-  const view = document.getElementById("view-syllabus");
+function getSkipAlertsForChapter(ch) {
+  if (!ch) return [];
+  const out = [];
+  for (let p = ch.startPage; p <= ch.endPage; p++) {
+    const al = DATA.meta?.skipPageAlerts?.[String(p)];
+    if (al) out.push({ p, al });
+  }
+  return out;
+}
+
+function getPlanQueue() {
+  const tiers = state.plannerTier === "A" ? ["A"] : state.plannerTier === "AB" ? ["A", "B"] : ["A", "B", "C"];
+  const queue = DATA.chapters.filter((c) => !c.isToolkit && tiers.includes(c.priority));
+  if (state.plannerSort === "roi") queue.sort((a, b) => b.roiPerPage - a.roiPerPage);
+  else if (state.plannerSort === "weight") queue.sort((a, b) => b.aggregateShare - a.aggregateShare);
+  else queue.sort((a, b) => (b.q2026 - b.q2025) - (a.q2026 - a.q2025));
+  return queue;
+}
+
+function computeMarksReadiness() {
+  const activeChs = DATA.chapters.filter((c) => !c.isToolkit);
+  const totalShare = activeChs.reduce((s, c) => s + (c.aggregateShare || 0), 0) || 1;
+  let weighted = 0, mastered = 0, revised = 0, reading = 0;
+  for (const c of activeChs) {
+    const st = getStatus(c.id);
+    if (st === "mastered") mastered++;
+    else if (st === "revised") revised++;
+    else if (st === "reading") reading++;
+    weighted += (c.aggregateShare || 0) * (STATUS_WEIGHT[st] || 0);
+  }
+  return {
+    pct: Math.round((weighted / totalShare) * 100),
+    mastered,
+    revised,
+    reading,
+    total: activeChs.length,
+  };
+}
+
+function renderPlan() {
+  const view = document.getElementById("view-plan");
+  if (!view) return;
+
+  const queue = getPlanQueue();
+  const remaining = queue.filter((c) => getStatus(c.id) !== "mastered");
+  const remPages = remaining.reduce((s, c) => s + c.pageCount, 0);
+  const pagesPerDay = Math.ceil(remPages / Math.max(1, state.plannerDays));
+  const coveredShare = queue.reduce((s, c) => s + c.aggregateShare, 0);
+  const readiness = computeMarksReadiness();
+  const countdown = getCountdownParts();
   const allUnits = DRIVE_DATA.units || {};
-  const del = DRIVE_DATA.deletions2027 || {};
-  const unitList = (allUnits[syFilter.subject] || []).filter((u) => {
-    if (!syFilter.q.trim()) return true;
-    return `${u.title} ${u.topics}`.toLowerCase().includes(syFilter.q.trim().toLowerCase());
-  });
-  const subjDel = del[syFilter.subject] || { removedChapters: [], removedSubtopics: [], keptWatchlist: [] };
+  const totalUnits = ["Physics", "Chemistry", "Mathematics"].reduce((s, k) => s + (allUnits[k]?.length || 0), 0);
 
-  view.innerHTML = `
-    <div class="page-wrap">
-      <div class="section-head" style="margin-top:0">
-        <div>
-          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Official NTA JEE Main 2027 Syllabus</h1>
-          <div class="section-sub">Paper 1 (B.E./B.Tech.) · 54 official units (20 Physics, 20 Chemistry, 14 Mathematics) released Oct 24, 2026</div>
+  // Assign phase numbers (1, 2, 3) based on position among remaining queue
+  const phaseByChId = new Map();
+  const cut1 = Math.ceil(remaining.length * 0.4);
+  const cut2 = Math.ceil(remaining.length * 0.75);
+  remaining.forEach((c, i) => {
+    phaseByChId.set(c.id, i < cut1 ? 1 : i < cut2 ? 2 : 3);
+  });
+
+  const phases = [
+    { num: 1, title: "Phase 1 · High-Yield Core (First 40%)", items: remaining.slice(0, cut1) },
+    { num: 2, title: "Phase 2 · Momentum Builder (Next 35%)", items: remaining.slice(cut1, cut2) },
+    { num: 3, title: "Phase 3 · Final Coverage (Last 25%)", items: remaining.slice(cut2) },
+  ];
+
+  // Build sub-tab content
+  let bodyHtml = "";
+
+  if (planState.tab === "roadmap") {
+    const qLower = planState.q.trim().toLowerCase();
+    const rows = queue.filter((ch) => {
+      if (planState.subject !== "All" && ch.subject !== planState.subject) return false;
+      if (qLower) {
+        const alertsText = getSkipAlertsForChapter(ch).map((x) => x.al).join(" ");
+        const hay = `${ch.code} ${ch.title} ${ch.subject} ${alertsText}`.toLowerCase();
+        if (!hay.includes(qLower)) return false;
+      }
+      return true;
+    });
+    const maxBar = Math.max(1, ...rows.map((r) => Math.max(r.q2024 || 0, r.q2025 || 0, r.q2026 || 0)));
+
+    bodyHtml = `
+      <div class="card planner-controls">
+        <div class="control-field">
+          <label for="plannerDaysInput">Days until exam: <strong class="tabular">${state.plannerDays} days</strong></label>
+          <input type="range" id="plannerDaysInput" min="7" max="180" value="${state.plannerDays}" />
         </div>
-        <a class="btn-subtle" href="./assets/nta_syllabus_2027.pdf" target="_blank" rel="noopener">Download Official NTA PDF ↗</a>
+        <div class="control-field">
+          <label for="plannerTierSelect">Target priority scope</label>
+          <select id="plannerTierSelect">
+            <option value="A" ${state.plannerTier === "A" ? "selected" : ""}>Tier A only (Must-do core)</option>
+            <option value="AB" ${state.plannerTier === "AB" ? "selected" : ""}>Tier A + B (Recommended high-yield)</option>
+            <option value="ABC" ${state.plannerTier === "ABC" ? "selected" : ""}>Full Active Syllabus (A + B + C)</option>
+          </select>
+        </div>
+        <div class="control-field">
+          <label for="plannerSortSelect">Sequence chapters by</label>
+          <select id="plannerSortSelect">
+            <option value="roi" ${state.plannerSort === "roi" ? "selected" : ""}>Best ROI (Share % ÷ Pages)</option>
+            <option value="weight" ${state.plannerSort === "weight" ? "selected" : ""}>Highest Total Weightage</option>
+            <option value="trend" ${state.plannerSort === "trend" ? "selected" : ""}>Fastest Rising (2025 → 2026)</option>
+          </select>
+        </div>
       </div>
 
+      <div class="toolbar-row">
+        <div class="filter-group">
+          ${["All", "Physics", "Chemistry", "Mathematics"].map((s) => `
+            <button class="chip ${planState.subject === s ? "active" : ""}" data-pl-subj="${s}">${s}</button>
+          `).join("")}
+        </div>
+        <input type="search" id="plSearchInput" class="search-input" placeholder="Search chapters or topics…" value="${esc(planState.q)}" />
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Phase</th>
+                <th>Chapter &amp; 2027 Status</th>
+                <th>Tier</th>
+                <th>Share %</th>
+                <th>ROI (%/p)</th>
+                <th>2024 → 2026</th>
+                <th>Status</th>
+                <th>Study</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map((ch) => {
+                const st = getStatus(ch.id);
+                const ph = phaseByChId.get(ch.id);
+                const alerts = getSkipAlertsForChapter(ch);
+                const q24 = ch.q2024 || 0, q25 = ch.q2025 || 0, q26 = ch.q2026 || 0;
+                const h24 = Math.max(3, Math.round((q24 / maxBar) * 20));
+                const h25 = Math.max(3, Math.round((q25 / maxBar) * 20));
+                const h26 = Math.max(3, Math.round((q26 / maxBar) * 20));
+                const chColor = ch.subject === "Physics" ? "var(--phy)" : ch.subject === "Chemistry" ? "var(--chem)" : "var(--math)";
+                return `
+                  <tr>
+                    <td>
+                      ${st === "mastered"
+                        ? `<span class="plan-ok-tag">Done</span>`
+                        : `<span class="plan-phase-pill ph-${ph || 3}">P${ph || 3}</span>`}
+                    </td>
+                    <td>
+                      <div style="display:flex;align-items:flex-start;gap:7px">
+                        <span class="status-dot ${st}" style="margin-top:5px"></span>
+                        <div>
+                          <div style="font-weight:600">${esc(ch.code)} · ${esc(ch.title)}</div>
+                          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:2px;font-size:11.5px;color:var(--ink-muted)">
+                            <span>${ch.subject} · Class ${(ch.classLevels || []).join("&") || "—"} · ${ch.pageCount}p · ${ch.aggregateQsPerPaper.toFixed(1)} Q/p</span>
+                            ${alerts.length ? `<span class="plan-skip-tag" title="${esc(alerts.map((a) => `p.${a.p}: ${a.al}`).join(" | "))}">Skip partial</span>` : `<span class="plan-ok-tag">Full IN 2027</span>`}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="tier-badge tier-${ch.priority}">Tier ${ch.priority}</span></td>
+                    <td class="tabular"><strong>${ch.aggregateShare.toFixed(1)}%</strong></td>
+                    <td class="tabular" style="color:var(--ok);font-weight:600">${ch.roiPerPage.toFixed(2)}%/p</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <div class="spark-bars" title="2024: ${q24}, 2025: ${q25}, 2026: ${q26}">
+                          <span class="spark-bar" style="height:${h24}px;background:${chColor}"></span>
+                          <span class="spark-bar" style="height:${h25}px;background:${chColor}"></span>
+                          <span class="spark-bar latest" style="height:${h26}px;background:${chColor}"></span>
+                        </div>
+                        <span class="tabular" style="font-size:11px;color:var(--ink-muted)">${q24}/${q25}/${q26}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <select class="status-select" data-plan-status="${ch.id}" aria-label="Status for ${esc(ch.code)}">
+                        ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${st === k ? "selected" : ""}>${v}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td><button class="btn-xs" data-open-page="${ch.startPage}">Read →</button></td>
+                  </tr>
+                `;
+              }).join("") : `<tr><td colspan="8" class="empty-state">No chapters match those filters.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="plan-del-compact deletion-grid">
+        ${["Physics", "Chemistry", "Mathematics"].map((s) => {
+          const sd = (DRIVE_DATA.deletions2027 || {})[s] || { removedChapters: [] };
+          return `
+            <div class="card">
+              <div class="notes-block-title" style="color:var(--bad);display:flex;justify-content:space-between;align-items:center">
+                <span>${s} · Removed in 2027</span>
+                <button class="btn-xs" data-jump-sy="${s}">Details →</button>
+              </div>
+              <ul style="margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-secondary);line-height:1.55">
+                ${sd.removedChapters.map((x) => `<li>${esc(x)}</li>`).join("")}
+              </ul>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  } else if (planState.tab === "weightage") {
+    let rows = DATA.weightage.filter((w) => {
+      if (wFilter.subject !== "All" && w.subject !== wFilter.subject) return false;
+      if (wFilter.tier !== "All" && w.priority !== wFilter.tier) return false;
+      if (wFilter.cls !== "All" && w.classLevel !== wFilter.cls) return false;
+      if (wFilter.q) {
+        const hay = `${w.chapter} ${w.handbookTitle} ${w.primaryHandbookId}`.toLowerCase();
+        if (!hay.includes(wFilter.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+    rows.sort((a, b) => {
+      const k = wFilter.sort;
+      let va, vb;
+      if (k === "delta") { va = a.q2026 - a.q2025; vb = b.q2026 - b.q2025; }
+      else if (k === "chapter") { va = a.chapter; vb = b.chapter; }
+      else { va = a[k]; vb = b[k]; }
+      if (typeof va === "string") return wFilter.dir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
+      return wFilter.dir === "asc" ? va - vb : vb - va;
+    });
+    const maxBar = Math.max(1, ...rows.map((r) => Math.max(r.q2024, r.q2025, r.q2026)));
+
+    bodyHtml = `
+      <div class="toolbar-row">
+        <div class="filter-group">
+          ${["All", "Physics", "Chemistry", "Mathematics"].map((s) => `
+            <button class="chip ${wFilter.subject === s ? "active" : ""}" data-ws="${s}">${s}</button>
+          `).join("")}
+        </div>
+        <div class="filter-group">
+          ${["All", "A", "B", "C"].map((t) => `
+            <button class="chip ${wFilter.tier === t ? "active" : ""}" data-wt="${t}">${t === "All" ? "All Tiers" : "Tier " + t}</button>
+          `).join("")}
+          <select id="wClassFilter" class="toc-select" style="padding:5px 8px;font-size:12px">
+            <option value="All" ${wFilter.cls === "All" ? "selected" : ""}>Class XI &amp; XII</option>
+            <option value="XI" ${wFilter.cls === "XI" ? "selected" : ""}>Class XI only</option>
+            <option value="XII" ${wFilter.cls === "XII" ? "selected" : ""}>Class XII only</option>
+          </select>
+          <input type="search" id="wSearchInput" class="search-input" placeholder="Search chapter…" value="${esc(wFilter.q)}" />
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-sort="rank">#</th>
+                <th data-sort="chapter">Chapter</th>
+                <th>Class</th>
+                <th data-sort="priority">Tier</th>
+                <th data-sort="qsPerPaper">Qs / Paper</th>
+                <th data-sort="sharePct">Share %</th>
+                <th>2024 → 2026</th>
+                <th data-sort="delta">25→26</th>
+                <th data-sort="total">Total Qs</th>
+                <th>Study</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.length ? rows.map((w) => {
+                const tr = trendInfo(w);
+                const ch = chapterById.get(w.primaryHandbookId);
+                const alerts = getSkipAlertsForChapter(ch);
+                const h24 = Math.max(3, Math.round((w.q2024 / maxBar) * 20));
+                const h25 = Math.max(3, Math.round((w.q2025 / maxBar) * 20));
+                const h26 = Math.max(3, Math.round((w.q2026 / maxBar) * 20));
+                const chColor = w.subject === "Physics" ? "var(--phy)" : w.subject === "Chemistry" ? "var(--chem)" : "var(--math)";
+                return `
+                  <tr>
+                    <td class="tabular" style="color:var(--ink-muted)">${w.rank}</td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <span class="status-dot ${getStatus(w.primaryHandbookId)}"></span>
+                        <div>
+                          <div style="font-weight:600">${esc(w.chapter)}</div>
+                          <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11.5px;color:var(--ink-muted)">
+                            <span>${w.subject} · ${w.primaryHandbookId}</span>
+                            ${alerts.length ? `<span class="plan-skip-tag" title="${esc(alerts.map((a) => `p.${a.p}: ${a.al}`).join(" | "))}">Skip partial</span>` : ""}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="mono" style="font-size:12px">${w.classLevel}</td>
+                    <td><span class="tier-badge tier-${w.priority}">Tier ${w.priority}</span></td>
+                    <td class="tabular" style="font-weight:600">${w.qsPerPaper.toFixed(1)}</td>
+                    <td class="tabular"><strong>${w.sharePct.toFixed(1)}%</strong></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <div class="spark-bars" title="2024: ${w.q2024}, 2025: ${w.q2025}, 2026: ${w.q2026}">
+                          <span class="spark-bar" style="height:${h24}px;background:${chColor}"></span>
+                          <span class="spark-bar" style="height:${h25}px;background:${chColor}"></span>
+                          <span class="spark-bar latest" style="height:${h26}px;background:${chColor}"></span>
+                        </div>
+                        <span class="tabular" style="font-size:11px;color:var(--ink-muted)">${w.q2024}/${w.q2025}/${w.q2026}</span>
+                      </div>
+                    </td>
+                    <td class="${tr.cls} tabular">${tr.label}</td>
+                    <td class="tabular">${w.total}</td>
+                    <td><button class="btn-xs" data-open-jump="${w.jumpPage}">${w.primaryHandbookId} →</button></td>
+                  </tr>
+                `;
+              }).join("") : `<tr><td colspan="10" class="empty-state">No chapters match those filters.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--ink-muted)" class="tabular">
+        Showing ${rows.length} of ${DATA.weightage.length} active chapters · Source: ${esc(DATA.meta.weightageSource)}
+      </div>
+    `;
+  } else if (planState.tab === "syllabus") {
+    const del = DRIVE_DATA.deletions2027 || {};
+    const unitList = (allUnits[syFilter.subject] || []).filter((u) => {
+      if (!syFilter.q.trim()) return true;
+      return `${u.title} ${u.topics}`.toLowerCase().includes(syFilter.q.trim().toLowerCase());
+    });
+    const subjDel = del[syFilter.subject] || { removedChapters: [], removedSubtopics: [], keptWatchlist: [] };
+
+    bodyHtml = `
       <div class="toolbar-row">
         <div class="filter-group">
           ${["Physics", "Chemistry", "Mathematics"].map((s) => `
@@ -1724,216 +2041,51 @@ function renderSyllabus() {
         </div>
       </div>
 
-      <div class="section-head" style="margin-top:6px">
-        <h2 class="section-title">${syFilter.subject} — Official Units</h2>
+      <div class="section-head" style="margin-top:8px">
+        <h2 class="section-title">${syFilter.subject} — Official NTA 2027 Units</h2>
         <span class="section-sub tabular">Showing ${unitList.length} of ${(allUnits[syFilter.subject] || []).length} units</span>
       </div>
 
       <div class="unit-list">
-        ${unitList.length ? unitList.map((u, idx) => `
-          <details class="unit-card" ${idx < 2 || syFilter.q ? "open" : ""}>
-            <summary>
-              <span><span class="mono" style="color:var(--accent);margin-right:8px">Unit ${u.unit}</span>${esc(u.title)}</span>
-              <span class="sy-badge sy-active">Active 2027</span>
-            </summary>
-            <div class="unit-body">${esc(u.topics)}</div>
-          </details>
-        `).join("") : `<div class="card empty-state">No units match “${esc(syFilter.q)}”.</div>`}
+        ${unitList.length ? unitList.map((u, idx) => {
+          const mn = mnBySubjUnit.get(`${syFilter.subject}:${u.unit}`);
+          const chId = mn?.handbookId || (syFilter.subject === "Chemistry" && u.unit === 7 ? "C7" : "");
+          const ch = chId ? chapterById.get(chId) : null;
+          const alerts = getSkipAlertsForChapter(ch);
+          return `
+            <details class="unit-card" ${idx < 2 || syFilter.q ? "open" : ""}>
+              <summary>
+                <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  ${ch ? `<span class="status-dot ${getStatus(ch.id)}"></span>` : ""}
+                  <span class="mono" style="color:var(--accent)">Unit ${u.unit}</span>
+                  <span>${esc(u.title)}</span>
+                </span>
+                <span class="plan-unit-meta">
+                  ${ch ? `<span class="tier-badge tier-${ch.priority}">Tier ${ch.priority}</span><span class="tabular" style="font-size:11.5px;color:var(--ink-muted)">${ch.aggregateShare.toFixed(1)}%</span>` : ""}
+                  ${alerts.length ? `<span class="plan-skip-tag">Skip partial</span>` : `<span class="sy-badge sy-active">Active 2027</span>`}
+                </span>
+              </summary>
+              <div class="unit-body">
+                <div>${esc(u.topics)}</div>
+                ${ch ? `
+                  <div class="plan-unit-foot">
+                    <span class="tabular" style="font-size:12px;color:var(--ink-muted)">${esc(ch.code)} · ${ch.pageCount}p · ${ch.aggregateQsPerPaper.toFixed(1)} Q/p · ROI ${ch.roiPerPage.toFixed(2)}%/p</span>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <select class="status-select" data-plan-status="${ch.id}" aria-label="Status for ${esc(ch.code)}">
+                        ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${getStatus(ch.id) === k ? "selected" : ""}>${v}</option>`).join("")}
+                      </select>
+                      <button class="btn-xs" data-open-page="${ch.startPage}">Read ${esc(ch.code)} →</button>
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            </details>
+          `;
+        }).join("") : `<div class="card empty-state">No units match “${esc(syFilter.q)}”.</div>`}
       </div>
-    </div>
-  `;
-
-  view.querySelectorAll("[data-sy-subj]").forEach((b) => b.addEventListener("click", () => { syFilter.subject = b.dataset.sySubj; renderSyllabus(); }));
-  document.getElementById("sySearchInput").addEventListener("input", (e) => {
-    const pos = e.target.selectionStart;
-    syFilter.q = e.target.value;
-    renderSyllabus();
-    const inp = document.getElementById("sySearchInput");
-    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
-  });
-}
-
-// ==================== WEIGHTAGE VIEW ====================
-let wFilter = { subject: "All", tier: "All", cls: "All", q: "", sort: "sharePct", dir: "desc" };
-
-function renderWeightage() {
-  const view = document.getElementById("view-weightage");
-  let rows = DATA.weightage.filter((w) => {
-    if (wFilter.subject !== "All" && w.subject !== wFilter.subject) return false;
-    if (wFilter.tier !== "All" && w.priority !== wFilter.tier) return false;
-    if (wFilter.cls !== "All" && w.classLevel !== wFilter.cls) return false;
-    if (wFilter.q) {
-      const hay = `${w.chapter} ${w.handbookTitle} ${w.primaryHandbookId}`.toLowerCase();
-      if (!hay.includes(wFilter.q.toLowerCase())) return false;
-    }
-    return true;
-  });
-
-  rows.sort((a, b) => {
-    const k = wFilter.sort;
-    let va, vb;
-    if (k === "delta") { va = a.q2026 - a.q2025; vb = b.q2026 - b.q2025; }
-    else if (k === "chapter") { va = a.chapter; vb = b.chapter; }
-    else { va = a[k]; vb = b[k]; }
-    if (typeof va === "string") return wFilter.dir === "asc" ? va.localeCompare(vb) : vb.localeCompare(va);
-    return wFilter.dir === "asc" ? va - vb : vb - va;
-  });
-
-  const maxBar = Math.max(1, ...rows.map((r) => Math.max(r.q2024, r.q2025, r.q2026)));
-
-  view.innerHTML = `
-    <div class="page-wrap">
-      <div class="section-head" style="margin-top:0">
-        <div>
-          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Chapter-Wise Weightage Explorer</h1>
-          <div class="section-sub">Combined Class XI & XII NTA rankings (2024–2026 shifts) · click any chapter to jump straight into the handbook</div>
-        </div>
-        <button class="btn-subtle" id="viewOriginalWeightageBtn">Open Original 5-Page PDF →</button>
-      </div>
-
-      <div class="toolbar-row">
-        <div class="filter-group">
-          ${["All", "Physics", "Chemistry", "Mathematics"].map((s) => `
-            <button class="chip ${wFilter.subject === s ? "active" : ""}" data-ws="${s}">${s}</button>
-          `).join("")}
-        </div>
-        <div class="filter-group">
-          ${["All", "A", "B", "C"].map((t) => `
-            <button class="chip ${wFilter.tier === t ? "active" : ""}" data-wt="${t}">${t === "All" ? "All Tiers" : "Tier " + t}</button>
-          `).join("")}
-          <select id="wClassFilter" class="toc-select" style="padding:5px 8px;font-size:12px">
-            <option value="All" ${wFilter.cls === "All" ? "selected" : ""}>Class XI & XII</option>
-            <option value="XI" ${wFilter.cls === "XI" ? "selected" : ""}>Class XI only</option>
-            <option value="XII" ${wFilter.cls === "XII" ? "selected" : ""}>Class XII only</option>
-          </select>
-          <input type="search" id="wSearchInput" class="search-input" placeholder="Search chapter…" value="${esc(wFilter.q)}" />
-        </div>
-      </div>
-
-      <div class="table-card">
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th data-sort="rank">#</th>
-                <th data-sort="chapter">Chapter</th>
-                <th>Class</th>
-                <th data-sort="priority">Tier</th>
-                <th data-sort="qsPerPaper">Qs / Paper</th>
-                <th data-sort="sharePct">Share %</th>
-                <th>2024 → 2026</th>
-                <th data-sort="delta">25→26</th>
-                <th data-sort="total">Total Qs</th>
-                <th>Handbook</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${rows.length ? rows.map((w) => {
-                const tr = trendInfo(w);
-                const h24 = Math.max(3, Math.round((w.q2024 / maxBar) * 20));
-                const h25 = Math.max(3, Math.round((w.q2025 / maxBar) * 20));
-                const h26 = Math.max(3, Math.round((w.q2026 / maxBar) * 20));
-                const chColor = w.subject === "Physics" ? "var(--phy)" : w.subject === "Chemistry" ? "var(--chem)" : "var(--math)";
-                return `
-                  <tr>
-                    <td class="tabular" style="color:var(--ink-muted)">${w.rank}</td>
-                    <td>
-                      <div style="display:flex;align-items:center;gap:7px">
-                        <span class="status-dot ${getStatus(w.primaryHandbookId)}"></span>
-                        <div>
-                          <div style="font-weight:600">${esc(w.chapter)}</div>
-                          <div style="font-size:11.5px;color:var(--ink-muted)">${w.subject} · ${w.primaryHandbookId}</div>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="mono" style="font-size:12px">${w.classLevel}</td>
-                    <td><span class="tier-badge tier-${w.priority}">Tier ${w.priority}</span></td>
-                    <td class="tabular" style="font-weight:600">${w.qsPerPaper.toFixed(1)}</td>
-                    <td class="tabular"><strong>${w.sharePct.toFixed(1)}%</strong></td>
-                    <td>
-                      <div style="display:flex;align-items:center;gap:7px">
-                        <div class="spark-bars" title="2024: ${w.q2024}, 2025: ${w.q2025}, 2026: ${w.q2026}">
-                          <span class="spark-bar" style="height:${h24}px;background:${chColor}"></span>
-                          <span class="spark-bar" style="height:${h25}px;background:${chColor}"></span>
-                          <span class="spark-bar latest" style="height:${h26}px;background:${chColor}"></span>
-                        </div>
-                        <span class="tabular" style="font-size:11px;color:var(--ink-muted)">${w.q2024}/${w.q2025}/${w.q2026}</span>
-                      </div>
-                    </td>
-                    <td class="${tr.cls} tabular">${tr.label}</td>
-                    <td class="tabular">${w.total}</td>
-                    <td>
-                      <button class="btn-xs" data-open-jump="${w.jumpPage}">
-                        ${w.primaryHandbookId} · p.${w.jumpPage} →
-                      </button>
-                    </td>
-                  </tr>
-                `;
-              }).join("") : `<tr><td colspan="10" class="empty-state">No chapters match those filters.</td></tr>`}
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div style="margin-top:10px;font-size:12px;color:var(--ink-muted)" class="tabular">
-        Showing ${rows.length} of ${DATA.weightage.length} active chapters · Source: ${esc(DATA.meta.weightageSource)}
-      </div>
-    </div>
-  `;
-
-  document.getElementById("viewOriginalWeightageBtn").addEventListener("click", () => openInReader(1, "weightage"));
-  view.querySelectorAll("[data-ws]").forEach((b) => b.addEventListener("click", () => { wFilter.subject = b.dataset.ws; renderWeightage(); }));
-  view.querySelectorAll("[data-wt]").forEach((b) => b.addEventListener("click", () => { wFilter.tier = b.dataset.wt; renderWeightage(); }));
-  document.getElementById("wClassFilter").addEventListener("change", (e) => { wFilter.cls = e.target.value; renderWeightage(); });
-  document.getElementById("wSearchInput").addEventListener("input", (e) => {
-    const pos = e.target.selectionStart;
-    wFilter.q = e.target.value;
-    renderWeightage();
-    const inp = document.getElementById("wSearchInput");
-    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
-  });
-  view.querySelectorAll("th[data-sort]").forEach((th) => {
-    th.addEventListener("click", () => {
-      const k = th.dataset.sort;
-      if (wFilter.sort === k) wFilter.dir = wFilter.dir === "desc" ? "asc" : "desc";
-      else { wFilter.sort = k; wFilter.dir = k === "chapter" || k === "rank" ? "asc" : "desc"; }
-      renderWeightage();
-    });
-  });
-  view.querySelectorAll("[data-open-jump]").forEach((b) => {
-    b.addEventListener("click", () => openInReader(Number(b.dataset.openJump), "handbook"));
-  });
-}
-
-// ==================== STUDY PLANNER VIEW ====================
-function renderPlanner() {
-  const view = document.getElementById("view-planner");
-  const tiers = state.plannerTier === "A" ? ["A"] : state.plannerTier === "AB" ? ["A", "B"] : ["A", "B", "C"];
-
-  let queue = DATA.chapters.filter((c) => !c.isToolkit && tiers.includes(c.priority));
-  if (state.plannerSort === "roi") queue.sort((a, b) => b.roiPerPage - a.roiPerPage);
-  else if (state.plannerSort === "weight") queue.sort((a, b) => b.aggregateShare - a.aggregateShare);
-  else queue.sort((a, b) => (b.q2026 - b.q2025) - (a.q2026 - a.q2025));
-
-  const remaining = queue.filter((c) => getStatus(c.id) !== "mastered");
-  const remPages = remaining.reduce((s, c) => s + c.pageCount, 0);
-  const pagesPerDay = Math.ceil(remPages / Math.max(1, state.plannerDays));
-  const coveredShare = queue.reduce((s, c) => s + c.aggregateShare, 0);
-
-  const phases = [
-    { title: "Phase 1 · High-Yield Core (First 40%)", items: remaining.slice(0, Math.ceil(remaining.length * 0.4)) },
-    { title: "Phase 2 · Momentum Builder (Next 35%)", items: remaining.slice(Math.ceil(remaining.length * 0.4), Math.ceil(remaining.length * 0.75)) },
-    { title: "Phase 3 · Final Coverage (Last 25%)", items: remaining.slice(Math.ceil(remaining.length * 0.75)) },
-  ];
-
-  view.innerHTML = `
-    <div class="page-wrap">
-      <div class="section-head" style="margin-top:0">
-        <div>
-          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Smart ROI Study Planner</h1>
-          <div class="section-sub">Sequences remaining chapters by actual marks share per handbook page so every revision hour counts.</div>
-        </div>
-      </div>
-
+    `;
+  } else {
+    bodyHtml = `
       <div class="card planner-controls">
         <div class="control-field">
           <label for="plannerDaysInput">Days until exam: <strong class="tabular">${state.plannerDays} days</strong></label>
@@ -1957,79 +2109,183 @@ function renderPlanner() {
         </div>
       </div>
 
-      <div class="card" style="display:flex;flex-wrap:wrap;gap:24px;margin-bottom:20px;align-items:center;justify-content:space-between">
-        <div>
-          <div class="hero-eyebrow">Daily Pace Needed</div>
-          <div style="font-size:24px;font-weight:700" class="tabular">${pagesPerDay} handbook pages / day</div>
-        </div>
-        <div style="display:flex;gap:24px;flex-wrap:wrap;font-size:13px" class="tabular">
-          <div><span style="color:var(--ink-muted);display:block">Remaining chapters</span><strong>${remaining.length} of ${queue.length}</strong></div>
-          <div><span style="color:var(--ink-muted);display:block">Remaining pages</span><strong>${remPages} pages</strong></div>
-          <div><span style="color:var(--ink-muted);display:block">Marks coverage</span><strong>${Math.round((coveredShare / 300) * 100)}% of JEE Main</strong></div>
-        </div>
-      </div>
-
       ${!remaining.length
         ? `<div class="card empty-state">You have marked every chapter in this scope as Mastered!</div>`
         : phases.filter((p) => p.items.length).map((ph) => `
           <div class="plan-phase">
             <div class="plan-phase-head">
               <h2 class="section-title">${ph.title}</h2>
-              <span class="section-sub tabular">${ph.items.length} chapters · ${ph.items.reduce((s, c) => s + c.pageCount, 0)} pp</span>
+              <span class="section-sub tabular">${ph.items.length} chapters · ${ph.items.reduce((s, c) => s + c.pageCount, 0)} pp · ~${Math.ceil(ph.items.reduce((s, c) => s + c.pageCount, 0) / Math.max(1, pagesPerDay))} days</span>
             </div>
             <div class="plan-grid">
-              ${ph.items.map((ch) => `
-                <div class="plan-card">
-                  <div class="plan-card-top">
-                    <span class="subj-tag subj-${ch.subject}">${ch.code}</span>
-                    <span class="tier-badge tier-${ch.priority}">Tier ${ch.priority}</span>
+              ${ph.items.map((ch) => {
+                const alerts = getSkipAlertsForChapter(ch);
+                return `
+                  <div class="plan-card">
+                    <div class="plan-card-top">
+                      <span class="subj-tag subj-${ch.subject}">${ch.code}</span>
+                      <div style="display:flex;gap:5px;align-items:center">
+                        ${alerts.length ? `<span class="plan-skip-tag">Skip partial</span>` : ""}
+                        <span class="tier-badge tier-${ch.priority}">Tier ${ch.priority}</span>
+                      </div>
+                    </div>
+                    <div class="plan-card-title">${esc(ch.title)}</div>
+                    <div class="plan-card-meta tabular">
+                      <span>${ch.aggregateShare.toFixed(1)}% share</span>
+                      <span>${ch.pageCount} pp</span>
+                      <span style="color:var(--ok);font-weight:600">${ch.roiPerPage.toFixed(2)}%/p</span>
+                    </div>
+                    <div class="plan-card-foot">
+                      <select class="status-select" data-plan-status="${ch.id}">
+                        ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${getStatus(ch.id) === k ? "selected" : ""}>${v}</option>`).join("")}
+                      </select>
+                      <button class="btn-xs" data-open-page="${ch.startPage}">Read →</button>
+                    </div>
                   </div>
-                  <div class="plan-card-title">${esc(ch.title)}</div>
-                  <div class="plan-card-meta tabular">
-                    <span>${ch.aggregateShare.toFixed(1)}% share</span>
-                    <span>${ch.pageCount} pp</span>
-                    <span style="color:var(--ok);font-weight:600">${ch.roiPerPage.toFixed(2)}%/p</span>
-                  </div>
-                  <div class="plan-card-foot">
-                    <select class="status-select" data-plan-status="${ch.id}">
-                      ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${getStatus(ch.id) === k ? "selected" : ""}>${v}</option>`).join("")}
-                    </select>
-                    <button class="btn-xs" data-open-page="${ch.startPage}">Read →</button>
-                  </div>
-                </div>
-              `).join("")}
+                `;
+              }).join("")}
             </div>
           </div>
         `).join("")}
+    `;
+  }
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="plan-hero-card">
+        <div class="plan-hero-top">
+          <div>
+            <div class="hero-eyebrow">FREE · OPEN · OFFLINE-READY · ZERO LOGIN</div>
+            <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin-top:2px">Weightage, 2027 Syllabus &amp; Study Plan</h1>
+            <div class="section-sub">Combined NTA 2024–2026 weightage (${DATA.weightage.length} active ranks), official Oct 24, 2026 syllabus (${totalUnits} units), and ROI schedule in one workspace.</div>
+          </div>
+          <div class="plan-hero-actions">
+            <a class="btn-subtle" href="./assets/nta_syllabus_2027.pdf" target="_blank" rel="noopener">Official NTA PDF ↗</a>
+            <button class="btn-subtle" id="viewOriginalWeightageBtn">Weightage PDF →</button>
+          </div>
+        </div>
+
+        <div class="plan-kpi-grid">
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Marks-Weighted Readiness</span>
+            <span class="plan-kpi-val">${readiness.pct}%</span>
+            <span class="plan-kpi-sub tabular">${readiness.mastered} mastered · ${readiness.revised} revised · ${readiness.reading} reading</span>
+          </div>
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Daily Pace Needed</span>
+            <span class="plan-kpi-val">${pagesPerDay} pp / day</span>
+            <span class="plan-kpi-sub tabular">Scope covers ${Math.round((coveredShare / 300) * 100)}% of JEE Main</span>
+          </div>
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Remaining in Scope</span>
+            <span class="plan-kpi-val">${remaining.length} / ${queue.length}</span>
+            <span class="plan-kpi-sub tabular">${remPages} handbook pages left</span>
+          </div>
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Target Exam Date</span>
+            <span class="plan-kpi-val">${countdown.days} days</span>
+            <span class="plan-kpi-sub">20 January 2027 (IST)</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="plan-subnav" role="tablist" aria-label="Plan sections">
+        <button class="plan-subtab ${planState.tab === "roadmap" ? "active" : ""}" data-plan-tab="roadmap">Roadmap &amp; ROI</button>
+        <button class="plan-subtab ${planState.tab === "weightage" ? "active" : ""}" data-plan-tab="weightage">Weightage (${DATA.weightage.length})</button>
+        <button class="plan-subtab ${planState.tab === "syllabus" ? "active" : ""}" data-plan-tab="syllabus">2027 Syllabus (${totalUnits})</button>
+        <button class="plan-subtab ${planState.tab === "schedule" ? "active" : ""}" data-plan-tab="schedule">3-Phase Schedule</button>
+      </nav>
+
+      ${bodyHtml}
     </div>
   `;
 
-  document.getElementById("plannerDaysInput").addEventListener("input", (e) => {
-    state.plannerDays = Number(e.target.value);
-    saveState();
-    renderPlanner();
+  // Shared listeners
+  document.getElementById("viewOriginalWeightageBtn")?.addEventListener("click", () => openInReader(1, "weightage"));
+  view.querySelectorAll("[data-plan-tab]").forEach((b) => {
+    b.addEventListener("click", () => { planState.tab = b.dataset.planTab; renderPlan(); });
   });
-  document.getElementById("plannerTierSelect").addEventListener("change", (e) => {
-    state.plannerTier = e.target.value;
-    saveState();
-    renderPlanner();
-  });
-  document.getElementById("plannerSortSelect").addEventListener("change", (e) => {
-    state.plannerSort = e.target.value;
-    saveState();
-    renderPlanner();
+  view.querySelectorAll("[data-jump-sy]").forEach((b) => {
+    b.addEventListener("click", () => { syFilter.subject = b.dataset.jumpSy; planState.tab = "syllabus"; renderPlan(); });
   });
   view.querySelectorAll("[data-plan-status]").forEach((sel) => {
     sel.addEventListener("change", () => {
       state.chapterStatus[sel.dataset.planStatus] = sel.value;
       saveState();
-      renderPlanner();
+      renderPlan();
     });
   });
   view.querySelectorAll("[data-open-page]").forEach((b) => {
     b.addEventListener("click", () => openInReader(Number(b.dataset.openPage), "handbook"));
   });
+  view.querySelectorAll("[data-open-jump]").forEach((b) => {
+    b.addEventListener("click", () => openInReader(Number(b.dataset.openJump), "handbook"));
+  });
+
+  // Planner controls (roadmap & schedule tabs)
+  document.getElementById("plannerDaysInput")?.addEventListener("input", (e) => {
+    state.plannerDays = Number(e.target.value);
+    saveState();
+    renderPlan();
+  });
+  document.getElementById("plannerTierSelect")?.addEventListener("change", (e) => {
+    state.plannerTier = e.target.value;
+    saveState();
+    renderPlan();
+  });
+  document.getElementById("plannerSortSelect")?.addEventListener("change", (e) => {
+    state.plannerSort = e.target.value;
+    saveState();
+    renderPlan();
+  });
+
+  // Roadmap filters
+  view.querySelectorAll("[data-pl-subj]").forEach((b) => {
+    b.addEventListener("click", () => { planState.subject = b.dataset.plSubj; renderPlan(); });
+  });
+  document.getElementById("plSearchInput")?.addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    planState.q = e.target.value;
+    renderPlan();
+    const inp = document.getElementById("plSearchInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+
+  // Weightage filters & sorting
+  view.querySelectorAll("[data-ws]").forEach((b) => b.addEventListener("click", () => { wFilter.subject = b.dataset.ws; renderPlan(); }));
+  view.querySelectorAll("[data-wt]").forEach((b) => b.addEventListener("click", () => { wFilter.tier = b.dataset.wt; renderPlan(); }));
+  document.getElementById("wClassFilter")?.addEventListener("change", (e) => { wFilter.cls = e.target.value; renderPlan(); });
+  document.getElementById("wSearchInput")?.addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    wFilter.q = e.target.value;
+    renderPlan();
+    const inp = document.getElementById("wSearchInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+  view.querySelectorAll("th[data-sort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      if (wFilter.sort === k) wFilter.dir = wFilter.dir === "desc" ? "asc" : "desc";
+      else { wFilter.sort = k; wFilter.dir = k === "chapter" || k === "rank" ? "asc" : "desc"; }
+      renderPlan();
+    });
+  });
+
+  // Syllabus filters
+  view.querySelectorAll("[data-sy-subj]").forEach((b) => b.addEventListener("click", () => { syFilter.subject = b.dataset.sySubj; renderPlan(); }));
+  document.getElementById("sySearchInput")?.addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    syFilter.q = e.target.value;
+    renderPlan();
+    const inp = document.getElementById("sySearchInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
 }
+
+// Legacy wrappers kept as safe aliases
+function renderSyllabus() { planState.tab = "syllabus"; renderPlan(); }
+function renderWeightage() { planState.tab = "weightage"; renderPlan(); }
+function renderPlanner() { planState.tab = "schedule"; renderPlan(); }
 
 // ==================== SAVED VIEW (BOOKMARKS, NOTES, BACKUP) ====================
 function renderSaved() {
