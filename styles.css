@@ -2964,5 +2964,169 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
   .prac-fc-rate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ============================================================================
+ * PYQ BANK (7,798 Questions + 1,716 Solutions from Ayaazthepro packs)
+ * ============================================================================ */
+.qb-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qb-stat {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.qb-stat span { font-size: 11.5px; color: var(--ink-muted); }
+.qb-stat strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.qb-filter-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.qb-qcard {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.qb-qhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qb-meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.qb-img-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  overflow-x: auto;
+  text-align: center;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qb-img-wrap img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+[data-theme="dark"] .qb-img-wrap.qb-invert-on {
+  background: #1f1c18;
+}
+[data-theme="dark"] .qb-img-wrap.qb-invert-on img {
+  filter: invert(0.9) hue-rotate(180deg) sepia(0.14) brightness(0.95);
+}
+
+.qb-opts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.qb-opt {
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover { border-color: var(--accent); background: var(--accent-soft); }
+.qb-opt.is-right { background: var(--ok); border-color: var(--ok); color: #fff; }
+.qb-opt.is-wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
+.qb-opt.is-pick { border-color: var(--accent); background: var(--accent-soft); }
+
+.qb-feedback {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.qb-feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(45, 106, 79, 0.25); }
+.qb-feedback.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid rgba(159, 45, 45, 0.25); }
+.qb-feedback.info { background: var(--bg-subtle); color: var(--ink); border: 1px solid var(--border); }
+
+.qb-sol-box {
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.qb-num-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.qb-num-row input {
+  width: 210px;
+  max-width: 100%;
+  padding: 9px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+}
+.qb-num-row input:focus { outline: none; border-color: var(--accent); }
+
+@media (max-width: 720px) {
+  .qb-stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qb-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qb-qcard { padding: 14px 12px; }
+}
+
+
 
 

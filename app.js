@@ -172,6 +172,8 @@ const defaultState = () => ({
   mistakes: [], // [{ id, date, subject, chapterId, category, qRef, note, resolved }]
   studyLogs: [], // [{ id, date, subject, minutes, note }]
   cardSR: {}, // { cardId: { reps, intervalDays, due } }
+  pyqAttempts: {}, // { "p:01_Q1": { ok, ans, ts } }
+  pyqBookmarks: {}, // { "p:01_Q1": true }
 });
 
 function loadState() {
@@ -1309,10 +1311,10 @@ function renderHub() {
             <button class="btn-subtle" data-go="notes">54 Unit Notes</button>
           </div>
           <div class="hero-meta-strip tabular">
+            <span><strong>7,798</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
             <span><strong>477</strong> Flashcards</span>
             <span><strong>77</strong> NCERT notes</span>
-            <span><strong>1,721</strong> Chem PYQs</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
           </div>
         </div>
@@ -2296,7 +2298,7 @@ function renderPlanner() { planState.tab = "schedule"; renderPlan(); }
 
 // ==================== PRACTICE VIEW (CBT, MOCK LOG, MISTAKES, FLASHCARDS, STUDY LOG) ====================
 const pracState = {
-  tab: "cbt", // "cbt" | "mocks" | "mistakes" | "flashcards" | "studylog"
+  tab: "pyqbank", // "pyqbank" | "cbt" | "mocks" | "mistakes" | "flashcards" | "studylog"
   mkSubj: "All",
   mkCat: "All",
   mkOnlyOpen: false,
@@ -2306,6 +2308,126 @@ const pracState = {
   fcFlipped: false,
   fcIdx: 0,
 };
+
+const qbState = {
+  subj: "p", // "p" | "c" | "m"
+  ch: 0,
+  kind: "all",
+  year: "all",
+  type: "all",
+  status: "all",
+  idx: 0,
+  showSol: false,
+  showSelfAns: false,
+  invertDark: true,
+};
+const QB_META = {
+  p: { name: "Physics", total: 2882, full: "Physics" },
+  c: { name: "Chemistry", total: 2405, full: "Chemistry" },
+  m: { name: "Maths", total: 2511, full: "Mathematics" },
+};
+const QB_KIND_LABELS = {
+  pyq: "JEE Main PYQ",
+  boost: "99%ile Booster",
+  rb: "Rank Booster",
+  hcv: "HC Verma",
+  set: "Set Problem",
+};
+const QB_TYPE_LABELS = {
+  mcq: "MCQ",
+  num: "Numerical",
+  mn: "Multi / Matrix",
+  self: "Self-Check",
+};
+const qbBanks = {};
+const qbPkIndex = {};
+const qbPackBufs = new Map();
+const qbObjUrls = new Map();
+
+async function qbLoadBank(s) {
+  if (qbBanks[s]) return qbBanks[s];
+  const [bResp, pResp] = await Promise.all([
+    fetch(`./bank/${s}.json`),
+    fetch(`./bank/${s}.pk.json`),
+  ]);
+  if (!bResp.ok) throw new Error(`bank/${s}.json HTTP ${bResp.status}`);
+  const b = await bResp.json();
+  b.byCh = b.chapters.map(() => []);
+  b.q.forEach((q) => {
+    q.s = s;
+    if (b.byCh[q.c]) b.byCh[q.c].push(q);
+  });
+  qbBanks[s] = b;
+  if (pResp.ok) qbPkIndex[s] = await pResp.json();
+  return b;
+}
+
+async function qbGetPackBuf(url) {
+  if (qbPackBufs.has(url)) return qbPackBufs.get(url);
+  const p = (async () => {
+    let resp = null;
+    try {
+      const cache = await caches.open("jee-2027-qpacks-v1");
+      resp = await cache.match(url);
+      if (!resp) {
+        resp = await fetch(url);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        cache.put(url, resp.clone()).catch(() => {});
+      }
+    } catch {
+      resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    }
+    return resp.arrayBuffer();
+  })();
+  qbPackBufs.set(url, p);
+  p.catch(() => qbPackBufs.delete(url));
+  while (qbPackBufs.size > 4) qbPackBufs.delete(qbPackBufs.keys().next().value);
+  return p;
+}
+
+async function qbLoadImgUrl(s, relPath) {
+  if (!relPath) return null;
+  if (qbObjUrls.has(relPath)) return qbObjUrls.get(relPath);
+  const ix = qbPkIndex[s];
+  const file = String(relPath).replace(/^q\/[pcm]\//, "");
+  const entry = ix && ix.f && ix.f[file];
+  if (!entry) return `./${relPath}`;
+  const buf = await qbGetPackBuf(`./q/${s}/${ix.packs[entry[0]]}`);
+  const ext = file.split(".").pop().toLowerCase();
+  const mime = ext === "webp" ? "image/webp" : ext === "jpg" || ext === "jpeg" ? "image/jpeg" : "image/png";
+  const url = URL.createObjectURL(new Blob([buf.slice(entry[1], entry[1] + entry[2])], { type: mime }));
+  qbObjUrls.set(relPath, url);
+  return url;
+}
+
+function qbNormMcq(raw) {
+  const s = String(raw ?? "").trim().replace(/[()*]/g, "").toUpperCase();
+  if (["1", "A"].includes(s)) return "A";
+  if (["2", "B"].includes(s)) return "B";
+  if (["3", "C"].includes(s)) return "C";
+  if (["4", "D"].includes(s)) return "D";
+  return s;
+}
+
+function qbCheckAnswer(q, userVal) {
+  const uRaw = String(userVal ?? "").trim();
+  const kRaw = String(q.a ?? "").trim();
+  if (q.t === "mcq") {
+    // Handle multi/bonus like "1,2" or "2*"
+    const kClean = kRaw.replace(/[()*]/g, "").trim();
+    const parts = kClean.split(/[,/]/).map((x) => qbNormMcq(x)).filter(Boolean);
+    const uNorm = qbNormMcq(uRaw);
+    return parts.includes(uNorm);
+  }
+  const uNum = Number(uRaw);
+  const kClean = kRaw.replace(/\*+$/g, "").trim();
+  const kNum = Number(kClean);
+  if (uRaw !== "" && !Number.isNaN(uNum) && kClean !== "" && !Number.isNaN(kNum)) {
+    return Math.abs(uNum - kNum) <= 0.011;
+  }
+  return uRaw.toLowerCase() === kClean.toLowerCase();
+}
 
 const MISTAKE_CATS = ["Concept Gap", "Formula Forgot", "Silly / Read Wrong", "Calculation Error", "Time Pressure"];
 
@@ -2421,6 +2543,289 @@ function buildScoreChartSvg(logs) {
   `;
 }
 
+async function renderPyqBankInto(mount) {
+  if (!mount) return;
+  const s = qbState.subj;
+  mount.innerHTML = `<div class="card empty-state">Loading ${QB_META[s].name} question bank (${QB_META[s].total.toLocaleString()} questions)…</div>`;
+  let bank;
+  try {
+    bank = await qbLoadBank(s);
+  } catch (err) {
+    mount.innerHTML = `<div class="card empty-state">Could not load ${QB_META[s].name} PYQ bank (${esc(err.message)}).</div>`;
+    return;
+  }
+  if (!document.body.contains(mount) || qbState.subj !== s) return;
+
+  if (!state.pyqAttempts) state.pyqAttempts = {};
+  if (!state.pyqBookmarks) state.pyqBookmarks = {};
+
+  if (qbState.ch < 0 || qbState.ch >= bank.chapters.length) qbState.ch = 0;
+  const chList = bank.byCh[qbState.ch] || [];
+
+  // Overall stats for this subject
+  const subjSolved = bank.q.filter((q) => state.pyqAttempts[q.id]?.ok === true).length;
+  const subjWrong = bank.q.filter((q) => state.pyqAttempts[q.id]?.ok === false).length;
+  const subjBm = bank.q.filter((q) => state.pyqBookmarks[q.id]).length;
+  const subjAtt = subjSolved + subjWrong;
+  const subjAcc = subjAtt ? Math.round((subjSolved / subjAtt) * 100) : 0;
+
+  // Dynamic filter options for selected chapter
+  const kinds = [...new Set(chList.map((q) => q.k).filter(Boolean))];
+  const years = [...new Set(chList.map((q) => q.y).filter(Boolean))].sort((a, b) => b - a);
+  const types = [...new Set(chList.map((q) => q.t).filter(Boolean))];
+
+  const filtered = chList.filter((q) => {
+    if (qbState.kind !== "all" && q.k !== qbState.kind) return false;
+    if (qbState.year !== "all" && String(q.y || "") !== qbState.year) return false;
+    if (qbState.type !== "all" && q.t !== qbState.type) return false;
+    if (qbState.status === "unatt" && state.pyqAttempts[q.id]) return false;
+    if (qbState.status === "ok" && state.pyqAttempts[q.id]?.ok !== true) return false;
+    if (qbState.status === "bad" && state.pyqAttempts[q.id]?.ok !== false) return false;
+    if (qbState.status === "bm" && !state.pyqBookmarks[q.id]) return false;
+    return true;
+  });
+
+  if (qbState.idx >= filtered.length) qbState.idx = 0;
+  const q = filtered[qbState.idx] || null;
+  const att = q ? state.pyqAttempts[q.id] : null;
+  const isBm = q ? !!state.pyqBookmarks[q.id] : false;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+  const recordPyqAttempt = (item, ok, ansLabel) => {
+    state.pyqAttempts[item.id] = { ok, ans: ansLabel, ts: Date.now() };
+    // Auto-credit 3 mins per solved question in studyLogs only on first attempt today
+    if (!Array.isArray(state.studyLogs)) state.studyLogs = [];
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const existing = state.studyLogs.find((l) => l.id === `pyq-${todayStr}-${s}`);
+    if (existing) {
+      existing.minutes = Math.min(360, (existing.minutes || 0) + 2);
+    } else {
+      state.studyLogs.unshift({
+        id: `pyq-${todayStr}-${s}`,
+        date: todayStr,
+        subject: QB_META[s].full,
+        minutes: 3,
+        note: `${QB_META[s].name} PYQ Bank practice`,
+      });
+    }
+    saveState();
+  };
+
+  mount.innerHTML = `
+    <div class="qb-stats-strip">
+      <div class="qb-stat"><span>${QB_META[s].name} Solved</span><strong style="color:var(--ok)">${subjSolved} / ${bank.q.length}</strong></div>
+      <div class="qb-stat"><span>Wrong (Redo)</span><strong style="color:var(--bad)">${subjWrong}</strong></div>
+      <div class="qb-stat"><span>Accuracy</span><strong>${subjAtt ? subjAcc + "%" : "—"}</strong></div>
+      <div class="qb-stat"><span>Bookmarked ★</span><strong>${subjBm}</strong></div>
+    </div>
+
+    <div class="qb-filter-card">
+      <div class="toolbar-row" style="margin:0">
+        <div class="filter-group">
+          ${["p", "c", "m"].map((k) => `
+            <button class="chip ${qbState.subj === k ? "active" : ""}" data-qb-subj="${k}">${QB_META[k].name} (${QB_META[k].total.toLocaleString()})</button>
+          `).join("")}
+        </div>
+        <select id="qbChSel" class="toc-select" style="padding:6px 10px;font-size:12.5px;max-width:340px;flex:1">
+          ${bank.chapters.map((ch, i) => {
+            const arr = bank.byCh[i] || [];
+            const done = arr.filter((x) => state.pyqAttempts[x.id]?.ok === true).length;
+            return `<option value="${i}" ${qbState.ch === i ? "selected" : ""}>${i + 1}. ${esc(ch.n)} (${done}/${arr.length})</option>`;
+          }).join("")}
+        </select>
+      </div>
+      <div class="filter-group">
+        <select id="qbKindSel" class="toc-select" style="padding:5px 8px;font-size:12px">
+          <option value="all" ${qbState.kind === "all" ? "selected" : ""}>All Sources (${chList.length})</option>
+          ${kinds.map((k) => `<option value="${esc(k)}" ${qbState.kind === k ? "selected" : ""}>${esc(QB_KIND_LABELS[k] || k)} (${chList.filter((x) => x.k === k).length})</option>`).join("")}
+        </select>
+        <select id="qbYearSel" class="toc-select" style="padding:5px 8px;font-size:12px">
+          <option value="all" ${qbState.year === "all" ? "selected" : ""}>All Years</option>
+          ${years.map((y) => `<option value="${y}" ${qbState.year === String(y) ? "selected" : ""}>${y}</option>`).join("")}
+        </select>
+        <select id="qbTypeSel" class="toc-select" style="padding:5px 8px;font-size:12px">
+          <option value="all" ${qbState.type === "all" ? "selected" : ""}>All Types</option>
+          ${types.map((t) => `<option value="${esc(t)}" ${qbState.type === t ? "selected" : ""}>${esc(QB_TYPE_LABELS[t] || t)}</option>`).join("")}
+        </select>
+        <select id="qbStatusSel" class="toc-select" style="padding:5px 8px;font-size:12px">
+          <option value="all" ${qbState.status === "all" ? "selected" : ""}>All Status</option>
+          <option value="unatt" ${qbState.status === "unatt" ? "selected" : ""}>Unattempted</option>
+          <option value="bad" ${qbState.status === "bad" ? "selected" : ""}>Wrong (Redo)</option>
+          <option value="ok" ${qbState.status === "ok" ? "selected" : ""}>Solved ✓</option>
+          <option value="bm" ${qbState.status === "bm" ? "selected" : ""}>Bookmarked ★</option>
+        </select>
+        ${isDark ? `<button class="btn-xs" id="qbInvertBtn">${qbState.invertDark ? "Warm Dark" : "White Image"}</button>` : ""}
+        <button class="btn-xs" id="qbRandomBtn" ${filtered.length < 2 ? "disabled" : ""}>Random 🎲</button>
+      </div>
+    </div>
+
+    ${q ? `
+      <div class="qb-qcard">
+        <div class="qb-qhead">
+          <div class="qb-meta-pills">
+            <span class="subj-tag subj-${esc(QB_META[s].full)}">Q ${qbState.idx + 1} / ${filtered.length}</span>
+            <span class="tag-pill">${esc(QB_KIND_LABELS[q.k] || q.k)}</span>
+            ${q.y ? `<span class="tag-pill tabular">${esc(String(q.y))}</span>` : ""}
+            <span class="tag-pill">${esc(QB_TYPE_LABELS[q.t] || q.t)}</span>
+            ${q.src ? `<span class="section-sub">${esc(q.src)}</span>` : ""}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="btn-xs" id="qbBmBtn">${isBm ? "★ Saved" : "☆ Bookmark"}</button>
+            <button class="btn-xs" id="qbLogMkBtn">+ Mistake Log</button>
+          </div>
+        </div>
+
+        <div class="qb-img-wrap ${qbState.invertDark ? "qb-invert-on" : ""}" id="qbImgWrap">
+          <span class="section-sub">Loading question image from offline pack…</span>
+        </div>
+
+        ${q.t === "mcq" ? `
+          <div class="qb-opts">
+            ${["A", "B", "C", "D"].map((lbl, oi) => {
+              const keyNorm = qbNormMcq(q.a);
+              const picked = att ? qbNormMcq(att.ans) : "";
+              let cls = "qb-opt";
+              if (att) {
+                if (lbl === keyNorm) cls += " is-right";
+                else if (lbl === picked && !att.ok) cls += " is-wrong";
+              }
+              return `<button class="${cls}" data-qb-opt="${lbl}">(${lbl}) / (${oi + 1})</button>`;
+            }).join("")}
+          </div>
+        ` : q.t === "self" ? `
+          <div class="qb-num-row">
+            <button class="btn-subtle" id="qbShowSelfBtn">${qbState.showSelfAns ? "Hide Answer" : "Show Answer"}</button>
+            <button class="btn-xs" style="border-color:var(--ok);color:var(--ok)" id="qbSelfOkBtn">Got it ✓</button>
+            <button class="btn-xs" style="border-color:var(--bad);color:var(--bad)" id="qbSelfBadBtn">Missed ✕</button>
+            ${qbState.showSelfAns ? `<span class="tag-pill">Answer: <strong>${esc(q.a || "See solution / handbook")}</strong></span>` : ""}
+          </div>
+        ` : `
+          <form id="qbNumForm" class="qb-num-row">
+            <input type="text" id="qbNumInp" inputmode="decimal" placeholder="${q.t === "num" ? "Enter value…" : "Enter answer…"}" value="${esc(att?.ans ?? "")}" />
+            <button type="submit" class="btn-primary" style="height:38px">Check Answer</button>
+          </form>
+        `}
+
+        ${att ? `
+          <div class="qb-feedback ${att.ok ? "ok" : "bad"}">
+            <span>${att.ok ? "✓ Correct!" : "✕ Wrong."} Your answer: <strong>${esc(att.ans)}</strong> · Official Key: <strong>${esc(q.a)}</strong></span>
+            <button class="btn-xs" id="qbResetQBtn">Retry</button>
+          </div>
+        ` : ""}
+
+        ${q.sol ? `
+          <div class="qb-sol-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <strong style="font-size:13px">Official Solution</strong>
+              <button class="btn-xs" id="qbSolBtn">${qbState.showSol ? "Hide Solution" : "Show Solution"}</button>
+            </div>
+            ${qbState.showSol ? `<div class="qb-img-wrap ${qbState.invertDark ? "qb-invert-on" : ""}" id="qbSolWrap"><span class="section-sub">Loading solution image…</span></div>` : ""}
+          </div>
+        ` : ""}
+
+        <div class="qb-footer">
+          <button class="btn-subtle" id="qbPrevBtn" ${qbState.idx <= 0 ? "disabled" : ""}>← Previous</button>
+          <span class="section-sub tabular">Chapter ${qbState.ch + 1}/${bank.chapters.length}: ${esc(bank.chapters[qbState.ch].n)}</span>
+          <button class="btn-primary" id="qbNextBtn" ${qbState.idx >= filtered.length - 1 ? "disabled" : ""}>Next Question →</button>
+        </div>
+      </div>
+    ` : `<div class="card empty-state">No questions match those filters in ${esc(bank.chapters[qbState.ch]?.n || "this chapter")}. Try resetting Status or Year.</div>`}
+  `;
+
+  // Lazy decode question image & optional solution image
+  if (q) {
+    const imgWrap = document.getElementById("qbImgWrap");
+    qbLoadImgUrl(s, q.img).then((url) => {
+      if (!imgWrap || !document.body.contains(imgWrap)) return;
+      if (url) imgWrap.innerHTML = `<img src="${url}" alt="Question ${esc(q.id)}" />`;
+      else imgWrap.innerHTML = `<span class="section-sub">Image unavailable.</span>`;
+    }).catch(() => {
+      if (imgWrap) imgWrap.innerHTML = `<span class="section-sub">Could not load question image from pack.</span>`;
+    });
+    if (q.sol && qbState.showSol) {
+      const solWrap = document.getElementById("qbSolWrap");
+      qbLoadImgUrl(s, q.sol).then((url) => {
+        if (!solWrap || !document.body.contains(solWrap)) return;
+        if (url) solWrap.innerHTML = `<img src="${url}" alt="Solution ${esc(q.id)}" />`;
+        else solWrap.innerHTML = `<span class="section-sub">Solution unavailable.</span>`;
+      }).catch(() => {
+        if (solWrap) solWrap.innerHTML = `<span class="section-sub">Could not load solution image.</span>`;
+      });
+    }
+  }
+
+  // Wire filters & navigation
+  const resetAndRender = (keepIdx = false) => {
+    if (!keepIdx) qbState.idx = 0;
+    qbState.showSol = false;
+    qbState.showSelfAns = false;
+    renderPyqBankInto(mount);
+  };
+  mount.querySelectorAll("[data-qb-subj]").forEach((b) => b.addEventListener("click", () => {
+    qbState.subj = b.dataset.qbSubj;
+    qbState.ch = 0; qbState.kind = "all"; qbState.year = "all"; qbState.type = "all"; qbState.status = "all";
+    resetAndRender(false);
+  }));
+  document.getElementById("qbChSel")?.addEventListener("change", (e) => { qbState.ch = Number(e.target.value); qbState.kind = "all"; qbState.year = "all"; qbState.type = "all"; resetAndRender(false); });
+  document.getElementById("qbKindSel")?.addEventListener("change", (e) => { qbState.kind = e.target.value; resetAndRender(false); });
+  document.getElementById("qbYearSel")?.addEventListener("change", (e) => { qbState.year = e.target.value; resetAndRender(false); });
+  document.getElementById("qbTypeSel")?.addEventListener("change", (e) => { qbState.type = e.target.value; resetAndRender(false); });
+  document.getElementById("qbStatusSel")?.addEventListener("change", (e) => { qbState.status = e.target.value; resetAndRender(false); });
+  document.getElementById("qbInvertBtn")?.addEventListener("click", () => { qbState.invertDark = !qbState.invertDark; resetAndRender(true); });
+  document.getElementById("qbRandomBtn")?.addEventListener("click", () => {
+    if (filtered.length < 2) return;
+    const unattIdxs = filtered.map((x, i) => (!state.pyqAttempts[x.id] ? i : -1)).filter((i) => i >= 0 && i !== qbState.idx);
+    const pool = unattIdxs.length ? unattIdxs : filtered.map((_, i) => i).filter((i) => i !== qbState.idx);
+    qbState.idx = pool[Math.floor(Math.random() * pool.length)];
+    resetAndRender(true);
+  });
+
+  if (q) {
+    mount.querySelectorAll("[data-qb-opt]").forEach((b) => b.addEventListener("click", () => {
+      const pick = b.dataset.qbOpt;
+      const ok = qbCheckAnswer(q, pick);
+      recordPyqAttempt(q, ok, pick);
+      renderPyqBankInto(mount);
+    }));
+    document.getElementById("qbNumForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("qbNumInp").value.trim();
+      if (!val) return;
+      const ok = qbCheckAnswer(q, val);
+      recordPyqAttempt(q, ok, val);
+      renderPyqBankInto(mount);
+    });
+    document.getElementById("qbShowSelfBtn")?.addEventListener("click", () => { qbState.showSelfAns = !qbState.showSelfAns; renderPyqBankInto(mount); });
+    document.getElementById("qbSelfOkBtn")?.addEventListener("click", () => { recordPyqAttempt(q, true, "Self ✓"); renderPyqBankInto(mount); });
+    document.getElementById("qbSelfBadBtn")?.addEventListener("click", () => { recordPyqAttempt(q, false, "Self ✕"); renderPyqBankInto(mount); });
+    document.getElementById("qbResetQBtn")?.addEventListener("click", () => { delete state.pyqAttempts[q.id]; saveState(); renderPyqBankInto(mount); });
+    document.getElementById("qbSolBtn")?.addEventListener("click", () => { qbState.showSol = !qbState.showSol; renderPyqBankInto(mount); });
+    document.getElementById("qbBmBtn")?.addEventListener("click", () => {
+      if (state.pyqBookmarks[q.id]) delete state.pyqBookmarks[q.id];
+      else state.pyqBookmarks[q.id] = true;
+      saveState();
+      renderPyqBankInto(mount);
+    });
+    document.getElementById("qbLogMkBtn")?.addEventListener("click", () => {
+      if (!Array.isArray(state.mistakes)) state.mistakes = [];
+      state.mistakes.unshift({
+        id: "mk-" + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        subject: QB_META[s].full,
+        chapterId: "",
+        category: "Concept Gap",
+        qRef: `${q.id}${q.src ? " · " + q.src : ""}`,
+        note: `Review ${bank.chapters[qbState.ch].n} — Key: ${q.a}`,
+        resolved: false,
+      });
+      saveState();
+      toast("Added to Mistake Notebook!");
+    });
+    document.getElementById("qbPrevBtn")?.addEventListener("click", () => { if (qbState.idx > 0) { qbState.idx--; resetAndRender(true); } });
+    document.getElementById("qbNextBtn")?.addEventListener("click", () => { if (qbState.idx < filtered.length - 1) { qbState.idx++; resetAndRender(true); } });
+  }
+}
+
 function renderPractice() {
   const view = document.getElementById("view-practice");
   if (!view) return;
@@ -2440,7 +2845,9 @@ function renderPractice() {
 
   let bodyHtml = "";
 
-  if (pracState.tab === "cbt") {
+  if (pracState.tab === "pyqbank") {
+    bodyHtml = `<div id="qbMount"></div>`;
+  } else if (pracState.tab === "cbt") {
     const cbtRuns = mocks.filter((m) => m.source === "cbt");
     bodyHtml = `
       <div class="prac-cbt-banner">
@@ -2831,6 +3238,7 @@ function renderPractice() {
       </div>
 
       <nav class="plan-subnav" role="tablist" aria-label="Practice sections">
+        <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,798)</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
         <button class="plan-subtab ${pracState.tab === "mocks" ? "active" : ""}" data-prac-tab="mocks">Mock Log (${mocks.length})</button>
         <button class="plan-subtab ${pracState.tab === "mistakes" ? "active" : ""}" data-prac-tab="mistakes">Mistakes (${openMistakes})</button>
@@ -2841,6 +3249,10 @@ function renderPractice() {
       ${bodyHtml}
     </div>
   `;
+
+  if (pracState.tab === "pyqbank") {
+    renderPyqBankInto(document.getElementById("qbMount"));
+  }
 
   // Wire Practice navigation
   view.querySelectorAll("[data-prac-tab]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracTab; renderPractice(); }));
