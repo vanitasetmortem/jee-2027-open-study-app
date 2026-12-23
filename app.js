@@ -7,6 +7,7 @@ const DATA = window.JEE_STUDY_DATA;
 const SEARCH_INDEX = window.JEE_SEARCH_INDEX || [];
 const DRIVE_DATA = window.JEE_DRIVE_SYLLABUS || { meta: {}, folders: [], units: {}, deletions2027: {} };
 const MASTER_NOTES = window.JEE_MASTER_NOTES || { meta: {}, units: [] };
+const HB_CARDS = window.JEE_HANDBOOK_CARDS || { total: 0, byChapter: {} };
 const driveByHandbookId = new Map();
 for (const folder of (DRIVE_DATA.folders || [])) {
   for (const file of (folder.files || [])) {
@@ -14,6 +15,114 @@ for (const folder of (DRIVE_DATA.folders || [])) {
     driveByHandbookId.get(file.handbookId).push({ ...file, folderLabel: folder.label });
   }
 }
+const masterNotesByHandbookId = new Map();
+for (const u of (MASTER_NOTES.units || [])) {
+  if (!u.handbookId) continue;
+  if (!masterNotesByHandbookId.has(u.handbookId)) masterNotesByHandbookId.set(u.handbookId, []);
+  masterNotesByHandbookId.get(u.handbookId).push(u);
+}
+
+const HB_TO_NCERT = {
+  P1: ["phy-11-01-units"],
+  P2: ["phy-11-02-motion-line", "phy-11-03-motion-plane"],
+  P3: ["phy-11-04-laws-of-motion"],
+  P4: ["phy-11-05-work-energy-power"],
+  P5: ["phy-11-06-rotational-motion"],
+  P6: ["phy-11-06-rotational-motion"],
+  P7: ["phy-11-07-gravitation"],
+  P8: ["phy-11-08-solids"],
+  P9: ["phy-11-09-fluids"],
+  P10: ["phy-11-10-thermal-properties"],
+  P11: ["phy-11-11-thermodynamics", "phy-11-12-kinetic-theory"],
+  P12: ["phy-11-13-oscillations"],
+  P13: ["phy-11-14-waves"],
+  P14: ["phy-12-01-electric-charges", "phy-12-02-potential-capacitance"],
+  P15: ["phy-12-02-potential-capacitance"],
+  P16: ["phy-12-03-current-electricity"],
+  P17: ["phy-12-04-moving-charges", "phy-12-05-magnetism-matter"],
+  P18: ["phy-12-06-emi"],
+  P19: ["phy-12-07-alternating-current"],
+  P20: ["phy-12-08-em-waves"],
+  P21: ["phy-12-09-ray-optics"],
+  P22: ["phy-12-10-wave-optics"],
+  P23: ["phy-12-11-dual-nature"],
+  P24: ["phy-12-12-atoms"],
+  P25: ["phy-12-13-nuclei"],
+  P26: ["phy-12-14-semiconductors"],
+  P27: ["phy-ext-20-experimental"],
+  C1: ["chem-11-01-basic-concepts", "chem-11-07-redox"],
+  C2: ["chem-11-02-structure-of-atom"],
+  C3: ["chem-11-05-thermodynamics"],
+  C4: ["chem-11-06-equilibrium"],
+  C5: ["chem-11-06-equilibrium"],
+  C6: ["chem-12-01-solutions"],
+  C7: ["chem-12-02-electrochemistry"],
+  C8: ["chem-12-03-chemical-kinetics"],
+  C9: ["chem-11-03-periodicity"],
+  C10: ["chem-11-04-chemical-bonding"],
+  C11: ["chem-ext-10-p-block"],
+  C12: ["chem-12-04-d-and-f-block"],
+  C13: ["chem-12-05-coordination-compounds"],
+  C14: ["chem-11-08-goc"],
+  C15: ["chem-11-08-goc"],
+  C16: ["chem-11-09-hydrocarbons"],
+  C17: ["chem-12-06-haloalkanes"],
+  C18: ["chem-12-07-alcohols-phenols-ethers"],
+  C19: ["chem-12-08-aldehydes-ketones-acids"],
+  C20: ["chem-12-09-amines"],
+  C21: ["chem-12-10-biomolecules"],
+  C22: ["chem-ext-20-practical"],
+  C23: ["chem-12-08-aldehydes-ketones-acids", "chem-12-09-amines"],
+  C24: ["chem-12-07-alcohols-phenols-ethers", "chem-12-08-aldehydes-ketones-acids"],
+  C25: ["chem-11-09-hydrocarbons", "chem-12-07-alcohols-phenols-ethers"],
+  C26: ["chem-12-08-aldehydes-ketones-acids", "chem-ext-20-practical"],
+  M1: ["math-11-01-sets", "math-11-02-relations-functions", "math-12-01-relations-functions-12"],
+  M2: ["math-11-03-trig-functions", "math-12-02-itf"],
+  M3: ["math-11-04-complex-quadratic"],
+  M4: ["math-11-04-complex-quadratic", "math-11-05-linear-inequalities"],
+  M5: ["math-11-08-sequences-series"],
+  M6: ["math-11-07-binomial"],
+  M7: ["math-11-06-pnc"],
+  M8: ["math-12-03-matrices", "math-12-04-determinants"],
+  M9: ["math-11-13-statistics", "math-11-14-probability-11", "math-12-13-probability-12"],
+  M10: ["math-11-12-limits-derivatives", "math-12-05-continuity-diff"],
+  M11: ["math-11-12-limits-derivatives", "math-12-05-continuity-diff"],
+  M12: ["math-12-06-aod"],
+  M13: ["math-12-07-integrals"],
+  M14: ["math-12-07-integrals"],
+  M15: ["math-12-08-area"],
+  M16: ["math-12-09-diff-eq"],
+  M17: ["math-11-09-straight-lines"],
+  M18: ["math-11-10-conic-sections"],
+  M19: ["math-11-10-conic-sections"],
+  M20: ["math-12-10-vector-algebra"],
+  M21: ["math-11-11-intro-3d", "math-12-11-3d-geometry"],
+};
+
+const HB_TO_CHEM_PYQ = {
+  C1: ["01-some-basic-concepts", "08-redox-reactions"],
+  C2: ["02-structure-of-atom"],
+  C3: ["05-thermodynamics"],
+  C4: ["06-chemical-equilibrium"],
+  C5: ["07-ionic-equilibrium"],
+  C6: ["09-solutions"],
+  C7: ["10-electrochemistry"],
+  C8: ["11-chemical-kinetics"],
+  C9: ["03-periodicity"],
+  C10: ["04-chemical-bonding"],
+  C11: ["12-p-block-13-14", "13-p-block-15-18"],
+  C12: ["14-d-and-f-block"],
+  C13: ["15-coordination-compounds"],
+  C14: ["17-isomerism", "18-purification-analysis"],
+  C15: ["16-goc"],
+  C16: ["19-hydrocarbons"],
+  C17: ["20-haloalkanes-haloarenes"],
+  C18: ["21-alcohols-phenols-ethers"],
+  C19: ["22-aldehydes-ketones", "23-carboxylic-acids"],
+  C20: ["24-amines-diazonium"],
+  C21: ["25-biomolecules"],
+  C22: ["18-purification-analysis"],
+};
 
 const STORAGE_KEY = "jee2027_open_studio_v1";
 const STATUS_LABELS = {
@@ -213,8 +322,11 @@ function switchView(name) {
 
 // ==================== PDF READER ENGINE ====================
 const pdfDocs = { handbook: null, weightage: null };
+let readerMode = "chapter"; // "chapter" | "pdf"
 let currentDocName = state.lastDoc || "handbook";
 let currentPage = state.lastPage || 3;
+let currentChapterId = null;
+let chrCardFilter = "all";
 let renderTask = null;
 let readerInitialized = false;
 let activeSearchHighlight = "";
@@ -259,7 +371,9 @@ async function getPdfDoc(name) {
 }
 
 async function renderPdfPage(pageNum, docName = currentDocName) {
+  readerMode = "pdf";
   currentDocName = docName;
+  syncReaderToolbarUI();
   const loading = document.getElementById("pdfLoading");
   loading.classList.remove("hidden");
 
@@ -275,8 +389,7 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
     document.getElementById("pageTotalLabel").textContent = `/ ${total}`;
     document.getElementById("prevPageBtn").disabled = clamped <= 1;
     document.getElementById("nextPageBtn").disabled = clamped >= total;
-    document.getElementById("docHandbookBtn").classList.toggle("active", docName === "handbook");
-    document.getElementById("docWeightageBtn").classList.toggle("active", docName === "weightage");
+    syncReaderToolbarUI();
 
     const ch = docName === "handbook" ? getChapterForPage(clamped) : null;
     if (ch) {
@@ -367,21 +480,516 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
   }
 }
 
+function syncReaderToolbarUI() {
+  const isChapter = readerMode === "chapter";
+  const cBtn = document.getElementById("docChapterBtn");
+  const hBtn = document.getElementById("docHandbookBtn");
+  const wBtn = document.getElementById("docWeightageBtn");
+  if (cBtn) cBtn.classList.toggle("active", isChapter);
+  if (hBtn) hBtn.classList.toggle("active", !isChapter && currentDocName === "handbook");
+  if (wBtn) wBtn.classList.toggle("active", !isChapter && currentDocName === "weightage");
+
+  const chrWrap = document.getElementById("chapterReaderWrap");
+  const pdfWrap = document.getElementById("pdfCanvasWrap");
+  if (chrWrap) chrWrap.style.display = isChapter ? "flex" : "none";
+  if (pdfWrap) pdfWrap.style.display = isChapter ? "none" : "flex";
+
+  const pgCtrl = document.getElementById("readerPageControls");
+  const zoomCtrl = document.getElementById("readerZoomControls");
+  const invertBtn = document.getElementById("nightInvertBtn");
+  if (pgCtrl) pgCtrl.style.display = isChapter ? "none" : "flex";
+  if (zoomCtrl) zoomCtrl.style.display = isChapter ? "none" : "flex";
+  if (invertBtn) invertBtn.style.display = isChapter ? "none" : "inline-flex";
+
+  const hint = document.getElementById("readerFooterHint");
+  if (hint) {
+    hint.textContent = isChapter
+      ? "Structured chapter view · switch to PDF in toolbar for original pages"
+      : "Use ← / → keys to flip pages · / to search all 474 pages · B to bookmark";
+  }
+}
+
+function getActiveReaderChapter() {
+  if (currentChapterId && chapterById.has(currentChapterId)) {
+    return chapterById.get(currentChapterId);
+  }
+  return getChapterForPage(currentPage || state.lastPage || 3) || DATA.chapters[0];
+}
+
+async function toggleCardPreview(btn, pageNum, bbox) {
+  const cardEl = btn.closest(".chr-card");
+  if (!cardEl) return;
+  let preview = cardEl.querySelector(".chr-card-preview");
+  if (preview) {
+    preview.remove();
+    btn.textContent = "Preview";
+    return;
+  }
+  if (!bbox || bbox.length !== 4) {
+    renderPdfPage(pageNum, "handbook");
+    return;
+  }
+  btn.textContent = "Loading…";
+  btn.disabled = true;
+  preview = document.createElement("div");
+  preview.className = "chr-card-preview" + (state.nightInvert ? " inverted" : "");
+  preview.innerHTML = `<span class="chr-sec-sub">Rendering vector card from p.${pageNum}…</span>`;
+  cardEl.appendChild(preview);
+
+  try {
+    const doc = await getPdfDoc("handbook");
+    const page = await doc.getPage(pageNum);
+    const [x0, y0, x1, y1] = bbox;
+    const pad = 4;
+    const baseVp = page.getViewport({ scale: 1 });
+    const clipX0 = Math.max(0, x0 - pad);
+    const clipY0 = Math.max(0, y0 - pad);
+    const clipX1 = Math.min(baseVp.width, x1 + pad);
+    const clipY1 = Math.min(baseVp.height, y1 + pad);
+    const clipW = Math.max(40, clipX1 - clipX0);
+    const clipH = Math.max(30, clipY1 - clipY0);
+
+    const targetW = Math.min(820, Math.max(300, cardEl.clientWidth - 28));
+    const scale = Math.min(2.2, (targetW / clipW) * Math.min(window.devicePixelRatio || 1, 2));
+    const vp = page.getViewport({
+      scale,
+      offsetX: -clipX0 * scale,
+      offsetY: -clipY0 * scale,
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(clipW * scale);
+    canvas.height = Math.floor(clipH * scale);
+    canvas.style.width = `${Math.floor(Math.min(targetW, clipW * 1.45))}px`;
+    const ctx = canvas.getContext("2d");
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+
+    preview.innerHTML = "";
+    preview.appendChild(canvas);
+    const cap = document.createElement("div");
+    cap.className = "chr-sec-sub";
+    cap.innerHTML = `Cropped vector card · Handbook p.${pageNum} · <button class="btn-xs" data-open-pdf-pg="${pageNum}">Open full page →</button>`;
+    cap.querySelector("[data-open-pdf-pg]").addEventListener("click", () => {
+      activeSearchHighlight = "";
+      renderPdfPage(pageNum, "handbook");
+    });
+    preview.appendChild(cap);
+    btn.textContent = "Hide";
+  } catch (err) {
+    console.error("Card preview error:", err);
+    preview.innerHTML = `<span class="chr-sec-sub">Could not render inline preview. <button class="btn-xs" data-open-pdf-pg="${pageNum}">Open PDF p.${pageNum} →</button></span>`;
+    preview.querySelector("[data-open-pdf-pg]").addEventListener("click", () => renderPdfPage(pageNum, "handbook"));
+    btn.textContent = "Preview";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+const CHR_CARD_GROUPS = [
+  { key: "all", label: "All", match: () => true },
+  { key: "formula", label: "Formulas", match: (c) => c.k === "formula" || c.k === "outcome" },
+  { key: "concept", label: "Concepts", match: (c) => c.k === "concept" || c.k === "cases" || c.k === "ncert" },
+  { key: "diagram", label: "Diagrams", match: (c) => c.k === "diagram" },
+  { key: "values", label: "Tables & Values", match: (c) => c.k === "values" },
+  { key: "trap", label: "Traps", match: (c) => c.k === "trap" || c.k === "adv" },
+  { key: "shortcut", label: "Shortcuts & Tactics", match: (c) => c.k === "shortcut" || c.k === "attack" || c.k === "solved" },
+];
+
+function renderChapterReader(ch, scrollSecIdx = null) {
+  if (!ch) ch = getActiveReaderChapter();
+  if (!ch) return;
+  readerMode = "chapter";
+  currentDocName = "handbook";
+  currentChapterId = ch.id;
+  currentPage = ch.startPage;
+
+  // Update toolbar & persisted state
+  document.getElementById("readerChMeta").style.visibility = "visible";
+  document.getElementById("readerChCode").textContent = ch.code;
+  document.getElementById("readerChTitle").textContent = ch.title;
+  document.getElementById("chapterStatusSelect").value = getStatus(ch.id);
+  document.getElementById("chapterStatusSelect").style.display = "inline-block";
+  const idx = DATA.chapters.findIndex((x) => x.id === ch.id);
+  document.getElementById("prevChapterBtn").disabled = idx <= 0;
+  document.getElementById("nextChapterBtn").disabled = idx >= DATA.chapters.length - 1;
+  document.getElementById("prevChapterBtn").style.visibility = "visible";
+  document.getElementById("nextChapterBtn").style.visibility = "visible";
+
+  state.lastPage = ch.startPage;
+  state.lastDoc = "handbook";
+  state.recentPages = [
+    { page: ch.startPage, chapterId: ch.id, ts: Date.now() },
+    ...state.recentPages.filter((r) => r.chapterId !== ch.id),
+  ].slice(0, 8);
+  saveState();
+  syncReaderToolbarUI();
+  updateBookmarkBtn();
+  highlightActiveToc(ch.id, ch.startPage);
+  if (document.getElementById("notesDrawer").classList.contains("open")) {
+    renderNotesDrawer(ch);
+  }
+
+  // Gather integrated sources
+  const mnUnits = masterNotesByHandbookId.get(ch.id) || [];
+  const ncertIds = HB_TO_NCERT[ch.id] || [];
+  const ncertAll = window.JEE_NCERT_77?.chapters || [];
+  const ncertChapters = ncertIds.map((id) => ncertAll.find((x) => x.id === id)).filter(Boolean);
+  const hbCards = HB_CARDS.byChapter?.[ch.id] || [];
+  const driveFiles = driveByHandbookId.get(ch.id) || [];
+  const chemSlugs = HB_TO_CHEM_PYQ[ch.id] || [];
+  const chemAll = window.CHEM_PYQ_NOTES?.chapters || [];
+  const chemMatches = chemSlugs.map((sl) => chemAll.find((x) => x.slug === sl)).filter(Boolean);
+
+  // Syllabus skip alerts within this chapter's pages
+  const skipAlerts = [];
+  for (let p = ch.startPage; p <= ch.endPage; p++) {
+    const al = DATA.meta?.skipPageAlerts?.[String(p)];
+    if (al) skipAlerts.push({ p, al });
+  }
+
+  // Weightage sparkline (pixel heights inside 36px column track)
+  const q24 = ch.q2024 || 0, q25 = ch.q2025 || 0, q26 = ch.q2026 || 0;
+  const qMax = Math.max(1, q24, q25, q26);
+  const barH = (v) => (v <= 0 ? 4 : Math.max(5, Math.round((v / qMax) * 20)));
+
+  // Filter handbook cards
+  const activeGrp = CHR_CARD_GROUPS.find((g) => g.key === chrCardFilter) || CHR_CARD_GROUPS[0];
+  const visibleCards = hbCards.filter(activeGrp.match);
+
+  // Group visible cards by chapter section index
+  const groupedCards = new Map();
+  for (let i = 0; i < visibleCards.length; i++) {
+    const c = visibleCards[i];
+    const sKey = typeof c.s === "number" && c.s >= 0 && c.s < ch.sections.length ? c.s : -1;
+    if (!groupedCards.has(sKey)) groupedCards.set(sKey, []);
+    groupedCards.get(sKey).push({ ...c, _gi: hbCards.indexOf(c) });
+  }
+
+  // Aggregate NCERT formulas & traps count
+  const totalFormulas = ncertChapters.reduce((sum, x) => sum + (x.formulas?.length || 0), 0);
+  const totalTraps = ncertChapters.reduce((sum, x) => sum + (x.traps?.length || 0), 0);
+
+  const wrap = document.getElementById("chapterReaderWrap");
+  wrap.innerHTML = `
+    <div class="chr-hero">
+      <div class="chr-hero-top">
+        <div style="flex:1;min-width:240px;">
+          <div class="chr-badges">
+            <span class="reader-ch-badge">${esc(ch.code)}</span>
+            <span class="tag-pill">${esc(ch.subject)}</span>
+            <span class="tier-badge tier-${ch.priority}">${ch.priority === "T" ? "Bonus Toolkit" : "Tier " + ch.priority}</span>
+            ${(ch.classLevels || []).length ? `<span class="tag-pill">Class ${ch.classLevels.join(" & ")}</span>` : ""}
+            <span class="tag-pill tabular">Ref p.${ch.startPage}–${ch.endPage} (${ch.pageCount}p)</span>
+          </div>
+          <h1 class="chr-title">${esc(ch.title)}</h1>
+          ${ch.subtitle ? `<p class="chr-sub">${esc(ch.subtitle.replace(/\s*·\s*$/, ""))}</p>` : ""}
+        </div>
+        <div class="chr-hero-actions">
+          <button class="btn-subtle" id="chrOpenPdfBtn">Original PDF p.${ch.startPage} ↗</button>
+          ${chemMatches.length ? `<button class="btn-primary" id="chrJumpChemBtn">Chem PYQs (${chemMatches.reduce((s, c) => s + (c.total || 0), 0)}) →</button>` : ""}
+        </div>
+      </div>
+
+      ${!ch.isToolkit ? `
+        <div class="chr-stats-row">
+          <div class="chr-stat-box">
+            <span class="chr-stat-val">${ch.aggregateShare.toFixed(1)}%</span>
+            <span class="chr-stat-lbl">Marks share</span>
+          </div>
+          <div class="chr-stat-box">
+            <span class="chr-stat-val">${ch.aggregateQsPerPaper.toFixed(1)}</span>
+            <span class="chr-stat-lbl">Qs / paper</span>
+          </div>
+          <div class="chr-stat-box">
+            <span class="chr-stat-val">${ch.aggregateTotal || 0}</span>
+            <span class="chr-stat-lbl">Total Qs (24–26)</span>
+          </div>
+          <div class="chr-stat-box">
+            <div class="chr-spark" title="Questions asked in 2024 (${q24}), 2025 (${q25}), 2026 (${q26})">
+              <div class="chr-spark-col"><div class="chr-spark-bar" style="height:${barH(q24)}px"></div><span class="chr-spark-lbl">24:${q24}</span></div>
+              <div class="chr-spark-col"><div class="chr-spark-bar" style="height:${barH(q25)}px"></div><span class="chr-spark-lbl">25:${q25}</span></div>
+              <div class="chr-spark-col"><div class="chr-spark-bar" style="height:${barH(q26)}px"></div><span class="chr-spark-lbl">26:${q26}</span></div>
+            </div>
+            <span class="chr-stat-lbl">3-Year trend</span>
+          </div>
+        </div>
+      ` : ""}
+
+      ${skipAlerts.map((x) => `
+        <div class="chr-alert"><strong>2027 Syllabus (p.${x.p}):</strong> ${esc(x.al)}</div>
+      `).join("")}
+    </div>
+
+    <nav class="chr-jump-bar" aria-label="Jump within chapter">
+      ${mnUnits.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-notes">Master Notes (${mnUnits.length})</button>` : ""}
+      ${totalFormulas ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-formulas">Formulas (${totalFormulas})</button>` : ""}
+      ${ncertChapters.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-concepts">Concepts &amp; Traps${totalTraps ? ` (${totalTraps})` : ""}</button>` : ""}
+      ${hbCards.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-cards">Handbook Cards (${hbCards.length})</button>` : ""}
+      ${(driveFiles.length || chemMatches.length) ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-resources">Resources</button>` : ""}
+    </nav>
+
+    ${mnUnits.length ? `
+      <section class="chr-section" id="chr-sec-notes">
+        <div class="chr-sec-head">
+          <h2 class="chr-sec-title">Verified Master Revision Notes</h2>
+          <span class="chr-sec-sub">Curated formulas, derivations &amp; exam guardrails</span>
+        </div>
+        ${mnUnits.map((u) => `
+          <div class="chr-notes-unit">
+            <div class="chr-notes-unit-title">
+              <span>Unit ${u.unit}: ${esc(u.title)}</span>
+              ${u.meta ? `<span class="chr-sec-sub">${esc(u.meta)}</span>` : ""}
+            </div>
+            ${(u.bullets || []).length ? `<ul class="chr-bullet-list">${u.bullets.map((b) => `<li>${b.html || esc(b.text || "")}</li>`).join("")}</ul>` : ""}
+            ${u.guardrail ? `<div class="chr-guardrail"><strong>Exam Guardrail:</strong> ${u.guardrail}</div>` : ""}
+            ${u.accuracyCheck ? `<div class="chr-accuracy">✓ ${u.accuracyCheck}</div>` : ""}
+          </div>
+        `).join("")}
+      </section>
+    ` : ""}
+
+    ${totalFormulas ? `
+      <section class="chr-section" id="chr-sec-formulas">
+        <div class="chr-sec-head">
+          <h2 class="chr-sec-title">Key Formulas (KaTeX)</h2>
+          <span class="chr-sec-sub">${totalFormulas} verified formula cards across ${ncertChapters.length} NCERT chapter${ncertChapters.length > 1 ? "s" : ""}</span>
+        </div>
+        ${ncertChapters.map((nc) => (nc.formulas || []).length ? `
+          <div class="chr-ncert-group">
+            <div class="chr-ncert-head">
+              <h4>${esc(nc.title)} <span class="chr-sec-sub">· Class ${esc(String(nc.class))}</span></h4>
+              <button class="btn-xs" data-chr-open-ncert="${esc(nc.id)}">Open in NCERT 77 →</button>
+            </div>
+            <div class="ncert-formula-grid">
+              ${nc.formulas.map((f) => `
+                <div class="ncert-formula-card ${(f.latex || "").length > 135 ? "ncert-formula-wide" : ""}">
+                  <div class="ncert-f-head">
+                    <span class="ncert-f-name">${esc(f.name)}</span>
+                    ${f.section ? `<span class="ncert-f-sec">${esc(f.section)}</span>` : ""}
+                  </div>
+                  <div class="ncert-f-eq">${ncertKatex(f.latex, true)}</div>
+                  ${f.symbols ? `<div class="ncert-f-meta"><strong>Symbols:</strong> ${ncertRich(f.symbols)}</div>` : ""}
+                  ${f.units ? `<div class="ncert-f-meta"><strong>Units:</strong> ${ncertRich(f.units)}</div>` : ""}
+                  ${f.validity ? `<div class="ncert-f-meta"><strong>Validity:</strong> ${ncertRich(f.validity)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : "").join("")}
+      </section>
+    ` : ""}
+
+    ${ncertChapters.length ? `
+      <section class="chr-section" id="chr-sec-concepts">
+        <div class="chr-sec-head">
+          <h2 class="chr-sec-title">Core Concepts, Highlights &amp; Common Traps</h2>
+          <span class="chr-sec-sub">NCERT-aligned theory &amp; JEE Main pitfalls</span>
+        </div>
+        ${ncertChapters.map((nc) => `
+          <div class="chr-ncert-group">
+            <div class="chr-ncert-head">
+              <h4>${esc(nc.title)}</h4>
+              ${nc.ncertUrl ? `<a class="btn-xs" href="${esc(nc.ncertUrl)}" target="_blank" rel="noopener" style="text-decoration:none">NCERT PDF ↗</a>` : ""}
+            </div>
+            ${nc.summary ? `<p class="chr-sub" style="margin:0">${ncertRich(nc.summary)}</p>` : ""}
+            ${(nc.concepts || []).map((c) => `
+              <div class="ncert-concept-card">
+                <h4>${ncertRich(c.heading)}</h4>
+                <ul>${(c.points || []).map((pt) => `<li>${ncertRich(pt)}</li>`).join("")}</ul>
+              </div>
+            `).join("")}
+            ${nc.subjectSpecific?.items?.length ? `
+              <div class="ncert-ss-list">
+                ${nc.subjectSpecific.items.map((it) => `
+                  <div class="ncert-ss-item">
+                    <strong>${ncertRich(it.label)}</strong>
+                    <div>${ncertRich(it.detail)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+            ${(nc.traps || []).length ? `
+              <div class="ncert-trap-list">
+                ${nc.traps.map((t) => `
+                  <div class="ncert-trap-card">
+                    <strong>${ncertRich(t.title)}</strong>
+                    <div>${ncertRich(t.detail)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        `).join("")}
+      </section>
+    ` : ""}
+
+    ${hbCards.length ? `
+      <section class="chr-section" id="chr-sec-cards">
+        <div class="chr-sec-head">
+          <div>
+            <h2 class="chr-sec-title">Handbook Topic &amp; Card Explorer (${hbCards.length})</h2>
+            <div class="chr-sec-sub">Every formula card, diagram, table, case &amp; trap from Handbook p.${ch.startPage}–${ch.endPage}. Click <strong>Preview</strong> for an inline vector crop.</div>
+          </div>
+        </div>
+        <div class="chr-filter-bar" role="group" aria-label="Filter handbook cards">
+          ${CHR_CARD_GROUPS.map((g) => {
+            const cnt = hbCards.filter(g.match).length;
+            if (g.key !== "all" && cnt === 0) return "";
+            return `<button class="chip ${chrCardFilter === g.key ? "active" : ""}" data-chr-cfilter="${g.key}">${g.label} (${cnt})</button>`;
+          }).join("")}
+        </div>
+        ${visibleCards.length ? Array.from(groupedCards.entries()).sort((a, b) => a[0] - b[0]).map(([sKey, list]) => {
+          const secTitle = sKey >= 0 ? ch.sections[sKey].title : "Chapter Overview";
+          const secSkip = sKey >= 0 ? ch.sections[sKey].skip2027 : "";
+          return `
+            <div class="chr-sec-group" id="chr-hb-sec-${sKey}">
+              <div class="chr-sec-group-title">
+                <span>${esc(secTitle)}${secSkip ? ` <em style="color:var(--warn);font-style:normal;font-size:11px">(skip in 2027)</em>` : ""}</span>
+                <span class="chr-card-pg">${list.length} card${list.length > 1 ? "s" : ""}</span>
+              </div>
+              <div class="chr-card-list">
+                ${list.map((c) => `
+                  <div class="chr-card">
+                    <div class="chr-card-row">
+                      <div class="chr-card-left">
+                        <span class="chr-card-badge k-${esc(c.k)}">${esc(c.t)}</span>
+                        <span class="chr-card-title">${esc(c.h)}</span>
+                      </div>
+                      <div class="chr-card-actions">
+                        <span class="chr-card-pg">p.${c.p}</span>
+                        <button class="btn-xs" data-chr-preview="${c._gi}">Preview</button>
+                        <button class="btn-xs" data-chr-pdfpg="${c.p}">PDF ↗</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty-state">No cards match this filter in ${esc(ch.code)}.</div>`}
+      </section>
+    ` : ""}
+
+    ${(driveFiles.length || chemMatches.length) ? `
+      <section class="chr-section" id="chr-sec-resources">
+        <div class="chr-sec-head">
+          <h2 class="chr-sec-title">Companion Practice &amp; Theory PDFs</h2>
+          <span class="chr-sec-sub">Direct chapter links across your Study Studio</span>
+        </div>
+        <div class="chr-res-grid">
+          ${chemMatches.map((cm) => `
+            <button class="chr-res-card" style="text-align:left;cursor:pointer" data-chr-chem-slug="${esc(cm.slug)}">
+              <strong>Chem PYQs · Ch ${cm.no}: ${esc(cm.title)}</strong>
+              <span>${cm.total} PYQs &amp; Boosters + Shift Insights →</span>
+            </button>
+          `).join("")}
+          ${driveFiles.map((df) => `
+            <a class="chr-res-card" href="${esc(df.url || "#")}" target="_blank" rel="noopener">
+              <strong>${esc(df.name)}</strong>
+              <span>${esc(df.folderLabel || "Theory PDF")}${df.note ? " · " + esc(df.note) : ""} ↗</span>
+            </a>
+          `).join("")}
+        </div>
+      </section>
+    ` : ""}
+  `;
+
+  // Wire chapter reader actions
+  document.getElementById("chrOpenPdfBtn")?.addEventListener("click", () => {
+    activeSearchHighlight = "";
+    renderPdfPage(ch.startPage, "handbook");
+  });
+  document.getElementById("chrJumpChemBtn")?.addEventListener("click", () => {
+    const first = chemMatches[0];
+    if (first) {
+      chemPyqState.mode = "chapter";
+      chemPyqState.selectedSlug = first.slug;
+      chemPyqState.branch = "All";
+      switchView("chem-pyq");
+    }
+  });
+  wrap.querySelectorAll("[data-chr-chem-slug]").forEach((b) => {
+    b.addEventListener("click", () => {
+      chemPyqState.mode = "chapter";
+      chemPyqState.selectedSlug = b.dataset.chrChemSlug;
+      chemPyqState.branch = "All";
+      switchView("chem-pyq");
+    });
+  });
+  wrap.querySelectorAll("[data-chr-open-ncert]").forEach((b) => {
+    b.addEventListener("click", () => {
+      ncertState.selectedId = b.dataset.chrOpenNcert;
+      ncertState.subject = "All";
+      ncertState.cls = "All";
+      ncertState.tag = "All";
+      ncertState.search = "";
+      switchView("ncert77");
+    });
+  });
+  wrap.querySelectorAll("[data-chr-scroll]").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.getElementById(b.dataset.chrScroll)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  wrap.querySelectorAll("[data-chr-cfilter]").forEach((b) => {
+    b.addEventListener("click", () => {
+      chrCardFilter = b.dataset.chrCfilter;
+      renderChapterReader(ch);
+      document.getElementById("chr-sec-cards")?.scrollIntoView({ behavior: "auto", block: "start" });
+    });
+  });
+  wrap.querySelectorAll("[data-chr-pdfpg]").forEach((b) => {
+    b.addEventListener("click", () => {
+      activeSearchHighlight = "";
+      renderPdfPage(Number(b.dataset.chrPdfpg), "handbook");
+    });
+  });
+  wrap.querySelectorAll("[data-chr-preview]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const card = hbCards[Number(b.dataset.chrPreview)];
+      if (card) toggleCardPreview(b, card.p, card.b);
+    });
+  });
+
+  const stage = document.getElementById("readerStage");
+  if (scrollSecIdx !== null && scrollSecIdx >= 0) {
+    const target = document.getElementById(`chr-hb-sec-${scrollSecIdx}`) || document.getElementById("chr-sec-cards");
+    if (target) {
+      setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+    } else {
+      stage.scrollTop = 0;
+    }
+  } else {
+    stage.scrollTop = 0;
+  }
+}
+
 function ensureReaderInitialized() {
   if (!readerInitialized) {
     readerInitialized = true;
     if (window.innerWidth <= 980) {
       document.getElementById("tocDrawer").classList.add("collapsed");
     }
-    renderPdfPage(state.lastPage || 3, state.lastDoc || "handbook");
+    const ch = getChapterForPage(state.lastPage || 3) || DATA.chapters[0];
+    if (state.lastDoc === "weightage") {
+      renderPdfPage(1, "weightage");
+    } else {
+      renderChapterReader(ch);
+    }
   }
 }
 
-function openInReader(page, docName = "handbook", highlight = "") {
+function openInReader(page, docName = "handbook", highlight = "", mode = null) {
   activeSearchHighlight = highlight;
   switchView("reader");
   readerInitialized = true;
-  renderPdfPage(page, docName);
+  const resolvedMode = mode || (docName === "weightage" || highlight ? "pdf" : "chapter");
+  if (resolvedMode === "pdf") {
+    renderPdfPage(page, docName);
+  } else {
+    chrCardFilter = "all";
+    const ch = getChapterForPage(page) || DATA.chapters[0];
+    renderChapterReader(ch);
+  }
   if (window.innerWidth <= 980) {
     document.getElementById("tocDrawer").classList.add("collapsed");
   }
@@ -475,8 +1083,8 @@ function renderToc() {
         </button>
         ${ch.sections.length ? `
           <div class="toc-sections">
-            ${ch.sections.map((s) => `
-              <button class="toc-sec-btn" data-jump-page="${s.page}" ${s.skip2027 ? `title="${esc(s.skip2027)}"` : ""}>
+            ${ch.sections.map((s, si) => `
+              <button class="toc-sec-btn" data-jump-page="${s.page}" data-ch-ref="${ch.id}" data-sec-idx="${si}" ${s.skip2027 ? `title="${esc(s.skip2027)}"` : ""}>
                 <span style="${s.skip2027 ? "opacity:0.65" : ""}">${esc(s.title)}${s.skip2027 ? ` <em style="color:var(--warn);font-style:normal;font-size:10px">(skip)</em>` : ""}</span>
                 <span class="toc-sec-pg">${s.page}</span>
               </button>
@@ -492,7 +1100,14 @@ function renderToc() {
     btn.addEventListener("click", () => {
       const pg = Number(btn.dataset.jumpPage);
       activeSearchHighlight = "";
-      renderPdfPage(pg, "handbook");
+      if (readerMode === "chapter") {
+        const ch = (btn.dataset.chRef && chapterById.get(btn.dataset.chRef)) || getChapterForPage(pg) || DATA.chapters[0];
+        if (ch.id !== currentChapterId) chrCardFilter = "all";
+        const secIdx = btn.dataset.secIdx !== undefined ? Number(btn.dataset.secIdx) : null;
+        renderChapterReader(ch, secIdx);
+      } else {
+        renderPdfPage(pg, "handbook");
+      }
       if (window.innerWidth <= 980) {
         document.getElementById("tocDrawer").classList.add("collapsed");
       }
@@ -501,10 +1116,11 @@ function renderToc() {
 }
 
 function highlightActiveToc(chId, page) {
+  const hasQ = !!tocQuery.trim();
   document.querySelectorAll(".toc-ch").forEach((el) => {
     const match = el.dataset.chId === chId;
     el.classList.toggle("active", match);
-    if (match) el.classList.add("expanded");
+    el.classList.toggle("expanded", match || hasQ);
     const dot = el.querySelector(".toc-ch-dot");
     if (dot) {
       dot.className = `status-dot toc-ch-dot ${getStatus(el.dataset.chId)}`;
@@ -1760,6 +2376,10 @@ function init() {
   document.getElementById("toggleTocBtn").addEventListener("click", () => {
     document.getElementById("tocDrawer").classList.toggle("collapsed");
   });
+  document.getElementById("docChapterBtn").addEventListener("click", () => {
+    const ch = getActiveReaderChapter();
+    renderChapterReader(ch);
+  });
   document.getElementById("docHandbookBtn").addEventListener("click", () => {
     renderPdfPage(state.lastPage || 3, "handbook");
   });
@@ -1777,17 +2397,31 @@ function init() {
     renderPdfPage(Number(e.target.value), currentDocName);
   });
   document.getElementById("prevChapterBtn").addEventListener("click", () => {
-    const ch = getChapterForPage(currentPage);
+    const ch = getActiveReaderChapter();
     const idx = DATA.chapters.findIndex((c) => c.id === ch.id);
-    if (idx > 0) renderPdfPage(DATA.chapters[idx - 1].startPage, "handbook");
+    if (idx > 0) {
+      if (readerMode === "chapter") {
+        chrCardFilter = "all";
+        renderChapterReader(DATA.chapters[idx - 1]);
+      } else {
+        renderPdfPage(DATA.chapters[idx - 1].startPage, "handbook");
+      }
+    }
   });
   document.getElementById("nextChapterBtn").addEventListener("click", () => {
-    const ch = getChapterForPage(currentPage);
+    const ch = getActiveReaderChapter();
     const idx = DATA.chapters.findIndex((c) => c.id === ch.id);
-    if (idx < DATA.chapters.length - 1) renderPdfPage(DATA.chapters[idx + 1].startPage, "handbook");
+    if (idx < DATA.chapters.length - 1) {
+      if (readerMode === "chapter") {
+        chrCardFilter = "all";
+        renderChapterReader(DATA.chapters[idx + 1]);
+      } else {
+        renderPdfPage(DATA.chapters[idx + 1].startPage, "handbook");
+      }
+    }
   });
   document.getElementById("chapterStatusSelect").addEventListener("change", (e) => {
-    const ch = getChapterForPage(currentPage);
+    const ch = getActiveReaderChapter();
     state.chapterStatus[ch.id] = e.target.value;
     saveState();
     highlightActiveToc(ch.id, currentPage);
@@ -1872,32 +2506,42 @@ function init() {
       applyTheme();
     } else if (activeView === "reader") {
       if (e.key === "ArrowRight" || e.key.toLowerCase() === "j") {
-        const max = pdfDocs[currentDocName]?.numPages || 474;
-        if (currentPage < max) renderPdfPage(currentPage + 1, currentDocName);
+        if (readerMode === "chapter") {
+          document.getElementById("nextChapterBtn").click();
+        } else {
+          const max = pdfDocs[currentDocName]?.numPages || 474;
+          if (currentPage < max) renderPdfPage(currentPage + 1, currentDocName);
+        }
       } else if (e.key === "ArrowLeft" || e.key.toLowerCase() === "k") {
-        if (currentPage > 1) renderPdfPage(currentPage - 1, currentDocName);
+        if (readerMode === "chapter") {
+          document.getElementById("prevChapterBtn").click();
+        } else if (currentPage > 1) {
+          renderPdfPage(currentPage - 1, currentDocName);
+        }
       } else if (e.key.toLowerCase() === "b") {
         toggleBookmarkCurrent();
       } else if (e.key.toLowerCase() === "n") {
         const drawer = document.getElementById("notesDrawer");
         drawer.classList.toggle("open");
         if (drawer.classList.contains("open") && currentDocName === "handbook") {
-          renderNotesDrawer(getChapterForPage(currentPage));
+          renderNotesDrawer(getActiveReaderChapter());
         }
       } else if (e.key.toLowerCase() === "t") {
         document.getElementById("tocDrawer").classList.toggle("collapsed");
       } else if (e.key.toLowerCase() === "f") {
         document.body.classList.toggle("zen-mode");
-        setTimeout(() => renderPdfPage(currentPage, currentDocName), 60);
-      } else if (e.key === "+" || e.key === "=") {
+        if (readerMode === "pdf") {
+          setTimeout(() => renderPdfPage(currentPage, currentDocName), 60);
+        }
+      } else if ((e.key === "+" || e.key === "=") && readerMode === "pdf") {
         document.getElementById("zoomInBtn").click();
-      } else if (e.key === "-") {
+      } else if (e.key === "-" && readerMode === "pdf") {
         document.getElementById("zoomOutBtn").click();
       }
     }
   });
 
-  // Touch swipe left/right to flip pages on phone & iPad
+  // Touch swipe left/right to flip pages on phone & iPad (PDF mode only)
   const stageEl = document.getElementById("readerStage");
   let touchStartX = 0;
   let touchStartY = 0;
@@ -1907,7 +2551,7 @@ function init() {
     touchStartY = e.touches[0].clientY;
   }, { passive: true });
   stageEl.addEventListener("touchend", (e) => {
-    if (activeView !== "reader" || e.changedTouches.length !== 1) return;
+    if (activeView !== "reader" || readerMode !== "pdf" || e.changedTouches.length !== 1) return;
     const dx = e.changedTouches[0].clientX - touchStartX;
     const dy = e.changedTouches[0].clientY - touchStartY;
     if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
@@ -1917,10 +2561,16 @@ function init() {
     }
   }, { passive: true });
 
-  // Resize re-fit when in fit mode
+  // Resize re-fit & responsive TOC collapse
   let resizeTimer = null;
+  let lastViewportW = window.innerWidth;
   window.addEventListener("resize", () => {
-    if (activeView !== "reader" || state.zoomMode !== "fit") return;
+    const nowW = window.innerWidth;
+    if (lastViewportW > 980 && nowW <= 980) {
+      document.getElementById("tocDrawer")?.classList.add("collapsed");
+    }
+    lastViewportW = nowW;
+    if (activeView !== "reader" || readerMode !== "pdf" || state.zoomMode !== "fit") return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => renderPdfPage(currentPage, currentDocName), 180);
   });
@@ -2306,7 +2956,7 @@ function renderNcert77() {
               <h3 class="ncert-sec-title">Key Formulas (${active.formulas.length})</h3>
               <div class="ncert-formula-grid">
                 ${active.formulas.map((f) => `
-                  <div class="ncert-formula-card ${(f.latex || "").length > 180 ? "ncert-formula-wide" : ""}">
+                  <div class="ncert-formula-card ${(f.latex || "").length > 135 ? "ncert-formula-wide" : ""}">
                     <div class="ncert-f-head">
                       <span class="ncert-f-name">${esc(f.name)}</span>
                       ${f.section ? `<span class="ncert-f-sec">${esc(f.section)}</span>` : ""}

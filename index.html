@@ -98,8 +98,9 @@
               <button class="icon-btn" id="toggleTocBtn" title="Toggle contents sidebar (T)" aria-label="Toggle contents sidebar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
               </button>
-              <div class="reader-doc-switch" role="group" aria-label="Switch PDF document">
-                <button class="doc-btn active" data-doc="handbook" id="docHandbookBtn">Handbook</button>
+              <div class="reader-doc-switch" role="group" aria-label="Switch reader mode">
+                <button class="doc-btn active" data-doc="chapter" id="docChapterBtn">Chapter</button>
+                <button class="doc-btn" data-doc="handbook" id="docHandbookBtn">PDF</button>
                 <button class="doc-btn" data-doc="weightage" id="docWeightageBtn">Weightage PDF</button>
               </div>
               <div class="reader-ch-meta" id="readerChMeta">
@@ -108,7 +109,7 @@
               </div>
             </div>
 
-            <div class="reader-toolbar-group reader-page-controls">
+            <div class="reader-toolbar-group reader-page-controls" id="readerPageControls">
               <button class="icon-btn" id="prevPageBtn" title="Previous page (← or k)" aria-label="Previous page">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
               </button>
@@ -129,7 +130,7 @@
                 <option value="mastered">Mastered</option>
               </select>
 
-              <div class="zoom-controls">
+              <div class="zoom-controls" id="readerZoomControls">
                 <button class="icon-btn" id="zoomOutBtn" title="Zoom out (-)" aria-label="Zoom out">−</button>
                 <button class="zoom-label tabular" id="zoomResetBtn" title="Fit width">Fit</button>
                 <button class="icon-btn" id="zoomInBtn" title="Zoom in (+)" aria-label="Zoom in">+</button>
@@ -151,7 +152,8 @@
           </div>
 
           <div class="reader-stage" id="readerStage">
-            <div class="pdf-canvas-wrap" id="pdfCanvasWrap">
+            <div class="chr-wrap" id="chapterReaderWrap"></div>
+            <div class="pdf-canvas-wrap" id="pdfCanvasWrap" style="display:none">
               <div class="pdf-loading" id="pdfLoading">
                 <span class="spinner"></span>
                 <span>Loading vector handbook page…</span>
@@ -161,7 +163,7 @@
             </div>
             <div class="reader-bottom-nav">
               <button class="btn-subtle" id="prevChapterBtn">← Previous Chapter</button>
-              <span class="reader-footer-hint" id="readerFooterHint">Use ← / → keys to flip pages · / to search all 474 pages · B to bookmark</span>
+              <span class="reader-footer-hint" id="readerFooterHint">Structured chapter view · switch to PDF in toolbar for original pages</span>
               <button class="btn-subtle" id="nextChapterBtn">Next Chapter →</button>
             </div>
           </div>
@@ -247,6 +249,7 @@
   <script src="data/master-notes.js"></script>
   <script src="data/ncert-77.js"></script>
   <script src="data/chem-pyq-notes.js"></script>
+  <script src="data/handbook-cards.js"></script>
   <script src="data/handbook-pdf.js"></script>
   <script src="data/weightage-pdf.js"></script>
   <script type="module" src="app.js"></script>
