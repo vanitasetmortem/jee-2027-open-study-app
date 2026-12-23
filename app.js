@@ -51,6 +51,7 @@ const defaultState = () => ({
   zoomMode: "fit", // "fit" or numeric multiplier
   zoomScale: 1.0,
   chapterStatus: {}, // { P21: "mastered" }
+  ncertStatus: {}, // { "phy-11-01-units": "mastered" }
   bookmarks: [], // [{ doc, page, chapterId, label, ts }]
   notes: {}, // { P21: "text" }
   recentPages: [], // [{ page, chapterId, ts }]
@@ -196,6 +197,7 @@ function switchView(name) {
   });
   if (name === "hub") renderHub();
   if (name === "notes") renderMasterNotes();
+  if (name === "ncert77") renderNcert77();
   if (name === "chem-pyq") renderChemPyqNotes();
   if (name === "library") renderLibrary();
   if (name === "weightage") renderWeightage();
@@ -672,22 +674,22 @@ function renderHub() {
             <div class="hero-eyebrow">Free · Open · Offline-Ready · Zero Login</div>
             <h1 class="hero-title">JEE Main 2027 Study Studio</h1>
             <p class="hero-desc">
-              Every active formula, concept, and vector diagram from the 474-page Master Revision Handbook — paired with 54 accuracy-checked unit notes, 83 syllabus-aligned Drive PDFs, and 2024–2026 NTA weightage rankings.
+              Every active formula, concept, and vector diagram from the 474-page Master Revision Handbook — paired with <strong>77 NCERT + JEE Main chapter notes</strong>, <strong>25 Chemistry PYQ guides (1,721 items)</strong>, 54 verified unit summaries, 83 active Drive PDFs, and 2024–2026 NTA weightage rankings.
             </p>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="hubResumeBtn">
               Resume ${lastCh.code}: ${esc(lastCh.title)} (p.${state.lastPage || 3}) →
             </button>
-            <button class="btn-subtle" data-go="notes">Formula Notes (54/54)</button>
-            <button class="btn-subtle" data-go="library">Theory Library (${DRIVE_DATA.meta.driveFiles || 83} PDFs)</button>
-            <button class="btn-subtle" data-go="syllabus">2027 Syllabus</button>
+            <button class="btn-subtle" data-go="ncert77">NCERT 77 Notes</button>
+            <button class="btn-subtle" data-go="chem-pyq">Chem PYQs (1,721)</button>
+            <button class="btn-subtle" data-go="notes">54 Unit Notes</button>
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>${DATA.meta.handbookPages}</strong> handbook pages</span>
-            <span><strong>54</strong> verified formula units</span>
+            <span><strong>77</strong> NCERT chapter notes</span>
+            <span><strong>1,721</strong> Chem PYQs + 31 diagrams</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> active Drive PDFs</span>
-            <span><strong>${DATA.meta.weightageRows || 85}</strong> active weightage ranks</span>
           </div>
         </div>
 
@@ -2118,3 +2120,289 @@ function renderChemPyqNotes() {
     });
   }
 }
+
+// ==================== NCERT 77 CHAPTER NOTES (29 PHY + 21 CHEM + 27 MATH) ====================
+const ncertState = {
+  subject: "All",
+  cls: "All",
+  tag: "All",
+  search: "",
+  selectedId: "phy-11-01-units",
+};
+
+function ncertKatex(expr, displayMode) {
+  const k = window.katex;
+  if (!k || typeof k.renderToString !== "function") return esc(expr);
+  try {
+    return k.renderToString(String(expr || "").trim(), {
+      displayMode: !!displayMode,
+      throwOnError: false,
+      strict: "ignore",
+      output: "html",
+      trust: false,
+    });
+  } catch {
+    return esc(expr);
+  }
+}
+
+function ncertRich(raw) {
+  if (!raw) return "";
+  let s = String(raw);
+  const store = [];
+  const hold = (h) => {
+    const i = store.length;
+    store.push(h);
+    return `@@N${i}@@`;
+  };
+  s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => hold(ncertKatex(expr, true)));
+  s = s.replace(/`([^`\n]+)`/g, (_, code) => hold(`<code>${esc(code)}</code>`));
+  s = s.replace(/\$([^$\n]+?)\$/g, (_, expr) => hold(ncertKatex(expr, false)));
+  s = esc(s);
+  s = s.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*\n]+?)\*/g, "<em>$1</em>");
+  for (let i = store.length - 1; i >= 0; i--) {
+    s = s.split(`@@N${i}@@`).join(store[i]);
+  }
+  return s;
+}
+
+function getNcertSt(id) {
+  return (state.ncertStatus && state.ncertStatus[id]) || "not_started";
+}
+
+function renderNcert77() {
+  const view = document.getElementById("view-ncert77");
+  const data = window.JEE_NCERT_77;
+  if (!view) return;
+  if (!data || !Array.isArray(data.chapters)) {
+    view.innerHTML = `<div class="ncert-shell"><div class="card empty-state">NCERT 77 dataset not loaded.</div></div>`;
+    return;
+  }
+
+  const all = data.chapters;
+  const q = ncertState.search.trim().toLowerCase();
+  const filtered = all.filter((ch) => {
+    if (ncertState.subject !== "All" && ch.subject !== ncertState.subject) return false;
+    if (ncertState.cls !== "All" && String(ch.class) !== ncertState.cls) return false;
+    if (ncertState.tag !== "All" && ch.tag !== ncertState.tag) return false;
+    if (q) {
+      const hay = `${ch.subject} ${ch.title} ${ch.syllabusUnit || ""} ${ch.summary || ""} ${(ch.formulas || []).map((f) => f.name).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.some((c) => c.id === ncertState.selectedId) && filtered.length) {
+    ncertState.selectedId = filtered[0].id;
+  }
+  const active = all.find((c) => c.id === ncertState.selectedId) || all[0];
+  const activeIdx = filtered.findIndex((c) => c.id === active?.id);
+  const prevCh = activeIdx > 0 ? filtered[activeIdx - 1] : null;
+  const nextCh = activeIdx >= 0 && activeIdx < filtered.length - 1 ? filtered[activeIdx + 1] : null;
+
+  const mastered = all.filter((c) => getNcertSt(c.id) === "mastered").length;
+  const revised = all.filter((c) => getNcertSt(c.id) === "revised").length;
+  const pct = Math.round(((mastered + revised * 0.7) / all.length) * 100);
+  const tagCls = (t) => t === "In JEE Main" ? "tag-in" : t === "Outside current NCERT" ? "tag-ext" : "tag-ncert";
+  const bySubj = (s) => all.filter((c) => c.subject === s).length;
+
+  view.innerHTML = `
+    <div class="ncert-shell">
+      <div class="ncert-head">
+        <div>
+          <h1 class="ncert-title">NCERT 77 Chapter Notes</h1>
+          <p class="ncert-sub">${all.length} complete chapters (${bySubj("Physics")} Physics · ${bySubj("Chemistry")} Chemistry · ${bySubj("Mathematics")} Mathematics) · ${data.meta?.totalFormulas || 246} formula cards · ${data.meta?.totalTraps || 231} common traps · local KaTeX</p>
+        </div>
+        <div class="ncert-prog-pill tabular">
+          <div style="display:flex;justify-content:space-between;gap:8px">
+            <strong>NCERT Progress</strong>
+            <span>${pct}%</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:var(--accent)"></div></div>
+          <span style="font-size:11px;color:var(--ink-muted)">${mastered} mastered · ${revised} revised · ${all.length} total</span>
+        </div>
+      </div>
+
+      <div class="ncert-controls">
+        <div class="filter-group">
+          <button class="chip ${ncertState.subject === "All" ? "active" : ""}" data-ns="All">All (${all.length})</button>
+          <button class="chip ${ncertState.subject === "Physics" ? "active" : ""}" data-ns="Physics">Physics (${bySubj("Physics")})</button>
+          <button class="chip ${ncertState.subject === "Chemistry" ? "active" : ""}" data-ns="Chemistry">Chem (${bySubj("Chemistry")})</button>
+          <button class="chip ${ncertState.subject === "Mathematics" ? "active" : ""}" data-ns="Mathematics">Math (${bySubj("Mathematics")})</button>
+          <select id="ncertClassSel" class="toc-select" style="padding:5px 8px;font-size:12px" aria-label="Filter by class">
+            <option value="All" ${ncertState.cls === "All" ? "selected" : ""}>All Classes</option>
+            <option value="11" ${ncertState.cls === "11" ? "selected" : ""}>Class 11</option>
+            <option value="12" ${ncertState.cls === "12" ? "selected" : ""}>Class 12</option>
+            <option value="Extra" ${ncertState.cls === "Extra" ? "selected" : ""}>Ext / Practical</option>
+          </select>
+          <select id="ncertTagSel" class="toc-select" style="padding:5px 8px;font-size:12px" aria-label="Filter by syllabus tag">
+            <option value="All" ${ncertState.tag === "All" ? "selected" : ""}>All Tags</option>
+            <option value="In JEE Main" ${ncertState.tag === "In JEE Main" ? "selected" : ""}>In JEE Main</option>
+            <option value="Outside current NCERT" ${ncertState.tag === "Outside current NCERT" ? "selected" : ""}>Outside NCERT</option>
+            <option value="NCERT only" ${ncertState.tag === "NCERT only" ? "selected" : ""}>NCERT only</option>
+          </select>
+        </div>
+        <input type="search" id="ncertSearchInput" class="search-input" placeholder="Search 77 chapters, formulas…" value="${esc(ncertState.search)}" />
+      </div>
+
+      <div class="ncert-layout">
+        <aside class="ncert-sidebar" aria-label="NCERT 77 chapter list">
+          ${filtered.length ? filtered.map((ch) => {
+            const st = getNcertSt(ch.id);
+            const code = ch.class === "ext" ? "EXT" : `C${ch.class}·${ch.chapterNumber}`;
+            return `
+              <button class="ncert-ch-btn ${ch.id === active?.id ? "active" : ""}" data-ncert-id="${esc(ch.id)}">
+                <span class="status-dot toc-ch-dot ${st}" title="${STATUS_LABELS[st]}"></span>
+                <div class="ncert-ch-body">
+                  <div class="ncert-ch-top">
+                    <span class="ncert-ch-code">${esc(ch.subject.slice(0, 3).toUpperCase())} · ${esc(code)}</span>
+                    <span class="sy-badge ${tagCls(ch.tag)}" style="font-size:9.5px;padding:1px 6px">${ch.tag === "In JEE Main" ? "JEE" : ch.tag === "Outside current NCERT" ? "Ext" : "NCERT"}</span>
+                  </div>
+                  <div class="ncert-ch-name">${esc(ch.title)}</div>
+                  <div class="ncert-ch-meta tabular">${(ch.formulas || []).length} formulas · ~${ch.estimatedMinutes || 25}m</div>
+                </div>
+              </button>
+            `;
+          }).join("") : `<div class="empty-state">No chapters match.</div>`}
+        </aside>
+
+        <article class="ncert-article">
+          ${active ? `
+            <div class="ncert-article-top">
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span class="subj-tag subj-${active.subject}">${esc(active.subject)} · ${active.class === "ext" ? "Syllabus Extension" : "Class " + active.class + " · Ch " + active.chapterNumber}</span>
+                  <span class="sy-badge ${tagCls(active.tag)}">${esc(active.tag)}</span>
+                  <span class="sy-badge sy-active">${esc(active.verificationStatus || "Verified")}</span>
+                  <span style="font-size:11.5px;color:var(--ink-muted)" class="tabular">~${active.estimatedMinutes || 25} min</span>
+                </div>
+                <h2 class="ncert-article-title">${esc(active.title)}</h2>
+                <div style="font-size:12px;color:var(--ink-muted)">${esc(active.syllabusUnit || "")}</div>
+              </div>
+              <div class="ncert-article-actions">
+                <select id="ncertStatusSel" class="status-select" aria-label="Chapter mastery status">
+                  ${Object.entries(STATUS_LABELS).map(([k, v]) => `<option value="${k}" ${getNcertSt(active.id) === k ? "selected" : ""}>${v}</option>`).join("")}
+                </select>
+                ${active.ncertUrl ? `<a class="btn-subtle" style="text-decoration:none" href="${esc(active.ncertUrl)}" target="_blank" rel="noopener">NCERT PDF ↗</a>` : ""}
+              </div>
+            </div>
+
+            ${active.scopeNote ? `<div class="mn-guard" style="margin-top:0;margin-bottom:14px"><strong>Scope Note:</strong> ${esc(active.scopeNote)}</div>` : ""}
+
+            <div class="ncert-summary">${ncertRich(active.summary)}</div>
+
+            ${(active.concepts || []).length ? `
+              <h3 class="ncert-sec-title">Core Concepts</h3>
+              ${active.concepts.map((c) => `
+                <div class="ncert-concept-block">
+                  <h4>${ncertRich(c.heading)}</h4>
+                  <ul>${(c.points || []).map((pt) => `<li>${ncertRich(pt)}</li>`).join("")}</ul>
+                </div>
+              `).join("")}
+            ` : ""}
+
+            ${(active.formulas || []).length ? `
+              <h3 class="ncert-sec-title">Key Formulas (${active.formulas.length})</h3>
+              <div class="ncert-formula-grid">
+                ${active.formulas.map((f) => `
+                  <div class="ncert-formula-card ${(f.latex || "").length > 180 ? "ncert-formula-wide" : ""}">
+                    <div class="ncert-f-head">
+                      <span class="ncert-f-name">${esc(f.name)}</span>
+                      ${f.section ? `<span class="ncert-f-sec">${esc(f.section)}</span>` : ""}
+                    </div>
+                    <div class="ncert-f-eq">${ncertKatex(f.latex, true)}</div>
+                    ${f.symbols ? `<div class="ncert-f-meta"><strong>Symbols:</strong> ${ncertRich(f.symbols)}</div>` : ""}
+                    ${f.units ? `<div class="ncert-f-meta"><strong>Units:</strong> ${ncertRich(f.units)}</div>` : ""}
+                    ${f.validity ? `<div class="ncert-f-meta"><strong>Validity:</strong> ${ncertRich(f.validity)}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            ${active.subjectSpecific?.items?.length ? `
+              <h3 class="ncert-sec-title">${ncertRich(active.subjectSpecific.title || "Subject-Specific Highlights")}</h3>
+              <div class="ncert-ss-list">
+                ${active.subjectSpecific.items.map((it) => `
+                  <div class="ncert-ss-item">
+                    <strong>${ncertRich(it.label)}</strong>
+                    <div>${ncertRich(it.detail)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            ${(active.traps || []).length ? `
+              <h3 class="ncert-sec-title">Common JEE Traps (${active.traps.length})</h3>
+              <div class="ncert-trap-list">
+                ${active.traps.map((t) => `
+                  <div class="ncert-trap-card">
+                    <strong>${ncertRich(t.title)}</strong>
+                    <div>${ncertRich(t.detail)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            ${(active.sources || []).length || active.notes ? `
+              <div class="ncert-sources">
+                ${active.notes ? `<div><strong>Verification:</strong> ${ncertRich(active.notes)}</div>` : ""}
+                ${(active.sources || []).map((s) => /^https?:\/\//i.test(s.url || "") ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>` : `<span>${esc(s.label)}</span>`).join("")}
+              </div>
+            ` : ""}
+
+            <div class="ncert-nav-footer">
+              ${prevCh ? `<button class="btn-subtle" data-ncert-id="${esc(prevCh.id)}">← ${esc(prevCh.title)}</button>` : `<span></span>`}
+              ${nextCh ? `<button class="btn-subtle" data-ncert-id="${esc(nextCh.id)}">${esc(nextCh.title)} →</button>` : `<span></span>`}
+            </div>
+          ` : `<div class="empty-state">Select a chapter to read.</div>`}
+        </article>
+      </div>
+    </div>
+  `;
+
+  view.querySelectorAll("[data-ns]").forEach((b) => {
+    b.addEventListener("click", () => {
+      ncertState.subject = b.dataset.ns;
+      renderNcert77();
+    });
+  });
+  const cSel = document.getElementById("ncertClassSel");
+  if (cSel) cSel.addEventListener("change", () => { ncertState.cls = cSel.value; renderNcert77(); });
+  const tSel = document.getElementById("ncertTagSel");
+  if (tSel) tSel.addEventListener("change", () => { ncertState.tag = tSel.value; renderNcert77(); });
+
+  const stSel = document.getElementById("ncertStatusSel");
+  if (stSel && active) {
+    stSel.addEventListener("change", () => {
+      if (!state.ncertStatus) state.ncertStatus = {};
+      state.ncertStatus[active.id] = stSel.value;
+      saveState();
+      renderNcert77();
+      toast(`${active.title} marked ${STATUS_LABELS[stSel.value]}`);
+    });
+  }
+
+  view.querySelectorAll("[data-ncert-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ncertState.selectedId = btn.dataset.ncertId;
+      renderNcert77();
+      if (window.innerWidth <= 960) {
+        const art = view.querySelector(".ncert-article");
+        if (art) art.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  const sInp = document.getElementById("ncertSearchInput");
+  if (sInp) {
+    sInp.addEventListener("input", () => {
+      const pos = sInp.selectionStart;
+      ncertState.search = sInp.value;
+      renderNcert77();
+      const ref = document.getElementById("ncertSearchInput");
+      if (ref) { ref.focus(); try { ref.setSelectionRange(pos, pos); } catch (_) {} }
+    });
+  }
+}
+
