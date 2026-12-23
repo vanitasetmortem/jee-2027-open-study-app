@@ -1,9 +1,13 @@
 // JEE Main 2027 · Open CBT Mock Test Simulator
+// Supports both built-in FM-1 (75Q) and user-built Custom Tests (?pack=custom).
 // Free, open, zero-login, zero-lock runner with auto-sync to Open Study Studio localStorage.
 (() => {
   const STUDIO_KEY = "jee2027_open_studio_v1";
-  const DRAFT_KEY = "jee2027_cbt_fm1_draft_v1";
+  const CUSTOM_KEY = "jee2027_cbt_custom_v1";
   const SUB_NAMES = { p: "Physics", c: "Chemistry", m: "Maths" };
+
+  const IS_CUSTOM = new URLSearchParams(location.search).get("pack") === "custom";
+  let DRAFT_KEY = IS_CUSTOM ? "jee2027_cbt_custom_draft_v1" : "jee2027_cbt_fm1_draft_v1";
 
   let PACK = null;
   let MODE = "full"; // "full" | "p" | "c" | "m"
@@ -13,6 +17,11 @@
   let RUN = null; // { mode, timed, qs, startedAt, endAt, cur, ans, mark, vis, submitted }
   let timerId = null;
   let reviewFilter = "all";
+
+  // Lazy binary pack decoder for custom tests reading ../q/{p,c,m}/*.bin
+  const pkIndex = {};
+  const pkBufs = new Map();
+  const objUrls = new Map();
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -36,6 +45,74 @@
     st.theme = next;
     writeStudio(st);
     render();
+  }
+
+  async function ensurePkIndex(sub) {
+    if (pkIndex[sub]) return pkIndex[sub];
+    const r = await fetch(`../bank/${sub}.pk.json`);
+    if (!r.ok) throw new Error(`bank/${sub}.pk.json HTTP ${r.status}`);
+    pkIndex[sub] = await r.json();
+    return pkIndex[sub];
+  }
+
+  async function getPackBuf(url) {
+    if (pkBufs.has(url)) return pkBufs.get(url);
+    const p = (async () => {
+      let resp = null;
+      try {
+        const cache = await caches.open("jee-2027-qpacks-v1");
+        resp = await cache.match(url);
+        if (!resp) {
+          resp = await fetch(url);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          cache.put(url, resp.clone()).catch(() => {});
+        }
+      } catch {
+        resp = await fetch(url);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      }
+      return resp.arrayBuffer();
+    })();
+    pkBufs.set(url, p);
+    p.catch(() => pkBufs.delete(url));
+    while (pkBufs.size > 4) pkBufs.delete(pkBufs.keys().next().value);
+    return p;
+  }
+
+  async function resolvePackImg(sub, relPath) {
+    if (!relPath) return null;
+    if (!IS_CUSTOM) return `packs/fm1/${relPath}`;
+    if (objUrls.has(relPath)) return objUrls.get(relPath);
+    const ix = await ensurePkIndex(sub);
+    const file = String(relPath).replace(/^q\/[pcm]\//, "");
+    const e = ix?.f?.[file];
+    if (!e) return `../${relPath}`;
+    const buf = await getPackBuf(`../q/${sub}/${ix.packs[e[0]]}`);
+    const ext = file.split(".").pop().toLowerCase();
+    const mime = ext === "webp" ? "image/webp" : ext === "jpg" || ext === "jpeg" ? "image/jpeg" : "image/png";
+    const url = URL.createObjectURL(new Blob([buf.slice(e[1], e[1] + e[2])], { type: mime }));
+    objUrls.set(relPath, url);
+    return url;
+  }
+
+  function hydrateImages() {
+    document.querySelectorAll("img[data-pack-img]").forEach((img) => {
+      const sub = img.dataset.packSub;
+      const rel = img.dataset.packImg;
+      if (!sub || !rel) return;
+      resolvePackImg(sub, rel)
+        .then((url) => { if (url && document.body.contains(img)) img.src = url; })
+        .catch(() => { if (document.body.contains(img)) img.alt = "Image unavailable"; });
+    });
+  }
+
+  function normMcq(raw) {
+    const s = String(raw ?? "").trim().replace(/[()*]/g, "").toUpperCase();
+    if (s === "1" || s === "A") return "A";
+    if (s === "2" || s === "B") return "B";
+    if (s === "3" || s === "C") return "C";
+    if (s === "4" || s === "D") return "D";
+    return s;
   }
 
   function estimatePercentile(scoreOutOf300) {
@@ -63,6 +140,7 @@
     if (!RUN || RUN.submitted) return;
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        packId: PACK?.id || "",
         mode: RUN.mode,
         timed: RUN.timed,
         startedAt: RUN.startedAt,
@@ -75,7 +153,11 @@
     } catch {}
   }
   function loadDraft() {
-    try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch { return null; }
+    try {
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+      if (d && IS_CUSTOM && PACK && d.packId !== PACK.id) return null;
+      return d;
+    } catch { return null; }
   }
   function clearDraft() {
     try { localStorage.removeItem(DRAFT_KEY); } catch {}
@@ -83,16 +165,21 @@
 
   function isMatch(q, userVal, keyVal) {
     if (userVal === undefined || userVal === null || String(userVal).trim() === "") return null;
-    if (q.type === "mcq") return String(userVal).trim() === String(keyVal).trim();
+    if (q.type === "mcq") {
+      const kClean = String(keyVal ?? "").replace(/[()*]/g, "").trim();
+      const parts = kClean.split(/[,/]/).map((x) => normMcq(x)).filter(Boolean);
+      return parts.includes(normMcq(userVal));
+    }
     const u = Number(String(userVal).trim());
-    const k = Number(String(keyVal).trim());
-    if (!Number.isNaN(u) && !Number.isNaN(k)) return Math.abs(u - k) < 1e-3;
-    return String(userVal).trim().toLowerCase() === String(keyVal).trim().toLowerCase();
+    const kClean = String(keyVal ?? "").replace(/\*+$/g, "").trim();
+    const k = Number(kClean);
+    if (!Number.isNaN(u) && kClean !== "" && !Number.isNaN(k)) return Math.abs(u - k) <= 0.011;
+    return String(userVal).trim().toLowerCase() === kClean.toLowerCase();
   }
 
   function gradeRun(run) {
-    const marking = PACK.marking || { mcq: [4, -1], num: [4, -1] };
-    let score = 0, correct = 0, wrong = 0, unatt = 0;
+    const marking = PACK.marking || { mcq: [4, -1], num: [4, -1], mn: [4, -1] };
+    let score = 0, correct = 0, wrong = 0, unatt = 0, negLost = 0, maxMarks = 0;
     const bySub = {
       p: { score: 0, max: 0, correct: 0, wrong: 0, unatt: 0 },
       c: { score: 0, max: 0, correct: 0, wrong: 0, unatt: 0 },
@@ -100,42 +187,44 @@
     };
     const items = [];
     for (const q of run.qs) {
-      const [pos, neg] = marking[q.type] || [4, -1];
+      const [pos, neg] = marking[q.type] || marking.mcq || [4, -1];
       const keyVal = PACK.key[String(q.n)];
       const userVal = run.ans[q.n];
       const ok = isMatch(q, userVal, keyVal);
       const sb = bySub[q.sub];
       sb.max += pos;
+      maxMarks += pos;
       let delta = 0, state = "skip";
       if (ok === null) {
         unatt++; sb.unatt++;
       } else if (ok) {
         correct++; sb.correct++; delta = pos; state = "ok";
       } else {
-        wrong++; sb.wrong++; delta = neg; state = "bad";
+        wrong++; sb.wrong++; delta = neg; negLost += Math.abs(neg); state = "bad";
       }
       score += delta; sb.score += delta;
       items.push({ q, keyVal, userVal, ok, delta, state });
     }
-    const maxMarks = run.qs.length * 4;
     const attempted = correct + wrong;
     const acc = attempted ? Math.round((correct / attempted) * 100) : 0;
     const scaled300 = maxMarks === 300 ? score : Math.round((score / Math.max(1, maxMarks)) * 300);
-    return { score, maxMarks, correct, wrong, unatt, attempted, acc, scaled300, bySub, items };
+    return { score, maxMarks, correct, wrong, unatt, negLost, attempted, acc, scaled300, bySub, items };
   }
 
   function syncScoreToStudio(res) {
     const st = readStudio();
     if (!Array.isArray(st.mockLogs)) st.mockLogs = [];
-    const label = RUN.mode === "full"
-      ? `FM-1 Full Mock (CBT)`
-      : `FM-1 ${SUB_NAMES[RUN.mode]} Mini-Test (CBT)`;
+    const label = IS_CUSTOM
+      ? `${PACK.title || "Custom Test"} (Custom CBT)`
+      : RUN.mode === "full"
+        ? `FM-1 Full Mock (CBT)`
+        : `FM-1 ${SUB_NAMES[RUN.mode]} Mini-Test (CBT)`;
     const entry = {
       id: "cbt-" + Date.now(),
       date: new Date().toISOString().slice(0, 10),
       name: label,
       source: "cbt",
-      mode: RUN.mode,
+      mode: IS_CUSTOM ? "custom" : RUN.mode,
       p: res.bySub.p.score,
       c: res.bySub.c.score,
       m: res.bySub.m.score,
@@ -145,16 +234,28 @@
       correct: res.correct,
       wrong: res.wrong,
       unatt: res.unatt,
-      notes: `${res.correct}R / ${res.wrong}W / ${res.unatt}U · Auto-saved from Open CBT`,
+      notes: `${res.correct}R / ${res.wrong}W / ${res.unatt}U · ${IS_CUSTOM ? "Custom CBT" : "FM-1 CBT"}`,
     };
     st.mockLogs.unshift(entry);
-    // Also log practice minutes into studyLogs for streak/heatmap
-    const mins = Math.max(5, Math.min(200, Math.round((Date.now() - RUN.startedAt) / 60000)));
+    // Sync individual question attempts back to PYQ Bank for custom tests
+    if (IS_CUSTOM) {
+      if (!st.pyqAttempts) st.pyqAttempts = {};
+      for (const it of res.items) {
+        if (it.q.qid && it.ok !== null) {
+          st.pyqAttempts[it.q.qid] = {
+            ok: it.ok,
+            ans: it.q.type === "mcq" ? normMcq(it.userVal) : String(it.userVal),
+            ts: Date.now(),
+          };
+        }
+      }
+    }
+    const mins = Math.max(5, Math.min(240, Math.round((Date.now() - RUN.startedAt) / 60000)));
     if (!Array.isArray(st.studyLogs)) st.studyLogs = [];
     st.studyLogs.unshift({
       id: "sl-" + Date.now(),
       date: new Date().toISOString().slice(0, 10),
-      subject: RUN.mode === "full" ? "All" : SUB_NAMES[RUN.mode],
+      subject: IS_CUSTOM ? "All" : (RUN.mode === "full" ? "All" : SUB_NAMES[RUN.mode]),
       minutes: mins,
       note: `${label} (${res.score}/${res.maxMarks})`,
     });
@@ -163,14 +264,20 @@
 
   function startTest(mode, timed, resumeDraft = null) {
     if (resumeDraft) {
-      const qs = resumeDraft.mode === "full" ? PACK.questions : PACK.questions.filter((q) => q.sub === resumeDraft.mode);
+      const qs = (IS_CUSTOM || resumeDraft.mode === "full")
+        ? PACK.questions
+        : PACK.questions.filter((q) => q.sub === resumeDraft.mode);
       RUN = { ...resumeDraft, qs, submitted: false };
     } else {
-      const qs = mode === "full" ? PACK.questions : PACK.questions.filter((q) => q.sub === mode);
-      const durMin = mode === "full" ? (PACK.duration || 180) : 60;
+      const qs = (IS_CUSTOM || mode === "full")
+        ? PACK.questions
+        : PACK.questions.filter((q) => q.sub === mode);
+      const durMin = IS_CUSTOM
+        ? (PACK.duration || Math.max(10, Math.round(qs.length * 2.4)))
+        : (mode === "full" ? (PACK.duration || 180) : 60);
       const now = Date.now();
       RUN = {
-        mode,
+        mode: IS_CUSTOM ? "full" : mode,
         timed,
         qs,
         startedAt: now,
@@ -237,6 +344,11 @@
     render();
   }
 
+  function markingLabel() {
+    const [pos, neg] = (PACK?.marking?.mcq) || [4, -1];
+    return `+${pos} / ${neg === 0 ? "0" : "−" + Math.abs(neg)}`;
+  }
+
   function renderHeader() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const right = RUN && !RUN.submitted ? `
@@ -252,7 +364,7 @@
         <div class="cbt-head-left">
           <div>
             <div class="cbt-title">${esc(PACK.title || "JEE Main CBT Mock Test")}</div>
-            <div class="cbt-sub">Free &amp; Open Practice Mode · +4 / −1 · Auto-saves to Studio Mock Log</div>
+            <div class="cbt-sub">Free &amp; Open Practice Mode · ${markingLabel()} · Auto-saves to Studio Mock Log</div>
           </div>
         </div>
         <div class="cbt-head-right">${right}</div>
@@ -262,6 +374,50 @@
 
   function renderLanding() {
     const draft = loadDraft();
+    if (IS_CUSTOM) {
+      const counts = { p: 0, c: 0, m: 0 };
+      PACK.questions.forEach((q) => { if (counts[q.sub] !== undefined) counts[q.sub]++; });
+      const parts = Object.entries(counts).filter(([, n]) => n > 0).map(([k, n]) => `${SUB_NAMES[k]}: ${n}`);
+      return `
+        ${renderHeader()}
+        <div class="cbt-landing">
+          ${draft ? `
+            <div class="cbt-card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-color:var(--accent)">
+              <div>
+                <strong>Resume your unfinished custom test</strong>
+                <div class="cbt-sub">${Object.keys(draft.ans || {}).length} of ${PACK.questions.length} answered</div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-danger btn-sm" id="btnDiscardDraft">Discard</button>
+                <button class="btn btn-primary btn-sm" id="btnResumeDraft">Resume →</button>
+              </div>
+            </div>
+          ` : ""}
+          <div class="cbt-card">
+            <div class="cbt-eyebrow">CUSTOM CBT TEST · GENERATED FROM 7,798 PYQ BANK</div>
+            <h1 class="cbt-h1">${esc(PACK.title)}</h1>
+            <p class="cbt-sub" style="margin:0;font-size:13.5px">${esc(PACK.subtitle || parts.join(" · "))}</p>
+            <div class="cbt-kpi-grid" style="margin-top:14px">
+              <div class="cbt-kpi"><div class="cbt-kpi-lbl">Questions</div><div class="cbt-kpi-val">${PACK.questions.length}</div><div class="cbt-kpi-sub">${parts.join(" · ")}</div></div>
+              <div class="cbt-kpi"><div class="cbt-kpi-lbl">Max Marks</div><div class="cbt-kpi-val">${PACK.maxMarks}</div><div class="cbt-kpi-sub">Marking: ${markingLabel()}</div></div>
+              <div class="cbt-kpi"><div class="cbt-kpi-lbl">Duration</div><div class="cbt-kpi-val">${PACK.duration}m</div><div class="cbt-kpi-sub">${TIMED ? "Timed mode" : "Untimed practice"}</div></div>
+              <div class="cbt-kpi"><div class="cbt-kpi-lbl">Solutions</div><div class="cbt-kpi-val">${PACK.questions.filter((q) => q.sol).length}</div><div class="cbt-kpi-sub">Chem solutions on review</div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
+                <input type="checkbox" id="chkTimed" ${TIMED ? "checked" : ""} />
+                <span>Enable countdown timer (${PACK.duration} min)</span>
+              </label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <a class="btn" href="../index.html">Edit Test in Studio</a>
+                <button class="btn btn-primary" id="btnStart">Start ${PACK.questions.length}-Question Test →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     const qsCount = MODE === "full" ? 75 : 25;
     const mins = MODE === "full" ? 180 : 60;
     return `
@@ -310,9 +466,9 @@
         <div class="cbt-card">
           <strong>Instructions &amp; Marking Scheme</strong>
           <ul class="cbt-rules">
-            <li><strong>Section A (MCQ):</strong> +4 for correct, −1 for wrong, 0 for unattempted.</li>
-            <li><strong>Section B (Numerical):</strong> +4 for correct, −1 for wrong, 0 for unattempted.</li>
-            <li><strong>Zero restrictions:</strong> No airplane-mode requirement, no exit penalties, no account needed. Switch tabs anytime to check a formula if practising untimed.</li>
+            <li><strong>Section A (MCQ):</strong> ${markingLabel()}, 0 for unattempted.</li>
+            <li><strong>Section B (Numerical):</strong> ${markingLabel()}, 0 for unattempted.</li>
+            <li><strong>Zero restrictions:</strong> No airplane-mode requirement, no exit penalties, no account needed.</li>
             <li><strong>Keyboard shortcuts:</strong> <code>1–4</code> select MCQ option · <code>← / →</code> prev/next · <code>M</code> toggle mark for review.</li>
             <li>On submit, your score, subject breakdown, and study minutes auto-save directly into your Studio's <strong>Practice → Mock Log &amp; Heatmap</strong>.</li>
           </ul>
@@ -327,10 +483,14 @@
     const curSub = q.sub;
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const imgW = Math.round(Math.min(q.w || 720, 820) * ZOOM);
+    const presentSubs = ["p", "c", "m"].filter((s) => RUN.qs.some((x) => x.sub === s));
 
-    const subs = RUN.mode === "full" ? ["p", "c", "m"] : [RUN.mode];
     const counts = { ans: 0, unans: 0, mark: 0, ansmark: 0, new: 0 };
     RUN.qs.forEach((item) => { counts[palState(item)]++; });
+
+    const imgTag = IS_CUSTOM
+      ? `<img data-pack-sub="${esc(q.sub)}" data-pack-img="${esc(q.img)}" alt="Question ${q.n}" style="width:${imgW}px" />`
+      : `<img src="packs/fm1/${esc(q.img)}" alt="Question ${q.n}" style="width:${imgW}px" />`;
 
     return `
       ${renderHeader()}
@@ -338,7 +498,7 @@
         <div class="cbt-main">
           <div class="cbt-subbar">
             <div class="cbt-tabs">
-              ${subs.map((s) => {
+              ${presentSubs.map((s) => {
                 const firstIdx = RUN.qs.findIndex((x) => x.sub === s);
                 return `<button class="cbt-tab ${curSub === s ? "active" : ""}" data-subjump="${firstIdx}">${SUB_NAMES[s]}</button>`;
               }).join("")}
@@ -355,26 +515,26 @@
             <div class="cbt-qmeta">
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                 <strong>Question ${RUN.cur + 1} of ${RUN.qs.length}</strong>
-                <span class="cbt-pill">${SUB_NAMES[q.sub]} · Section ${esc(q.sec)}</span>
-                <span class="cbt-pill">${q.type === "mcq" ? "Single-Choice MCQ" : "Numerical"}</span>
+                <span class="cbt-pill">${SUB_NAMES[q.sub]} · ${esc(q.sec || (q.type === "mcq" ? "MCQ" : "NUM"))}</span>
+                <span class="cbt-pill">${q.type === "mcq" ? "Single-Choice MCQ" : q.type === "num" ? "Numerical" : "Multi / Matrix"}</span>
               </div>
-              <span class="cbt-sub">Q#${q.n} · +4 / −1</span>
+              <span class="cbt-sub">${esc(q.src || ("Q#" + q.n))} · ${markingLabel()}</span>
             </div>
 
             <div class="cbt-qimg-box ${isDark && INVERT_DARK ? "invert-img" : ""}">
-              <img src="packs/fm1/${esc(q.img)}" alt="Question ${q.n}" style="width:${imgW}px" />
+              ${imgTag}
             </div>
 
             <div class="cbt-ans-box">
               ${q.type === "mcq" ? `
                 <div class="cbt-sub">Select one option:</div>
                 <div class="cbt-opt-grid">
-                  ${["1", "2", "3", "4"].map((opt) => `
-                    <button class="cbt-opt ${String(RUN.ans[q.n]) === opt ? "selected" : ""}" data-opt="${opt}">(${opt})</button>
+                  ${[["1", "A"], ["2", "B"], ["3", "C"], ["4", "D"]].map(([num, ltr]) => `
+                    <button class="cbt-opt ${normMcq(RUN.ans[q.n]) === ltr ? "selected" : ""}" data-opt="${num}">(${ltr}) / (${num})</button>
                   `).join("")}
                 </div>
               ` : `
-                <label class="cbt-sub" for="numAnsInput">Enter numerical answer:</label>
+                <label class="cbt-sub" for="numAnsInput">Enter ${q.type === "num" ? "numerical" : ""} answer:</label>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
                   <input type="text" inputmode="decimal" id="numAnsInput" class="cbt-num-input" placeholder="e.g. 42 or 3.5" value="${esc(RUN.ans[q.n] ?? "")}" />
                   <button class="btn btn-sm" id="btnSaveNum">Save</button>
@@ -418,16 +578,13 @@
     const res = RUN.result;
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const pct = estimatePercentile(res.scaled300);
-    const filtered = res.items.filter((it) => {
-      if (reviewFilter === "all") return true;
-      return it.state === reviewFilter;
-    });
+    const filtered = res.items.filter((it) => reviewFilter === "all" || it.state === reviewFilter);
 
     return `
       ${renderHeader()}
       <div class="cbt-report">
         <div class="cbt-card">
-          <div class="cbt-eyebrow">SAVED TO STUDIO MOCK LOG &amp; STUDY HEATMAP</div>
+          <div class="cbt-eyebrow">SAVED TO STUDIO MOCK LOG &amp; STUDY HEATMAP${IS_CUSTOM ? " · PYQ BANK UPDATED" : ""}</div>
           <h1 class="cbt-h1" style="margin-bottom:14px">Scorecard: ${res.score} / ${res.maxMarks}</h1>
           <div class="cbt-kpi-grid">
             <div class="cbt-kpi">
@@ -447,12 +604,12 @@
             </div>
             <div class="cbt-kpi">
               <div class="cbt-kpi-lbl">Negative Lost</div>
-              <div class="cbt-kpi-val" style="color:var(--bad)">−${res.wrong}</div>
+              <div class="cbt-kpi-val" style="color:var(--bad)">−${res.negLost}</div>
               <div class="cbt-kpi-sub">Marks lost to wrong attempts</div>
             </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-            <button class="btn btn-primary" id="btnRetake">Take Another Test</button>
+            <button class="btn btn-primary" id="btnRetake">Retake Test</button>
             <a class="btn" href="../index.html">Open Studio Practice &amp; Logs →</a>
           </div>
         </div>
@@ -484,14 +641,23 @@
               <div class="cbt-rev-item">
                 <div class="cbt-rev-head">
                   <div>
-                    <strong>Q#${it.q.n} · ${SUB_NAMES[it.q.sub]} (Sec ${esc(it.q.sec)}, ${it.q.type.toUpperCase()})</strong>
+                    <strong>Q#${it.q.n} · ${SUB_NAMES[it.q.sub]} (${it.q.type.toUpperCase()})</strong>
+                    ${it.q.src ? `<span class="cbt-sub" style="margin-left:6px">${esc(it.q.src)}</span>` : ""}
                     <span class="cbt-sub" style="margin-left:8px">Your answer: <code>${esc(it.userVal ?? "—")}</code> · Key: <code>${esc(it.keyVal)}</code></span>
                   </div>
                   ${it.state === "ok" ? `<span class="cbt-badge-ok">+${it.delta} Correct</span>` : it.state === "bad" ? `<span class="cbt-badge-bad">${it.delta} Wrong</span>` : `<span class="cbt-badge-skip">0 Unattempted</span>`}
                 </div>
                 <div class="cbt-qimg-box ${isDark && INVERT_DARK ? "invert-img" : ""}" style="padding:10px">
-                  <img src="packs/fm1/${esc(it.q.img)}" alt="Question ${it.q.n}" style="max-width:100%;width:auto" />
+                  ${IS_CUSTOM
+                    ? `<img data-pack-sub="${esc(it.q.sub)}" data-pack-img="${esc(it.q.img)}" alt="Question ${it.q.n}" style="max-width:100%;width:auto" />`
+                    : `<img src="packs/fm1/${esc(it.q.img)}" alt="Question ${it.q.n}" style="max-width:100%;width:auto" />`}
                 </div>
+                ${it.q.sol ? `
+                  <div class="cbt-qimg-box ${isDark && INVERT_DARK ? "invert-img" : ""}" style="padding:10px;border-style:dashed">
+                    <div class="cbt-sub" style="text-align:left;margin-bottom:6px"><strong>Official Solution:</strong></div>
+                    <img data-pack-sub="${esc(it.q.sub)}" data-pack-img="${esc(it.q.sol)}" alt="Solution ${it.q.n}" style="max-width:100%;width:auto" />
+                  </div>
+                ` : ""}
               </div>
             `).join("")}
           </div>
@@ -505,6 +671,7 @@
     if (!RUN) root.innerHTML = renderLanding();
     else if (RUN.submitted) root.innerHTML = renderReport();
     else root.innerHTML = renderExam();
+    hydrateImages();
     bind();
   }
 
@@ -513,7 +680,7 @@
 
     if (!RUN) {
       document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { MODE = b.dataset.mode; render(); }));
-      $("#chkTimed")?.addEventListener("change", (e) => { TIMED = e.target.checked; });
+      $("#chkTimed")?.addEventListener("change", (e) => { TIMED = e.target.checked; render(); });
       $("#btnStart")?.addEventListener("click", () => startTest(MODE, TIMED));
       $("#btnResumeDraft")?.addEventListener("click", () => { const d = loadDraft(); if (d) startTest(d.mode, d.timed, d); });
       $("#btnDiscardDraft")?.addEventListener("click", () => { clearDraft(); render(); });
@@ -580,12 +747,23 @@
   async function init() {
     applyTheme();
     try {
-      const resp = await fetch("packs/fm1/pack.json");
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      PACK = await resp.json();
-      render();
+      if (IS_CUSTOM) {
+        const raw = localStorage.getItem(CUSTOM_KEY);
+        if (!raw) throw new Error("No custom test found. Build one in Studio → Practice → Build Test.");
+        PACK = JSON.parse(raw);
+        if (!PACK || !Array.isArray(PACK.questions) || !PACK.questions.length) {
+          throw new Error("Custom test pack is empty.");
+        }
+        TIMED = PACK.timed !== false;
+        render();
+      } else {
+        const resp = await fetch("packs/fm1/pack.json");
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        PACK = await resp.json();
+        render();
+      }
     } catch (err) {
-      $("#app").innerHTML = `<div class="cbt-boot">Could not load FM-1 mock pack (${esc(err.message)}). <a class="btn" href="../index.html" style="margin-left:10px">Back to Studio</a></div>`;
+      $("#app").innerHTML = `<div class="cbt-boot" style="flex-direction:column;gap:12px;text-align:center;padding:24px"><div>${esc(err.message)}</div><a class="btn btn-primary" href="../index.html">← Back to Studio</a></div>`;
     }
   }
 

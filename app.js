@@ -174,6 +174,7 @@ const defaultState = () => ({
   cardSR: {}, // { cardId: { reps, intervalDays, due } }
   pyqAttempts: {}, // { "p:01_Q1": { ok, ans, ts } }
   pyqBookmarks: {}, // { "p:01_Q1": true }
+  customTests: [], // [{ id, title, ts, counts, duration, timed, marking, qCount, pack }]
 });
 
 function loadState() {
@@ -2826,6 +2827,438 @@ async function renderPyqBankInto(mount) {
   }
 }
 
+const CT_KEY = "jee2027_cbt_custom_v1";
+const CT_DRAFT_KEY = "jee2027_cbt_custom_draft_v1";
+const ctState = {
+  title: "",
+  counts: { p: 10, c: 10, m: 10 },
+  chs: { p: null, c: null, m: null }, // null = all selected, else Set of chapter indices
+  sources: new Set(["pyq", "boost", "rb", "hcv", "set"]),
+  years: new Set(), // empty = all years
+  types: new Set(["mcq", "num"]),
+  status: "all", // "all" | "unatt" | "bad" | "bm"
+  marking: "4:-1", // "4:-1" | "4:0" | "3:-1"
+  timed: true,
+  duration: 72,
+  durationManual: false,
+  shuffle: true,
+};
+
+function ctMatchesFilters(q) {
+  if (!ctState.types.has(q.t)) return false; // excludes subjective "self"
+  if (q.k && !ctState.sources.has(q.k)) return false;
+  if (ctState.years.size > 0 && !ctState.years.has(String(q.y || ""))) return false;
+  if (ctState.status === "unatt" && state.pyqAttempts?.[q.id]) return false;
+  if (ctState.status === "bad" && state.pyqAttempts?.[q.id]?.ok !== false) return false;
+  if (ctState.status === "bm" && !state.pyqBookmarks?.[q.id]) return false;
+  if (!q.a || String(q.a).trim() === "") return false;
+  return true;
+}
+
+function ctShuffleArr(arr) {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+async function renderCustomTestBuilderInto(mount) {
+  if (!mount) return;
+  mount.innerHTML = `<div class="card empty-state">Loading all 7,798 PYQ Bank indexes (Physics, Chemistry, Maths)…</div>`;
+  try {
+    await Promise.all(["p", "c", "m"].map((s) => qbLoadBank(s)));
+  } catch (err) {
+    mount.innerHTML = `<div class="card empty-state">Could not load question banks (${esc(err.message)}).</div>`;
+    return;
+  }
+  if (!document.body.contains(mount)) return;
+
+  // Initialize chapter sets once loaded (default: all chapters selected)
+  for (const s of ["p", "c", "m"]) {
+    if (!ctState.chs[s]) {
+      ctState.chs[s] = new Set(qbBanks[s].chapters.map((_, i) => i));
+    }
+  }
+
+  // Compute matching pools per subject and chapter
+  const poolBySubj = { p: [], c: [], m: [] };
+  const chCountsBySubj = { p: [], c: [], m: [] };
+  for (const s of ["p", "c", "m"]) {
+    const bank = qbBanks[s];
+    bank.chapters.forEach((_, ci) => {
+      const chPool = (bank.byCh[ci] || []).filter(ctMatchesFilters);
+      chCountsBySubj[s][ci] = chPool.length;
+      if (ctState.chs[s].has(ci)) poolBySubj[s].push(...chPool);
+    });
+  }
+
+  const take = {
+    p: Math.min(Math.max(0, ctState.counts.p), poolBySubj.p.length),
+    c: Math.min(Math.max(0, ctState.counts.c), poolBySubj.c.length),
+    m: Math.min(Math.max(0, ctState.counts.m), poolBySubj.m.length),
+  };
+  const totalTake = take.p + take.c + take.m;
+  if (!ctState.durationManual) {
+    ctState.duration = Math.max(5, Math.round(totalTake * 2.4));
+  }
+  const [posMark, negMark] = ctState.marking.split(":").map(Number);
+  const maxMarks = totalTake * posMark;
+  const savedTests = Array.isArray(state.customTests) ? state.customTests : [];
+  const allYears = ["2026", "2025", "2024", "2023", "2022", "2021"];
+  const allSources = [
+    ["pyq", "JEE Main PYQ"],
+    ["boost", "99%ile Booster"],
+    ["rb", "Rank Booster"],
+    ["hcv", "HC Verma"],
+    ["set", "Set Problem"],
+  ];
+
+  mount.innerHTML = `
+    <div class="card" style="margin-bottom:14px">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h2 class="section-title" style="font-size:19px">Build a Customizable CBT Test</h2>
+          <div class="section-sub">Pick exact chapters, subjects, sources, years, types, timer &amp; marking scheme from all 7,798 PYQs &amp; practice questions. Auto-graded in the Open CBT simulator.</div>
+        </div>
+        <div class="ct-chip-group">
+          <button class="btn-xs" data-ct-preset="full75">Full NTA 75Q</button>
+          <button class="btn-xs" data-ct-preset="mini30">Mini Mock 30Q</button>
+          <button class="btn-xs" data-ct-preset="sprint15">Speed 15Q</button>
+          <button class="btn-xs" data-ct-preset="wrong">Wrong Qs Redo</button>
+        </div>
+      </div>
+
+      <div class="prac-form" style="margin-bottom:12px">
+        <div class="prac-field" style="grid-column:span 2">
+          <label for="ctTitleIn">Test Name</label>
+          <input type="text" id="ctTitleIn" placeholder="e.g. Electrostatics + Bonding Drill" value="${esc(ctState.title)}" />
+        </div>
+        <div class="prac-field">
+          <label for="ctMarkSel">Marking Scheme</label>
+          <select id="ctMarkSel">
+            <option value="4:-1" ${ctState.marking === "4:-1" ? "selected" : ""}>+4 / −1 (Standard NTA)</option>
+            <option value="4:0" ${ctState.marking === "4:0" ? "selected" : ""}>+4 / 0 (No Negative)</option>
+            <option value="3:-1" ${ctState.marking === "3:-1" ? "selected" : ""}>+3 / −1 (Strict)</option>
+          </select>
+        </div>
+        <div class="prac-field">
+          <label for="ctDurIn">Duration (min)</label>
+          <input type="number" id="ctDurIn" min="5" max="300" value="${ctState.duration}" />
+        </div>
+        <div class="prac-field">
+          <label for="ctStatusSel">Question Pool</label>
+          <select id="ctStatusSel">
+            <option value="all" ${ctState.status === "all" ? "selected" : ""}>All Questions</option>
+            <option value="unatt" ${ctState.status === "unatt" ? "selected" : ""}>Unattempted Only</option>
+            <option value="bad" ${ctState.status === "bad" ? "selected" : ""}>Wrong (Redo) Only</option>
+            <option value="bm" ${ctState.status === "bm" ? "selected" : ""}>Bookmarked ★ Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="section-sub" style="min-width:62px"><strong>Sources:</strong></span>
+          <div class="ct-chip-group">
+            ${allSources.map(([k, lbl]) => `
+              <button class="chip ${ctState.sources.has(k) ? "active" : ""}" data-ct-src="${k}">${lbl}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="section-sub" style="min-width:62px"><strong>Years:</strong></span>
+          <div class="ct-chip-group">
+            <button class="chip ${ctState.years.size === 0 ? "active" : ""}" data-ct-yr="all">All Years</button>
+            ${allYears.map((y) => `
+              <button class="chip ${ctState.years.has(y) ? "active" : ""}" data-ct-yr="${y}">${y}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="section-sub" style="min-width:62px"><strong>Types:</strong></span>
+            <button class="chip ${ctState.types.has("mcq") ? "active" : ""}" data-ct-type="mcq">MCQ</button>
+            <button class="chip ${ctState.types.has("num") ? "active" : ""}" data-ct-type="num">Numerical</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+            <input type="checkbox" id="ctTimedChk" ${ctState.timed ? "checked" : ""} /> Timed test
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
+            <input type="checkbox" id="ctShuffleChk" ${ctState.shuffle ? "checked" : ""} /> Shuffle questions
+          </label>
+        </div>
+      </div>
+
+      <div class="ct-grid">
+        ${["p", "c", "m"].map((s) => {
+          const bank = qbBanks[s];
+          const selCount = ctState.chs[s].size;
+          return `
+            <div class="ct-subj-card">
+              <div class="ct-subj-head">
+                <strong>${QB_META[s].name}</strong>
+                <div style="display:flex;gap:4px">
+                  <button class="btn-xs" data-ct-all="${s}">All</button>
+                  <button class="btn-xs" data-ct-none="${s}">Clear</button>
+                </div>
+              </div>
+              <div class="ct-count-row">
+                <span>Questions (pool: <strong>${poolBySubj[s].length}</strong>)</span>
+                <input type="number" min="0" max="60" value="${ctState.counts[s]}" data-ct-cnt="${s}" aria-label="${QB_META[s].name} question count" />
+              </div>
+              <div class="section-sub" style="font-size:11px">${selCount}/${bank.chapters.length} chapters selected · using <strong>${take[s]}</strong> Qs</div>
+              <div class="ct-ch-list">
+                ${bank.chapters.map((ch, ci) => `
+                  <div class="ct-ch-item">
+                    <label>
+                      <input type="checkbox" data-ct-ch="${s}:${ci}" ${ctState.chs[s].has(ci) ? "checked" : ""} />
+                      <span class="ct-ch-name" title="${esc(ch.n)}">${ci + 1}. ${esc(ch.n)}</span>
+                    </label>
+                    <span class="ct-ch-cnt">${chCountsBySubj[s][ci]}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="ct-summary-bar" style="margin-bottom:14px">
+      <div>
+        <div style="font-size:16px;font-weight:700" class="tabular">
+          ${totalTake} Questions · ${maxMarks} Marks · ${ctState.timed ? ctState.duration + " min" : "Untimed"} (${posMark} / ${negMark === 0 ? "0" : "−" + Math.abs(negMark)})
+        </div>
+        <div class="section-sub tabular">
+          Physics: ${take.p} · Chemistry: ${take.c} · Maths: ${take.m} · Auto-saves to Mock Log, Heatmap &amp; PYQ Bank
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-subtle" id="ctSaveOnlyBtn" ${totalTake === 0 ? "disabled" : ""}>Save Test Preset</button>
+        <button class="btn-primary" id="ctLaunchBtn" ${totalTake === 0 ? "disabled" : ""}>Generate &amp; Start CBT Test →</button>
+      </div>
+    </div>
+
+    ${savedTests.length ? `
+      <div class="card">
+        <div class="section-head" style="margin-top:0">
+          <h3 class="section-title">Saved Custom Tests (${savedTests.length})</h3>
+          <span class="section-sub">Re-launch any saved test instantly in Open CBT</span>
+        </div>
+        <div class="ct-saved-list">
+          ${savedTests.map((t) => `
+            <div class="ct-saved-card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+                <strong style="font-size:13.5px">${esc(t.title)}</strong>
+                <button class="btn-xs" data-ct-del="${esc(t.id)}">✕</button>
+              </div>
+              <div class="section-sub tabular">
+                ${t.qCount} Qs · ${t.duration}m · ${t.timed ? "Timed" : "Untimed"} · ${t.marking.replace(":", " / ")}
+              </div>
+              <div class="section-sub tabular">
+                P:${t.counts.p} · C:${t.counts.c} · M:${t.counts.m}
+              </div>
+              <div style="margin-top:4px">
+                <button class="btn-primary" style="padding:5px 12px;font-size:12px" data-ct-run="${esc(t.id)}">Start Test →</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    ` : ""}
+  `;
+
+  function buildPack() {
+    const title = ctState.title.trim() || `Custom Test (${totalTake}Q)`;
+    const questions = [];
+    const key = {};
+    let qn = 1;
+    for (const s of ["p", "c", "m"]) {
+      const want = take[s];
+      if (!want) continue;
+      const pool = ctState.shuffle ? ctShuffleArr(poolBySubj[s]) : [...poolBySubj[s]];
+      const picked = pool.slice(0, want);
+      for (const q of picked) {
+        questions.push({
+          n: qn,
+          qid: q.id,
+          sub: s,
+          sec: q.t === "mcq" ? "A" : "B",
+          type: q.t === "num" ? "num" : "mcq",
+          img: q.img,
+          sol: q.sol || null,
+          src: q.src || "",
+          y: q.y || null,
+          w: q.w || 720,
+          h: q.h || 240,
+        });
+        key[String(qn)] = String(q.a);
+        qn++;
+      }
+    }
+    return {
+      id: "custom-" + Date.now(),
+      title,
+      subtitle: `Physics: ${take.p} · Chemistry: ${take.c} · Maths: ${take.m} · Open Custom CBT`,
+      duration: ctState.duration,
+      timed: ctState.timed,
+      maxMarks,
+      marking: { mcq: [posMark, negMark], num: [posMark, negMark], mn: [posMark, negMark] },
+      key,
+      questions,
+    };
+  }
+
+  function savePreset(pack) {
+    if (!Array.isArray(state.customTests)) state.customTests = [];
+    const sig = `${pack.title}|${pack.questions.length}|${pack.duration}|${pack.timed}|${ctState.marking}|${take.p},${take.c},${take.m}`;
+    state.customTests = state.customTests.filter((t) => {
+      const tSig = `${t.title}|${t.qCount}|${t.duration}|${t.timed}|${t.marking}|${t.counts?.p ?? 0},${t.counts?.c ?? 0},${t.counts?.m ?? 0}`;
+      return tSig !== sig;
+    });
+    state.customTests.unshift({
+      id: pack.id,
+      title: pack.title,
+      ts: Date.now(),
+      counts: { p: take.p, c: take.c, m: take.m },
+      duration: pack.duration,
+      timed: pack.timed,
+      marking: ctState.marking,
+      qCount: pack.questions.length,
+      pack,
+    });
+    state.customTests = state.customTests.slice(0, 12);
+    saveState();
+  }
+
+  // Bind controls
+  document.getElementById("ctTitleIn")?.addEventListener("input", (e) => { ctState.title = e.target.value; });
+  document.getElementById("ctMarkSel")?.addEventListener("change", (e) => { ctState.marking = e.target.value; renderCustomTestBuilderInto(mount); });
+  document.getElementById("ctDurIn")?.addEventListener("change", (e) => {
+    ctState.durationManual = true;
+    ctState.duration = Math.max(5, Math.min(300, Number(e.target.value) || 30));
+    renderCustomTestBuilderInto(mount);
+  });
+  document.getElementById("ctStatusSel")?.addEventListener("change", (e) => { ctState.status = e.target.value; renderCustomTestBuilderInto(mount); });
+  document.getElementById("ctTimedChk")?.addEventListener("change", (e) => { ctState.timed = e.target.checked; renderCustomTestBuilderInto(mount); });
+  document.getElementById("ctShuffleChk")?.addEventListener("change", (e) => { ctState.shuffle = e.target.checked; });
+
+  mount.querySelectorAll("[data-ct-src]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.ctSrc;
+    if (ctState.sources.has(k) && ctState.sources.size > 1) ctState.sources.delete(k);
+    else ctState.sources.add(k);
+    renderCustomTestBuilderInto(mount);
+  }));
+  mount.querySelectorAll("[data-ct-yr]").forEach((b) => b.addEventListener("click", () => {
+    const y = b.dataset.ctYr;
+    if (y === "all") ctState.years.clear();
+    else {
+      if (ctState.years.has(y)) ctState.years.delete(y);
+      else ctState.years.add(y);
+    }
+    renderCustomTestBuilderInto(mount);
+  }));
+  mount.querySelectorAll("[data-ct-type]").forEach((b) => b.addEventListener("click", () => {
+    const t = b.dataset.ctType;
+    if (ctState.types.has(t) && ctState.types.size > 1) ctState.types.delete(t);
+    else ctState.types.add(t);
+    renderCustomTestBuilderInto(mount);
+  }));
+  mount.querySelectorAll("[data-ct-all]").forEach((b) => b.addEventListener("click", () => {
+    const s = b.dataset.ctAll;
+    ctState.chs[s] = new Set(qbBanks[s].chapters.map((_, i) => i));
+    if (ctState.counts[s] === 0) {
+      ctState.counts[s] = 10;
+      ctState.durationManual = false;
+    }
+    renderCustomTestBuilderInto(mount);
+  }));
+  mount.querySelectorAll("[data-ct-none]").forEach((b) => b.addEventListener("click", () => {
+    const s = b.dataset.ctNone;
+    ctState.chs[s] = new Set();
+    ctState.counts[s] = 0;
+    ctState.durationManual = false;
+    renderCustomTestBuilderInto(mount);
+  }));
+  mount.querySelectorAll("[data-ct-cnt]").forEach((inp) => inp.addEventListener("change", () => {
+    ctState.counts[inp.dataset.ctCnt] = Math.max(0, Math.min(60, Number(inp.value) || 0));
+    ctState.durationManual = false;
+    renderCustomTestBuilderInto(mount);
+  }));
+  mount.querySelectorAll("[data-ct-ch]").forEach((chk) => chk.addEventListener("change", () => {
+    const [s, ci] = chk.dataset.ctCh.split(":");
+    if (chk.checked) ctState.chs[s].add(Number(ci));
+    else ctState.chs[s].delete(Number(ci));
+    renderCustomTestBuilderInto(mount);
+  }));
+
+  mount.querySelectorAll("[data-ct-preset]").forEach((b) => b.addEventListener("click", () => {
+    const pr = b.dataset.ctPreset;
+    ctState.durationManual = false;
+    ctState.sources = new Set(["pyq", "boost", "rb", "hcv", "set"]);
+    ctState.years.clear();
+    ctState.types = new Set(["mcq", "num"]);
+    for (const s of ["p", "c", "m"]) ctState.chs[s] = new Set(qbBanks[s].chapters.map((_, i) => i));
+    if (pr === "full75") {
+      ctState.title = "Custom Full NTA Mock (75Q)";
+      ctState.counts = { p: 25, c: 25, m: 25 };
+      ctState.marking = "4:-1"; ctState.duration = 180; ctState.durationManual = true; ctState.status = "all";
+    } else if (pr === "mini30") {
+      ctState.title = "Mini Mock (30Q)";
+      ctState.counts = { p: 10, c: 10, m: 10 };
+      ctState.marking = "4:-1"; ctState.duration = 75; ctState.durationManual = true; ctState.status = "all";
+    } else if (pr === "sprint15") {
+      ctState.title = "Speed Sprint (15Q)";
+      ctState.counts = { p: 5, c: 5, m: 5 };
+      ctState.marking = "4:0"; ctState.duration = 30; ctState.durationManual = true; ctState.status = "all";
+    } else if (pr === "wrong") {
+      ctState.title = "Wrong Questions Redo";
+      ctState.counts = { p: 15, c: 15, m: 15 };
+      ctState.marking = "4:0"; ctState.status = "bad";
+    }
+    renderCustomTestBuilderInto(mount);
+  }));
+
+  document.getElementById("ctSaveOnlyBtn")?.addEventListener("click", () => {
+    const pack = buildPack();
+    savePreset(pack);
+    toast(`Saved "${pack.title}" (${pack.questions.length} Qs)!`);
+    renderCustomTestBuilderInto(mount);
+  });
+
+  document.getElementById("ctLaunchBtn")?.addEventListener("click", () => {
+    const pack = buildPack();
+    if (!pack.questions.length) return;
+    savePreset(pack);
+    try {
+      localStorage.setItem(CT_KEY, JSON.stringify(pack));
+      localStorage.removeItem(CT_DRAFT_KEY);
+    } catch {
+      toast("Storage full — try fewer saved tests or questions.");
+      return;
+    }
+    location.href = "./cbt/index.html?pack=custom";
+  });
+
+  mount.querySelectorAll("[data-ct-run]").forEach((b) => b.addEventListener("click", () => {
+    const t = savedTests.find((x) => x.id === b.dataset.ctRun);
+    if (!t?.pack) return;
+    try {
+      localStorage.setItem(CT_KEY, JSON.stringify(t.pack));
+      localStorage.removeItem(CT_DRAFT_KEY);
+    } catch {}
+    location.href = "./cbt/index.html?pack=custom";
+  }));
+
+  mount.querySelectorAll("[data-ct-del]").forEach((b) => b.addEventListener("click", () => {
+    state.customTests = savedTests.filter((x) => x.id !== b.dataset.ctDel);
+    saveState();
+    renderCustomTestBuilderInto(mount);
+  }));
+}
+
 function renderPractice() {
   const view = document.getElementById("view-practice");
   if (!view) return;
@@ -2847,6 +3280,8 @@ function renderPractice() {
 
   if (pracState.tab === "pyqbank") {
     bodyHtml = `<div id="qbMount"></div>`;
+  } else if (pracState.tab === "build") {
+    bodyHtml = `<div id="ctMount"></div>`;
   } else if (pracState.tab === "cbt") {
     const cbtRuns = mocks.filter((m) => m.source === "cbt");
     bodyHtml = `
@@ -2861,13 +3296,13 @@ function renderPractice() {
             <strong>Full Syllabus Mock →</strong>
             <span>75 Qs · 300 Marks · 180 min</span>
           </a>
+          <button class="prac-mode-card" style="text-align:left;cursor:pointer" data-prac-jump="build">
+            <strong>Build Custom Test →</strong>
+            <span>Pick chapters, years, counts &amp; timer</span>
+          </button>
           <a class="prac-mode-card" href="./cbt/index.html">
             <strong>Subject Mini-Tests →</strong>
             <span>Pick Physics / Chem / Maths (25 Qs)</span>
-          </a>
-          <a class="prac-mode-card" href="./cbt/index.html">
-            <strong>Untimed Practice →</strong>
-            <span>Learn mode · instant review on submit</span>
           </a>
           <button class="prac-mode-card" style="text-align:left;cursor:pointer" data-prac-jump="mocks">
             <strong>Score &amp; Percentile Log →</strong>
@@ -2875,8 +3310,9 @@ function renderPractice() {
           </button>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-          <a class="btn-primary" href="./cbt/index.html" style="text-decoration:none">Launch Open CBT Mock →</a>
-          <span class="section-sub">Question images load locally from <code>cbt/packs/fm1/</code> (3.5 MB WebP).</span>
+          <a class="btn-primary" href="./cbt/index.html" style="text-decoration:none">Launch FM-1 CBT Mock →</a>
+          <button class="btn-subtle" data-prac-jump="build">+ Build Custom Test</button>
+          <span class="section-sub">Uses local packs — 100% offline-ready.</span>
         </div>
       </div>
 
@@ -3239,6 +3675,7 @@ function renderPractice() {
 
       <nav class="plan-subnav" role="tablist" aria-label="Practice sections">
         <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,798)</button>
+        <button class="plan-subtab ${pracState.tab === "build" ? "active" : ""}" data-prac-tab="build">Build Test</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
         <button class="plan-subtab ${pracState.tab === "mocks" ? "active" : ""}" data-prac-tab="mocks">Mock Log (${mocks.length})</button>
         <button class="plan-subtab ${pracState.tab === "mistakes" ? "active" : ""}" data-prac-tab="mistakes">Mistakes (${openMistakes})</button>
@@ -3252,6 +3689,9 @@ function renderPractice() {
 
   if (pracState.tab === "pyqbank") {
     renderPyqBankInto(document.getElementById("qbMount"));
+  }
+  if (pracState.tab === "build") {
+    renderCustomTestBuilderInto(document.getElementById("ctMount"));
   }
 
   // Wire Practice navigation
