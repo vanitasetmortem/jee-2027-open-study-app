@@ -1,9 +1,10 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v2";
+const CACHE_NAME = "jee-2027-studio-v3";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./styles.css",
+  "./lib/katex/katex.min.css",
   "./app.js",
   "./manifest.json",
   "./icons/icon-192.png",
@@ -15,6 +16,7 @@ const PRECACHE_URLS = [
   "./data/search-index.js",
   "./data/drive-and-syllabus.js",
   "./data/master-notes.js",
+  "./data/chem-pyq-notes.js",
   "./data/handbook-pdf.js",
   "./data/weightage-pdf.js"
 ];

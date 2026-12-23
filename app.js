@@ -196,6 +196,7 @@ function switchView(name) {
   });
   if (name === "hub") renderHub();
   if (name === "notes") renderMasterNotes();
+  if (name === "chem-pyq") renderChemPyqNotes();
   if (name === "library") renderLibrary();
   if (name === "weightage") renderWeightage();
   if (name === "syllabus") renderSyllabus();
@@ -1943,3 +1944,177 @@ function init() {
 }
 
 init();
+
+// ==================== CHEMISTRY 25-CHAPTER PYQ NOTES VIEW ====================
+let chemPyqState = {
+  branch: "All",
+  search: "",
+  mode: "chapter", // "chapter" | "ref"
+  selectedSlug: "01-some-basic-concepts",
+  selectedRef: "formula-sheet",
+};
+
+function openChemLightbox(src, alt) {
+  const existing = document.getElementById("chemLightbox");
+  if (existing) existing.remove();
+  const box = document.createElement("div");
+  box.id = "chemLightbox";
+  box.className = "chem-lightbox";
+  box.innerHTML = `<img src="${src}" alt="${(alt || "Diagram").replace(/"/g, "&quot;")}" />`;
+  box.addEventListener("click", () => box.remove());
+  document.addEventListener("keydown", function esc(e) {
+    if (e.key === "Escape") { box.remove(); document.removeEventListener("keydown", esc); }
+  });
+  document.body.appendChild(box);
+}
+
+function renderChemPyqNotes() {
+  const view = document.getElementById("view-chem-pyq");
+  const data = window.CHEM_PYQ_NOTES;
+  if (!view || !data) {
+    if (view) view.innerHTML = `<div class="chem-pyq-shell"><p>Chemistry PYQ notes dataset not loaded.</p></div>`;
+    return;
+  }
+
+  const q = chemPyqState.search.trim().toLowerCase();
+  const filteredChapters = data.chapters.filter((ch) => {
+    const branchOk = chemPyqState.branch === "All" || ch.branch === chemPyqState.branch;
+    const searchOk = !q || ch.title.toLowerCase().includes(q) || `ch ${ch.no}`.includes(q) || ch.html.toLowerCase().includes(q);
+    return branchOk && searchOk;
+  });
+
+  const branches = ["All", "Physical", "Inorganic", "Organic & Bio"];
+  const branchPills = branches.map((b) => {
+    const cnt = b === "All" ? data.chapters.length : data.chapters.filter((c) => c.branch === b).length;
+    const act = chemPyqState.mode === "chapter" && chemPyqState.branch === b ? "active" : "";
+    return `<button class="chip ${act}" data-chem-branch="${b}">${b} (${cnt})</button>`;
+  }).join("");
+
+  const refPills = [
+    ["formula-sheet", "Formula Sheet"],
+    ["concept-frequency", "Blueprint (1,721)"],
+    ["progress", "QA Status"],
+  ].map(([key, label]) => {
+    const act = chemPyqState.mode === "ref" && chemPyqState.selectedRef === key ? "active" : "";
+    return `<button class="chip ${act}" data-chem-ref="${key}">${label}</button>`;
+  }).join("");
+
+  const sidebarItems = filteredChapters.map((ch) => {
+    const act = chemPyqState.mode === "chapter" && chemPyqState.selectedSlug === ch.slug ? "active" : "";
+    return `<button class="chem-ch-item ${act}" data-chem-select="${ch.slug}">
+      <span><strong>${String(ch.no).padStart(2, "0")}</strong> · ${ch.title}</span>
+      <span class="chem-ch-badge">${ch.total}</span>
+    </button>`;
+  }).join("") || `<div style="padding:12px;color:var(--ink-muted);font-size:0.85rem;">No chapters match "${chemPyqState.search}".</div>`;
+
+  let articleTitle = "";
+  let articleMeta = "";
+  let articleHtml = "";
+  let footerNav = "";
+
+  if (chemPyqState.mode === "ref") {
+    const refObj = data.refs[chemPyqState.selectedRef] || data.refs["formula-sheet"];
+    articleTitle = refObj.title;
+    articleMeta = `<span class="chem-ch-badge">25 / 25 Chapters · ${data.totalItems.toLocaleString()} items</span>`;
+    articleHtml = refObj.html;
+  } else {
+    const idx = data.chapters.findIndex((c) => c.slug === chemPyqState.selectedSlug);
+    const ch = data.chapters[idx >= 0 ? idx : 0];
+    articleTitle = `Chapter ${String(ch.no).padStart(2, "0")} · ${ch.title}`;
+    articleMeta = `<span class="chem-ch-badge">${ch.branch} · ${ch.pyqs} PYQs + ${ch.boosters} Boosters = ${ch.total}</span>`;
+    articleHtml = ch.html;
+    const prev = idx > 0 ? data.chapters[idx - 1] : null;
+    const next = idx < data.chapters.length - 1 ? data.chapters[idx + 1] : null;
+    footerNav = `<div class="chem-pyq-nav-footer">
+      <div>${prev ? `<button class="btn-subtle" data-chem-select="${prev.slug}">← Ch ${String(prev.no).padStart(2, "0")} · ${prev.title}</button>` : ""}</div>
+      <div>${next ? `<button class="btn-primary" data-chem-select="${next.slug}">Ch ${String(next.no).padStart(2, "0")} · ${next.title} →</button>` : ""}</div>
+    </div>`;
+  }
+
+  view.innerHTML = `
+    <div class="chem-pyq-shell">
+      <div class="chem-pyq-head">
+        <div>
+          <h1>Chemistry PYQ Notes — All 25 Chapters</h1>
+          <p class="chem-pyq-sub">${data.totalItems.toLocaleString()} PYQs &amp; Boosters + 2026 Drive shift papers · ${data.totalDiagrams} offline WebP diagrams · 100% offline KaTeX + mhchem</p>
+        </div>
+        <a href="${data.companionUrl}" target="_blank" rel="noopener" class="btn-subtle" style="text-decoration:none;">Open Starlight Companion ↗</a>
+      </div>
+
+      <div class="chem-pyq-controls">
+        ${branchPills}
+        <span style="width:1px;height:20px;background:var(--border);margin:0 4px;"></span>
+        ${refPills}
+        <input type="search" id="chemPyqSearchInput" class="chem-pyq-search" placeholder="Search 25 chapters, reactions, formulas…" value="${chemPyqState.search.replace(/"/g, "&quot;")}" />
+      </div>
+
+      <div class="chem-pyq-layout">
+        <aside class="chem-pyq-sidebar" aria-label="Chemistry chapter list">
+          ${sidebarItems}
+        </aside>
+        <article class="chem-pyq-article">
+          <div class="chem-article-head">
+            <h2>${articleTitle}</h2>
+            ${articleMeta}
+          </div>
+          <div class="chem-pyq-body" id="chemPyqBody">
+            ${articleHtml}
+          </div>
+          ${footerNav}
+        </article>
+      </div>
+    </div>
+  `;
+
+  view.querySelectorAll("[data-chem-branch]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chemPyqState.mode = "chapter";
+      chemPyqState.branch = btn.dataset.chemBranch;
+      renderChemPyqNotes();
+    });
+  });
+
+  view.querySelectorAll("[data-chem-ref]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chemPyqState.mode = "ref";
+      chemPyqState.selectedRef = btn.dataset.chemRef;
+      renderChemPyqNotes();
+      window.scrollTo(0, 0);
+    });
+  });
+
+  view.querySelectorAll("[data-chem-select]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      chemPyqState.mode = "chapter";
+      chemPyqState.selectedSlug = btn.dataset.chemSelect;
+      renderChemPyqNotes();
+      window.scrollTo(0, 0);
+    });
+  });
+
+  view.querySelectorAll("[data-chem-slug]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      chemPyqState.mode = "chapter";
+      chemPyqState.selectedSlug = a.dataset.chemSlug;
+      renderChemPyqNotes();
+      window.scrollTo(0, 0);
+    });
+  });
+
+  view.querySelectorAll("#chemPyqBody img").forEach((img) => {
+    img.title = "Click to zoom diagram";
+    img.addEventListener("click", () => openChemLightbox(img.src, img.alt));
+  });
+
+  const sInput = document.getElementById("chemPyqSearchInput");
+  if (sInput) {
+    sInput.addEventListener("input", () => {
+      const pos = sInput.selectionStart;
+      chemPyqState.search = sInput.value;
+      renderChemPyqNotes();
+      const refocused = document.getElementById("chemPyqSearchInput");
+      if (refocused) { refocused.focus(); try { refocused.setSelectionRange(pos, pos); } catch (_) {} }
+    });
+  }
+}
