@@ -168,6 +168,10 @@ const defaultState = () => ({
   plannerDays: Math.max(1, getCountdownParts().days || 29),
   plannerTier: "AB",
   plannerSort: "roi",
+  mockLogs: [], // [{ id, date, name, source, mode, p, c, m, total, maxMarks, accuracy, notes }]
+  mistakes: [], // [{ id, date, subject, chapterId, category, qRef, note, resolved }]
+  studyLogs: [], // [{ id, date, subject, minutes, note }]
+  cardSR: {}, // { cardId: { reps, intervalDays, due } }
 });
 
 function loadState() {
@@ -313,6 +317,7 @@ function switchView(name) {
   if (name === "chem-pyq") renderChemPyqNotes();
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
+  if (name === "practice") renderPractice();
   if (name === "saved") renderSaved();
   if (name === "reader") {
     ensureReaderInitialized();
@@ -1298,15 +1303,17 @@ function renderHub() {
             <button class="btn-primary" id="hubResumeBtn">
               Resume ${lastCh.code}: ${esc(lastCh.title)} (p.${state.lastPage || 3}) →
             </button>
+            <button class="btn-subtle" data-go="practice">CBT Mock &amp; Practice</button>
             <button class="btn-subtle" data-go="ncert77">NCERT 77 Notes</button>
             <button class="btn-subtle" data-go="chem-pyq">Chem PYQs (1,721)</button>
             <button class="btn-subtle" data-go="notes">54 Unit Notes</button>
           </div>
           <div class="hero-meta-strip tabular">
-            <span><strong>${DATA.meta.handbookPages}</strong> handbook pages</span>
-            <span><strong>77</strong> NCERT chapter notes</span>
-            <span><strong>1,721</strong> Chem PYQs + 31 diagrams</span>
-            <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> active Drive PDFs</span>
+            <span><strong>75-Q</strong> Open CBT mock</span>
+            <span><strong>477</strong> Flashcards</span>
+            <span><strong>77</strong> NCERT notes</span>
+            <span><strong>1,721</strong> Chem PYQs</span>
+            <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
           </div>
         </div>
 
@@ -2287,6 +2294,679 @@ function renderSyllabus() { planState.tab = "syllabus"; renderPlan(); }
 function renderWeightage() { planState.tab = "weightage"; renderPlan(); }
 function renderPlanner() { planState.tab = "schedule"; renderPlan(); }
 
+// ==================== PRACTICE VIEW (CBT, MOCK LOG, MISTAKES, FLASHCARDS, STUDY LOG) ====================
+const pracState = {
+  tab: "cbt", // "cbt" | "mocks" | "mistakes" | "flashcards" | "studylog"
+  mkSubj: "All",
+  mkCat: "All",
+  mkOnlyOpen: false,
+  fcSubj: "All",
+  fcDeck: "all", // "all" | "formula" | "trap"
+  fcOnlyDue: false,
+  fcFlipped: false,
+  fcIdx: 0,
+};
+
+const MISTAKE_CATS = ["Concept Gap", "Formula Forgot", "Silly / Read Wrong", "Calculation Error", "Time Pressure"];
+
+function syncPracticeFromStorage() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
+    if (Array.isArray(raw.mockLogs)) state.mockLogs = raw.mockLogs;
+    if (Array.isArray(raw.studyLogs)) state.studyLogs = raw.studyLogs;
+  } catch {}
+}
+
+function estimatePercentile(scoreOutOf300) {
+  const pts = [
+    [285, "99.95+"], [250, "99.7–99.9"], [220, "99.3–99.6"], [195, "98.8–99.2"],
+    [170, "97.8–98.5"], [150, "96.5–97.5"], [130, "94.5–96.0"], [110, "91.5–93.8"],
+    [90, "87.0–90.5"], [70, "80.0–85.5"], [50, "68.0–76.0"], [30, "48.0–62.0"],
+  ];
+  for (const [min, label] of pts) {
+    if (scoreOutOf300 >= min) return label;
+  }
+  return "< 48";
+}
+
+function getStudyStreakStats() {
+  const logs = Array.isArray(state.studyLogs) ? state.studyLogs : [];
+  const byDay = new Map();
+  for (const l of logs) {
+    if (!l?.date) continue;
+    byDay.set(l.date, (byDay.get(l.date) || 0) + (Number(l.minutes) || 0));
+  }
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayMins = byDay.get(todayStr) || 0;
+  let weekMins = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    weekMins += byDay.get(d) || 0;
+  }
+  let streak = 0;
+  let offset = (byDay.get(todayStr) || 0) > 0 ? 0 : 1;
+  while (true) {
+    const d = new Date(Date.now() - offset * 86400000).toISOString().slice(0, 10);
+    if ((byDay.get(d) || 0) > 0) { streak++; offset++; }
+    else break;
+  }
+  return { byDay, todayStr, todayMins, weekMins, streak };
+}
+
+function buildFlashcardDeck() {
+  const chs = window.JEE_NCERT_77?.chapters || [];
+  const cards = [];
+  for (const ch of chs) {
+    (ch.formulas || []).forEach((f, i) => {
+      cards.push({
+        id: `f:${ch.id}:${i}`,
+        type: "formula",
+        subject: ch.subject,
+        chapterTitle: ch.title,
+        front: f.name,
+        section: f.section || "",
+        latex: f.latex || "",
+        symbols: f.symbols || "",
+        units: f.units || "",
+        validity: f.validity || "",
+      });
+    });
+    (ch.traps || []).forEach((t, i) => {
+      cards.push({
+        id: `t:${ch.id}:${i}`,
+        type: "trap",
+        subject: ch.subject,
+        chapterTitle: ch.title,
+        front: t.title,
+        detail: t.detail || "",
+      });
+    });
+  }
+  return cards;
+}
+
+function buildScoreChartSvg(logs) {
+  if (!logs.length) return `<div class="empty-state">No mock tests logged yet. Complete FM-1 CBT or add a score above to plot your trend.</div>`;
+  const asc = [...logs].slice(0, 14).reverse().map((m) => ({
+    label: (m.date || "").slice(5),
+    scaled: m.maxMarks && m.maxMarks !== 300 ? Math.round((m.total / m.maxMarks) * 300) : Number(m.total || 0),
+    name: m.name,
+    raw: `${m.total}/${m.maxMarks || 300}`,
+  }));
+  const W = 680, H = 190, padL = 40, padR = 20, padT = 18, padB = 30;
+  const innerW = W - padL - padR, innerH = H - padT - padB;
+  const xAt = (i) => asc.length === 1 ? padL + innerW / 2 : padL + (i / (asc.length - 1)) * innerW;
+  const yAt = (v) => padT + innerH - (Math.max(0, Math.min(300, v)) / 300) * innerH;
+  const poly = asc.map((p, i) => `${xAt(i).toFixed(1)},${yAt(p.scaled).toFixed(1)}`).join(" ");
+  const grid = [0, 100, 150, 200, 250, 300];
+  return `
+    <div class="prac-chart-wrap">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mock test score trend out of 300">
+        ${grid.map((g) => `
+          <line x1="${padL}" y1="${yAt(g)}" x2="${W - padR}" y2="${yAt(g)}" stroke="var(--border)" stroke-dasharray="${g === 0 ? "" : "3 3"}" />
+          <text x="${padL - 8}" y="${yAt(g) + 4}" text-anchor="end" font-size="10" fill="var(--ink-muted)">${g}</text>
+        `).join("")}
+        ${asc.length > 1 ? `<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" points="${poly}" />` : ""}
+        ${asc.map((p, i) => `
+          <g>
+            <circle cx="${xAt(i)}" cy="${yAt(p.scaled)}" r="5" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="2.5">
+              <title>${esc(p.name)}: ${p.raw}</title>
+            </circle>
+            <text x="${xAt(i)}" y="${yAt(p.scaled) - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${p.scaled}</text>
+            <text x="${xAt(i)}" y="${H - 10}" text-anchor="middle" font-size="10" fill="var(--ink-muted)">${esc(p.label)}</text>
+          </g>
+        `).join("")}
+      </svg>
+    </div>
+  `;
+}
+
+function renderPractice() {
+  const view = document.getElementById("view-practice");
+  if (!view) return;
+  syncPracticeFromStorage();
+
+  const mocks = Array.isArray(state.mockLogs) ? state.mockLogs : [];
+  const mistakes = Array.isArray(state.mistakes) ? state.mistakes : [];
+  const openMistakes = mistakes.filter((m) => !m.resolved).length;
+  const stStats = getStudyStreakStats();
+  const fullMocks = mocks.filter((m) => !m.maxMarks || m.maxMarks === 300);
+  const bestScore = fullMocks.length ? Math.max(...fullMocks.map((m) => Number(m.total || 0))) : (mocks.length ? Math.max(...mocks.map((m) => Math.round((m.total / (m.maxMarks || 300)) * 300))) : null);
+  const avgScore = mocks.length ? Math.round(mocks.reduce((s, m) => s + Math.round((m.total / (m.maxMarks || 300)) * 300), 0) / mocks.length) : null;
+  const allCards = buildFlashcardDeck();
+  const now = Date.now();
+  const srMap = state.cardSR || {};
+  const dueCount = allCards.filter((c) => !srMap[c.id] || srMap[c.id].due <= now).length;
+
+  let bodyHtml = "";
+
+  if (pracState.tab === "cbt") {
+    const cbtRuns = mocks.filter((m) => m.source === "cbt");
+    bodyHtml = `
+      <div class="prac-cbt-banner">
+        <div>
+          <div class="hero-eyebrow">OPEN JEE MAIN CBT SIMULATOR · NO LOGIN · NO LOCK</div>
+          <h2 class="section-title" style="font-size:20px;margin:2px 0 4px">FM-1 · Full Syllabus Mock Test (75 Questions)</h2>
+          <div class="section-sub">Authentic NTA pattern (25 Phy + 25 Chem + 25 Maths · 60 MCQ + 15 Numerical · +4 / −1). No airplane-mode lock, no account needed. Scores auto-save straight to your Mock Log &amp; Heatmap.</div>
+        </div>
+        <div class="prac-cbt-modes">
+          <a class="prac-mode-card" href="./cbt/index.html">
+            <strong>Full Syllabus Mock →</strong>
+            <span>75 Qs · 300 Marks · 180 min</span>
+          </a>
+          <a class="prac-mode-card" href="./cbt/index.html">
+            <strong>Subject Mini-Tests →</strong>
+            <span>Pick Physics / Chem / Maths (25 Qs)</span>
+          </a>
+          <a class="prac-mode-card" href="./cbt/index.html">
+            <strong>Untimed Practice →</strong>
+            <span>Learn mode · instant review on submit</span>
+          </a>
+          <button class="prac-mode-card" style="text-align:left;cursor:pointer" data-prac-jump="mocks">
+            <strong>Score &amp; Percentile Log →</strong>
+            <span>${mocks.length} attempt${mocks.length === 1 ? "" : "s"} logged</span>
+          </button>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <a class="btn-primary" href="./cbt/index.html" style="text-decoration:none">Launch Open CBT Mock →</a>
+          <span class="section-sub">Question images load locally from <code>cbt/packs/fm1/</code> (3.5 MB WebP).</span>
+        </div>
+      </div>
+
+      ${cbtRuns.length ? `
+        <div class="card" style="margin-top:16px">
+          <div class="section-head" style="margin-top:0">
+            <h3 class="section-title">Recent CBT Attempts</h3>
+            <button class="btn-xs" data-prac-jump="mocks">All Mock Logs →</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Test</th><th>P / C / M</th><th>Total</th><th>Est. %ile</th><th>Accuracy</th></tr></thead>
+              <tbody>
+                ${cbtRuns.slice(0, 6).map((m) => {
+                  const sc = m.maxMarks && m.maxMarks !== 300 ? Math.round((m.total / m.maxMarks) * 300) : m.total;
+                  return `<tr>
+                    <td class="tabular">${esc(m.date)}</td>
+                    <td><strong>${esc(m.name)}</strong></td>
+                    <td class="tabular">${m.p} / ${m.c} / ${m.m}</td>
+                    <td class="tabular"><strong>${m.total}/${m.maxMarks || 300}</strong></td>
+                    <td class="tabular">${estimatePercentile(sc)}%ile</td>
+                    <td class="tabular">${m.accuracy ?? "—"}%</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : `
+        <div class="card" style="margin-top:16px">
+          <strong>What's inside the Practice Workspace</strong>
+          <div class="prac-grid-2" style="margin-top:10px">
+            <div class="prac-mistake-card"><strong>📊 Mock Log &amp; Percentile Curve</strong><span class="section-sub">Track coaching + CBT scores out of 300 with trend charts and estimated JEE Main percentile.</span></div>
+            <div class="prac-mistake-card"><strong>📝 Mistake &amp; Error Notebook</strong><span class="section-sub">Tag silly errors, concept gaps, and calc misses by chapter (<code>P1–M21</code>) and check them off as resolved.</span></div>
+            <div class="prac-mistake-card"><strong>🗂️ ${allCards.length} KaTeX Flashcards</strong><span class="section-sub">Spaced-repetition flip deck built straight from your NCERT 77 formulas (246) &amp; traps (231).</span></div>
+            <div class="prac-mistake-card"><strong>🔥 Study Streak &amp; 12-Week Heatmap</strong><span class="section-sub">Auto-logs completed Pomodoro sprints &amp; CBT runs so your daily consistency stays visible.</span></div>
+          </div>
+        </div>
+      `}
+    `;
+  } else if (pracState.tab === "mocks") {
+    bodyHtml = `
+      <div class="card" style="margin-bottom:14px">
+        <div class="section-head" style="margin-top:0">
+          <h2 class="section-title">Log a Mock Test Score</h2>
+          <a class="btn-xs" href="./cbt/index.html" style="text-decoration:none">Take FM-1 CBT →</a>
+        </div>
+        <form id="mockLogForm" class="prac-form">
+          <div class="prac-field"><label>Date</label><input type="date" id="mlDate" value="${stStats.todayStr}" required /></div>
+          <div class="prac-field" style="grid-column:span 2"><label>Test Name</label><input type="text" id="mlName" placeholder="e.g. QFT-3 / Allen Major / PYQ Jan S1" required /></div>
+          <div class="prac-field"><label>Physics (/100)</label><input type="number" id="mlP" min="-25" max="100" value="0" required /></div>
+          <div class="prac-field"><label>Chem (/100)</label><input type="number" id="mlC" min="-25" max="100" value="0" required /></div>
+          <div class="prac-field"><label>Maths (/100)</label><input type="number" id="mlM" min="-25" max="100" value="0" required /></div>
+          <div class="prac-field"><label>Accuracy %</label><input type="number" id="mlAcc" min="0" max="100" placeholder="Optional" /></div>
+          <div class="prac-field" style="grid-column:span 2"><label>Notes / Takeaways</label><input type="text" id="mlNotes" placeholder="Time management, skipped Qs…" /></div>
+          <button type="submit" class="btn-primary" style="height:35px">+ Add Score</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="section-head" style="margin-top:0">
+          <h2 class="section-title">Score Trend (Scaled / 300)</h2>
+          <span class="section-sub">${mocks.length} test${mocks.length === 1 ? "" : "s"} recorded</span>
+        </div>
+        ${buildScoreChartSvg(mocks)}
+      </div>
+
+      ${mocks.length ? `
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Test</th><th>P / C / M</th><th>Total</th><th>Est. %ile</th><th>Acc</th><th>Notes</th><th></th></tr></thead>
+              <tbody>
+                ${mocks.map((m) => {
+                  const sc = m.maxMarks && m.maxMarks !== 300 ? Math.round((m.total / m.maxMarks) * 300) : m.total;
+                  return `<tr>
+                    <td class="tabular">${esc(m.date)}</td>
+                    <td><strong>${esc(m.name)}</strong>${m.source === "cbt" ? ` <span class="plan-ok-tag">CBT</span>` : ""}</td>
+                    <td class="tabular">${m.p} / ${m.c} / ${m.m}</td>
+                    <td class="tabular"><strong>${m.total}/${m.maxMarks || 300}</strong></td>
+                    <td class="tabular">${estimatePercentile(sc)}%ile</td>
+                    <td class="tabular">${m.accuracy !== null && m.accuracy !== undefined && m.accuracy !== "" ? m.accuracy + "%" : "—"}</td>
+                    <td style="font-size:12px;color:var(--ink-secondary);max-width:220px">${esc(m.notes || "")}</td>
+                    <td><button class="btn-xs" data-del-mock="${esc(m.id)}">✕</button></td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ` : ""}
+    `;
+  } else if (pracState.tab === "mistakes") {
+    const filtered = mistakes.filter((m) => {
+      if (pracState.mkSubj !== "All" && m.subject !== pracState.mkSubj) return false;
+      if (pracState.mkCat !== "All" && m.category !== pracState.mkCat) return false;
+      if (pracState.mkOnlyOpen && m.resolved) return false;
+      return true;
+    });
+    const catCounts = MISTAKE_CATS.map((c) => ({ c, n: mistakes.filter((m) => m.category === c && !m.resolved).length })).filter((x) => x.n > 0);
+
+    bodyHtml = `
+      <div class="card" style="margin-bottom:14px">
+        <h2 class="section-title" style="margin:0 0 10px">Log a Mistake / Weak Pattern</h2>
+        <form id="mistakeForm" class="prac-form">
+          <div class="prac-field"><label>Subject</label>
+            <select id="mkSubjIn">
+              <option value="Physics">Physics</option>
+              <option value="Chemistry">Chemistry</option>
+              <option value="Mathematics">Mathematics</option>
+            </select>
+          </div>
+          <div class="prac-field"><label>Chapter</label>
+            <select id="mkChIn">
+              ${DATA.chapters.map((c) => `<option value="${esc(c.id)}">${esc(c.code)} · ${esc(c.title.slice(0, 32))}</option>`).join("")}
+            </select>
+          </div>
+          <div class="prac-field"><label>Error Type</label>
+            <select id="mkCatIn">${MISTAKE_CATS.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("")}</select>
+          </div>
+          <div class="prac-field"><label>Question Ref</label><input type="text" id="mkRefIn" placeholder="e.g. FM-1 Q#14" /></div>
+          <div class="prac-field" style="grid-column:span 2"><label>What went wrong &amp; fix / rule</label><input type="text" id="mkNoteIn" placeholder="Forgot negative zero error gets added…" required /></div>
+          <button type="submit" class="btn-primary" style="height:35px">+ Save Mistake</button>
+        </form>
+      </div>
+
+      ${catCounts.length ? `
+        <div class="toolbar-row" style="margin-bottom:10px">
+          <div class="filter-group">
+            ${catCounts.map((x) => `<span class="prac-cat-pill">${esc(x.c)}: ${x.n} open</span>`).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="toolbar-row">
+        <div class="filter-group">
+          ${["All", "Physics", "Chemistry", "Mathematics"].map((s) => `<button class="chip ${pracState.mkSubj === s ? "active" : ""}" data-mk-subj="${s}">${s}</button>`).join("")}
+        </div>
+        <div class="filter-group">
+          <select id="mkCatFilter" class="toc-select" style="padding:5px 8px;font-size:12px">
+            <option value="All">All Error Types</option>
+            ${MISTAKE_CATS.map((c) => `<option value="${esc(c)}" ${pracState.mkCat === c ? "selected" : ""}>${esc(c)}</option>`).join("")}
+          </select>
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer">
+            <input type="checkbox" id="mkOpenChk" ${pracState.mkOnlyOpen ? "checked" : ""} /> Unresolved only
+          </label>
+        </div>
+      </div>
+
+      <div class="prac-mistake-list">
+        ${filtered.length ? filtered.map((m) => {
+          const ch = chapterById.get(m.chapterId);
+          return `
+            <div class="prac-mistake-card ${m.resolved ? "resolved" : ""}">
+              <div class="prac-mistake-top">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                  <span class="subj-tag subj-${esc(m.subject)}">${esc(ch ? ch.code : m.subject)}</span>
+                  <span class="prac-cat-pill">${esc(m.category)}</span>
+                  ${m.qRef ? `<span class="mono" style="font-size:11px;color:var(--ink-muted)">${esc(m.qRef)}</span>` : ""}
+                  <span style="font-size:11px;color:var(--ink-muted)">${esc(m.date || "")}</span>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  ${ch ? `<button class="btn-xs" data-open-page="${ch.startPage}">Revise ${esc(ch.code)} →</button>` : ""}
+                  <button class="btn-xs" data-toggle-mk="${esc(m.id)}">${m.resolved ? "Reopen" : "✓ Resolved"}</button>
+                  <button class="btn-xs" data-del-mk="${esc(m.id)}">✕</button>
+                </div>
+              </div>
+              <div style="font-size:13.5px;line-height:1.5;color:var(--ink)">${esc(m.note)}</div>
+            </div>
+          `;
+        }).join("") : `<div class="card empty-state">No mistakes logged here yet — great start! Add wrong questions above to revise smarter.</div>`}
+      </div>
+    `;
+  } else if (pracState.tab === "flashcards") {
+    const deck = allCards.filter((c) => {
+      if (pracState.fcSubj !== "All" && c.subject !== pracState.fcSubj) return false;
+      if (pracState.fcDeck !== "all" && c.type !== pracState.fcDeck) return false;
+      if (pracState.fcOnlyDue) {
+        const sr = srMap[c.id];
+        if (sr && sr.due > now) return false;
+      }
+      return true;
+    });
+    if (pracState.fcIdx >= deck.length) pracState.fcIdx = 0;
+    const card = deck[pracState.fcIdx] || null;
+    const reviewedCount = Object.keys(srMap).length;
+
+    bodyHtml = `
+      <div class="toolbar-row">
+        <div class="filter-group">
+          ${["All", "Physics", "Chemistry", "Mathematics"].map((s) => `<button class="chip ${pracState.fcSubj === s ? "active" : ""}" data-fc-subj="${s}">${s === "Mathematics" ? "Math" : s}</button>`).join("")}
+        </div>
+        <div class="filter-group">
+          <button class="chip ${pracState.fcDeck === "all" ? "active" : ""}" data-fc-deck="all">All (${allCards.length})</button>
+          <button class="chip ${pracState.fcDeck === "formula" ? "active" : ""}" data-fc-deck="formula">Formulas (246)</button>
+          <button class="chip ${pracState.fcDeck === "trap" ? "active" : ""}" data-fc-deck="trap">Traps (231)</button>
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer">
+            <input type="checkbox" id="fcDueChk" ${pracState.fcOnlyDue ? "checked" : ""} /> Due only
+          </label>
+        </div>
+      </div>
+
+      ${card ? `
+        <div class="prac-fc-stage">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-muted)">
+            <span>Card ${pracState.fcIdx + 1} of ${deck.length} · ${reviewedCount} reviewed overall</span>
+            <span>${dueCount} due today</span>
+          </div>
+          <div class="prac-fc-card" id="fcCardBox" role="button" tabindex="0" aria-label="Flip flashcard">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="subj-tag subj-${esc(card.subject)}">${esc(card.subject)} · ${card.type === "formula" ? "FORMULA" : "JEE TRAP"}</span>
+              <span class="section-sub">${esc(card.chapterTitle)}</span>
+            </div>
+            ${!pracState.fcFlipped ? `
+              <div class="prac-fc-front">${ncertRich(card.front)}</div>
+              <div style="text-align:center;font-size:12px;color:var(--ink-muted)">Tap card to reveal answer →</div>
+            ` : `
+              <div class="prac-fc-back">
+                <strong style="font-size:15px;color:var(--ink)">${ncertRich(card.front)}</strong>
+                ${card.type === "formula" ? `
+                  <div class="prac-fc-eq">${ncertKatex(card.latex, true)}</div>
+                  ${card.symbols ? `<div><strong>Symbols:</strong> ${ncertRich(card.symbols)}</div>` : ""}
+                  ${card.units ? `<div><strong>Units:</strong> ${ncertRich(card.units)}</div>` : ""}
+                  ${card.validity ? `<div><strong>Validity:</strong> ${ncertRich(card.validity)}</div>` : ""}
+                ` : `<div>${ncertRich(card.detail)}</div>`}
+              </div>
+            `}
+          </div>
+          ${pracState.fcFlipped ? `
+            <div class="prac-fc-rate">
+              <button class="prac-rate-btn r-again" data-fc-rate="0">Again<span>Repeat now</span></button>
+              <button class="prac-rate-btn r-hard" data-fc-rate="1">Hard<span>1 day</span></button>
+              <button class="prac-rate-btn r-good" data-fc-rate="3">Good<span>3+ days</span></button>
+              <button class="prac-rate-btn r-easy" data-fc-rate="7">Easy<span>7+ days</span></button>
+            </div>
+          ` : `
+            <div style="display:flex;justify-content:space-between;gap:8px">
+              <button class="btn-subtle" id="fcPrevBtn">← Prev</button>
+              <button class="btn-primary" id="fcFlipBtn">Reveal Answer</button>
+              <button class="btn-subtle" id="fcNextBtn">Skip →</button>
+            </div>
+          `}
+        </div>
+      ` : `<div class="card empty-state">All due cards finished in this deck! Uncheck "Due only" to keep revising.</div>`}
+    `;
+  } else {
+    // Study Log & 12-week Heatmap
+    const weeks = [];
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    // Align end of grid to today (84 days = 12 weeks)
+    for (let w = 11; w >= 0; w--) {
+      const col = [];
+      for (let d = 6; d >= 0; d--) {
+        const dt = new Date(start.getTime() - (w * 7 + d) * 86400000);
+        const iso = dt.toISOString().slice(0, 10);
+        const mins = stStats.byDay.get(iso) || 0;
+        const lvl = mins >= 180 ? "l4" : mins >= 90 ? "l3" : mins >= 45 ? "l2" : mins > 0 ? "l1" : "";
+        col.push({ iso, mins, lvl, isToday: iso === stStats.todayStr });
+      }
+      weeks.push(col);
+    }
+
+    bodyHtml = `
+      <div class="card" style="margin-bottom:14px">
+        <h2 class="section-title" style="margin:0 0 10px">Log a Study Session</h2>
+        <form id="studyLogForm" class="prac-form">
+          <div class="prac-field"><label>Date</label><input type="date" id="slDate" value="${stStats.todayStr}" required /></div>
+          <div class="prac-field"><label>Subject</label>
+            <select id="slSubj"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>All</option></select>
+          </div>
+          <div class="prac-field"><label>Minutes</label><input type="number" id="slMins" min="5" max="720" value="60" required /></div>
+          <div class="prac-field" style="grid-column:span 2"><label>What did you study?</label><input type="text" id="slNote" placeholder="e.g. Electrostatics PYQs + revision" /></div>
+          <button type="submit" class="btn-primary" style="height:35px">+ Log Session</button>
+        </form>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="section-head" style="margin-top:0">
+          <h2 class="section-title">12-Week Study Heatmap</h2>
+          <span class="prac-streak-chip">🔥 ${stStats.streak}-day streak</span>
+        </div>
+        <div class="prac-hm-wrap">
+          <div class="prac-hm-grid">
+            ${weeks.map((col) => `
+              <div class="prac-hm-col">
+                ${col.map((c) => `<div class="prac-hm-cell ${c.lvl} ${c.isToday ? "today" : ""}" title="${c.iso}: ${c.mins} min"></div>`).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-muted);margin-top:8px">
+          <span>12 weeks ago</span>
+          <span>Intensity: &lt;45m · 45m+ · 90m+ · 3h+ (auto-logs Pomodoro &amp; CBT)</span>
+          <span>Today</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-title" style="margin:0 0 10px">Recent Sessions (${(state.studyLogs || []).length})</h3>
+        ${(state.studyLogs || []).length ? `
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Subject</th><th>Duration</th><th>Focus Note</th><th></th></tr></thead>
+              <tbody>
+                ${state.studyLogs.slice(0, 25).map((l) => `
+                  <tr>
+                    <td class="tabular">${esc(l.date)}</td>
+                    <td><span class="subj-tag subj-${esc(l.subject)}">${esc(l.subject)}</span></td>
+                    <td class="tabular"><strong>${l.minutes} min</strong></td>
+                    <td style="font-size:12.5px;color:var(--ink-secondary)">${esc(l.note || "—")}</td>
+                    <td><button class="btn-xs" data-del-sl="${esc(l.id)}">✕</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : `<div class="empty-state">No sessions logged yet. Start a Pomodoro sprint or log your study minutes above!</div>`}
+      </div>
+    `;
+  }
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="plan-hero-card">
+        <div class="plan-hero-top">
+          <div>
+            <div class="hero-eyebrow">OPEN CBT · SCORES · MISTAKES · FLASHCARDS · STREAK</div>
+            <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin-top:2px">Practice &amp; Performance Tracker</h1>
+            <div class="section-sub">Inspired by Ayaazthepro's JEE Tracker — 100% free, zero-login, offline-ready, backed up in Saved → Export JSON.</div>
+          </div>
+          <div class="plan-hero-actions">
+            <span class="prac-streak-chip">🔥 ${stStats.streak}d streak</span>
+            <a class="btn-primary" href="./cbt/index.html" style="text-decoration:none">Launch FM-1 CBT →</a>
+          </div>
+        </div>
+        <div class="plan-kpi-grid">
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Best Mock (/300)</span>
+            <span class="plan-kpi-val">${bestScore !== null ? bestScore : "—"}</span>
+            <span class="plan-kpi-sub">${bestScore !== null ? estimatePercentile(bestScore) + "%ile est." : "Take FM-1 or log a score"}</span>
+          </div>
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Average Score</span>
+            <span class="plan-kpi-val">${avgScore !== null ? avgScore : "—"}</span>
+            <span class="plan-kpi-sub tabular">${mocks.length} mock${mocks.length === 1 ? "" : "s"} logged</span>
+          </div>
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Open Mistakes</span>
+            <span class="plan-kpi-val">${openMistakes}</span>
+            <span class="plan-kpi-sub tabular">${mistakes.length} total tracked</span>
+          </div>
+          <div class="plan-kpi">
+            <span class="plan-kpi-lbl">Study Today / 7d</span>
+            <span class="plan-kpi-val">${stStats.todayMins}m</span>
+            <span class="plan-kpi-sub tabular">${(stStats.weekMins / 60).toFixed(1)} hrs in last 7 days</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="plan-subnav" role="tablist" aria-label="Practice sections">
+        <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
+        <button class="plan-subtab ${pracState.tab === "mocks" ? "active" : ""}" data-prac-tab="mocks">Mock Log (${mocks.length})</button>
+        <button class="plan-subtab ${pracState.tab === "mistakes" ? "active" : ""}" data-prac-tab="mistakes">Mistakes (${openMistakes})</button>
+        <button class="plan-subtab ${pracState.tab === "flashcards" ? "active" : ""}" data-prac-tab="flashcards">Flashcards (${dueCount})</button>
+        <button class="plan-subtab ${pracState.tab === "studylog" ? "active" : ""}" data-prac-tab="studylog">Study Log &amp; Heatmap</button>
+      </nav>
+
+      ${bodyHtml}
+    </div>
+  `;
+
+  // Wire Practice navigation
+  view.querySelectorAll("[data-prac-tab]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracTab; renderPractice(); }));
+  view.querySelectorAll("[data-prac-jump]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracJump; renderPractice(); }));
+  view.querySelectorAll("[data-open-page]").forEach((b) => b.addEventListener("click", () => openInReader(Number(b.dataset.openPage), "handbook")));
+
+  // Mock Log form & delete
+  document.getElementById("mockLogForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const p = Number(document.getElementById("mlP").value) || 0;
+    const c = Number(document.getElementById("mlC").value) || 0;
+    const m = Number(document.getElementById("mlM").value) || 0;
+    const accRaw = document.getElementById("mlAcc").value.trim();
+    if (!Array.isArray(state.mockLogs)) state.mockLogs = [];
+    state.mockLogs.unshift({
+      id: "ml-" + Date.now(),
+      date: document.getElementById("mlDate").value,
+      name: document.getElementById("mlName").value.trim(),
+      source: "manual",
+      p, c, m,
+      total: p + c + m,
+      maxMarks: 300,
+      accuracy: accRaw === "" ? null : Number(accRaw),
+      notes: document.getElementById("mlNotes").value.trim(),
+    });
+    saveState();
+    toast("Mock score logged!");
+    renderPractice();
+  });
+  view.querySelectorAll("[data-del-mock]").forEach((b) => b.addEventListener("click", () => {
+    state.mockLogs = (state.mockLogs || []).filter((x) => x.id !== b.dataset.delMock);
+    saveState();
+    renderPractice();
+  }));
+
+  // Mistakes form & controls
+  document.getElementById("mistakeForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!Array.isArray(state.mistakes)) state.mistakes = [];
+    state.mistakes.unshift({
+      id: "mk-" + Date.now(),
+      date: stStats.todayStr,
+      subject: document.getElementById("mkSubjIn").value,
+      chapterId: document.getElementById("mkChIn").value,
+      category: document.getElementById("mkCatIn").value,
+      qRef: document.getElementById("mkRefIn").value.trim(),
+      note: document.getElementById("mkNoteIn").value.trim(),
+      resolved: false,
+    });
+    saveState();
+    toast("Saved to Mistake Notebook!");
+    renderPractice();
+  });
+  view.querySelectorAll("[data-mk-subj]").forEach((b) => b.addEventListener("click", () => { pracState.mkSubj = b.dataset.mkSubj; renderPractice(); }));
+  document.getElementById("mkCatFilter")?.addEventListener("change", (e) => { pracState.mkCat = e.target.value; renderPractice(); });
+  document.getElementById("mkOpenChk")?.addEventListener("change", (e) => { pracState.mkOnlyOpen = e.target.checked; renderPractice(); });
+  view.querySelectorAll("[data-toggle-mk]").forEach((b) => b.addEventListener("click", () => {
+    const it = (state.mistakes || []).find((x) => x.id === b.dataset.toggleMk);
+    if (it) it.resolved = !it.resolved;
+    saveState();
+    renderPractice();
+  }));
+  view.querySelectorAll("[data-del-mk]").forEach((b) => b.addEventListener("click", () => {
+    state.mistakes = (state.mistakes || []).filter((x) => x.id !== b.dataset.delMk);
+    saveState();
+    renderPractice();
+  }));
+
+  // Flashcards controls
+  view.querySelectorAll("[data-fc-subj]").forEach((b) => b.addEventListener("click", () => { pracState.fcSubj = b.dataset.fcSubj; pracState.fcIdx = 0; pracState.fcFlipped = false; renderPractice(); }));
+  view.querySelectorAll("[data-fc-deck]").forEach((b) => b.addEventListener("click", () => { pracState.fcDeck = b.dataset.fcDeck; pracState.fcIdx = 0; pracState.fcFlipped = false; renderPractice(); }));
+  document.getElementById("fcDueChk")?.addEventListener("change", (e) => { pracState.fcOnlyDue = e.target.checked; pracState.fcIdx = 0; pracState.fcFlipped = false; renderPractice(); });
+  document.getElementById("fcCardBox")?.addEventListener("click", () => { pracState.fcFlipped = !pracState.fcFlipped; renderPractice(); });
+  document.getElementById("fcFlipBtn")?.addEventListener("click", () => { pracState.fcFlipped = true; renderPractice(); });
+  document.getElementById("fcPrevBtn")?.addEventListener("click", () => { pracState.fcIdx = Math.max(0, pracState.fcIdx - 1); pracState.fcFlipped = false; renderPractice(); });
+  document.getElementById("fcNextBtn")?.addEventListener("click", () => { pracState.fcIdx++; pracState.fcFlipped = false; renderPractice(); });
+  view.querySelectorAll("[data-fc-rate]").forEach((b) => b.addEventListener("click", () => {
+    const deck = allCards.filter((c) => {
+      if (pracState.fcSubj !== "All" && c.subject !== pracState.fcSubj) return false;
+      if (pracState.fcDeck !== "all" && c.type !== pracState.fcDeck) return false;
+      if (pracState.fcOnlyDue) {
+        const sr = srMap[c.id];
+        if (sr && sr.due > now) return false;
+      }
+      return true;
+    });
+    const cur = deck[pracState.fcIdx];
+    if (cur) {
+      if (!state.cardSR) state.cardSR = {};
+      const baseDays = Number(b.dataset.fcRate);
+      const prev = state.cardSR[cur.id] || { reps: 0, intervalDays: 0 };
+      const nextDays = baseDays === 0 ? 0 : Math.max(baseDays, Math.round((prev.intervalDays || 1) * (baseDays >= 7 ? 2.2 : baseDays >= 3 ? 1.6 : 1.1)));
+      state.cardSR[cur.id] = {
+        reps: baseDays === 0 ? 0 : prev.reps + 1,
+        intervalDays: nextDays,
+        due: baseDays === 0 ? Date.now() : Date.now() + nextDays * 86400000,
+      };
+      saveState();
+      if (!pracState.fcOnlyDue || baseDays === 0) pracState.fcIdx++;
+      pracState.fcFlipped = false;
+      renderPractice();
+    }
+  }));
+
+  // Study Log form & delete
+  document.getElementById("studyLogForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!Array.isArray(state.studyLogs)) state.studyLogs = [];
+    state.studyLogs.unshift({
+      id: "sl-" + Date.now(),
+      date: document.getElementById("slDate").value,
+      subject: document.getElementById("slSubj").value,
+      minutes: Math.max(5, Number(document.getElementById("slMins").value) || 0),
+      note: document.getElementById("slNote").value.trim(),
+    });
+    saveState();
+    toast("Study session logged!");
+    renderPractice();
+  });
+  view.querySelectorAll("[data-del-sl]").forEach((b) => b.addEventListener("click", () => {
+    state.studyLogs = (state.studyLogs || []).filter((x) => x.id !== b.dataset.delSl);
+    saveState();
+    renderPractice();
+  }));
+}
+
 // ==================== SAVED VIEW (BOOKMARKS, NOTES, BACKUP) ====================
 function renderSaved() {
   const view = document.getElementById("view-saved");
@@ -2610,8 +3290,16 @@ function init() {
           timerLeft = timerDuration;
           if (timerDuration >= 25 * 60) {
             state.sessionsToday.count++;
+            if (!Array.isArray(state.studyLogs)) state.studyLogs = [];
+            state.studyLogs.unshift({
+              id: "pomo-" + Date.now(),
+              date: new Date().toISOString().slice(0, 10),
+              subject: "All",
+              minutes: Math.round(timerDuration / 60),
+              note: `Pomodoro Focus Sprint (${Math.round(timerDuration / 60)}m)`,
+            });
             saveState();
-            toast("Focus session complete! Take a short break.");
+            toast("Focus session complete & logged to Study Heatmap!");
           } else {
             toast("Break over—ready for the next sprint!");
           }

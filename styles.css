@@ -2717,4 +2717,252 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
   .plan-subtab { padding: 6px 11px; font-size: 12px; }
 }
 
+/* ============================================================================
+ * PRACTICE TAB (CBT Mock, Mock Log, Mistakes, Flashcards, Study Heatmap)
+ * ============================================================================ */
+.prac-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.prac-cbt-banner {
+  background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.prac-cbt-modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.prac-mode-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.14s, transform 0.14s;
+}
+.prac-mode-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.prac-mode-card strong { font-size: 13.5px; }
+.prac-mode-card span { font-size: 11.5px; color: var(--ink-muted); }
+
+.prac-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.prac-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.prac-field label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.prac-field input, .prac-field select, .prac-field textarea {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+}
+.prac-field input:focus, .prac-field select:focus, .prac-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.prac-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+.prac-chart-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.prac-mistake-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prac-mistake-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prac-mistake-card.resolved { opacity: 0.65; }
+
+.prac-mistake-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.prac-cat-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+
+/* Flashcards */
+.prac-fc-stage {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prac-fc-card {
+  min-height: 260px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s;
+}
+.prac-fc-card:hover { border-color: var(--accent); }
+.prac-fc-front {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  margin: auto 0;
+  color: var(--ink);
+}
+.prac-fc-back {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+.prac-fc-eq {
+  padding: 12px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow-x: auto;
+  text-align: center;
+}
+.prac-fc-rate {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.prac-rate-btn {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 10px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.prac-rate-btn span { font-size: 10.5px; color: var(--ink-muted); font-weight: 500; }
+.prac-rate-btn.r-again:hover { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.prac-rate-btn.r-hard:hover { border-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
+.prac-rate-btn.r-good:hover { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.prac-rate-btn.r-easy:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+/* Heatmap */
+.prac-hm-wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.prac-hm-grid {
+  display: inline-grid;
+  grid-template-columns: repeat(12, 22px);
+  gap: 5px;
+}
+.prac-hm-col {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.prac-hm-cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(36, 31, 26, 0.08);
+  background: var(--bg-subtle);
+}
+[data-theme="dark"] .prac-hm-cell { border-color: rgba(255, 255, 255, 0.04); }
+.prac-hm-cell.l1 { background: #f3d9b8; }
+.prac-hm-cell.l2 { background: #e6b47a; }
+.prac-hm-cell.l3 { background: #cf7d30; }
+.prac-hm-cell.l4 { background: #9a4b0b; }
+[data-theme="dark"] .prac-hm-cell.l1 { background: #4a3522; }
+[data-theme="dark"] .prac-hm-cell.l2 { background: #734b24; }
+[data-theme="dark"] .prac-hm-cell.l3 { background: #a86526; }
+[data-theme="dark"] .prac-hm-cell.l4 { background: #d99043; }
+
+.prac-hm-cell.today { outline: 2px solid var(--ink); outline-offset: 0px; }
+
+.prac-streak-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(180, 83, 9, 0.2);
+}
+
+@media (max-width: 820px) {
+  .prac-cbt-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prac-grid-2 { grid-template-columns: 1fr; }
+  .prac-fc-rate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
 

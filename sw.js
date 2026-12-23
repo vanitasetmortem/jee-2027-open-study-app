@@ -1,5 +1,5 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v6";
+const CACHE_NAME = "jee-2027-studio-v7";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -21,7 +21,10 @@ const PRECACHE_URLS = [
   "./data/chem-pyq-notes.js",
   "./data/handbook-cards.js",
   "./data/handbook-pdf.js",
-  "./data/weightage-pdf.js"
+  "./data/weightage-pdf.js",
+  "./cbt/index.html",
+  "./cbt/cbt.css",
+  "./cbt/cbt.js"
 ];
 
 self.addEventListener("install", (event) => {
