@@ -366,6 +366,10 @@ async function getPdfDoc(name) {
   if (!globalThis.JEE_PDFJS) {
     const pdfjsModule = await import("./lib/pdf.min.mjs");
     globalThis.JEE_PDFJS = pdfjsModule.default || pdfjsModule;
+    if (globalThis.JEE_PDFJS.GlobalWorkerOptions) {
+      globalThis.JEE_PDFJS.GlobalWorkerOptions.workerSrc =
+        new URL("./lib/pdf.worker.min.mjs", document.baseURI).href;
+    }
   }
   const src = name === "handbook" ? "./data/handbook-pdf.js" : "./data/weightage-pdf.js";
   const varName = name === "handbook" ? "JEE_HANDBOOK_PDF_B64" : "JEE_WEIGHTAGE_PDF_B64";
