@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
   <title>JEE Main 2027 — Open Study Studio</title>
   <meta name="description" content="Free, open, zero-login JEE Main 2027 study companion uniting the 474-page Master Revision Handbook with 2024–2026 NTA chapter-wise weightage analysis." />
   <meta name="theme-color" content="#2C2520" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-touch-fullscreen" content="yes" />
   <meta name="apple-mobile-web-app-title" content="JEE 2027" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
@@ -248,6 +250,15 @@
   <script src="data/handbook-cards.js"></script>
   <script src="data/handbook-pdf.js"></script>
   <script src="data/weightage-pdf.js"></script>
+  <script>
+    window.addEventListener("error", function (event) {
+      var view = document.getElementById("view-hub");
+      if (event && event.filename && /app\.js/.test(event.filename) && view) {
+        view.innerHTML = '<div class="page-wrap"><div class="card" style="padding:24px"><h1 style="margin-top:0">JEE 2027 could not start</h1><p>Safari could not run the app module. Update Safari/iPadOS, then reload.</p><button class="btn-primary" id="safariReloadBtn" type="button">Reload app</button></div></div>';
+        document.getElementById("safariReloadBtn").addEventListener("click", function () { location.reload(); });
+      }
+    }, true);
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

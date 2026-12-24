@@ -1,8 +1,3 @@
-import * as pdfjsLib from "./lib/pdf.min.mjs";
-import * as pdfjsWorker from "./lib/pdf.worker.min.mjs";
-
-globalThis.pdfjsWorker = pdfjsWorker;
-
 const DATA = window.JEE_STUDY_DATA;
 const SEARCH_INDEX = window.JEE_SEARCH_INDEX || [];
 const DRIVE_DATA = window.JEE_DRIVE_SYLLABUS || { meta: {}, folders: [], units: {}, deletions2027: {} };
@@ -368,13 +363,17 @@ function base64ToUint8(b64) {
 
 async function getPdfDoc(name) {
   if (pdfDocs[name]) return pdfDocs[name];
+  if (!globalThis.JEE_PDFJS) {
+    const pdfjsModule = await import("./lib/pdf.min.mjs");
+    globalThis.JEE_PDFJS = pdfjsModule.default || pdfjsModule;
+  }
   const src = name === "handbook" ? "./data/handbook-pdf.js" : "./data/weightage-pdf.js";
   const varName = name === "handbook" ? "JEE_HANDBOOK_PDF_B64" : "JEE_WEIGHTAGE_PDF_B64";
   if (!window[varName]) {
     await loadScriptOnce(src);
   }
   const bytes = base64ToUint8(window[varName]);
-  const task = pdfjsLib.getDocument({ data: bytes });
+  const task = globalThis.JEE_PDFJS.getDocument({ data: bytes });
   pdfDocs[name] = await task.promise;
   return pdfDocs[name];
 }
@@ -4080,9 +4079,26 @@ function updateTimerUI() {
 
 // ==================== WIRE UP EVENTS ====================
 function init() {
-  applyTheme();
-  updateTimerUI();
-  renderHub();
+  try {
+    applyTheme();
+    updateTimerUI();
+    renderHub();
+  } catch (err) {
+    const view = document.getElementById("view-hub");
+    if (view) {
+      view.innerHTML = `
+        <div class="page-wrap">
+          <div class="card" style="padding:24px">
+            <h1 style="margin-top:0">JEE 2027 could not start</h1>
+            <p>The app ran into a browser compatibility error. Reloading or updating Safari may help.</p>
+            <button class="btn-primary" id="safariReloadBtn">Reload app</button>
+          </div>
+        </div>`;
+      document.getElementById("safariReloadBtn")?.addEventListener("click", () => location.reload());
+    }
+    console.error("JEE 2027 startup error:", err);
+    return;
+  }
 
   // Top nav
   document.querySelectorAll("[data-nav]").forEach((b) => {

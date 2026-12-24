@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
   <title>JEE Main 2027 — Portable Open Study App</title>
   <meta name="theme-color" content="#2C2520" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-touch-fullscreen" content="yes" />
   <meta name="apple-mobile-web-app-title" content="JEE 2027" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C1917'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%23FAF8F4'%3E%E2%88%AB%3C/text%3E%3C/svg%3E" />
   <style>/* JEE Main 2027 — Open Study Studio
@@ -139,6 +142,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* App Shell */
 .app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -295,7 +299,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .workspace { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .view { display: none; flex: 1; }
 .view.active { display: block; animation: fadeIn 0.18s ease; }
-.reader-view.active { display: flex; height: calc(100vh - var(--topbar-h)); overflow: hidden; }
+.reader-view.active { display: flex; height: calc(100vh - var(--topbar-h)); height: calc(100dvh - var(--topbar-h)); overflow: hidden; }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(3px); }
@@ -984,7 +988,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .zen-mode .topbar,
 .zen-mode .toc-drawer,
 .zen-mode .notes-drawer { display: none !important; }
-.zen-mode .reader-view.active { height: 100vh; }
+.zen-mode .reader-view.active { height: 100vh; height: 100dvh; }
 
 /* Weightage Table & Controls */
 .toolbar-row {
@@ -1483,6 +1487,44 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
 }
 
 /* Responsive: iPad & Narrow Desktop */
+@media (min-width: 721px) and (max-width: 1024px) and (pointer: coarse) {
+  html, body {
+    width: 100%;
+    min-width: 0;
+    overscroll-behavior: none;
+  }
+
+  button, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  .topbar {
+    padding-left: calc(12px + env(safe-area-inset-left));
+    padding-right: calc(12px + env(safe-area-inset-right));
+  }
+
+  .main-nav {
+    flex: 1 1 auto;
+    max-width: 54vw;
+  }
+
+  .nav-tab {
+    min-height: 38px;
+  }
+
+  .reader-stage,
+  .search-results,
+  .toc-list,
+  .notes-drawer-inner {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
 @media (max-width: 1120px) {
   .search-trigger-label, .search-trigger kbd { display: none; }
   .search-trigger { padding: 0 10px; height: 32px; }
