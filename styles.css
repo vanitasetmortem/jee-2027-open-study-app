@@ -3995,6 +3995,76 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
   .sg-side { position: static; max-height: 290px; }
 }
 
+/* Unified Study tab: Visual Guides host + Inline Chemistry PYQ Patterns */
+.sg-panel-host {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 20px 56px;
+  background: var(--bg);
+}
+.sg-panel-host > .sg-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.sg-panel-host .sg-side {
+  top: 0;
+  max-height: calc(100dvh - var(--topbar-h) - 96px);
+}
+
+.chr-chempyq-acc {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.chr-chempyq-acc summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 13.8px;
+  background: var(--bg-subtle);
+  color: var(--ink);
+}
+.chr-chempyq-acc summary::-webkit-details-marker { display: none; }
+.chr-chempyq-acc summary::after {
+  content: "▸";
+  font-size: 12px;
+  color: var(--ink-muted);
+  transition: transform 0.15s ease;
+  margin-left: 4px;
+}
+.chr-chempyq-acc[open] summary { border-bottom: 1px solid var(--border); }
+.chr-chempyq-acc[open] summary::after { content: "▾"; }
+.chr-chempyq-body,
+.chr-chempyq-body.chem-pyq-article {
+  padding: 14px 18px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bg-elevated);
+}
+.chr-chempyq-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+@media (max-width: 720px) {
+  .sg-panel-host { padding: 12px 10px 44px; }
+  .chr-chempyq-body,
+  .chr-chempyq-body.chem-pyq-article { padding: 12px 12px; }
+}
+
 
 
 

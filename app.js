@@ -12,9 +12,36 @@ for (const folder of (DRIVE_DATA.folders || [])) {
 }
 const masterNotesByHandbookId = new Map();
 for (const u of (MASTER_NOTES.units || [])) {
-  if (!u.handbookId) continue;
-  if (!masterNotesByHandbookId.has(u.handbookId)) masterNotesByHandbookId.set(u.handbookId, []);
-  masterNotesByHandbookId.get(u.handbookId).push(u);
+  const hid = u.handbookId || (u.subject === "Chemistry" && u.unit === 7 ? "C7" : "");
+  if (!hid) continue;
+  if (!masterNotesByHandbookId.has(hid)) masterNotesByHandbookId.set(hid, []);
+  masterNotesByHandbookId.get(hid).push(u);
+}
+
+function sanitizeChemPyqHtml(html) {
+  return String(html || "")
+    .replace(/Complete PDF audit saved inside gitignored\s*<code[^>]*>private\/<\/code>/gi, "Complete chapter-by-chapter pattern summary across all 25 chapters")
+    .replace(/;\s*full prompts, options, and worked solutions live locally in the gitignored\s*<code[^>]*>[^<]*<\/code>\./gi, ". Practice full questions with official solutions inside Practice → PYQ Bank.")
+    .replace(/Jump straight to any pattern from the right-hand outline\./gi, "Browse each pattern below or use search to jump directly to a concept.");
+}
+
+function findStudyGuideForHandbookCh(ch) {
+  const idxList = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
+  const subjCode = ch.subject === "Physics" ? "p" : ch.subject === "Chemistry" ? "c" : ch.subject === "Mathematics" ? "m" : "";
+  if (!subjCode) return null;
+  const words = (ch.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !["and", "with", "from", "properties", "equations", "chapter", "theory"].includes(w));
+  let best = null, bestScore = 0;
+  for (const g of idxList) {
+    if (g.s !== subjCode) continue;
+    const gt = (g.t || "").toLowerCase();
+    let score = 0;
+    for (const w of words) {
+      if (gt.includes(w)) score += w.length;
+    }
+    if (ch.title && gt.includes(ch.title.toLowerCase())) score += 20;
+    if (score > bestScore) { bestScore = score; best = g; }
+  }
+  return bestScore >= 4 ? best : null;
 }
 
 const HB_TO_NCERT = {
@@ -299,10 +326,58 @@ function computeMetrics() {
 
 // Navigation
 let activeView = "hub";
+function openStudyGuidesMode(guideId = null, secId = "") {
+  readerMode = "guides";
+  if (guideId) {
+    const meta = (window.STUDY_GUIDES_INDEX || []).find((g) => g.id === guideId);
+    if (meta) sgState.subj = meta.s;
+    sgState.id = guideId;
+    sgState.subtab = "guide";
+  }
+  if (activeView !== "reader") {
+    activeView = "reader";
+    document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+    document.getElementById("view-reader")?.classList.add("active");
+    document.querySelectorAll(".nav-tab").forEach((b) => {
+      const isAct = b.dataset.nav === "reader";
+      b.classList.toggle("active", isAct);
+      if (isAct && b.scrollIntoView) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    });
+  }
+  ensureReaderInitialized(true);
+  syncReaderToolbarUI();
+  renderStudyGuidesInto(document.getElementById("studyGuidesPanel"));
+  if (secId) {
+    let tries = 0;
+    const waitSec = setInterval(() => {
+      const el = document.getElementById(`sg-sec-${secId}`);
+      if (el) { clearInterval(waitSec); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      else if (++tries > 25) clearInterval(waitSec);
+    }, 120);
+  }
+}
+
 function switchView(name) {
   if (name === "weightage") { planState.tab = "weightage"; name = "plan"; }
   else if (name === "syllabus") { planState.tab = "syllabus"; name = "plan"; }
   else if (name === "planner") { planState.tab = "roadmap"; name = "plan"; }
+  else if (name === "notes" || name === "guides") {
+    openStudyGuidesMode();
+    window.scrollTo(0, 0);
+    return;
+  } else if (name === "ncert77") {
+    const ch = getActiveReaderChapter();
+    name = "reader";
+    readerMode = "chapter";
+    if (ch) currentChapterId = ch.id;
+  } else if (name === "chem-pyq") {
+    const cur = getActiveReaderChapter();
+    const ch = (cur && cur.subject === "Chemistry") ? cur : (chapterById.get("C1") || cur);
+    name = "reader";
+    readerMode = "chapter";
+    if (ch) currentChapterId = ch.id;
+  }
+
   activeView = name;
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById(`view-${name}`)?.classList.add("active");
@@ -314,9 +389,6 @@ function switchView(name) {
     }
   });
   if (name === "hub") renderHub();
-  if (name === "notes") renderMasterNotes();
-  if (name === "ncert77") renderNcert77();
-  if (name === "chem-pyq") renderChemPyqNotes();
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
   if (name === "practice") renderPractice();
@@ -324,6 +396,14 @@ function switchView(name) {
   if (name === "reader") {
     ensureReaderInitialized();
     renderToc();
+    if (readerMode === "guides") {
+      syncReaderToolbarUI();
+      renderStudyGuidesInto(document.getElementById("studyGuidesPanel"));
+    } else if (readerMode === "chapter") {
+      renderChapterReader(getActiveReaderChapter());
+    } else {
+      syncReaderToolbarUI();
+    }
   }
   window.scrollTo(0, 0);
 }
@@ -503,29 +583,52 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
 
 function syncReaderToolbarUI() {
   const isChapter = readerMode === "chapter";
+  const isGuides = readerMode === "guides";
+  const isPdf = !isChapter && !isGuides;
   const cBtn = document.getElementById("docChapterBtn");
+  const gBtn = document.getElementById("docGuidesBtn");
   const hBtn = document.getElementById("docHandbookBtn");
   const wBtn = document.getElementById("docWeightageBtn");
   if (cBtn) cBtn.classList.toggle("active", isChapter);
-  if (hBtn) hBtn.classList.toggle("active", !isChapter && currentDocName === "handbook");
-  if (wBtn) wBtn.classList.toggle("active", !isChapter && currentDocName === "weightage");
+  if (gBtn) gBtn.classList.toggle("active", isGuides);
+  if (hBtn) hBtn.classList.toggle("active", isPdf && currentDocName === "handbook");
+  if (wBtn) wBtn.classList.toggle("active", isPdf && currentDocName === "weightage");
 
+  const toc = document.getElementById("tocDrawer");
+  const tocBtn = document.getElementById("toggleTocBtn");
+  const stage = document.getElementById("readerStage");
+  const sgPanel = document.getElementById("studyGuidesPanel");
   const chrWrap = document.getElementById("chapterReaderWrap");
   const pdfWrap = document.getElementById("pdfCanvasWrap");
+  const chMeta = document.getElementById("readerChMeta");
+  const statusSel = document.getElementById("chapterStatusSelect");
+
+  if (sgPanel) sgPanel.style.display = isGuides ? "block" : "none";
+  if (stage) stage.style.display = isGuides ? "none" : "flex";
+  if (toc) toc.style.display = isGuides ? "none" : "";
+  if (tocBtn) tocBtn.style.display = isGuides ? "none" : "inline-grid";
+  if (chMeta) chMeta.style.visibility = isGuides ? "hidden" : "visible";
+  if (statusSel && isGuides) statusSel.style.display = "none";
+  if (isGuides) document.getElementById("notesDrawer")?.classList.remove("open");
+
   if (chrWrap) chrWrap.style.display = isChapter ? "flex" : "none";
-  if (pdfWrap) pdfWrap.style.display = isChapter ? "none" : "flex";
+  if (pdfWrap) pdfWrap.style.display = isPdf ? "flex" : "none";
 
   const pgCtrl = document.getElementById("readerPageControls");
   const zoomCtrl = document.getElementById("readerZoomControls");
   const invertBtn = document.getElementById("nightInvertBtn");
-  if (pgCtrl) pgCtrl.style.display = isChapter ? "none" : "flex";
-  if (zoomCtrl) zoomCtrl.style.display = isChapter ? "none" : "flex";
-  if (invertBtn) invertBtn.style.display = isChapter ? "none" : "inline-flex";
+  const bmBtn = document.getElementById("bookmarkPageBtn");
+  const ntBtn = document.getElementById("toggleNotesBtn");
+  if (pgCtrl) pgCtrl.style.display = isPdf ? "flex" : "none";
+  if (zoomCtrl) zoomCtrl.style.display = isPdf ? "flex" : "none";
+  if (invertBtn) invertBtn.style.display = isPdf ? "inline-flex" : "none";
+  if (bmBtn) bmBtn.style.display = isGuides ? "none" : "inline-grid";
+  if (ntBtn) ntBtn.style.display = isGuides ? "none" : "inline-grid";
 
   const hint = document.getElementById("readerFooterHint");
   if (hint) {
     hint.textContent = isChapter
-      ? "Structured chapter view · switch to PDF in toolbar for original pages"
+      ? "Unified chapter view · Notes, NCERT Formulas, Traps, Chem PYQs & Cards in one place"
       : currentDocName === "weightage"
         ? "Weightage PDF · 5 pages · Use ← / → keys to flip pages · B to bookmark"
         : "Use ← / → keys to flip pages · / to search all 474 pages · B to bookmark";
@@ -707,8 +810,11 @@ function renderChapterReader(ch, scrollSecIdx = null) {
           ${ch.subtitle ? `<p class="chr-sub">${esc(ch.subtitle.replace(/\s*·\s*$/, ""))}</p>` : ""}
         </div>
         <div class="chr-hero-actions">
-          <button class="btn-subtle" id="chrOpenPdfBtn">Original PDF p.${ch.startPage} ↗</button>
-          ${chemMatches.length ? `<button class="btn-primary" id="chrJumpChemBtn">Chem PYQs (${chemMatches.reduce((s, c) => s + (c.total || 0), 0)}) →</button>` : ""}
+          <button class="btn-subtle" id="chrOpenPdfBtn">PDF p.${ch.startPage} ↗</button>
+          ${(() => {
+            const vg = findStudyGuideForHandbookCh(ch);
+            return vg ? `<button class="btn-primary" id="chrOpenGuideBtn" data-vg-id="${esc(vg.id)}">Visual Guide &amp; Diagrams →</button>` : "";
+          })()}
         </div>
       </div>
 
@@ -746,8 +852,9 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       ${mnUnits.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-notes">Master Notes (${mnUnits.length})</button>` : ""}
       ${totalFormulas ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-formulas">Formulas (${totalFormulas})</button>` : ""}
       ${ncertChapters.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-concepts">Concepts &amp; Traps${totalTraps ? ` (${totalTraps})` : ""}</button>` : ""}
+      ${chemMatches.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-chempyq">Chem PYQ Patterns (${chemMatches.reduce((s, c) => s + (c.total || 0), 0)})</button>` : ""}
       ${hbCards.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-cards">Handbook Cards (${hbCards.length})</button>` : ""}
-      ${(driveFiles.length || chemMatches.length) ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-resources">Resources</button>` : ""}
+      ${driveFiles.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-resources">Drive PDFs (${driveFiles.length})</button>` : ""}
     </nav>
 
     ${mnUnits.length ? `
@@ -780,7 +887,6 @@ function renderChapterReader(ch, scrollSecIdx = null) {
           <div class="chr-ncert-group">
             <div class="chr-ncert-head">
               <h4>${esc(nc.title)} <span class="chr-sec-sub">· Class ${esc(String(nc.class))}</span></h4>
-              <button class="btn-xs" data-chr-open-ncert="${esc(nc.id)}">Open in NCERT 77 →</button>
             </div>
             <div class="ncert-formula-grid">
               ${nc.formulas.map((f) => `
@@ -845,6 +951,26 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       </section>
     ` : ""}
 
+    ${chemMatches.length ? `
+      <section class="chr-section" id="chr-sec-chempyq">
+        <div class="chr-sec-head">
+          <div>
+            <h2 class="chr-sec-title">Chem PYQ Patterns &amp; Diagrams</h2>
+            <div class="chr-sec-sub">${chemMatches.reduce((s, c) => s + (c.total || 0), 0)} verified PYQ patterns, shift insights &amp; reaction diagrams integrated inline</div>
+          </div>
+        </div>
+        ${chemMatches.map((cm) => `
+          <details class="chr-chempyq-acc">
+            <summary>
+              <span>Ch ${esc(String(cm.no))}: ${esc(cm.title)} <span class="chr-sec-sub">· ${esc(cm.branch || "Chemistry")}</span></span>
+              <span class="tag-pill tabular">${esc(String(cm.total || 0))} items</span>
+            </summary>
+            <div class="chr-chempyq-body chem-pyq-article">${sanitizeChemPyqHtml(cm.html)}</div>
+          </details>
+        `).join("")}
+      </section>
+    ` : ""}
+
     ${hbCards.length ? `
       <section class="chr-section" id="chr-sec-cards">
         <div class="chr-sec-head">
@@ -892,19 +1018,13 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       </section>
     ` : ""}
 
-    ${(driveFiles.length || chemMatches.length) ? `
+    ${driveFiles.length ? `
       <section class="chr-section" id="chr-sec-resources">
         <div class="chr-sec-head">
-          <h2 class="chr-sec-title">Companion Practice &amp; Theory PDFs</h2>
-          <span class="chr-sec-sub">Direct chapter links across your Study Studio</span>
+          <h2 class="chr-sec-title">Companion Theory PDFs (Drive)</h2>
+          <span class="chr-sec-sub">Direct chapter PDFs from your Theory Library</span>
         </div>
         <div class="chr-res-grid">
-          ${chemMatches.map((cm) => `
-            <button class="chr-res-card" style="text-align:left;cursor:pointer" data-chr-chem-slug="${esc(cm.slug)}">
-              <strong>Chem PYQs · Ch ${cm.no}: ${esc(cm.title)}</strong>
-              <span>${cm.total} PYQs &amp; Boosters + Shift Insights →</span>
-            </button>
-          `).join("")}
           ${driveFiles.map((df) => `
             <a class="chr-res-card" href="${esc(df.url || "#")}" target="_blank" rel="noopener">
               <strong>${esc(df.name)}</strong>
@@ -921,32 +1041,8 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     activeSearchHighlight = "";
     renderPdfPage(ch.startPage, "handbook");
   });
-  document.getElementById("chrJumpChemBtn")?.addEventListener("click", () => {
-    const first = chemMatches[0];
-    if (first) {
-      chemPyqState.mode = "chapter";
-      chemPyqState.selectedSlug = first.slug;
-      chemPyqState.branch = "All";
-      switchView("chem-pyq");
-    }
-  });
-  wrap.querySelectorAll("[data-chr-chem-slug]").forEach((b) => {
-    b.addEventListener("click", () => {
-      chemPyqState.mode = "chapter";
-      chemPyqState.selectedSlug = b.dataset.chrChemSlug;
-      chemPyqState.branch = "All";
-      switchView("chem-pyq");
-    });
-  });
-  wrap.querySelectorAll("[data-chr-open-ncert]").forEach((b) => {
-    b.addEventListener("click", () => {
-      ncertState.selectedId = b.dataset.chrOpenNcert;
-      ncertState.subject = "All";
-      ncertState.cls = "All";
-      ncertState.tag = "All";
-      ncertState.search = "";
-      switchView("ncert77");
-    });
+  document.getElementById("chrOpenGuideBtn")?.addEventListener("click", (e) => {
+    openStudyGuidesMode(e.currentTarget.dataset.vgId);
   });
   wrap.querySelectorAll("[data-chr-scroll]").forEach((b) => {
     b.addEventListener("click", () => {
@@ -986,17 +1082,20 @@ function renderChapterReader(ch, scrollSecIdx = null) {
   }
 }
 
-function ensureReaderInitialized() {
+function ensureReaderInitialized(skipDefaultRender = false) {
   if (!readerInitialized) {
     readerInitialized = true;
     if (window.innerWidth <= 980) {
       document.getElementById("tocDrawer").classList.add("collapsed");
     }
-    const ch = getChapterForPage(state.lastPage || 3) || DATA.chapters[0];
-    if (state.lastDoc === "weightage") {
-      renderPdfPage(1, "weightage");
-    } else {
-      renderChapterReader(ch);
+    renderToc();
+    if (!skipDefaultRender && readerMode !== "guides") {
+      const ch = getChapterForPage(state.lastPage || 3) || DATA.chapters[0];
+      if (state.lastDoc === "weightage") {
+        renderPdfPage(1, "weightage");
+      } else {
+        renderChapterReader(ch);
+      }
     }
   }
 }
@@ -1313,23 +1412,22 @@ function renderHub() {
             <div class="hero-eyebrow">Free · Open · Offline-Ready · Zero Login</div>
             <h1 class="hero-title">JEE Main 2027 Study Studio</h1>
             <p class="hero-desc">
-              Every active formula, concept, and vector diagram from the 474-page Master Revision Handbook — paired with <strong>77 NCERT + JEE Main chapter notes</strong>, <strong>25 Chemistry PYQ guides (1,721 items)</strong>, 54 verified unit summaries, 83 active Drive PDFs, and 2024–2026 NTA weightage rankings.
+              Everything unified inside <strong>Study</strong> — 474-page Master Handbook, <strong>54 unit notes</strong>, <strong>77 NCERT chapter notes</strong>, <strong>25 Chem PYQ guides (1,721 items)</strong>, and <strong>93 illustrated visual guides</strong> — plus 83 Drive PDFs and 2024–2026 NTA weightage rankings.
             </p>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="hubResumeBtn">
               Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500">· p.${state.lastPage || 3}</span> →
             </button>
+            <button class="btn-subtle" data-go="guides">Visual Guides (93)</button>
             <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
-            <button class="btn-subtle" data-go="ncert77">NCERT 77 Notes</button>
-            <button class="btn-subtle" data-go="chem-pyq">Chem PYQs (1,721)</button>
-            <button class="btn-subtle" data-go="notes">Study Guides (93)</button>
+            <button class="btn-subtle" data-go="plan">Plan &amp; Weightage</button>
           </div>
           <div class="hero-meta-strip tabular">
-            <span><strong>93</strong> Visual Study Guides</span>
+            <span><strong>93</strong> Visual Guides</span>
             <span><strong>7,798</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
-            <span><strong>77</strong> NCERT notes</span>
+            <span><strong>1</strong> Unified Study tab</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
           </div>
         </div>
@@ -3296,13 +3394,11 @@ async function renderPyqBankInto(mount) {
       const idxList = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
       const hit = idxList.find((g) => g.s === s && Array.isArray(g.ch) && g.ch.includes(qbState.ch));
       if (hit) {
-        sgState.subj = hit.s;
-        sgState.id = hit.id;
-        sgState.subtab = "guide";
         try { history.replaceState(null, "", `#guide:${encodeURIComponent(hit.id)}`); } catch {}
+        openStudyGuidesMode(hit.id);
+      } else {
+        openStudyGuidesMode();
       }
-      notesTab = "guides";
-      switchView("notes");
     });
     document.getElementById("qbBmBtn")?.addEventListener("click", () => {
       if (state.pyqBookmarks[q.id]) delete state.pyqBookmarks[q.id];
@@ -5027,39 +5123,31 @@ function updateTimerUI() {
 }
 
 // ==================== WIRE UP EVENTS ====================
+function applyHashRoute() {
+  const rawHash = (location.hash || "").replace(/^#/, "");
+  const h = rawHash.toLowerCase();
+  if (h.startsWith("guide:")) {
+    const parts = rawHash.split(":");
+    const gid = decodeURIComponent(parts[1] || "");
+    const sid = parts[2] ? decodeURIComponent(parts[2]) : "";
+    openStudyGuidesMode(gid || null, sid);
+  }
+  else if (h === "practice" || h === "series") { pracState.tab = "series"; switchView("practice"); }
+  else if (h === "build") { pracState.tab = "build"; switchView("practice"); }
+  else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
+  else if (h === "guides" || h === "notes") { openStudyGuidesMode(); }
+  else if (h === "study" || h === "reader") { switchView("reader"); }
+  else if (["ncert77", "chem-pyq", "library", "plan", "saved"].includes(h)) switchView(h);
+  else if (h === "hub") switchView("hub");
+  else renderHub();
+}
+
 function init() {
   try {
     applyTheme();
     updateTimerUI();
-    const rawHash = (location.hash || "").replace(/^#/, "");
-    const h = rawHash.toLowerCase();
-    if (h.startsWith("guide:")) {
-      const parts = rawHash.split(":");
-      const gid = decodeURIComponent(parts[1] || "");
-      const sid = parts[2] ? decodeURIComponent(parts[2]) : "";
-      if (gid) {
-        const meta = (window.STUDY_GUIDES_INDEX || []).find((g) => g.id === gid);
-        if (meta) sgState.subj = meta.s;
-        sgState.id = gid;
-        sgState.subtab = "guide";
-      }
-      notesTab = "guides";
-      switchView("notes");
-      if (sid) {
-        let tries = 0;
-        const waitSec = setInterval(() => {
-          const el = document.getElementById(`sg-sec-${sid}`);
-          if (el) { clearInterval(waitSec); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-          else if (++tries > 25) clearInterval(waitSec);
-        }, 120);
-      }
-    }
-    else if (h === "practice" || h === "series") { pracState.tab = "series"; switchView("practice"); }
-    else if (h === "build") { pracState.tab = "build"; switchView("practice"); }
-    else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
-    else if (h === "guides") { notesTab = "guides"; switchView("notes"); }
-    else if (["reader", "notes", "ncert77", "chem-pyq", "library", "plan", "saved"].includes(h)) switchView(h);
-    else renderHub();
+    applyHashRoute();
+    window.addEventListener("hashchange", applyHashRoute);
   } catch (err) {
     const view = document.getElementById("view-hub");
     if (view) {
@@ -5168,6 +5256,9 @@ function init() {
   document.getElementById("docChapterBtn").addEventListener("click", () => {
     const ch = getActiveReaderChapter();
     renderChapterReader(ch);
+  });
+  document.getElementById("docGuidesBtn")?.addEventListener("click", () => {
+    openStudyGuidesMode();
   });
   document.getElementById("docHandbookBtn").addEventListener("click", () => {
     renderPdfPage(state.lastPage || 3, "handbook");
@@ -5296,7 +5387,7 @@ function init() {
       state.theme = state.theme === "dark" ? "light" : "dark";
       saveState();
       applyTheme();
-    } else if (activeView === "reader") {
+    } else if (activeView === "reader" && readerMode !== "guides") {
       if (e.key === "ArrowRight" || e.key.toLowerCase() === "j") {
         if (readerMode === "chapter") {
           document.getElementById("nextChapterBtn").click();

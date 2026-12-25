@@ -35,10 +35,7 @@
 
       <nav class="main-nav" aria-label="Primary navigation">
         <button class="nav-tab active" data-nav="hub" id="navHub">Hub</button>
-        <button class="nav-tab" data-nav="reader" id="navReader">Reader</button>
-        <button class="nav-tab" data-nav="notes" id="navNotes">Notes</button>
-        <button class="nav-tab" data-nav="ncert77" id="navNcert77">NCERT 77</button>
-        <button class="nav-tab" data-nav="chem-pyq" id="navChemPyq">Chem PYQs</button>
+        <button class="nav-tab" data-nav="reader" id="navReader">Study</button>
         <button class="nav-tab" data-nav="library" id="navLibrary">Theory</button>
         <button class="nav-tab" data-nav="plan" id="navPlan">Plan</button>
         <button class="nav-tab" data-nav="practice" id="navPractice">Practice</button>
@@ -69,8 +66,8 @@
       <!-- 1. STUDY HUB VIEW -->
       <section class="view active" id="view-hub" aria-label="Study Hub"></section>
 
-      <!-- 2. HANDBOOK READER VIEW -->
-      <section class="view reader-view" id="view-reader" aria-label="Handbook Reader">
+      <!-- 2. UNIFIED STUDY WORKSPACE (Chapters 74 + Notes 54 + NCERT 77 + Chem PYQs 25 + Visual Guides 93 + Vector PDFs) -->
+      <section class="view reader-view" id="view-reader" aria-label="Unified Study Workspace">
         <aside class="toc-drawer" id="tocDrawer" aria-label="Chapters and Sections">
           <div class="toc-header">
             <div class="toc-tabs" role="tablist">
@@ -99,8 +96,9 @@
               <button class="icon-btn" id="toggleTocBtn" title="Toggle contents sidebar (T)" aria-label="Toggle contents sidebar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
               </button>
-              <div class="reader-doc-switch" role="group" aria-label="Switch reader mode">
+              <div class="reader-doc-switch" role="group" aria-label="Switch study mode">
                 <button class="doc-btn active" data-doc="chapter" id="docChapterBtn">Chapter</button>
+                <button class="doc-btn" data-doc="guides" id="docGuidesBtn">Visual Guides (93)</button>
                 <button class="doc-btn" data-doc="handbook" id="docHandbookBtn">PDF</button>
                 <button class="doc-btn" data-doc="weightage" id="docWeightageBtn">Weightage PDF</button>
               </div>
@@ -152,6 +150,8 @@
             </div>
           </div>
 
+          <div class="sg-panel-host" id="studyGuidesPanel" style="display:none"></div>
+
           <div class="reader-stage" id="readerStage">
             <div class="chr-wrap" id="chapterReaderWrap"></div>
             <div class="pdf-canvas-wrap" id="pdfCanvasWrap" style="display:none">
@@ -164,7 +164,7 @@
             </div>
             <div class="reader-bottom-nav">
               <button class="btn-subtle" id="prevChapterBtn">← Previous Chapter</button>
-              <span class="reader-footer-hint" id="readerFooterHint">Structured chapter view · switch to PDF in toolbar for original pages</span>
+              <span class="reader-footer-hint" id="readerFooterHint">Unified chapter view · Notes, NCERT Formulas, Traps, Chem PYQs &amp; Cards in one place</span>
               <button class="btn-subtle" id="nextChapterBtn">Next Chapter →</button>
             </div>
           </div>
@@ -174,15 +174,6 @@
           <div class="notes-drawer-inner" id="notesDrawerContent"></div>
         </aside>
       </section>
-
-      <!-- 2b. VERIFIED FORMULA & CONCEPT NOTES (54 UNITS) VIEW -->
-      <section class="view" id="view-notes" aria-label="Master Formula and Concept Notes"></section>
-
-      <!-- 2b2. NCERT 77 CHAPTER NOTES (29 PHY + 21 CHEM + 27 MATH) -->
-      <section class="view" id="view-ncert77" aria-label="NCERT 77 Chapter Notes"></section>
-
-      <!-- 2c. CHEMISTRY 25-CHAPTER PYQ NOTES (1,721 ITEMS + 31 DIAGRAMS) -->
-      <section class="view" id="view-chem-pyq" aria-label="Chemistry 25-Chapter PYQ Notes"></section>
 
       <!-- 3. THEORY LIBRARY (GOOGLE DRIVE) VIEW -->
       <section class="view" id="view-library" aria-label="Theory PDF Library"></section>
