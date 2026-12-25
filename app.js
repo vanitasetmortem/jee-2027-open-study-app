@@ -1316,12 +1316,12 @@ function renderHub() {
             <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
             <button class="btn-subtle" data-go="ncert77">NCERT 77 Notes</button>
             <button class="btn-subtle" data-go="chem-pyq">Chem PYQs (1,721)</button>
-            <button class="btn-subtle" data-go="notes">54 Unit Notes</button>
+            <button class="btn-subtle" data-go="notes">Study Guides (93)</button>
           </div>
           <div class="hero-meta-strip tabular">
+            <span><strong>93</strong> Visual Study Guides</span>
             <span><strong>7,798</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
-            <span><strong>477</strong> Flashcards</span>
             <span><strong>77</strong> NCERT notes</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
           </div>
@@ -1487,11 +1487,477 @@ function renderHub() {
   });
 }
 
-// ==================== VERIFIED FORMULA & CONCEPT NOTES (54 UNITS) ====================
+// ==================== STUDY GUIDES (93) & VERIFIED UNIT SUMMARIES (54) ====================
+let notesTab = "guides"; // "guides" | "units"
 let mnFilter = { subject: "Physics", gapOnly: false, q: "" };
+
+const sgState = {
+  subj: "all", // "all" | "p" | "c" | "m"
+  q: "",
+  id: "p_units",
+  subtab: "guide", // "guide" | "flash" | "lab"
+};
+const sgCache = new Map();
+let sgPkIndex = null;
+const sgPkBufs = new Map();
+const sgObjUrls = new Map();
+const SG_BR_LABELS = {
+  mech: "Mechanics", matter: "Matter & Heat", em: "Electrostatics & EM", opt: "Optics", modern: "Modern Physics",
+  phy: "Physical Chemistry", inorg: "Inorganic Chemistry", org: "Organic Chemistry", chem: "Chemistry",
+  alg: "Algebra", coord: "Coordinate Geometry", calc: "Calculus", mat: "Matrices & Det", vec: "Vectors & 3D",
+};
+const SG_SUBJ_NAMES = { p: "Physics", c: "Chemistry", m: "Maths" };
+
+async function sgEnsurePkIndex() {
+  if (sgPkIndex) return sgPkIndex;
+  const r = await fetch("./bank/st.pk.json");
+  if (!r.ok) throw new Error(`bank/st.pk.json HTTP ${r.status}`);
+  sgPkIndex = await r.json();
+  return sgPkIndex;
+}
+
+async function sgGetPackBuf(url) {
+  if (sgPkBufs.has(url)) return sgPkBufs.get(url);
+  const p = (async () => {
+    let resp = null;
+    try {
+      const cache = await caches.open("jee-2027-qpacks-v1");
+      resp = await cache.match(url);
+      if (!resp) {
+        resp = await fetch(url);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        cache.put(url, resp.clone()).catch(() => {});
+      }
+    } catch {
+      resp = await fetch(url);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    }
+    return resp.arrayBuffer();
+  })();
+  sgPkBufs.set(url, p);
+  p.catch(() => sgPkBufs.delete(url));
+  while (sgPkBufs.size > 4) sgPkBufs.delete(sgPkBufs.keys().next().value);
+  return p;
+}
+
+async function sgResolveFig(relPath) {
+  if (!relPath) return null;
+  if (sgObjUrls.has(relPath)) return sgObjUrls.get(relPath);
+  const ix = await sgEnsurePkIndex();
+  const e = ix?.f?.[relPath];
+  if (!e) return null;
+  const buf = await sgGetPackBuf(`./study/pk/${ix.packs[e[0]]}`);
+  const mime = relPath.endsWith(".svg") ? "image/svg+xml" : relPath.endsWith(".webp") ? "image/webp" : "image/png";
+  const url = URL.createObjectURL(new Blob([buf.slice(e[1], e[1] + e[2])], { type: mime }));
+  sgObjUrls.set(relPath, url);
+  return url;
+}
+
+function sgHydrate(root) {
+  if (!root) return;
+  // Render KaTeX math spans using bundled KaTeX 0.16.21
+  if (window.katex?.render) {
+    root.querySelectorAll(".kx[data-t]").forEach((el) => {
+      if (el.dataset.kxDone) return;
+      el.dataset.kxDone = "1";
+      const tex = el.getAttribute("data-t") || "";
+      try {
+        window.katex.render(tex, el, { throwOnError: false, displayMode: el.classList.contains("dmath") });
+      } catch {
+        el.textContent = tex;
+      }
+    });
+  }
+  // Lazy decode packed SVG/PNG figures from study/pk/*.bin
+  root.querySelectorAll("img[data-sg-fig]").forEach((img) => {
+    const rel = img.dataset.sgFig;
+    sgResolveFig(rel)
+      .then((url) => {
+        if (url && document.body.contains(img)) img.src = url;
+        else if (!url && img.closest(".sg-fig")) img.closest(".sg-fig").remove();
+      })
+      .catch(() => { if (img.closest(".sg-fig")) img.closest(".sg-fig").remove(); });
+  });
+}
+
+function sgRenderFig(fid, figs) {
+  const f = figs?.[fid];
+  if (!f) return "";
+  const dk = f.dk === 0 ? "" : "sg-dk-inv";
+  if (f.svg) return `<div class="sg-fig ${dk}">${f.svg}</div>`;
+  if (f.f) {
+    const rel = String(f.f).replace(/^study\//, "");
+    const wStyle = f.w ? `max-width:${Math.min(Math.round(f.w * 1.15), 760)}px` : "";
+    return `<div class="sg-fig ${dk}"><img data-sg-fig="${esc(rel)}" alt="Diagram ${esc(fid)}" style="${wStyle}" loading="lazy" /></div>`;
+  }
+  return "";
+}
+
+function sgRenderBodyItem(it, figs) {
+  if (!it) return "";
+  if (typeof it === "string") return `<p class="sg-p">${it}</p>`;
+  switch (it.t) {
+    case "p": return `<p class="sg-p">${it.h || ""}</p>`;
+    case "sub": return `<div class="sg-sub">${it.h || ""}</div>`;
+    case "li": return `<ul class="sg-ul"><li>${it.h || ""}</li></ul>`;
+    case "fig": return sgRenderFig(it.id, figs);
+    case "callout": return `<div class="sg-callout">${it.h || ""}</div>`;
+    case "kv": {
+      const pairs = [
+        ["Spot It", it.spot], ["Reagent", it.reagent], ["Does", it.does], ["Product", it.product],
+        ["Condition", it.cond], ["Mechanism", it.mech], ["Trap", it.trap], ["Note", it.note],
+      ].filter(([, v]) => v);
+      return `<div class="sg-kv">${pairs.map(([k, v]) => `<div><span class="sg-kv-lbl">${k}</span><div>${v}</div></div>`).join("")}</div>`;
+    }
+    case "table": {
+      const rows = Array.isArray(it.rows) ? it.rows : [];
+      if (!rows.length) return "";
+      return `<div class="sg-table-wrap"><table class="sg-table">${rows.map((r) => `<tr>${(Array.isArray(r) ? r : []).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    }
+    case "panels": {
+      const items = Array.isArray(it.items) ? it.items : [];
+      return `<div class="sg-panels">${items.map((p) => `
+        <div class="sg-panel">
+          ${p.h ? `<div style="font-weight:700">${p.h}</div>` : ""}
+          ${p.b ? `<div>${p.b}</div>` : ""}
+          ${(p.figs || []).map((fid) => sgRenderFig(fid, figs)).join("")}
+        </div>
+      `).join("")}</div>`;
+    }
+    default: return it.h ? `<p class="sg-p">${it.h}</p>` : "";
+  }
+}
+
+function sgRenderBlock(b, figs, patterns) {
+  if (!b) return "";
+  switch (b.t) {
+    case "card": {
+      const kind = String(b.k || "concept");
+      const kindCls = kind === "trap" ? "k-trap" : kind === "formula" ? "k-formula" : kind === "shortcut" ? "k-shortcut" : kind === "adv" ? "k-adv" : "";
+      const items = Array.isArray(b.body) ? b.body : [];
+      // Group consecutive li items into a single <ul>
+      let bodyHtml = "";
+      let liBuf = [];
+      const flushLi = () => {
+        if (liBuf.length) { bodyHtml += `<ul class="sg-ul">${liBuf.map((x) => `<li>${x}</li>`).join("")}</ul>`; liBuf = []; }
+      };
+      for (const it of items) {
+        if (it && typeof it === "object" && it.t === "li") liBuf.push(it.h || "");
+        else { flushLi(); bodyHtml += sgRenderBodyItem(it, figs); }
+      }
+      flushLi();
+      return `
+        <div class="sg-card ${kindCls}">
+          <div class="sg-card-head">
+            <div class="sg-card-title">${b.title || esc(b.plain || "")}</div>
+            <span class="sg-kind-pill">${esc(b.label || kind)}</span>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+    case "fig": return sgRenderFig(b.id, figs);
+    case "p": return `<p class="sg-p">${b.h || ""}</p>`;
+    case "sub": return `<div class="sg-sub">${b.h || ""}</div>`;
+    case "li": return `<ul class="sg-ul"><li>${b.h || ""}</li></ul>`;
+    case "table": return sgRenderBodyItem(b, figs);
+    case "pyqref": {
+      const pat = patterns?.[b.code];
+      if (!pat) return "";
+      return `<div class="sg-callout" style="background:var(--bg-subtle);border-color:var(--border)"><strong>Pattern ${esc(pat.code || b.code)}:</strong> ${esc(pat.title || "")}${pat.n ? ` <span class="mono" style="color:var(--ink-muted)">(${esc(pat.n)} PYQs)</span>` : ""}</div>`;
+    }
+    case "mcq": {
+      const opts = Array.isArray(b.opts) ? b.opts : [];
+      return `
+        <div class="sg-mcq">
+          <div class="sg-card-head">
+            <strong>${b.title || "Practice MCQ"}</strong>
+            ${b.src ? `<span class="sg-kind-pill">${esc(b.src)}</span>` : ""}
+          </div>
+          <div class="sg-p">${b.q || ""}</div>
+          ${opts.length ? `<div class="sg-mcq-opts">${opts.map((o, i) => `<div class="sg-mcq-opt"><strong>(${String.fromCharCode(65 + i)})</strong> ${o}</div>`).join("")}</div>` : ""}
+          <details>
+            <summary>Show Answer &amp; Solution</summary>
+            <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;font-size:12.6px">
+              ${b.ans ? `<div><strong>Answer:</strong> ${b.ans}</div>` : ""}
+              ${b.idea ? `<div><strong>Key Idea:</strong> ${b.idea}</div>` : ""}
+              ${b.sol ? `<div>${b.sol}</div>` : ""}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+    case "solved": {
+      const steps = Array.isArray(b.steps) ? b.steps : [];
+      return `
+        <div class="sg-solved">
+          <div class="sg-card-head">
+            <strong>${b.title || "Solved Example"}</strong>
+            <span class="sg-kind-pill">Solved</span>
+          </div>
+          <div class="sg-p">${b.q || ""}</div>
+          <details>
+            <summary>Show Step-by-Step Solution</summary>
+            <div style="margin-top:6px;display:flex;flex-direction:column;gap:5px;font-size:12.6px">
+              ${steps.length ? `<ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
+              ${b.ans ? `<div><strong>Answer:</strong> ${b.ans}</div>` : ""}
+            </div>
+          </details>
+        </div>
+      `;
+    }
+    default: return "";
+  }
+}
+
+async function sgLoadGuide(id) {
+  if (sgCache.has(id)) return sgCache.get(id);
+  const r = await fetch(`./study/c/${id}.json`);
+  if (!r.ok) throw new Error(`study/c/${id}.json HTTP ${r.status}`);
+  const d = await r.json();
+  sgCache.set(id, d);
+  return d;
+}
+
+async function renderStudyGuidesInto(mount) {
+  if (!mount) return;
+  const idxList = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
+  if (!idxList.length) {
+    mount.innerHTML = `<div class="card empty-state">Study Guides index not loaded.</div>`;
+    return;
+  }
+  const qLower = sgState.q.trim().toLowerCase();
+  const filtered = idxList.filter((g) => {
+    if (sgState.subj !== "all" && g.s !== sgState.subj) return false;
+    if (qLower && !`${g.t} ${g.sh} ${g.b} ${SG_BR_LABELS[g.br] || ""}`.toLowerCase().includes(qLower)) return false;
+    return true;
+  });
+  const selMeta = idxList.find((g) => g.id === sgState.id) || filtered[0] || idxList[0];
+  sgState.id = selMeta.id;
+
+  // Group sidebar list by branch
+  let sideHtml = "";
+  let lastGroup = "";
+  for (const g of filtered) {
+    const grp = `${SG_SUBJ_NAMES[g.s]} · ${SG_BR_LABELS[g.br] || g.br}`;
+    if (grp !== lastGroup) {
+      sideHtml += `<div class="sg-br-label">${esc(grp)}</div>`;
+      lastGroup = grp;
+    }
+    sideHtml += `
+      <button class="sg-item ${g.id === sgState.id ? "active" : ""}" data-sg-pick="${g.id}">
+        <div class="sg-item-top">
+          <span class="sg-item-title">${g.num ? esc(g.num) + ". " : ""}${esc(g.t)}</span>
+        </div>
+        <span class="sg-item-meta">${g.secs} secs${g.figs ? ` · ${g.figs} figs` : ""}${g.fc ? ` · ${g.fc} cards` : ""}</span>
+      </button>
+    `;
+  }
+
+  mount.innerHTML = `
+    <div class="sg-shell">
+      <aside class="sg-side" aria-label="Study guides list">
+        <div class="sg-side-head">
+          <div class="sg-subj-tabs">
+            ${[["all", "All"], ["p", "Phy"], ["c", "Chem"], ["m", "Math"]].map(([k, l]) => `
+              <button class="sg-subj-btn ${sgState.subj === k ? "active" : ""}" data-sg-subj="${k}">${l}</button>
+            `).join("")}
+          </div>
+          <input type="search" class="sg-search" id="sgSearchIn" placeholder="Filter 93 guides…" value="${esc(sgState.q)}" />
+        </div>
+        <div class="sg-list">${sideHtml || `<div class="empty-state" style="padding:18px 8px;font-size:12px">No guides match.</div>`}</div>
+      </aside>
+      <div class="sg-main" id="sgMain">
+        <div class="card empty-state">Loading ${esc(selMeta.t)}…</div>
+      </div>
+    </div>
+  `;
+
+  mount.querySelectorAll("[data-sg-subj]").forEach((b) => b.addEventListener("click", () => {
+    sgState.subj = b.dataset.sgSubj;
+    renderStudyGuidesInto(mount);
+  }));
+  mount.querySelectorAll("[data-sg-pick]").forEach((b) => b.addEventListener("click", () => {
+    sgState.id = b.dataset.sgPick;
+    sgState.subtab = "guide";
+    renderStudyGuidesInto(mount);
+  }));
+  document.getElementById("sgSearchIn")?.addEventListener("input", (e) => {
+    const pos = e.target.selectionStart;
+    sgState.q = e.target.value;
+    renderStudyGuidesInto(mount);
+    const inp = document.getElementById("sgSearchIn");
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+
+  const mainEl = document.getElementById("sgMain");
+  let data;
+  try {
+    data = await sgLoadGuide(selMeta.id);
+  } catch (err) {
+    if (mainEl) mainEl.innerHTML = `<div class="card empty-state">Could not load guide (${esc(err.message)}).</div>`;
+    return;
+  }
+  if (!document.body.contains(mainEl) || sgState.id !== selMeta.id) return;
+
+  const hasFlash = (data.flash || []).length > 0;
+  const hasLabOrOrders = Boolean(data.lab?.rows?.length || data.orders?.length);
+  if (sgState.subtab === "flash" && !hasFlash) sgState.subtab = "guide";
+  if (sgState.subtab === "lab" && !hasLabOrOrders) sgState.subtab = "guide";
+
+  let bodyHtml = "";
+  if (sgState.subtab === "flash") {
+    bodyHtml = `
+      <div class="sg-fc-grid">
+        ${(data.flash || []).map((f) => `
+          <div class="sg-fc" tabindex="0">
+            <div>${f.f || ""}</div>
+            <div class="sg-fc-hint">Tap to reveal answer</div>
+            <div class="sg-fc-back">${f.b || ""}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (sgState.subtab === "lab") {
+    const ordersHtml = (data.orders || []).length ? `
+      <div class="sg-sec-card">
+        <div class="sg-sec-head"><h3 class="sg-sec-title">Key Rankings &amp; Orders</h3></div>
+        ${(data.orders || []).map((o) => `
+          <div class="sg-card">
+            <div class="sg-card-title">${esc(o.t || "Order")}</div>
+            <div style="font-size:13px">${(o.items || []).map((x) => `<span class="chip" style="display:inline-flex;margin:2px">${x}</span>`).join(" &lt; ")}</div>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+    const labHtml = data.lab?.rows?.length ? `
+      <div class="sg-sec-card">
+        <div class="sg-sec-head"><h3 class="sg-sec-title">Lab &amp; Identification Tests</h3></div>
+        <div class="sg-table-wrap">
+          <table class="sg-table">
+            <tr><th>Compound</th>${(data.lab.tests || []).map(([, lbl]) => `<th>${esc(lbl)}</th>`).join("")}<th>Why</th></tr>
+            ${data.lab.rows.map((row) => `
+              <tr>
+                <td><strong>${esc(row.n || "")}</strong></td>
+                ${(data.lab.tests || []).map(([k]) => `<td style="text-align:center">${row.r?.[k] ? `<span style="color:var(--ok);font-weight:700">✓</span>` : `<span style="color:var(--ink-muted)">—</span>`}</td>`).join("")}
+                <td>${row.why || ""}</td>
+              </tr>
+            `).join("")}
+          </table>
+        </div>
+      </div>
+    ` : "";
+    bodyHtml = ordersHtml + labHtml;
+  } else {
+    bodyHtml = (data.sections || []).map((sec) => {
+      const blocks = Array.isArray(sec.blocks) ? sec.blocks : [];
+      let secHtml = "";
+      let liBuf = [];
+      const flush = () => {
+        if (liBuf.length) { secHtml += `<ul class="sg-ul">${liBuf.map((x) => `<li>${x}</li>`).join("")}</ul>`; liBuf = []; }
+      };
+      for (const b of blocks) {
+        if (b?.t === "li") liBuf.push(b.h || "");
+        else { flush(); secHtml += sgRenderBlock(b, data.figs, data.patterns); }
+      }
+      flush();
+      return `
+        <section class="sg-sec-card" id="sg-sec-${esc(sec.id)}">
+          <div class="sg-sec-head">
+            ${sec.num ? `<span class="sg-sec-num">§${esc(sec.num)}</span>` : ""}
+            <h3 class="sg-sec-title">${sec.title || esc(sec.plain || "")}</h3>
+            ${sec.adv ? `<span class="sg-kind-pill" style="background:var(--tier-b-bg);color:var(--tier-b)">JEE Adv</span>` : ""}
+          </div>
+          ${secHtml}
+        </section>
+      `;
+    }).join("");
+  }
+
+  mainEl.innerHTML = `
+    <div class="sg-hero">
+      <div class="sg-hero-top">
+        <div style="min-width:0">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span class="subj-tag subj-${selMeta.s === "p" ? "Physics" : selMeta.s === "c" ? "Chemistry" : "Mathematics"}">${SG_SUBJ_NAMES[selMeta.s]} · ${esc(SG_BR_LABELS[selMeta.br] || selMeta.br)}</span>
+            <span class="sg-kind-pill">${(data.sections || []).length} Sections</span>
+            ${selMeta.figs ? `<span class="sg-kind-pill">${selMeta.figs} Diagrams</span>` : ""}
+          </div>
+          <h2 class="sg-title">${esc(data.title || selMeta.t)}</h2>
+          ${data.hero?.blurb ? `<p class="sg-blurb">${data.hero.blurb}</p>` : ""}
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          ${selMeta.ch?.length ? `<button class="btn-primary" style="padding:6px 12px;font-size:12px" id="sgPracticePyqBtn">Practice PYQs →</button>` : ""}
+          ${selMeta.id === "ald" ? `<a class="btn-subtle" style="padding:6px 11px;font-size:12px" href="./study/pdf/ald.pdf" target="_blank" rel="noopener">PDF ↗</a>` : ""}
+        </div>
+      </div>
+
+      ${(hasFlash || hasLabOrOrders) ? `
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="chip ${sgState.subtab === "guide" ? "active" : ""}" data-sg-tab="guide">Illustrated Guide</button>
+          ${hasFlash ? `<button class="chip ${sgState.subtab === "flash" ? "active" : ""}" data-sg-tab="flash">Flashcards (${data.flash.length})</button>` : ""}
+          ${hasLabOrOrders ? `<button class="chip ${sgState.subtab === "lab" ? "active" : ""}" data-sg-tab="lab">Orders &amp; Lab Tests</button>` : ""}
+        </div>
+      ` : ""}
+
+      ${sgState.subtab === "guide" && (data.sections || []).length > 1 ? `
+        <div class="sg-sec-nav">
+          ${(data.sections || []).map((sec) => `<button class="btn-xs" data-sg-jump="sg-sec-${esc(sec.id)}">${sec.num ? `§${esc(sec.num)} ` : ""}${esc((sec.plain || sec.title || "").slice(0, 26))}</button>`).join("")}
+        </div>
+      ` : ""}
+    </div>
+    ${bodyHtml}
+  `;
+
+  sgHydrate(mainEl);
+
+  mainEl.querySelectorAll("[data-sg-tab]").forEach((b) => b.addEventListener("click", () => {
+    sgState.subtab = b.dataset.sgTab;
+    renderStudyGuidesInto(mount);
+  }));
+  mainEl.querySelectorAll("[data-sg-jump]").forEach((b) => b.addEventListener("click", () => {
+    document.getElementById(b.dataset.sgJump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  mainEl.querySelectorAll(".sg-fc").forEach((c) => {
+    const toggle = () => c.classList.toggle("flipped");
+    c.addEventListener("click", toggle);
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+  document.getElementById("sgPracticePyqBtn")?.addEventListener("click", () => {
+    qbState.subj = selMeta.s;
+    qbState.ch = selMeta.ch[0];
+    qbState.idx = 0;
+    pracState.tab = "pyqbank";
+    switchView("practice");
+  });
+}
 
 function renderMasterNotes() {
   const view = document.getElementById("view-notes");
+  const guidesCount = (window.STUDY_GUIDES_INDEX || []).length;
+  const switcherHtml = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+      <div>
+        <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">${notesTab === "guides" ? `Illustrated Study Guides (${guidesCount})` : "Formula &amp; Concept Notes (54 Verified Units)"}</h1>
+        <div class="section-sub">${notesTab === "guides" ? "93 visual chapter guides with diagrams, reaction charts, traps, shortcuts, solved examples, MCQs &amp; flashcards" : "100% original, accuracy-checked summaries aligned to the official Oct 24, 2026 NTA JEE Main 2027 syllabus"}</div>
+      </div>
+      <div class="plan-subnav" style="margin-bottom:0" role="tablist">
+        <button class="plan-subtab ${notesTab === "guides" ? "active" : ""}" data-notes-tab="guides">Study Guides (${guidesCount})</button>
+        <button class="plan-subtab ${notesTab === "units" ? "active" : ""}" data-notes-tab="units">54 Unit Summaries</button>
+      </div>
+    </div>
+  `;
+
+  if (notesTab === "guides") {
+    view.innerHTML = `<div class="page-wrap" style="max-width:1320px">${switcherHtml}<div id="sgMount"></div></div>`;
+    view.querySelectorAll("[data-notes-tab]").forEach((b) => b.addEventListener("click", () => {
+      notesTab = b.dataset.notesTab;
+      renderMasterNotes();
+    }));
+    renderStudyGuidesInto(document.getElementById("sgMount"));
+    return;
+  }
+
   const allUnits = MASTER_NOTES.units || [];
   const qLower = mnFilter.q.trim().toLowerCase();
 
@@ -1512,13 +1978,7 @@ function renderMasterNotes() {
 
   view.innerHTML = `
     <div class="page-wrap">
-      <div class="section-head" style="margin-top:0">
-        <div>
-          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Formula &amp; Concept Notes (54 Verified Units)</h1>
-          <div class="section-sub">100% original, accuracy-checked summaries aligned to the official Oct 24, 2026 NTA JEE Main 2027 syllabus — including all ${gapCount} Drive gap-filled units</div>
-        </div>
-        <span class="sy-badge sy-active tabular">${MASTER_NOTES.meta?.verifiedChecks || 54}/${allUnits.length} Accuracy Checks ✓</span>
-      </div>
+      ${switcherHtml}
 
       <div class="toolbar-row">
         <div class="filter-group">
@@ -1567,6 +2027,10 @@ function renderMasterNotes() {
     </div>
   `;
 
+  view.querySelectorAll("[data-notes-tab]").forEach((b) => b.addEventListener("click", () => {
+    notesTab = b.dataset.notesTab;
+    renderMasterNotes();
+  }));
   view.querySelectorAll("[data-mn-subj]").forEach((b) => {
     b.addEventListener("click", () => {
       mnFilter.gapOnly = false;
@@ -4095,7 +4559,7 @@ function renderPractice() {
           <div>
             <div class="hero-eyebrow">OPEN CBT · SCORES · MISTAKES · FLASHCARDS · STREAK</div>
             <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin-top:2px">Practice &amp; Performance Tracker</h1>
-            <div class="section-sub">Inspired by Ayaazthepro's JEE Tracker — 100% free, zero-login, offline-ready, backed up in Saved → Export JSON.</div>
+            <div class="section-sub">100% free, zero-login, offline-ready — all scores, mistakes, flashcards &amp; logs back up in Saved → Export JSON.</div>
           </div>
           <div class="plan-hero-actions">
             <span class="prac-streak-chip">🔥 ${stStats.streak}d streak</span>
@@ -4545,6 +5009,7 @@ function init() {
     if (h === "practice" || h === "series") { pracState.tab = "series"; switchView("practice"); }
     else if (h === "build") { pracState.tab = "build"; switchView("practice"); }
     else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
+    else if (h === "guides") { notesTab = "guides"; switchView("notes"); }
     else if (["reader", "notes", "ncert77", "chem-pyq", "library", "plan", "saved"].includes(h)) switchView(h);
     else renderHub();
   } catch (err) {
