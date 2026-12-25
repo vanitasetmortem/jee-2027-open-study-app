@@ -3210,6 +3210,11 @@ async function renderPyqBankInto(mount) {
           </div>
         ` : ""}
 
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0">
+          <span class="section-sub">Need concepts, formulas, tricks or worked examples for this chapter?</span>
+          <button class="btn-xs" id="qbGuideBtn">Concepts, Formulas &amp; Tricks →</button>
+        </div>
+
         <div class="qb-footer">
           <button class="btn-subtle" id="qbPrevBtn" ${qbState.idx <= 0 ? "disabled" : ""}>← Previous</button>
           <span class="section-sub tabular">Chapter ${qbState.ch + 1}/${bank.chapters.length}: ${esc(bank.chapters[qbState.ch].n)}</span>
@@ -3287,6 +3292,18 @@ async function renderPyqBankInto(mount) {
     document.getElementById("qbSelfBadBtn")?.addEventListener("click", () => { recordPyqAttempt(q, false, "Self ✕"); renderPyqBankInto(mount); });
     document.getElementById("qbResetQBtn")?.addEventListener("click", () => { delete state.pyqAttempts[q.id]; saveState(); renderPyqBankInto(mount); });
     document.getElementById("qbSolBtn")?.addEventListener("click", () => { qbState.showSol = !qbState.showSol; renderPyqBankInto(mount); });
+    document.getElementById("qbGuideBtn")?.addEventListener("click", () => {
+      const idxList = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
+      const hit = idxList.find((g) => g.s === s && Array.isArray(g.ch) && g.ch.includes(qbState.ch));
+      if (hit) {
+        sgState.subj = hit.s;
+        sgState.id = hit.id;
+        sgState.subtab = "guide";
+        try { history.replaceState(null, "", `#guide:${encodeURIComponent(hit.id)}`); } catch {}
+      }
+      notesTab = "guides";
+      switchView("notes");
+    });
     document.getElementById("qbBmBtn")?.addEventListener("click", () => {
       if (state.pyqBookmarks[q.id]) delete state.pyqBookmarks[q.id];
       else state.pyqBookmarks[q.id] = true;
@@ -3571,6 +3588,7 @@ async function renderCustomTestBuilderInto(mount) {
           n: qn,
           qid: q.id,
           sub: s,
+          ch: q.c,
           sec: q.t === "mcq" ? "A" : "B",
           type: q.t === "num" ? "num" : "mcq",
           img: q.img,
@@ -3919,6 +3937,7 @@ function tsBuildPack(test, fullMode, salt = 0) {
         n: qn,
         qid: q.id,
         sub: s,
+        ch: q.c,
         sec: q.t === "mcq" ? "A" : "B",
         type: q.t === "num" ? "num" : "mcq",
         img: q.img,
@@ -5012,8 +5031,30 @@ function init() {
   try {
     applyTheme();
     updateTimerUI();
-    const h = (location.hash || "").replace(/^#/, "").toLowerCase();
-    if (h === "practice" || h === "series") { pracState.tab = "series"; switchView("practice"); }
+    const rawHash = (location.hash || "").replace(/^#/, "");
+    const h = rawHash.toLowerCase();
+    if (h.startsWith("guide:")) {
+      const parts = rawHash.split(":");
+      const gid = decodeURIComponent(parts[1] || "");
+      const sid = parts[2] ? decodeURIComponent(parts[2]) : "";
+      if (gid) {
+        const meta = (window.STUDY_GUIDES_INDEX || []).find((g) => g.id === gid);
+        if (meta) sgState.subj = meta.s;
+        sgState.id = gid;
+        sgState.subtab = "guide";
+      }
+      notesTab = "guides";
+      switchView("notes");
+      if (sid) {
+        let tries = 0;
+        const waitSec = setInterval(() => {
+          const el = document.getElementById(`sg-sec-${sid}`);
+          if (el) { clearInterval(waitSec); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+          else if (++tries > 25) clearInterval(waitSec);
+        }, 120);
+      }
+    }
+    else if (h === "practice" || h === "series") { pracState.tab = "series"; switchView("practice"); }
     else if (h === "build") { pracState.tab = "build"; switchView("practice"); }
     else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
     else if (h === "guides") { notesTab = "guides"; switchView("notes"); }

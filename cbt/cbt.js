@@ -17,11 +17,319 @@
   let RUN = null; // { mode, timed, qs, startedAt, endAt, cur, ans, mark, vis, submitted }
   let timerId = null;
   let reviewFilter = "all";
+  let SOL_OPEN = true;
+  const SOL_EXPANDED_QS = new Set();
 
   // Lazy binary pack decoder for custom tests reading ../q/{p,c,m}/*.bin
   const pkIndex = {};
   const pkBufs = new Map();
   const objUrls = new Map();
+
+  // Post-submit Solutions, Concepts, Formulas & Tricks caches
+  let qtopMapPromise = null;
+  let qtopMap = null;
+  const guideCache = new Map();
+
+  async function ensureQtopMap() {
+    if (qtopMap) return qtopMap;
+    if (!qtopMapPromise) {
+      qtopMapPromise = (async () => {
+        try {
+          const r = await fetch("../bank/qtop.json");
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const raw = await r.json();
+          const map = new Map();
+          for (const [gid, secs] of Object.entries(raw || {})) {
+            for (const [sid, qids] of Object.entries(secs || {})) {
+              for (const qid of qids || []) {
+                if (!map.has(qid)) map.set(qid, { gid, sid });
+              }
+            }
+          }
+          qtopMap = map;
+        } catch {
+          qtopMap = new Map();
+        }
+        return qtopMap;
+      })();
+    }
+    return qtopMapPromise;
+  }
+
+  async function ensureGuide(gid) {
+    if (guideCache.has(gid)) return guideCache.get(gid);
+    const p = fetch(`../study/c/${gid}.json`).then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    });
+    guideCache.set(gid, p);
+    p.catch(() => guideCache.delete(gid));
+    return p;
+  }
+
+  function findGuideMatchSync(q) {
+    // 1. Exact qid -> (guideId, sectionId) from qtop.json
+    if (q.qid && qtopMap && qtopMap.has(q.qid)) {
+      return { ...qtopMap.get(q.qid), exact: true };
+    }
+    const idxList = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
+    // 2. Explicit chapter index passed by Test Series / Custom Test Builder
+    if (q.ch !== undefined && q.ch !== null && q.ch !== "") {
+      const chNum = Number(q.ch);
+      const hit = idxList.find((g) => g.s === q.sub && Array.isArray(g.ch) && g.ch.includes(chNum));
+      if (hit) return { gid: hit.id, sid: null, exact: false };
+    }
+    // 3. Fallback: parse chapter index from qid like "p:21_Q5" or "c:05_Q3"
+    if (q.qid) {
+      const m = String(q.qid).match(/^([pcm]):(\d+)_/);
+      if (m) {
+        const chNum = Math.max(0, Number(m[2]) - 1);
+        const hit = idxList.find((g) => g.s === m[1] && Array.isArray(g.ch) && g.ch.includes(chNum));
+        if (hit) return { gid: hit.id, sid: null, exact: false };
+      }
+    }
+    return null;
+  }
+
+  function renderKaTeXIn(root) {
+    if (!root || !window.katex?.render) return;
+    root.querySelectorAll(".kx[data-t]").forEach((el) => {
+      if (el.dataset.kxDone) return;
+      el.dataset.kxDone = "1";
+      const tex = el.getAttribute("data-t") || "";
+      try {
+        window.katex.render(tex, el, { throwOnError: false, displayMode: el.classList.contains("dmath") });
+      } catch {
+        el.textContent = tex;
+      }
+    });
+  }
+
+  function renderSolBodyItem(it) {
+    if (!it) return "";
+    if (typeof it === "string") return `<p>${it}</p>`;
+    switch (it.t) {
+      case "p": return `<p>${it.h || ""}</p>`;
+      case "sub": return `<div style="font-weight:700;margin-top:4px">${it.h || ""}</div>`;
+      case "li": return `<ul><li>${it.h || ""}</li></ul>`;
+      case "callout": return `<div class="cbt-sol-card k-trap" style="padding:7px 9px">${it.h || ""}</div>`;
+      case "kv": {
+        const pairs = [
+          ["Spot It", it.spot], ["Reagent", it.reagent], ["Does", it.does], ["Product", it.product],
+          ["Condition", it.cond], ["Mechanism", it.mech], ["Trap", it.trap], ["Note", it.note],
+        ].filter(([, v]) => v);
+        return `<div class="cbt-sol-kv">${pairs.map(([k, v]) => `<div><span class="cbt-sol-kv-lbl">${k}</span><div>${v}</div></div>`).join("")}</div>`;
+      }
+      case "table": {
+        const rows = Array.isArray(it.rows) ? it.rows : [];
+        if (!rows.length) return "";
+        return `<div class="cbt-sol-table-wrap"><table class="cbt-sol-table">${rows.map((r) => `<tr>${(Array.isArray(r) ? r : []).map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      }
+      case "panels": {
+        const items = Array.isArray(it.items) ? it.items : [];
+        return `<div class="cbt-sol-kv">${items.map((p) => `<div><div style="font-weight:700">${p.h || ""}</div><div>${p.b || ""}</div></div>`).join("")}</div>`;
+      }
+      default: return it.h ? `<p>${it.h}</p>` : "";
+    }
+  }
+
+  function renderSolBlock(b) {
+    if (!b) return "";
+    if (b.t === "card") {
+      const kind = String(b.k || "concept");
+      const kCls = (kind === "formula" || kind === "derive" || kind === "must") ? "k-formula"
+        : (kind === "shortcut" || kind === "special") ? "k-shortcut"
+        : (kind === "trap" || kind === "adv") ? "k-trap"
+        : "";
+      const label = b.label || (kind === "shortcut" ? "TRICK / SHORTCUT" : kind === "trap" ? "TRAP / ALERT" : kind.toUpperCase());
+      const items = Array.isArray(b.body) ? b.body : [];
+      let bodyHtml = "";
+      let liBuf = [];
+      const flush = () => {
+        if (liBuf.length) { bodyHtml += `<ul>${liBuf.map((x) => `<li>${x}</li>`).join("")}</ul>`; liBuf = []; }
+      };
+      for (const it of items) {
+        if (it && typeof it === "object" && it.t === "li") liBuf.push(it.h || "");
+        else { flush(); bodyHtml += renderSolBodyItem(it); }
+      }
+      flush();
+      if (!bodyHtml.trim()) return "";
+      return `
+        <div class="cbt-sol-card ${kCls}">
+          <div class="cbt-sol-card-head">
+            <strong>${b.title || esc(b.plain || "")}</strong>
+            <span class="cbt-sol-pill">${esc(label)}</span>
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
+    }
+    if (b.t === "solved") {
+      const steps = Array.isArray(b.steps) ? b.steps : [];
+      return `
+        <div class="cbt-sol-card k-solved">
+          <div class="cbt-sol-card-head">
+            <strong>${b.title || "Worked Calculation Example"}</strong>
+            <span class="cbt-sol-pill">WORKED CALC</span>
+          </div>
+          ${b.q ? `<p>${b.q}</p>` : ""}
+          ${steps.length ? `<ol>${steps.map((s) => `<li>${s}</li>`).join("")}</ol>` : ""}
+          ${b.ans ? `<p><strong>Result:</strong> ${b.ans}</p>` : ""}
+        </div>
+      `;
+    }
+    if (b.t === "mcq") {
+      return `
+        <div class="cbt-sol-card k-solved">
+          <div class="cbt-sol-card-head">
+            <strong>${b.title || "Solved Practice MCQ"}</strong>
+            <span class="cbt-sol-pill">SOLVED MCQ</span>
+          </div>
+          ${b.q ? `<p>${b.q}</p>` : ""}
+          ${b.idea ? `<p><strong>Trick / Key Idea:</strong> ${b.idea}</p>` : ""}
+          ${b.sol ? `<p>${b.sol}</p>` : ""}
+          ${b.ans ? `<p><strong>Answer:</strong> ${b.ans}</p>` : ""}
+        </div>
+      `;
+    }
+    return "";
+  }
+
+  function selectStudyBlocks(guide, secId, showAll) {
+    const sections = Array.isArray(guide?.sections) ? guide.sections : [];
+    if (!sections.length) return { sec: null, blocks: [], total: 0 };
+    let sec = secId ? sections.find((s) => s.id === secId) : null;
+    if (!sec) {
+      // Choose the richest section with formulas/concepts/traps
+      sec = sections.find((s) => (s.blocks || []).some((b) => b.t === "card" && ["formula", "shortcut", "trap", "concept", "reaction"].includes(b.k))) || sections[0];
+    }
+    const raw = (sec.blocks || []).filter((b) => b && (b.t === "card" || b.t === "solved" || b.t === "mcq") && b.k !== "graph");
+    if (showAll) return { sec, blocks: raw, total: raw.length };
+
+    // Prioritize high-signal formulas, tricks/shortcuts, traps, and worked calculations
+    const picked = [];
+    const pickKinds = [
+      (b) => b.t === "card" && b.k === "formula",
+      (b) => b.t === "card" && (b.k === "shortcut" || b.k === "special"),
+      (b) => b.t === "card" && b.k === "trap",
+      (b) => b.t === "solved" || b.t === "mcq",
+      (b) => b.t === "card" && ["reaction", "reagent", "mech", "derive", "must", "concept", "adv"].includes(b.k),
+    ];
+    for (const fn of pickKinds) {
+      for (const b of raw) {
+        if (!picked.includes(b) && fn(b)) {
+          picked.push(b);
+          break;
+        }
+      }
+      if (picked.length >= 4) break;
+    }
+    for (const b of raw) {
+      if (picked.length >= 4) break;
+      if (!picked.includes(b)) picked.push(b);
+    }
+    // If section had no worked example, borrow 1 from guide fdrill/cards or nearby solved section
+    if (!picked.some((b) => b.t === "solved" || b.t === "mcq")) {
+      const bonus = sections.flatMap((s) => s.blocks || []).find((b) => b.t === "solved" || b.t === "mcq");
+      if (bonus && picked.length < 5) picked.push(bonus);
+    }
+    return { sec, blocks: picked, total: raw.length };
+  }
+
+  function calcChecklistHtml(q, keyVal, state) {
+    const subTip = q.sub === "p"
+      ? "Physics check: verify SI units & dimensions, sign convention, vector vs scalar components, and limiting cases (θ→0, m→∞)."
+      : q.sub === "c"
+        ? "Chemistry check: balance stoichiometry & electrons (n-factor), track oxidation states, reagent selectivity, and °C vs K / atm vs bar."
+        : "Maths check: check domain restrictions, boundary/endpoint cases, extraneous roots, and plug simple values (x=0, 1, −1) to eliminate options.";
+    const statusTxt = state === "ok"
+      ? `Correct (+${PACK?.marking?.mcq?.[0] ?? 4}). Confirm your method matches the shortcut/formula below so it stays fast.`
+      : `Official Answer Key: <strong>${esc(keyVal)}</strong>. Review the formulas, tricks, and traps below, then re-solve this question without looking.`;
+    return `
+      <div class="cbt-sol-check">
+        <div>${statusTxt}</div>
+        <div class="cbt-sub">${subTip}</div>
+      </div>
+    `;
+  }
+
+  async function hydrateSolutions() {
+    const containers = Array.from(document.querySelectorAll(".cbt-sol-dynamic[data-qn]"));
+    if (!containers.length) return;
+    await ensureQtopMap();
+    for (const el of containers) {
+      if (!document.body.contains(el)) return;
+      const qn = Number(el.dataset.qn);
+      const item = RUN?.result?.items?.find((it) => it.q.n === qn);
+      if (!item) continue;
+      const q = item.q;
+      const match = findGuideMatchSync(q);
+      if (!match) {
+        el.innerHTML = calcChecklistHtml(q, item.keyVal, item.state) +
+          `<div class="cbt-sol-actions">
+            <a class="btn btn-sm" href="../index.html#guides">Browse All 93 Study Guides →</a>
+            <a class="btn btn-sm" href="../index.html#notes">54 Formula Unit Notes →</a>
+          </div>`;
+        continue;
+      }
+      try {
+        const guide = await ensureGuide(match.gid);
+        if (!document.body.contains(el)) return;
+        const expanded = SOL_EXPANDED_QS.has(qn);
+        const { sec, blocks, total } = selectStudyBlocks(guide, match.sid, expanded);
+        const secTitle = sec ? `${sec.num ? "§" + sec.num + " " : ""}${sec.plain || sec.title || ""}` : "";
+        const guideUrl = sec ? `../index.html#guide:${encodeURIComponent(match.gid)}:${encodeURIComponent(sec.id)}` : `../index.html#guide:${encodeURIComponent(match.gid)}`;
+        const cardsHtml = blocks.map(renderSolBlock).filter(Boolean).join("")
+          .replace(/<img\b[^>]*src=["']?study\/[^>]*>/gi, "");
+        const moreBtn = total > blocks.length && !expanded
+          ? `<button class="btn btn-sm" data-sol-more="${qn}">Show all ${total} cards in this section</button>`
+          : expanded && total > 4
+            ? `<button class="btn btn-sm" data-sol-less="${qn}">Show compact summary</button>`
+            : "";
+
+        el.innerHTML = `
+          <div class="cbt-sol-head">
+            <span class="cbt-sol-title">${esc(guide.title || match.gid)}${secTitle ? ` · ${esc(secTitle)}` : ""}</span>
+            <span class="cbt-sol-pill">${match.exact ? "EXACT TOPIC MATCH" : "CHAPTER GUIDE"}</span>
+          </div>
+          ${calcChecklistHtml(q, item.keyVal, item.state)}
+          <div class="cbt-sol-grid">${cardsHtml || `<div class="cbt-sub">Open the full Study Guide below for complete diagrams, derivations, and solved examples.</div>`}</div>
+          <div class="cbt-sol-actions">
+            ${moreBtn}
+            <a class="btn btn-sm" href="${guideUrl}">Open Full Guide &amp; Diagrams →</a>
+          </div>
+        `;
+        renderKaTeXIn(el);
+        el.querySelector("[data-sol-more]")?.addEventListener("click", () => { SOL_EXPANDED_QS.add(qn); hydrateSolutions(); });
+        el.querySelector("[data-sol-less]")?.addEventListener("click", () => { SOL_EXPANDED_QS.delete(qn); hydrateSolutions(); });
+      } catch {
+        el.innerHTML = calcChecklistHtml(q, item.keyVal, item.state) +
+          `<div class="cbt-sol-actions"><a class="btn btn-sm" href="../index.html#guides">Open Study Guides (93) →</a></div>`;
+      }
+    }
+  }
+
+  function addMistakeToStudio(item) {
+    const st = readStudio();
+    if (!Array.isArray(st.mistakes)) st.mistakes = [];
+    const q = item.q;
+    const match = findGuideMatchSync(q);
+    const guideObj = match ? (window.STUDY_GUIDES_INDEX || []).find((g) => g.id === match.gid) : null;
+    const topicLabel = `${PACK?.title || "CBT Test"} · Q#${q.n}${guideObj ? " (" + guideObj.t + ")" : ""}`;
+    if (st.mistakes.some((m) => m.qid && q.qid && m.qid === q.qid)) return false;
+    st.mistakes.unshift({
+      id: "mk-" + Date.now() + "-" + q.n,
+      qid: q.qid || undefined,
+      date: new Date().toISOString().slice(0, 10),
+      subject: SUB_NAMES[q.sub] || "Physics",
+      chapter: guideObj?.t || PACK?.title || "CBT Mock",
+      category: item.state === "skip" ? "Concept Gap" : "Silly / Calc",
+      note: `${topicLabel} — Your ans: ${item.userVal ?? "—"} | Key: ${item.keyVal}`,
+      resolved: false,
+    });
+    writeStudio(st);
+    return true;
+  }
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -319,6 +627,8 @@
     if (timerId) clearInterval(timerId);
     RUN.submitted = true;
     clearDraft();
+    SOL_OPEN = true;
+    SOL_EXPANDED_QS.clear();
     RUN.result = gradeRun(RUN);
     syncScoreToStudio(RUN.result);
     reviewFilter = "all";
@@ -622,28 +932,38 @@
 
         <div class="cbt-card">
           <strong style="display:block;margin-bottom:8px">Subject Breakdown</strong>
-          <table class="cbt-table">
-            <thead><tr><th>Subject</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Unattempted</th></tr></thead>
-            <tbody>
-              ${["p", "c", "m"].filter((s) => res.bySub[s].max > 0).map((s) => {
-                const sb = res.bySub[s];
-                return `<tr><td><strong>${SUB_NAMES[s]}</strong></td><td>${sb.score} / ${sb.max}</td><td style="color:var(--ok)">${sb.correct}</td><td style="color:var(--bad)">${sb.wrong}</td><td>${sb.unatt}</td></tr>`;
-              }).join("")}
-            </tbody>
-          </table>
+          <div class="cbt-sol-table-wrap">
+            <table class="cbt-table">
+              <thead><tr><th>Subject</th><th>Score</th><th>Correct</th><th>Wrong</th><th>Unatt.</th></tr></thead>
+              <tbody>
+                ${["p", "c", "m"].filter((s) => res.bySub[s].max > 0).map((s) => {
+                  const sb = res.bySub[s];
+                  return `<tr><td><strong>${SUB_NAMES[s]}</strong></td><td>${sb.score} / ${sb.max}</td><td style="color:var(--ok)">${sb.correct}</td><td style="color:var(--bad)">${sb.wrong}</td><td>${sb.unatt}</td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div class="cbt-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-            <strong>Answer Key &amp; Question Review (${filtered.length})</strong>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <div class="cbt-rev-toolbar">
+            <div>
+              <strong>Solutions, Concepts, Formulas &amp; Tricks (${filtered.length} Qs)</strong>
+              <div class="cbt-sub">Every question shows official answer key, Chemistry worked solutions (where available), matched formulas, tricks, traps &amp; worked calculations</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <button class="btn btn-sm" id="btnToggleAllSol">${SOL_OPEN ? "Hide All Solutions" : "Show All Solutions"}</button>
               ${[["all", `All (${res.items.length})`], ["bad", `Wrong (${res.wrong})`], ["skip", `Skipped (${res.unatt})`], ["ok", `Correct (${res.correct})`]].map(([k, l]) => `
                 <button class="cbt-tab ${reviewFilter === k ? "active" : ""}" data-rf="${k}">${l}</button>
               `).join("")}
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:12px">
-            ${filtered.map((it) => `
+            ${(() => {
+              const loggedQids = new Set((readStudio().mistakes || []).map((m) => m.qid).filter(Boolean));
+              return filtered.map((it) => {
+                const isLogged = it.q.qid && loggedQids.has(it.q.qid);
+                return `
               <div class="cbt-rev-item">
                 <div class="cbt-rev-head">
                   <div>
@@ -651,21 +971,32 @@
                     ${it.q.src ? `<span class="cbt-sub" style="margin-left:6px">${esc(it.q.src)}</span>` : ""}
                     <span class="cbt-sub" style="margin-left:8px">Your answer: <code>${esc(it.userVal ?? "—")}</code> · Key: <code>${esc(it.keyVal)}</code></span>
                   </div>
-                  ${it.state === "ok" ? `<span class="cbt-badge-ok">+${it.delta} Correct</span>` : it.state === "bad" ? `<span class="cbt-badge-bad">${it.delta} Wrong</span>` : `<span class="cbt-badge-skip">0 Unattempted</span>`}
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                    <button class="btn btn-sm" data-add-mk="${it.q.n}" style="padding:3px 8px;font-size:11px" ${isLogged ? "disabled" : ""}>${isLogged ? "✓ Added" : "+ Mistake Log"}</button>
+                    ${it.state === "ok" ? `<span class="cbt-badge-ok">+${it.delta} Correct</span>` : it.state === "bad" ? `<span class="cbt-badge-bad">${it.delta} Wrong</span>` : `<span class="cbt-badge-skip">0 Unattempted</span>`}
+                  </div>
                 </div>
                 <div class="cbt-qimg-box ${isDark && INVERT_DARK ? "invert-img" : ""}" style="padding:10px">
                   ${IS_CUSTOM
                     ? `<img data-pack-sub="${esc(it.q.sub)}" data-pack-img="${esc(it.q.img)}" alt="Question ${it.q.n}" style="max-width:100%;width:auto" />`
                     : `<img src="packs/fm1/${esc(it.q.img)}" alt="Question ${it.q.n}" style="max-width:100%;width:auto" />`}
                 </div>
-                ${it.q.sol ? `
-                  <div class="cbt-qimg-box ${isDark && INVERT_DARK ? "invert-img" : ""}" style="padding:10px;border-style:dashed">
-                    <div class="cbt-sub" style="text-align:left;margin-bottom:6px"><strong>Official Solution:</strong></div>
-                    <img data-pack-sub="${esc(it.q.sub)}" data-pack-img="${esc(it.q.sol)}" alt="Solution ${it.q.n}" style="max-width:100%;width:auto" />
+                ${SOL_OPEN ? `
+                  <div class="cbt-sol-box">
+                    ${it.q.sol ? `
+                      <div class="cbt-qimg-box ${isDark && INVERT_DARK ? "invert-img" : ""}" style="padding:10px;border-style:dashed">
+                        <div class="cbt-sub" style="text-align:left;margin-bottom:6px"><strong>Official Worked Solution &amp; Calculation:</strong></div>
+                        <img data-pack-sub="${esc(it.q.sub)}" data-pack-img="${esc(it.q.sol)}" alt="Solution ${it.q.n}" style="max-width:100%;width:auto" />
+                      </div>
+                    ` : ""}
+                    <div class="cbt-sol-dynamic" data-qn="${it.q.n}">
+                      <div class="cbt-sub">Loading matched concepts, formulas, tricks &amp; worked calculations…</div>
+                    </div>
                   </div>
                 ` : ""}
-              </div>
-            `).join("")}
+              </div>`;
+              }).join("");
+            })()}
           </div>
         </div>
       </div>
@@ -678,6 +1009,7 @@
     else if (RUN.submitted) root.innerHTML = renderReport();
     else root.innerHTML = renderExam();
     hydrateImages();
+    if (RUN?.submitted && SOL_OPEN) hydrateSolutions();
     bind();
   }
 
@@ -695,7 +1027,16 @@
 
     if (RUN.submitted) {
       $("#btnRetake")?.addEventListener("click", () => { RUN = null; render(); window.scrollTo(0, 0); });
+      $("#btnToggleAllSol")?.addEventListener("click", () => { SOL_OPEN = !SOL_OPEN; render(); });
       document.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { reviewFilter = b.dataset.rf; render(); }));
+      document.querySelectorAll("[data-add-mk]").forEach((b) => b.addEventListener("click", () => {
+        const qn = Number(b.dataset.addMk);
+        const item = RUN.result.items.find((it) => it.q.n === qn);
+        if (!item) return;
+        const added = addMistakeToStudio(item);
+        b.textContent = added ? "✓ Added" : "Already Logged";
+        b.disabled = true;
+      }));
       return;
     }
 
