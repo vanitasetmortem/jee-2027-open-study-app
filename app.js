@@ -2402,6 +2402,21 @@ function renderLibrary() {
         ${activeFolderObj ? `<a class="btn-subtle" href="${esc(activeFolderObj.url)}" target="_blank" rel="noopener">Open ${esc(activeFolderObj.label)} Folder ↗</a>` : `<button class="btn-subtle" data-go="syllabus">Official 2027 Syllabus →</button>`}
       </div>
 
+      ${window.JEE_5YR_ARCHIVE ? `
+        <div class="arch-banner">
+          <div style="min-width:220px;flex:1">
+            <div class="hero-eyebrow" style="margin-bottom:2px">5-YEAR COMPLETE ARCHIVE · 2022–2026 · 104 SHIFTS</div>
+            <div style="font-weight:700;font-size:15px">JEE Main Master Compendium (30p) &amp; Complete 5-Year Drive Folder</div>
+            <div class="section-sub" style="margin-top:2px">${window.JEE_5YR_ARCHIVE.meta.archiveFiles} organized PDFs &amp; datasets (${window.JEE_5YR_ARCHIVE.meta.archiveSizeMb} MB): 3 PYQ books, 8 NTA final keys, 104 shift papers, and 58-shift post-cut weightage audit.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="btn-primary" href="${esc(window.JEE_5YR_ARCHIVE.meta.masterPdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none">30p Master PDF ↗</a>
+            <a class="btn-subtle" href="${esc(window.JEE_5YR_ARCHIVE.meta.archiveRootUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Drive Archive (210) ↗</a>
+            <button class="btn-subtle" data-go="weightage">58-Shift Insights →</button>
+          </div>
+        </div>
+      ` : ""}
+
       <div class="lib-folder-grid">
         <button class="lib-folder-card ${libFilter.folder === "all" ? "active" : ""}" data-lib-folder="all">
           <div class="lib-folder-name">All 5 Folders</div>
@@ -2708,7 +2723,112 @@ function renderPlan() {
     });
     const maxBar = Math.max(1, ...rows.map((r) => Math.max(r.q2024, r.q2025, r.q2026)));
 
-    bodyHtml = `
+    const arch = window.JEE_5YR_ARCHIVE;
+    const archRows = arch?.weightage58?.[window._archSubj || "Physics"] || [];
+    const archSubj = window._archSubj || "Physics";
+    const archHtml = arch ? `
+      <details class="arch-panel" open>
+        <summary>
+          <span>5-Year Research &amp; 58-Shift Post-Cut Analysis (2024–2026)</span>
+          <span class="tag-pill tabular">${arch.meta.postCutBreakdown}</span>
+        </summary>
+        <div class="arch-body">
+          <div class="arch-grid-2">
+            <div class="arch-mini-card">
+              <h4>2026 Question Format Mix (75 Qs · 300M)</h4>
+              <div class="table-scroll">
+                <table class="data-table" style="font-size:12px">
+                  <thead><tr><th>Format</th><th>Avg</th><th>Share</th><th>Marks</th></tr></thead>
+                  <tbody>
+                    ${arch.formatMix2026.map((f) => `<tr><td><strong>${esc(f.format)}</strong></td><td class="tabular">${esc(f.avg)}</td><td class="tabular">${esc(f.share)}</td><td class="tabular">${esc(f.marks)}</td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="arch-mini-card">
+              <h4>2026 99th Percentile Raw Marks &amp; Pacing</h4>
+              <div style="font-size:12.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:4px">
+                <div><strong>Jan Session 1:</strong> avg <strong class="tabular">${esc(arch.percentile99.janAvg)}</strong> (range ${esc(arch.percentile99.janRange)}; toughest ${esc(arch.percentile99.janToughest)})</div>
+                <div><strong>Apr Session 2:</strong> avg <strong class="tabular">${esc(arch.percentile99.aprAvg)}</strong> (range ${esc(arch.percentile99.aprRange)}; easiest ${esc(arch.percentile99.aprEasiest)})</div>
+                <div style="margin-top:4px"><strong>Exam-Day Pacing:</strong> ${esc(arch.pacingStrategy.name)}</div>
+              </div>
+              <div class="arch-pace-bar" title="Arihant 70-40-70 Ceiling">
+                <div class="arch-pace-seg" style="width:22.2%;background:#1e7a5a">40m C</div>
+                <div class="arch-pace-seg" style="width:38.9%;background:var(--accent)">70m Physics</div>
+                <div class="arch-pace-seg" style="width:38.9%;background:#3c5aa6">70m Maths</div>
+              </div>
+              <div style="font-size:11.6px;color:var(--ink-muted)">${esc(arch.percentile99.spreadNote)}</div>
+            </div>
+          </div>
+
+          <div class="arch-grid-2">
+            <div class="arch-mini-card">
+              <h4>Structural Shifts &amp; Misreport Warnings</h4>
+              <ul class="arch-list" style="margin-bottom:8px">
+                ${arch.structuralShifts.map((s) => `<li>${esc(s)}</li>`).join("")}
+              </ul>
+              <ul class="arch-warn-list">
+                ${arch.misreportWarnings.map((w) => `<li>${esc(w)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="arch-mini-card">
+              <h4>Unique Dropped Questions Audit (Bonus +4 Rule)</h4>
+              <div class="table-scroll">
+                <table class="data-table" style="font-size:12px">
+                  <thead><tr><th>Session</th><th>Unique</th><th>Split</th><th>Note</th></tr></thead>
+                  <tbody>
+                    ${arch.droppedAudit.map((d) => `<tr><td>${esc(d.session)}</td><td class="tabular"><strong>${d.unique}</strong></td><td>${esc(d.split)}</td><td>${esc(d.note)}</td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+              <div style="margin-top:6px;font-size:11.5px;color:var(--ink-muted)">Dropped Qs award +4 to all candidates; multi-correct revisions only to accepted options.</div>
+            </div>
+          </div>
+
+          <div class="arch-mini-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <h4 style="margin:0">58-Shift Chapter Consistency (${esc(archSubj)})</h4>
+              <div class="filter-group">
+                ${["Physics", "Chemistry", "Mathematics"].map((s) => `<button class="chip ${archSubj === s ? "active" : ""}" data-arch-subj="${s}">${s}</button>`).join("")}
+              </div>
+            </div>
+            <div class="table-scroll" style="max-height:300px;overflow-y:auto">
+              <table class="data-table" style="font-size:12px">
+                <thead><tr><th>Chapter</th><th>Avg Qs</th><th>Shifts / 58</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+                <tbody>
+                  ${archRows.map((r) => `<tr><td><strong>${esc(r.ch)}</strong></td><td class="tabular">${r.avg.toFixed(1)}</td><td class="tabular">${r.shifts}/58</td><td class="tabular">${r.y24.toFixed(1)}</td><td class="tabular">${r.y25.toFixed(1)}</td><td class="tabular">${r.y26.toFixed(1)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <details class="chr-chempyq-acc" style="margin-bottom:0">
+            <summary>
+              <span>7 Verified Worked Physics Questions (JEE Main 2022 · 25 July Shift 1)</span>
+              <span class="tag-pill tabular">Quick Formula Check</span>
+            </summary>
+            <div style="padding:12px;overflow-x:auto">
+              <table class="data-table" style="font-size:12px">
+                <thead><tr><th>Q</th><th>Chapter</th><th>Problem Summary</th><th>Formula &amp; Verified Derivation</th></tr></thead>
+                <tbody>
+                  ${arch.workedPhysics2022.map((wq) => `<tr><td class="tabular"><strong>${wq.q}</strong></td><td>${esc(wq.ch)}</td><td>${esc(wq.prompt)}</td><td>${esc(wq.sol)}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+            <span style="font-size:12px;color:var(--ink-muted)">Compiled from 104 shift PDFs, 8 official NTA keys &amp; 3 MathonGo PYQ books (${arch.meta.archiveFiles} files · ${arch.meta.archiveSizeMb} MB).</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="btn-xs" href="${esc(arch.meta.masterPdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none">30p Master PDF ↗</a>
+              <a class="btn-xs" href="${esc(arch.meta.archiveRootUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Drive Archive ↗</a>
+            </div>
+          </div>
+        </div>
+      </details>
+    ` : "";
+
+    bodyHtml = archHtml + `
       <div class="toolbar-row">
         <div class="filter-group">
           ${["All", "Physics", "Chemistry", "Mathematics"].map((s) => `
@@ -3048,6 +3168,7 @@ function renderPlan() {
   });
 
   // Weightage filters & sorting
+  view.querySelectorAll("[data-arch-subj]").forEach((b) => b.addEventListener("click", () => { window._archSubj = b.dataset.archSubj; renderPlan(); }));
   view.querySelectorAll("[data-ws]").forEach((b) => b.addEventListener("click", () => { wFilter.subject = b.dataset.ws; renderPlan(); }));
   view.querySelectorAll("[data-wt]").forEach((b) => b.addEventListener("click", () => { wFilter.tier = b.dataset.wt; renderPlan(); }));
   document.getElementById("wClassFilter")?.addEventListener("change", (e) => { wFilter.cls = e.target.value; renderPlan(); });
@@ -4283,6 +4404,157 @@ function tsBestAttempt(testId) {
   return { count: hits.length, best: hits[0] };
 }
 
+// ==================== CURATED 5-YEAR RESEARCH MASTER MOCKS (2027 BLUEPRINT) ====================
+const CURATED_5YR_MOCKS = [
+  {
+    id: "cur-5yr-m1",
+    badge: "Flagship · 2027 Blueprint",
+    title: "5-Year Master Mock #1 (Weighted 75Q)",
+    desc: "Built strictly to the 58-shift empirical 2024–2026 weights: 2 each from top anchors (Current, Ray Optics, ES, Coord, GOC, Bonding, 3D, Seq & Series, Def Int), prioritizing 2024–2026 NTA PYQs.",
+    target: "172–183 / 300 (99%ile band)",
+    pace: "40m Chem → 70m Phy → 70m Math",
+    weights: {
+      // Exact 25 P, 25 C, 25 M matching 58-shift post-cut averages
+      p: [1,1,1,1,0,2,1,0,1,0,2,1,0,2,1,2,1,1,1,1,2,1,1,1], // sum = 25 (Current, Ray, ES, KTG/Thermo, Rot = 2)
+      c: [1,1,1,2,1,1,1,0,1,1,1,0,1,1,2,2,0,1,1,1,1,1,0,1,1,1], // sum = 25 (Coord, Bonding, GOC = 2)
+      m: [0,1,1,1,1,1,2,1,0,0,1,1,1,1,1,1,1,0,1,1,0,2,1,1,1,2,0,1], // sum = 25 (Seq&Series, Def Int, 3D = 2)
+    },
+  },
+  {
+    id: "cur-5yr-m2",
+    badge: "Full Coverage · Zero Overlap",
+    title: "5-Year Master Mock #2 (Consistency Drill)",
+    desc: "Zero question overlap with Mock #1. Covers remaining active chapters (COM, Solids, Thermal, Redox, p-Block 13–14, Isomerism, Carboxylic, Basic Math, ITF, Trig, Indef Int, Diff, Stats) plus 58/58 anchors.",
+    target: "170–180 / 300 (Balanced)",
+    pace: "40m Chem → 70m Phy → 70m Math",
+    weights: {
+      p: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1], // sum = 25 (all 24 active P chs!)
+      c: [1,1,1,1,1,1,0,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,1,1,1,0], // sum = 25 (covers Redox, p-Blk 13-14, Isom, Carbox)
+      m: [0,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1], // sum = 25
+    },
+  },
+  {
+    id: "cur-5yr-m3",
+    badge: "99%ile Sprint · Zero Overlap",
+    title: "5-Year Master Mock #3 (Speed Predictor)",
+    desc: "Zero overlap with Mocks #1 & #2. Tuned for Session 1 speed with mechanical Math anchors first (3D, Matrices/Det, Seq & Series, Vectors, Def Int, Stats) and Optics/Modern + Physical Chem numericals.",
+    target: "175–185 / 300 (Jan Session 1)",
+    pace: "Sub-55m Maths 1st Pass · 70-40-70",
+    weights: {
+      p: [1,0,1,1,0,2,1,1,1,0,1,1,0,2,1,2,2,1,1,1,2,1,1,1], // sum = 25 (Optics + Modern + E&M heavy!)
+      c: [1,1,1,1,2,1,1,0,1,2,2,0,0,1,2,1,0,1,1,1,1,1,0,1,1,1], // sum = 25 (Physical Chem rebound: Thermo, Elec, Kin = 2!)
+      m: [0,1,0,1,1,1,2,1,0,0,1,1,1,1,1,2,1,0,0,0,0,2,1,2,1,2,1,1], // sum = 25 (3D, Mat, Seq, Def Int, DE = 2!)
+    },
+  },
+];
+
+function buildCuratedMockPack(mockIdx, salt = 0) {
+  const mock = CURATED_5YR_MOCKS[mockIdx] || CURATED_5YR_MOCKS[0];
+  const usedIds = new Set();
+  const pickWeightedForMock = (mObj, mSeed) => {
+    const out = { p: [], c: [], m: [] };
+    for (const s of ["p", "c", "m"]) {
+      const bank = qbBanks[s];
+      const wArr = mObj.weights[s];
+      const wantTotal = 25, wantMcq = 20, wantNum = 5;
+      const valid = (q) => (q.t === "mcq" || q.t === "num") && q.a && String(q.a).trim() !== "" && !usedIds.has(q.id);
+      const rankList = (arr, sSeed) => {
+        const recent = tsSeededShuffle(arr.filter((q) => Number(q.y || 0) >= 2024), sSeed + 11);
+        const mid = tsSeededShuffle(arr.filter((q) => Number(q.y || 0) >= 2022 && Number(q.y || 0) < 2024), sSeed + 23);
+        const rest = tsSeededShuffle(arr.filter((q) => Number(q.y || 0) < 2022), sSeed + 37);
+        return [...recent, ...mid, ...rest];
+      };
+      // Build ordered chapter slots
+      const slots = [];
+      wArr.forEach((cnt, ci) => { for (let k = 0; k < cnt; k++) slots.push(ci); });
+      const chosenMcq = [];
+      const chosenNum = [];
+      // Reserve 5 numericals from spread-out chapters first (seeded so order varies)
+      const numOrder = tsSeededShuffle(slots, mSeed + 91 + s.charCodeAt(0));
+      const numTakenFromIdx = new Set();
+      for (let si = 0; si < numOrder.length && chosenNum.length < wantNum; si++) {
+        const ci = numOrder[si];
+        if (numTakenFromIdx.has(ci) && chosenNum.length < wantNum - 1) continue;
+        const pool = rankList((bank.byCh[ci] || []).filter((q) => valid(q) && q.t === "num"), mSeed + ci * 13);
+        const hit = pool.find((q) => !chosenNum.some((x) => x.id === q.id));
+        if (hit) { chosenNum.push(hit); usedIds.add(hit.id); numTakenFromIdx.add(ci); }
+      }
+      // Fill remaining slots with MCQs
+      const remainingSlots = [...slots];
+      for (const nq of chosenNum) {
+        const pos = remainingSlots.indexOf(nq.c);
+        if (pos >= 0) remainingSlots.splice(pos, 1);
+      }
+      for (const ci of remainingSlots) {
+        if (chosenMcq.length >= wantMcq) break;
+        const pool = rankList((bank.byCh[ci] || []).filter((q) => valid(q) && q.t === "mcq"), mSeed + ci * 17 + 3);
+        const hit = pool.find((q) => !chosenMcq.some((x) => x.id === q.id));
+        if (hit) { chosenMcq.push(hit); usedIds.add(hit.id); }
+      }
+      // Fallback fill if any chapter ran short of 2024-26 MCQs/Numericals
+      if (chosenMcq.length < wantMcq) {
+        const extra = rankList(bank.q.filter((q) => valid(q) && q.t === "mcq"), mSeed + 503);
+        for (const q of extra) { if (chosenMcq.length >= wantMcq) break; chosenMcq.push(q); usedIds.add(q.id); }
+      }
+      if (chosenNum.length < wantNum) {
+        const extra = rankList(bank.q.filter((q) => valid(q) && q.t === "num"), mSeed + 607);
+        for (const q of extra) { if (chosenNum.length >= wantNum) break; chosenNum.push(q); usedIds.add(q.id); }
+      }
+      out[s] = [...chosenMcq.slice(0, wantMcq), ...chosenNum.slice(0, wantNum)];
+      // Keep exact 25 even if bank edge case
+      if (out[s].length < wantTotal) {
+        const extra = rankList(bank.q.filter(valid), mSeed + 709);
+        for (const q of extra) { if (out[s].length >= wantTotal) break; out[s].push(q); usedIds.add(q.id); }
+      }
+    }
+    return out;
+  };
+
+  // Run sequentially 0..mockIdx so default sets (salt=0) are strictly non-overlapping across all 3 mocks!
+  let selected = null;
+  for (let i = 0; i <= mockIdx; i++) {
+    const mSeed = (2027051 + i * 7919 + (i === mockIdx ? salt * 9973 : 0)) >>> 0;
+    selected = pickWeightedForMock(CURATED_5YR_MOCKS[i], mSeed);
+  }
+
+  const questions = [];
+  const key = {};
+  let qn = 1;
+  for (const s of ["p", "c", "m"]) {
+    for (const q of selected[s]) {
+      questions.push({
+        n: qn,
+        qid: q.id,
+        sub: s,
+        ch: q.c,
+        sec: q.t === "mcq" ? "A" : "B",
+        type: q.t === "num" ? "num" : "mcq",
+        img: q.img,
+        sol: q.sol || null,
+        src: q.src || "",
+        y: q.y || null,
+        w: q.w || 720,
+        h: q.h || 240,
+      });
+      key[String(qn)] = String(q.a);
+      qn++;
+    }
+  }
+  const recentCnt = questions.filter((q) => Number(q.y || 0) >= 2024).length;
+  return {
+    id: `${mock.id}-${salt}-${Date.now()}`,
+    seriesId: mock.id,
+    title: mock.title,
+    subtitle: `25P + 25C + 25M (20 MCQ + 5 Num each) · ${recentCnt}/75 from 2024–2026 NTA PYQs · ${mock.pace}`,
+    duration: 180,
+    timed: true,
+    maxMarks: questions.length * 4,
+    marking: { mcq: [4, -1], num: [4, -1], mn: [4, -1] },
+    key,
+    questions,
+  };
+}
+
 async function renderTestSeriesInto(mount) {
   if (!mount) return;
   mount.innerHTML = `<div class="card empty-state">Loading PYQ Bank (7,652 questions) for Theta Batch 3 Practice Tests…</div>`;
@@ -4363,6 +4635,44 @@ async function renderTestSeriesInto(mount) {
   const p2Shown = p2Tests.filter(matchFilter);
 
   mount.innerHTML = `
+    <div class="cur-mock-wrap">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div style="min-width:220px;flex:1">
+          <div class="hero-eyebrow" style="margin-bottom:2px">CURATED FROM 5-YEAR ARCHIVE · 58 POST-CUT SHIFTS (2024–2026)</div>
+          <h2 class="section-title" style="font-size:19px;font-family:var(--font-serif);margin:2px 0 4px">
+            Perfect 2027 Practice Pack (3 Full 75Q Mocks · Zero Overlap)
+          </h2>
+          <div class="section-sub">
+            Weighted to exact 58-shift chapter frequencies (<strong>25P + 25C + 25M</strong> · <strong>20 MCQ + 5 Num</strong> each · <strong>180 min</strong> · <strong>+4/−1</strong>), prioritizing <strong>2024–2026 official NTA PYQs</strong> with full post-submit solutions, formulas &amp; tricks.
+          </div>
+        </div>
+        <button class="btn-subtle" data-go="weightage" style="font-size:12px">58-Shift Blueprint →</button>
+      </div>
+      <div class="cur-mock-grid">
+        ${CURATED_5YR_MOCKS.map((m, idx) => {
+          const att = tsBestAttempt(m.id);
+          return `
+            <article class="cur-mock-card ${att ? "is-done" : ""}">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <span class="ts-pill full">${esc(m.badge)}</span>
+                ${att ? `<span class="ts-pill done">✓ ${att.best.total}/${att.best.maxMarks || 300}</span>` : ""}
+              </div>
+              <h4 class="cur-mock-title">${esc(m.title)}</h4>
+              <div class="cur-mock-desc">${esc(m.desc)}</div>
+              <div style="font-size:11.6px;color:var(--ink-muted)">
+                <strong>Target:</strong> ${esc(m.target)}<br>
+                <strong>Pace:</strong> ${esc(m.pace)}
+              </div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:2px">
+                <button class="btn-primary" style="padding:6px 12px;font-size:12.5px" data-cur-start="${idx}">${att ? "Retake 75Q →" : "Start 75Q Test →"}</button>
+                <button class="btn-subtle" style="padding:5px 10px;font-size:12px" data-cur-shuffle="${idx}">Fresh Variant</button>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    </div>
+
     <div class="ts-highlight">
       <div class="ts-highlight-top">
         <div>
@@ -4458,6 +4768,25 @@ async function renderTestSeriesInto(mount) {
     }
     location.href = "./cbt/index.html?pack=custom";
   };
+
+  const launchCuratedMock = (idx, salt = 0) => {
+    const pack = buildCuratedMockPack(Number(idx), salt);
+    if (!pack.questions.length) {
+      toast("Could not build questions for this curated mock.");
+      return;
+    }
+    try {
+      localStorage.setItem(CT_KEY, JSON.stringify(pack));
+      localStorage.removeItem(CT_DRAFT_KEY);
+    } catch {
+      toast("Storage full — clear old saved custom tests first.");
+      return;
+    }
+    location.href = "./cbt/index.html?pack=custom";
+  };
+  mount.querySelectorAll("[data-cur-start]").forEach((b) => b.addEventListener("click", () => launchCuratedMock(b.dataset.curStart, 0)));
+  mount.querySelectorAll("[data-cur-shuffle]").forEach((b) => b.addEventListener("click", () => launchCuratedMock(b.dataset.curShuffle, Math.floor(Math.random() * 10000) + 1)));
+  mount.querySelectorAll("[data-go='weightage']").forEach((b) => b.addEventListener("click", () => switchView("weightage")));
 
   mount.querySelectorAll("[data-ts-filter]").forEach((b) => b.addEventListener("click", () => {
     tsState.filter = b.dataset.tsFilter;
