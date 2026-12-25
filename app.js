@@ -382,6 +382,7 @@ const ovState = {
   activeId: null,
   cache: new Map(),
   retestOnly: false,
+  branchFilter: "All",
   stageFilter: "All",
   timerSec: 720,
   timerId: null,
@@ -6503,7 +6504,10 @@ function ovRich(raw) {
       }
       return `<code>${esc(expr)}</code>`;
     }
-    return esc(p).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+    return esc(p)
+      .replace(/&lt;(\/?(?:strong|em|code)|br\s*\/?)&gt;/gi, "<$1>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\n/g, "<br>");
   }).join("");
 }
 function ovDisplayTex(latex) {
@@ -6594,19 +6598,37 @@ async function renderVault() {
     return true;
   });
 
+  const allChs = idx.chapters || [];
+  const branches = ["All", "Inorganic", "Physical", "Organic"];
+  const branchCounts = { All: allChs.length };
+  for (const b of ["Inorganic", "Physical", "Organic"]) branchCounts[b] = allChs.filter((c) => c.branch === b).length;
+  const filteredChs = ovState.branchFilter === "All" ? allChs : allChs.filter((c) => c.branch === ovState.branchFilter);
+  const curIdx = filteredChs.findIndex((c) => c.id === ovState.activeId);
+
   view.innerHTML = `
     <div class="page-wrap">
       <div class="ov-shell">
         <div class="ov-hero">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
             <div style="min-width:220px;flex:1">
-              <div class="hero-eyebrow">ONE-SHOT VAULT · JEE MAIN 2027 · SESSION 1: 20 JAN</div>
+              <div class="hero-eyebrow">ONE-SHOT VAULT · CHEMISTRY (${allChs.length} CH · ${allChs.reduce((s,c)=>s+(c.qCount||0),0)} QS) · 20 JAN 2027</div>
               <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin:2px 0 4px">${ch ? esc(ch.title) : "One-Shot Vault"}</h1>
               <div class="section-sub">${ch ? `${esc(ch.branch)} · ${esc(ch.ntaUnit)} · ${esc(ch.teacher)} (${esc(ch.duration)})` : "Local on-demand chapter vault"}</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              ${(idx.chapters || []).map((c) => `<button class="chip ${c.id === ovState.activeId ? "active" : ""}" data-ov-pick="${esc(c.id)}">${esc(c.handbookId)} · ${esc(c.title)}</button>`).join("")}
               ${errCount ? `<button class="btn-subtle" id="ovErrToggleBtn" style="font-size:12px">${ovState.retestOnly ? "Show All Qs" : `Re-test Errors (${errCount})`}</button>` : ""}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
+            <div class="filter-group" style="flex-wrap:wrap">
+              ${branches.map((b) => `<button class="chip ${ovState.branchFilter === b ? "active" : ""}" data-ov-branch="${esc(b)}">${esc(b)} (${branchCounts[b] || 0})</button>`).join("")}
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex:1;min-width:230px">
+              <button class="btn-xs" id="ovPrevBtn" ${curIdx <= 0 ? "disabled" : ""} title="Previous chapter">‹ Prev</button>
+              <select id="ovChSelect" class="search-input" style="flex:1;min-width:150px;padding:6px 10px;font-size:12.5px">
+                ${filteredChs.map((c, i) => `<option value="${esc(c.id)}" ${c.id === ovState.activeId ? "selected" : ""}>${i+1}. ${esc(c.handbookId)} · ${esc(c.title)} (${c.avgQs} Qs · ${esc(c.branch)})</option>`).join("")}
+              </select>
+              <button class="btn-xs" id="ovNextBtn" ${curIdx < 0 || curIdx >= filteredChs.length - 1 ? "disabled" : ""} title="Next chapter">Next ›</button>
             </div>
           </div>
           ${ch ? `
@@ -6668,8 +6690,8 @@ async function renderVault() {
                     <span class="tag-pill" style="font-size:10.5px">${esc(f.status)}</span>
                   </div>
                   <div class="ov-f-eq">${ovDisplayTex(f.latex)}</div>
-                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Units:</strong> ${esc(f.units)}</div>
-                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Conditions:</strong> ${esc(f.condition)} <a class="ov-ts" href="${esc(f.url)}" target="_blank" rel="noopener">▶</a></div>
+                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Units:</strong> ${ovRich(f.units)}</div>
+                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Conditions:</strong> ${ovRich(f.condition)} <a class="ov-ts" href="${esc(f.url)}" target="_blank" rel="noopener">▶</a></div>
                 </div>
               `).join("")}
             </div>
@@ -6747,7 +6769,7 @@ async function renderVault() {
                         const picked = answered && String(userVal).toUpperCase() === letter.toUpperCase();
                         const rightOpt = answered && String(q.ans).toUpperCase() === letter.toUpperCase();
                         const oCls = picked ? (isOk ? "is-picked-ok" : "is-picked-bad") : (rightOpt ? "is-picked-ok" : "");
-                        return `<button class="ov-opt ${oCls}" data-ov-ans="${q.n}" data-ov-val="${esc(letter)}">${esc(opt)}</button>`;
+                        return `<button class="ov-opt ${oCls}" data-ov-ans="${q.n}" data-ov-val="${esc(letter)}">${ovRich(opt)}</button>`;
                       }).join("")}
                     </div>
                   ` : `
@@ -6772,14 +6794,14 @@ async function renderVault() {
               <h2 class="ov-sec-title">${esc(ch.revisionCard.title)}</h2>
               <div class="arch-grid-2">
                 <div>
-                  <h4 style="margin:0 0 6px;font-size:13px">12 Must-Know Truths</h4>
-                  <ul class="arch-list">${ch.revisionCard.mustKnow.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                  <h4 style="margin:0 0 6px;font-size:13px">${ch.revisionCard.mustKnow.length} Must-Know Truths</h4>
+                  <ul class="arch-list">${ch.revisionCard.mustKnow.map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
                 </div>
                 <div>
                   <h4 style="margin:0 0 6px;font-size:13px">Core Formulas</h4>
                   <ul class="arch-list" style="margin-bottom:10px">${ch.revisionCard.formulas.map((x) => `<li><code>${esc(x)}</code></li>`).join("")}</ul>
-                  <h4 style="margin:0 0 6px;font-size:13px">5 Trap Killers</h4>
-                  <ul class="arch-list">${ch.revisionCard.trapKillers.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                  <h4 style="margin:0 0 6px;font-size:13px">${ch.revisionCard.trapKillers.length} Trap Killers</h4>
+                  <ul class="arch-list">${ch.revisionCard.trapKillers.map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
                 </div>
               </div>
             </div>
@@ -6791,14 +6813,14 @@ async function renderVault() {
               <strong style="color:var(--ink)">Extraction &amp; UNVERIFIED Audit</strong>
               <div><strong>Transcript:</strong> ${esc(ch.extractionAudit.transcript)}</div>
               <div><strong>Board Frames:</strong> ${esc(ch.extractionAudit.boardFrames)}</div>
-              <ul style="margin:6px 0 0;padding-left:18px">${ch.extractionAudit.unverifiedItems.map((u) => `<li><strong>UNVERIFIED:</strong> ${esc(u)}</li>`).join("")}</ul>
+              <ul style="margin:6px 0 0;padding-left:18px">${ch.extractionAudit.unverifiedItems.map((u) => `<li><strong>UNVERIFIED:</strong> ${ovRich(u)}</li>`).join("")}</ul>
             </div>
           </section>
         ` : ""}
 
         <!-- 25-DAY SEQUENCING SCHEDULE -->
         <section class="ov-sec" id="ov-schedule">
-          <h2 class="ov-sec-title">Empirical Day-by-Day Order (26 Dec → 19 Jan 2027)</h2>
+          <h2 class="ov-sec-title">Empirical Chemistry Order (26 Dec → 19 Jan 2027)</h2>
           <div class="table-scroll">
             <table class="data-table" style="font-size:12.5px">
               <thead><tr><th>Date</th><th>Focus (Ordered by 58-Shift PYQ Frequency &amp; Prerequisites)</th><th>Type</th></tr></thead>
@@ -6807,6 +6829,12 @@ async function renderVault() {
               </tbody>
             </table>
           </div>
+          ${(idx.gaps || []).length ? `
+            <div class="ov-audit" style="margin-top:10px">
+              <strong style="color:var(--ink)">Syllabus Coverage Gaps &amp; Skipped Videos</strong>
+              <ul style="margin:6px 0 0;padding-left:18px">${idx.gaps.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
+            </div>
+          ` : ""}
         </section>
       </div>
     </div>
@@ -6816,11 +6844,24 @@ async function renderVault() {
   view.querySelectorAll("[data-ov-jump]").forEach((b) => b.addEventListener("click", () => {
     document.getElementById(b.dataset.ovJump)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
-  view.querySelectorAll("[data-ov-pick]").forEach((b) => b.addEventListener("click", () => {
-    ovState.activeId = b.dataset.ovPick;
+  view.querySelectorAll("[data-ov-branch]").forEach((b) => b.addEventListener("click", () => {
+    ovState.branchFilter = b.dataset.ovBranch;
+    const nextList = ovState.branchFilter === "All" ? allChs : allChs.filter((c) => c.branch === ovState.branchFilter);
+    if (nextList.length && !nextList.some((c) => c.id === ovState.activeId)) ovState.activeId = nextList[0].id;
     ovState.retestOnly = false;
     renderVault();
   }));
+  document.getElementById("ovChSelect")?.addEventListener("change", (e) => {
+    ovState.activeId = e.target.value;
+    ovState.retestOnly = false;
+    renderVault();
+  });
+  document.getElementById("ovPrevBtn")?.addEventListener("click", () => {
+    if (curIdx > 0) { ovState.activeId = filteredChs[curIdx - 1].id; ovState.retestOnly = false; renderVault(); }
+  });
+  document.getElementById("ovNextBtn")?.addEventListener("click", () => {
+    if (curIdx >= 0 && curIdx < filteredChs.length - 1) { ovState.activeId = filteredChs[curIdx + 1].id; ovState.retestOnly = false; renderVault(); }
+  });
   view.querySelectorAll("[data-ov-stage]").forEach((b) => b.addEventListener("click", () => {
     ovState.stageFilter = b.dataset.ovStage;
     ovState.retestOnly = false;
