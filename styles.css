@@ -915,17 +915,22 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 .reader-stage {
   flex: 1;
+  min-height: 0;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 20px 20px 36px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 16px;
   background: var(--bg-subtle);
 }
 
 .pdf-canvas-wrap {
   position: relative;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin: 0 auto;
   display: inline-flex;
   justify-content: center;
   background: #FBF7F0;
@@ -933,7 +938,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   box-shadow: 0 10px 30px rgba(60, 42, 26, 0.14);
   border: 1px solid var(--border);
   overflow: hidden;
-  max-width: 100%;
 }
 
 .pdf-canvas-wrap.inverted canvas {
@@ -942,8 +946,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 #pdfCanvas {
   display: block;
-  max-width: 100%;
-  height: auto;
 }
 
 .pdf-loading {
@@ -989,8 +991,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 .reader-bottom-nav {
+  flex: 0 0 auto;
   width: 100%;
-  max-width: 820px;
+  max-width: 960px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1670,7 +1674,9 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
   .toc-drawer, .notes-drawer.open { top: calc(96px + env(safe-area-inset-top)); }
   .notes-drawer.open { width: min(92vw, 320px); }
   .toc-drawer { width: min(86vw, 300px); }
-  .zoom-controls { display: none; }
+  .zoom-controls { height: 28px; }
+  .zoom-controls .icon-btn { width: 24px; height: 26px; }
+  .zoom-label { padding: 0 5px; font-size: 11px; }
 }
 
 /* ==================== CHEMISTRY 25-CHAPTER PYQ NOTES ==================== */
@@ -2218,6 +2224,7 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
  * STRUCTURED CHAPTER READER (Native interactive integration replacing raw PDF)
  * ============================================================================ */
 .chr-wrap {
+  flex: 0 0 auto;
   width: 100%;
   max-width: 960px;
   margin: 0 auto;

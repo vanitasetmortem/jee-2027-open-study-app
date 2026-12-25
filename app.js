@@ -336,6 +336,8 @@ let currentPage = state.lastPage || 3;
 let currentChapterId = null;
 let chrCardFilter = "all";
 let renderTask = null;
+let lastFitScale = 1;
+let lastEffectiveScale = 1;
 let readerInitialized = false;
 let activeSearchHighlight = "";
 
@@ -464,12 +466,14 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
 
     const page = await doc.getPage(clamped);
     const stage = document.getElementById("readerStage");
-    const availW = Math.max(300, Math.min(stage.clientWidth - 40, 1080));
+    const availW = Math.max(280, Math.min(stage.clientWidth - 48, 1080));
     const baseVp = page.getViewport({ scale: 1 });
+    lastFitScale = Math.max(0.45, Math.min(2.6, availW / baseVp.width));
     const cssScale = state.zoomMode === "fit"
-      ? availW / baseVp.width
-      : state.zoomScale;
+      ? lastFitScale
+      : (state.zoomScale || lastFitScale);
     const clampedCssScale = Math.max(0.45, Math.min(2.6, cssScale));
+    lastEffectiveScale = clampedCssScale;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const viewport = page.getViewport({ scale: clampedCssScale * dpr });
@@ -486,6 +490,7 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
     renderTask = page.render({ canvasContext: ctx, viewport });
     await renderTask.promise;
     renderTask = null;
+    if (stage && state.zoomMode === "fit") { stage.scrollTop = 0; stage.scrollLeft = 0; }
   } catch (err) {
     if (err?.name !== "RenderingCancelledException") {
       console.error("PDF render error:", err);
@@ -521,7 +526,9 @@ function syncReaderToolbarUI() {
   if (hint) {
     hint.textContent = isChapter
       ? "Structured chapter view · switch to PDF in toolbar for original pages"
-      : "Use ← / → keys to flip pages · / to search all 474 pages · B to bookmark";
+      : currentDocName === "weightage"
+        ? "Weightage PDF · 5 pages · Use ← / → keys to flip pages · B to bookmark"
+        : "Use ← / → keys to flip pages · / to search all 474 pages · B to bookmark";
   }
 }
 
@@ -5169,19 +5176,22 @@ function init() {
     toast(`${ch.code} marked as ${STATUS_LABELS[e.target.value]}`);
   });
   document.getElementById("zoomInBtn").addEventListener("click", () => {
+    const base = state.zoomMode === "fit" ? lastEffectiveScale : (state.zoomScale || lastEffectiveScale);
     state.zoomMode = "custom";
-    state.zoomScale = Math.min(2.4, (state.zoomScale || 1.1) + 0.18);
+    state.zoomScale = Math.min(2.6, +(base + 0.2).toFixed(2));
     saveState();
     renderPdfPage(currentPage, currentDocName);
   });
   document.getElementById("zoomOutBtn").addEventListener("click", () => {
+    const base = state.zoomMode === "fit" ? lastEffectiveScale : (state.zoomScale || lastEffectiveScale);
     state.zoomMode = "custom";
-    state.zoomScale = Math.max(0.55, (state.zoomScale || 1.1) - 0.18);
+    state.zoomScale = Math.max(0.45, +(base - 0.2).toFixed(2));
     saveState();
     renderPdfPage(currentPage, currentDocName);
   });
   document.getElementById("zoomResetBtn").addEventListener("click", () => {
     state.zoomMode = "fit";
+    state.zoomScale = lastFitScale;
     saveState();
     renderPdfPage(currentPage, currentDocName);
   });
