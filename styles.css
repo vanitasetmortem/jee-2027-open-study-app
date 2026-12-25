@@ -4065,6 +4065,27 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
   .chr-chempyq-body.chem-pyq-article { padding: 12px 12px; }
 }
 
+/* Inline Visual Guide inside unified Chapter view */
+.chr-vg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.chr-vg-host {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.chr-vg-host .sg-hero {
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.chr-vg-host .sg-sec-card {
+  border-radius: var(--radius-sm);
+}
+
 
 
 

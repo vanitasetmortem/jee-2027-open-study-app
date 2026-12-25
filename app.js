@@ -25,23 +25,42 @@ function sanitizeChemPyqHtml(html) {
     .replace(/Jump straight to any pattern from the right-hand outline\./gi, "Browse each pattern below or use search to jump directly to a concept.");
 }
 
-function findStudyGuideForHandbookCh(ch) {
+const HB_TO_GUIDES = {
+  // Physics (33/33)
+  P1: ["p_units"], P2: ["p_kin"], P3: ["p_nlm"], P4: ["p_wep"], P5: ["p_com"],
+  P6: ["p_rot"], P7: ["p_grav"], P8: ["p_solid"], P9: ["p_fluid", "p_mpsgrand"],
+  P10: ["p_thermal"], P11: ["p_ktg", "p_thermo"], P12: ["p_shm"], P13: ["p_wave"],
+  P14: ["p_es"], P15: ["p_cap"], P16: ["p_cur"], P17: ["p_mag", "p_mm"],
+  P18: ["p_emi"], P19: ["p_ac", "p_emgrand"], P20: ["p_emw"],
+  P21: ["p_ray"], P22: ["p_wopt", "p_optgrand"], P23: ["p_dual"],
+  P24: ["p_atom"], P25: ["p_nuc"], P26: ["p_semi", "p_modgrand"], P27: ["p_exp"],
+  // Chemistry (25/25 active 2027; gas/solid/surf excluded as removed from 2027 syllabus)
+  C1: ["mole"], C2: ["atom"], C3: ["thermo"], C4: ["equil"], C5: ["ionic"],
+  C6: ["sol"], C7: ["elec"], C8: ["kin", "pgrand"], C9: ["per"], C10: ["bond"],
+  C11: ["pbl"], C12: ["dbl"], C13: ["coord", "igrand"],
+  C15: ["goc", "mech"], C16: ["hyd"], C17: ["halo"], C18: ["alc"],
+  C19: ["ald"], C20: ["amn"], C23: ["grand"], C24: ["red"], C25: ["oxi"],
+  // Maths (32/32)
+  M1: ["m_sets"], M2: ["m_trig"], M3: ["m_cplx"], M4: ["m_quad"], M5: ["m_seq"],
+  M6: ["m_bin"], M7: ["m_pnc"],
+  M8: ["m_mat", "m_det", "m_inv", "m_sys", "m_matspeed", "m_matgrand"],
+  M9: ["m_stat"], M10: ["m_lim"], M11: ["m_diff"], M12: ["m_aod"],
+  M13: ["m_indef"], M14: ["m_def"], M15: ["m_area"], M16: ["m_de", "m_intgrand"],
+  M17: ["m_line", "m_pair"], M18: ["m_circle"],
+  M19: ["m_para", "m_ell", "m_hyp", "m_coogrand"],
+  M20: ["m_vec"], M21: ["m_3d", "m_vecgrand"],
+};
+const GUIDE_TO_HB = {};
+for (const [hbId, gIds] of Object.entries(HB_TO_GUIDES)) {
+  for (const gid of gIds) if (!GUIDE_TO_HB[gid]) GUIDE_TO_HB[gid] = hbId;
+}
+const activeGuideByChapter = {};
+const activeGuideSubtabByChapter = {};
+
+function getGuidesForHandbookCh(ch) {
+  const ids = HB_TO_GUIDES[ch?.id] || [];
   const idxList = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
-  const subjCode = ch.subject === "Physics" ? "p" : ch.subject === "Chemistry" ? "c" : ch.subject === "Mathematics" ? "m" : "";
-  if (!subjCode) return null;
-  const words = (ch.title || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !["and", "with", "from", "properties", "equations", "chapter", "theory"].includes(w));
-  let best = null, bestScore = 0;
-  for (const g of idxList) {
-    if (g.s !== subjCode) continue;
-    const gt = (g.t || "").toLowerCase();
-    let score = 0;
-    for (const w of words) {
-      if (gt.includes(w)) score += w.length;
-    }
-    if (ch.title && gt.includes(ch.title.toLowerCase())) score += 20;
-    if (score > bestScore) { bestScore = score; best = g; }
-  }
-  return bestScore >= 4 ? best : null;
+  return ids.map((id) => idxList.find((g) => g.id === id)).filter(Boolean);
 }
 
 const HB_TO_NCERT = {
@@ -327,34 +346,33 @@ function computeMetrics() {
 // Navigation
 let activeView = "hub";
 function openStudyGuidesMode(guideId = null, secId = "") {
-  readerMode = "guides";
-  if (guideId) {
-    const meta = (window.STUDY_GUIDES_INDEX || []).find((g) => g.id === guideId);
-    if (meta) sgState.subj = meta.s;
-    sgState.id = guideId;
-    sgState.subtab = "guide";
+  const hbId = (guideId && GUIDE_TO_HB[guideId]) || (getActiveReaderChapter()?.id) || "P1";
+  const ch = chapterById.get(hbId) || getActiveReaderChapter() || DATA.chapters[0];
+  if (ch) {
+    currentChapterId = ch.id;
+    if (guideId && (HB_TO_GUIDES[ch.id] || []).includes(guideId)) {
+      activeGuideByChapter[ch.id] = guideId;
+    }
+    activeGuideSubtabByChapter[ch.id] = "guide";
   }
-  if (activeView !== "reader") {
-    activeView = "reader";
-    document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-    document.getElementById("view-reader")?.classList.add("active");
-    document.querySelectorAll(".nav-tab").forEach((b) => {
-      const isAct = b.dataset.nav === "reader";
-      b.classList.toggle("active", isAct);
-      if (isAct && b.scrollIntoView) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    });
-  }
+  readerMode = "chapter";
+  activeView = "reader";
+  document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+  document.getElementById("view-reader")?.classList.add("active");
+  document.querySelectorAll(".nav-tab").forEach((b) => {
+    const isAct = b.dataset.nav === "reader";
+    b.classList.toggle("active", isAct);
+    if (isAct && b.scrollIntoView) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  });
   ensureReaderInitialized(true);
-  syncReaderToolbarUI();
-  renderStudyGuidesInto(document.getElementById("studyGuidesPanel"));
-  if (secId) {
-    let tries = 0;
-    const waitSec = setInterval(() => {
-      const el = document.getElementById(`sg-sec-${secId}`);
-      if (el) { clearInterval(waitSec); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-      else if (++tries > 25) clearInterval(waitSec);
-    }, 120);
-  }
+  renderChapterReader(ch);
+  let tries = 0;
+  const targetId = secId ? `sg-sec-${secId}` : "chr-sec-visualguide";
+  const waitSec = setInterval(() => {
+    const el = document.getElementById(targetId) || (secId && document.getElementById("chr-sec-visualguide"));
+    if (el) { clearInterval(waitSec); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    else if (++tries > 30) clearInterval(waitSec);
+  }, 120);
 }
 
 function switchView(name) {
@@ -363,7 +381,6 @@ function switchView(name) {
   else if (name === "planner") { planState.tab = "roadmap"; name = "plan"; }
   else if (name === "notes" || name === "guides") {
     openStudyGuidesMode();
-    window.scrollTo(0, 0);
     return;
   } else if (name === "ncert77") {
     const ch = getActiveReaderChapter();
@@ -396,10 +413,7 @@ function switchView(name) {
   if (name === "reader") {
     ensureReaderInitialized();
     renderToc();
-    if (readerMode === "guides") {
-      syncReaderToolbarUI();
-      renderStudyGuidesInto(document.getElementById("studyGuidesPanel"));
-    } else if (readerMode === "chapter") {
+    if (readerMode === "chapter") {
       renderChapterReader(getActiveReaderChapter());
     } else {
       syncReaderToolbarUI();
@@ -583,33 +597,27 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
 
 function syncReaderToolbarUI() {
   const isChapter = readerMode === "chapter";
-  const isGuides = readerMode === "guides";
-  const isPdf = !isChapter && !isGuides;
+  const isPdf = !isChapter;
   const cBtn = document.getElementById("docChapterBtn");
-  const gBtn = document.getElementById("docGuidesBtn");
   const hBtn = document.getElementById("docHandbookBtn");
   const wBtn = document.getElementById("docWeightageBtn");
   if (cBtn) cBtn.classList.toggle("active", isChapter);
-  if (gBtn) gBtn.classList.toggle("active", isGuides);
   if (hBtn) hBtn.classList.toggle("active", isPdf && currentDocName === "handbook");
   if (wBtn) wBtn.classList.toggle("active", isPdf && currentDocName === "weightage");
 
   const toc = document.getElementById("tocDrawer");
   const tocBtn = document.getElementById("toggleTocBtn");
   const stage = document.getElementById("readerStage");
-  const sgPanel = document.getElementById("studyGuidesPanel");
   const chrWrap = document.getElementById("chapterReaderWrap");
   const pdfWrap = document.getElementById("pdfCanvasWrap");
   const chMeta = document.getElementById("readerChMeta");
   const statusSel = document.getElementById("chapterStatusSelect");
 
-  if (sgPanel) sgPanel.style.display = isGuides ? "block" : "none";
-  if (stage) stage.style.display = isGuides ? "none" : "flex";
-  if (toc) toc.style.display = isGuides ? "none" : "";
-  if (tocBtn) tocBtn.style.display = isGuides ? "none" : "inline-grid";
-  if (chMeta) chMeta.style.visibility = isGuides ? "hidden" : "visible";
-  if (statusSel && isGuides) statusSel.style.display = "none";
-  if (isGuides) document.getElementById("notesDrawer")?.classList.remove("open");
+  if (stage) stage.style.display = "flex";
+  if (toc) toc.style.display = "";
+  if (tocBtn) tocBtn.style.display = "inline-grid";
+  if (chMeta) chMeta.style.visibility = "visible";
+  if (statusSel && isChapter) statusSel.style.display = "inline-block";
 
   if (chrWrap) chrWrap.style.display = isChapter ? "flex" : "none";
   if (pdfWrap) pdfWrap.style.display = isPdf ? "flex" : "none";
@@ -622,13 +630,13 @@ function syncReaderToolbarUI() {
   if (pgCtrl) pgCtrl.style.display = isPdf ? "flex" : "none";
   if (zoomCtrl) zoomCtrl.style.display = isPdf ? "flex" : "none";
   if (invertBtn) invertBtn.style.display = isPdf ? "inline-flex" : "none";
-  if (bmBtn) bmBtn.style.display = isGuides ? "none" : "inline-grid";
-  if (ntBtn) ntBtn.style.display = isGuides ? "none" : "inline-grid";
+  if (bmBtn) bmBtn.style.display = "inline-grid";
+  if (ntBtn) ntBtn.style.display = "inline-grid";
 
   const hint = document.getElementById("readerFooterHint");
   if (hint) {
     hint.textContent = isChapter
-      ? "Unified chapter view · Notes, NCERT Formulas, Traps, Chem PYQs & Cards in one place"
+      ? "Unified chapter view · Notes, NCERT Formulas, Visual Guides, Chem PYQs & Cards together"
       : currentDocName === "weightage"
         ? "Weightage PDF · 5 pages · Use ← / → keys to flip pages · B to bookmark"
         : "Use ← / → keys to flip pages · / to search all 474 pages · B to bookmark";
@@ -764,6 +772,9 @@ function renderChapterReader(ch, scrollSecIdx = null) {
   const chemSlugs = HB_TO_CHEM_PYQ[ch.id] || [];
   const chemAll = window.CHEM_PYQ_NOTES?.chapters || [];
   const chemMatches = chemSlugs.map((sl) => chemAll.find((x) => x.slug === sl)).filter(Boolean);
+  const chapterGuides = getGuidesForHandbookCh(ch);
+  const selectedGuide = chapterGuides.find((g) => g.id === activeGuideByChapter[ch.id]) || chapterGuides[0] || null;
+  if (selectedGuide) activeGuideByChapter[ch.id] = selectedGuide.id;
 
   // Syllabus skip alerts within this chapter's pages
   const skipAlerts = [];
@@ -811,10 +822,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
         </div>
         <div class="chr-hero-actions">
           <button class="btn-subtle" id="chrOpenPdfBtn">PDF p.${ch.startPage} ↗</button>
-          ${(() => {
-            const vg = findStudyGuideForHandbookCh(ch);
-            return vg ? `<button class="btn-primary" id="chrOpenGuideBtn" data-vg-id="${esc(vg.id)}">Visual Guide &amp; Diagrams →</button>` : "";
-          })()}
+          ${chapterGuides.length ? `<button class="btn-primary" id="chrOpenGuideBtn">Visual Guide &amp; Diagrams ↓</button>` : ""}
         </div>
       </div>
 
@@ -852,6 +860,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       ${mnUnits.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-notes">Master Notes (${mnUnits.length})</button>` : ""}
       ${totalFormulas ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-formulas">Formulas (${totalFormulas})</button>` : ""}
       ${ncertChapters.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-concepts">Concepts &amp; Traps${totalTraps ? ` (${totalTraps})` : ""}</button>` : ""}
+      ${chapterGuides.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-visualguide">Visual Guide${chapterGuides.length > 1 ? `s (${chapterGuides.length})` : ""}</button>` : ""}
       ${chemMatches.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-chempyq">Chem PYQ Patterns (${chemMatches.reduce((s, c) => s + (c.total || 0), 0)})</button>` : ""}
       ${hbCards.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-cards">Handbook Cards (${hbCards.length})</button>` : ""}
       ${driveFiles.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-resources">Drive PDFs (${driveFiles.length})</button>` : ""}
@@ -951,6 +960,27 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       </section>
     ` : ""}
 
+    ${chapterGuides.length ? `
+      <section class="chr-section" id="chr-sec-visualguide">
+        <div class="chr-sec-head">
+          <div>
+            <h2 class="chr-sec-title">Visual Guide, Diagrams &amp; Interactive Cards</h2>
+            <div class="chr-sec-sub">${chapterGuides.length > 1 ? `${chapterGuides.length} illustrated guides merged into ${esc(ch.code)} — switch below` : `Illustrated diagrams, worked examples, MCQs, traps &amp; flashcards inline`}</div>
+          </div>
+        </div>
+        ${chapterGuides.length > 1 ? `
+          <div class="chr-vg-tabs" role="tablist" aria-label="Chapter visual guides">
+            ${chapterGuides.map((g) => `
+              <button class="chip ${selectedGuide && selectedGuide.id === g.id ? "active" : ""}" data-chr-vg-pick="${esc(g.id)}">${esc(g.sh || g.t)}${g.figs ? ` · ${g.figs} figs` : ""}</button>
+            `).join("")}
+          </div>
+        ` : ""}
+        <div class="chr-vg-host" id="chrVisualGuideHost">
+          <div class="empty-state">Loading illustrated guide…</div>
+        </div>
+      </section>
+    ` : ""}
+
     ${chemMatches.length ? `
       <section class="chr-section" id="chr-sec-chempyq">
         <div class="chr-sec-head">
@@ -1041,9 +1071,22 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     activeSearchHighlight = "";
     renderPdfPage(ch.startPage, "handbook");
   });
-  document.getElementById("chrOpenGuideBtn")?.addEventListener("click", (e) => {
-    openStudyGuidesMode(e.currentTarget.dataset.vgId);
+  document.getElementById("chrOpenGuideBtn")?.addEventListener("click", () => {
+    document.getElementById("chr-sec-visualguide")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  wrap.querySelectorAll("[data-chr-vg-pick]").forEach((b) => {
+    b.addEventListener("click", () => {
+      activeGuideByChapter[ch.id] = b.dataset.chrVgPick;
+      activeGuideSubtabByChapter[ch.id] = "guide";
+      wrap.querySelectorAll("[data-chr-vg-pick]").forEach((x) => x.classList.toggle("active", x === b));
+      const host = document.getElementById("chrVisualGuideHost");
+      if (host) renderInlineStudyGuideInto(host, b.dataset.chrVgPick, ch.id);
+    });
+  });
+  if (selectedGuide) {
+    const host = document.getElementById("chrVisualGuideHost");
+    if (host) renderInlineStudyGuideInto(host, selectedGuide.id, ch.id);
+  }
   wrap.querySelectorAll("[data-chr-scroll]").forEach((b) => {
     b.addEventListener("click", () => {
       document.getElementById(b.dataset.chrScroll)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1089,7 +1132,7 @@ function ensureReaderInitialized(skipDefaultRender = false) {
       document.getElementById("tocDrawer").classList.add("collapsed");
     }
     renderToc();
-    if (!skipDefaultRender && readerMode !== "guides") {
+    if (!skipDefaultRender) {
       const ch = getChapterForPage(state.lastPage || 3) || DATA.chapters[0];
       if (state.lastDoc === "weightage") {
         renderPdfPage(1, "weightage");
@@ -1419,15 +1462,15 @@ function renderHub() {
             <button class="btn-primary" id="hubResumeBtn">
               Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500">· p.${state.lastPage || 3}</span> →
             </button>
-            <button class="btn-subtle" data-go="guides">Visual Guides (93)</button>
             <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
             <button class="btn-subtle" data-go="plan">Plan &amp; Weightage</button>
+            <button class="btn-subtle" data-go="library">Theory PDFs (${DRIVE_DATA.meta.driveFiles || 83})</button>
           </div>
           <div class="hero-meta-strip tabular">
-            <span><strong>93</strong> Visual Guides</span>
+            <span><strong>74</strong> Unified Chapters</span>
+            <span><strong>90</strong> Inline Visual Guides</span>
             <span><strong>7,652</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
-            <span><strong>1</strong> Unified Study tab</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
           </div>
         </div>
@@ -1822,6 +1865,165 @@ async function sgLoadGuide(id) {
   const d = await r.json();
   sgCache.set(id, d);
   return d;
+}
+
+async function renderInlineStudyGuideInto(mount, guideId, chId) {
+  if (!mount || !guideId) return;
+  const idxList = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
+  const selMeta = idxList.find((g) => g.id === guideId);
+  if (!selMeta) {
+    mount.innerHTML = `<div class="empty-state">Guide metadata not found.</div>`;
+    return;
+  }
+  const reqToken = `${chId}:${guideId}:${Date.now()}`;
+  mount.dataset.sgReq = reqToken;
+  mount.innerHTML = `<div class="empty-state">Loading ${esc(selMeta.t)}…</div>`;
+  let data;
+  try {
+    data = await sgLoadGuide(guideId);
+  } catch (err) {
+    if (mount.dataset.sgReq === reqToken) {
+      mount.innerHTML = `<div class="empty-state">Could not load guide (${esc(err.message)}).</div>`;
+    }
+    return;
+  }
+  if (!document.body.contains(mount) || mount.dataset.sgReq !== reqToken) return;
+
+  const hasFlash = (data.flash || []).length > 0;
+  const hasLabOrOrders = Boolean(data.lab?.rows?.length || data.orders?.length);
+  let subtab = activeGuideSubtabByChapter[chId] || "guide";
+  if (subtab === "flash" && !hasFlash) subtab = "guide";
+  if (subtab === "lab" && !hasLabOrOrders) subtab = "guide";
+  activeGuideSubtabByChapter[chId] = subtab;
+
+  let bodyHtml = "";
+  if (subtab === "flash") {
+    bodyHtml = `
+      <div class="sg-fc-grid">
+        ${(data.flash || []).map((f) => `
+          <div class="sg-fc" tabindex="0">
+            <div>${f.f || ""}</div>
+            <div class="sg-fc-hint">Tap to reveal answer</div>
+            <div class="sg-fc-back">${f.b || ""}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  } else if (subtab === "lab") {
+    const ordersHtml = (data.orders || []).length ? `
+      <div class="sg-sec-card">
+        <div class="sg-sec-head"><h3 class="sg-sec-title">Key Rankings &amp; Orders</h3></div>
+        ${(data.orders || []).map((o) => `
+          <div class="sg-card">
+            <div class="sg-card-title">${esc(o.t || "Order")}</div>
+            <div style="font-size:13px">${(o.items || []).map((x) => `<span class="chip" style="display:inline-flex;margin:2px">${x}</span>`).join(" &lt; ")}</div>
+          </div>
+        `).join("")}
+      </div>
+    ` : "";
+    const labHtml = data.lab?.rows?.length ? `
+      <div class="sg-sec-card">
+        <div class="sg-sec-head"><h3 class="sg-sec-title">Lab &amp; Identification Tests</h3></div>
+        <div class="sg-table-wrap">
+          <table class="sg-table">
+            <tr><th>Compound</th>${(data.lab.tests || []).map(([, lbl]) => `<th>${esc(lbl)}</th>`).join("")}<th>Why</th></tr>
+            ${data.lab.rows.map((row) => `
+              <tr>
+                <td><strong>${esc(row.n || "")}</strong></td>
+                ${(data.lab.tests || []).map(([k]) => `<td style="text-align:center">${row.r?.[k] ? `<span style="color:var(--ok);font-weight:700">✓</span>` : `<span style="color:var(--ink-muted)">—</span>`}</td>`).join("")}
+                <td>${row.why || ""}</td>
+              </tr>
+            `).join("")}
+          </table>
+        </div>
+      </div>
+    ` : "";
+    bodyHtml = ordersHtml + labHtml;
+  } else {
+    bodyHtml = (data.sections || []).map((sec) => {
+      const blocks = Array.isArray(sec.blocks) ? sec.blocks : [];
+      let secHtml = "";
+      let liBuf = [];
+      const flush = () => {
+        if (liBuf.length) { secHtml += `<ul class="sg-ul">${liBuf.map((x) => `<li>${x}</li>`).join("")}</ul>`; liBuf = []; }
+      };
+      for (const b of blocks) {
+        if (b?.t === "li") liBuf.push(b.h || "");
+        else { flush(); secHtml += sgRenderBlock(b, data.figs, data.patterns); }
+      }
+      flush();
+      return `
+        <section class="sg-sec-card" id="sg-sec-${esc(sec.id)}">
+          <div class="sg-sec-head">
+            ${sec.num ? `<span class="sg-sec-num">§${esc(sec.num)}</span>` : ""}
+            <h3 class="sg-sec-title">${sec.title || esc(sec.plain || "")}</h3>
+            ${sec.adv ? `<span class="sg-kind-pill" style="background:var(--tier-b-bg);color:var(--tier-b)">JEE Adv</span>` : ""}
+          </div>
+          ${secHtml}
+        </section>
+      `;
+    }).join("");
+  }
+
+  mount.innerHTML = `
+    <div class="sg-hero">
+      <div class="sg-hero-top">
+        <div style="min-width:0">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span class="sg-kind-pill">${(data.sections || []).length} Sections</span>
+            ${selMeta.figs ? `<span class="sg-kind-pill">${selMeta.figs} Diagrams</span>` : ""}
+            ${hasFlash ? `<span class="sg-kind-pill">${data.flash.length} Flashcards</span>` : ""}
+          </div>
+          <h3 class="sg-title" style="font-size:17px">${esc(data.title || selMeta.t)}</h3>
+          ${data.hero?.blurb ? `<p class="sg-blurb">${data.hero.blurb}</p>` : ""}
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          ${selMeta.ch?.length ? `<button class="btn-primary" style="padding:6px 12px;font-size:12px" data-sg-inline-pyq="1">Practice PYQs →</button>` : ""}
+          ${selMeta.id === "ald" ? `<a class="btn-subtle" style="padding:6px 11px;font-size:12px" href="./study/pdf/ald.pdf" target="_blank" rel="noopener">PDF ↗</a>` : ""}
+        </div>
+      </div>
+
+      ${(hasFlash || hasLabOrOrders) ? `
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="chip ${subtab === "guide" ? "active" : ""}" data-sg-itab="guide">Illustrated Guide</button>
+          ${hasFlash ? `<button class="chip ${subtab === "flash" ? "active" : ""}" data-sg-itab="flash">Flashcards (${data.flash.length})</button>` : ""}
+          ${hasLabOrOrders ? `<button class="chip ${subtab === "lab" ? "active" : ""}" data-sg-itab="lab">Orders &amp; Lab Tests</button>` : ""}
+        </div>
+      ` : ""}
+
+      ${subtab === "guide" && (data.sections || []).length > 1 ? `
+        <div class="sg-sec-nav">
+          ${(data.sections || []).map((sec) => `<button class="btn-xs" data-sg-ijump="sg-sec-${esc(sec.id)}">${sec.num ? `§${esc(sec.num)} ` : ""}${esc((sec.plain || sec.title || "").slice(0, 26))}</button>`).join("")}
+        </div>
+      ` : ""}
+    </div>
+    ${bodyHtml}
+  `;
+
+  sgHydrate(mount);
+
+  mount.querySelectorAll("[data-sg-itab]").forEach((b) => b.addEventListener("click", () => {
+    activeGuideSubtabByChapter[chId] = b.dataset.sgItab;
+    renderInlineStudyGuideInto(mount, guideId, chId);
+  }));
+  mount.querySelectorAll("[data-sg-ijump]").forEach((b) => b.addEventListener("click", () => {
+    document.getElementById(b.dataset.sgIjump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  mount.querySelectorAll(".sg-fc").forEach((c) => {
+    const toggle = () => c.classList.toggle("flipped");
+    c.addEventListener("click", toggle);
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+  mount.querySelector("[data-sg-inline-pyq]")?.addEventListener("click", () => {
+    // Cap chapter index to trimmed 2027 banks (P: 0..23, C: 0..25, M: 0..27)
+    const maxCh = selMeta.s === "p" ? 23 : selMeta.s === "c" ? 25 : 27;
+    const validCh = selMeta.ch.find((c) => c <= maxCh) ?? 0;
+    qbState.subj = selMeta.s;
+    qbState.ch = validCh;
+    qbState.idx = 0;
+    pracState.tab = "pyqbank";
+    switchView("practice");
+  });
 }
 
 async function renderStudyGuidesInto(mount) {
@@ -5257,9 +5459,6 @@ function init() {
     const ch = getActiveReaderChapter();
     renderChapterReader(ch);
   });
-  document.getElementById("docGuidesBtn")?.addEventListener("click", () => {
-    openStudyGuidesMode();
-  });
   document.getElementById("docHandbookBtn").addEventListener("click", () => {
     renderPdfPage(state.lastPage || 3, "handbook");
   });
@@ -5387,7 +5586,7 @@ function init() {
       state.theme = state.theme === "dark" ? "light" : "dark";
       saveState();
       applyTheme();
-    } else if (activeView === "reader" && readerMode !== "guides") {
+    } else if (activeView === "reader") {
       if (e.key === "ArrowRight" || e.key.toLowerCase() === "j") {
         if (readerMode === "chapter") {
           document.getElementById("nextChapterBtn").click();
