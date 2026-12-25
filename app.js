@@ -375,6 +375,18 @@ function openStudyGuidesMode(guideId = null, secId = "") {
   }, 120);
 }
 
+const OV_ERR_KEY = "jee2027.vaultErrors";
+const OV_ANS_KEY = "jee2027.vaultAnswers";
+const ovState = {
+  index: null,
+  activeId: null,
+  cache: new Map(),
+  retestOnly: false,
+  stageFilter: "All",
+  timerSec: 720,
+  timerId: null,
+};
+
 function switchView(name) {
   if (name === "weightage") { planState.tab = "weightage"; name = "plan"; }
   else if (name === "syllabus") { planState.tab = "syllabus"; name = "plan"; }
@@ -410,6 +422,7 @@ function switchView(name) {
   if (name === "plan") renderPlan();
   if (name === "practice") renderPractice();
   if (name === "saved") renderSaved();
+  if (name === "vault") renderVault();
   if (name === "reader") {
     ensureReaderInitialized();
     renderToc();
@@ -5668,7 +5681,7 @@ function applyHashRoute() {
   else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
   else if (h === "guides" || h === "notes") { openStudyGuidesMode(); }
   else if (h === "study" || h === "reader") { switchView("reader"); }
-  else if (["ncert77", "chem-pyq", "library", "plan", "saved"].includes(h)) switchView(h);
+  else if (["ncert77", "chem-pyq", "library", "plan", "saved", "vault"].includes(h)) switchView(h);
   else if (h === "hub") switchView("hub");
   else renderHub();
 }
@@ -6468,5 +6481,413 @@ function renderNcert77() {
       if (ref) { ref.focus(); try { ref.setSelectionRange(pos, pos); } catch (_) {} }
     });
   }
+}
+
+// ==================== ONE-SHOT VAULT (ON-DEMAND, LOCAL IGNORED vault/) ====================
+
+function ovLoadJsonStore(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch { return fallback; }
+}
+function ovSaveJsonStore(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+function ovRich(raw) {
+  const s = String(raw || "");
+  // Render $...$ using local KaTeX without CDN; escape surrounding text safely
+  const parts = s.split(/(\$[^$]+\$)/g);
+  return parts.map((p) => {
+    if (p.startsWith("$") && p.endsWith("$") && p.length > 2) {
+      const expr = p.slice(1, -1);
+      if (window.katex?.renderToString) {
+        try { return window.katex.renderToString(expr, { throwOnError: false }); } catch {}
+      }
+      return `<code>${esc(expr)}</code>`;
+    }
+    return esc(p).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+  }).join("");
+}
+function ovDisplayTex(latex) {
+  if (window.katex?.renderToString) {
+    try { return window.katex.renderToString(String(latex || ""), { throwOnError: false, displayMode: true }); } catch {}
+  }
+  return `<code>${esc(String(latex || ""))}</code>`;
+}
+function ovNormNum(v) {
+  const n = Number(String(v || "").trim());
+  return Number.isFinite(n) ? n : NaN;
+}
+function ovCheckAnswer(q, userVal) {
+  if (q.type === "num") {
+    const a = ovNormNum(userVal);
+    const b = ovNormNum(q.ans);
+    return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 0.05;
+  }
+  return String(userVal || "").trim().toUpperCase() === String(q.ans || "").trim().toUpperCase();
+}
+function ovFmtTimer(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+async function renderVault() {
+  const view = document.getElementById("view-vault");
+  if (!view) return;
+  if (!ovState.index) {
+    view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading One-Shot Vault index…</div></div>`;
+    try {
+      const r = await fetch("./vault/index.json");
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      ovState.index = await r.json();
+    } catch (err) {
+      view.innerHTML = `
+        <div class="page-wrap">
+          <div class="ov-hero">
+            <div class="hero-eyebrow">ONE-SHOT VAULT · LOCAL / OFFLINE</div>
+            <h1 class="section-title" style="font-family:var(--font-serif);margin:4px 0">One-Shot Vault (Local Pack Not Present)</h1>
+            <p class="section-sub" style="margin:6px 0 0">
+              Generated video-extracted vault files live inside <code>vault/</code> (excluded from the public GitHub repo via <code>.gitignore</code>). Keep your local <code>vault/</code> folder beside <code>index.html</code> to study offline with full notes, SVGs, and 30-Q double-verified practice drills.
+            </p>
+          </div>
+        </div>`;
+      return;
+    }
+  }
+  const idx = ovState.index;
+  if (!ovState.activeId && idx.chapters?.length) ovState.activeId = idx.chapters[0].id;
+  const chMeta = (idx.chapters || []).find((c) => c.id === ovState.activeId);
+  const errorsMap = ovLoadJsonStore(OV_ERR_KEY, {});
+  const ansMap = ovLoadJsonStore(OV_ANS_KEY, {});
+  const errCount = Object.keys(errorsMap).length;
+
+  let ch = null;
+  if (chMeta) {
+    if (ovState.cache.has(chMeta.id)) ch = ovState.cache.get(chMeta.id);
+    else {
+      view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading ${esc(chMeta.title)}…</div></div>`;
+      try {
+        const r = await fetch(`./vault/ch/${chMeta.id}.json`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        ch = await r.json();
+        ovState.cache.set(chMeta.id, ch);
+      } catch (err) {
+        view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Could not load chapter (${esc(err.message)}).</div></div>`;
+        return;
+      }
+    }
+  }
+
+  // Compute live score (+4 / -1) for active chapter
+  let right = 0, wrong = 0;
+  for (const q of (ch?.practice || [])) {
+    const k = `${ch.id}:${q.n}`;
+    const u = ansMap[k];
+    if (u !== undefined && u !== "") {
+      if (ovCheckAnswer(q, u)) right++; else wrong++;
+    }
+  }
+  const score = right * 4 - wrong;
+  const stages = ["All", "Concept Check", "Single-Step", "Multi-Concept", "PYQ Level", "Timed Mixed Set"];
+  const visibleQs = (ch?.practice || []).filter((q) => {
+    const k = `${ch.id}:${q.n}`;
+    if (ovState.retestOnly && !errorsMap[k]) return false;
+    if (ovState.stageFilter !== "All" && q.stage !== ovState.stageFilter) return false;
+    return true;
+  });
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="ov-shell">
+        <div class="ov-hero">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div style="min-width:220px;flex:1">
+              <div class="hero-eyebrow">ONE-SHOT VAULT · JEE MAIN 2027 · SESSION 1: 20 JAN</div>
+              <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin:2px 0 4px">${ch ? esc(ch.title) : "One-Shot Vault"}</h1>
+              <div class="section-sub">${ch ? `${esc(ch.branch)} · ${esc(ch.ntaUnit)} · ${esc(ch.teacher)} (${esc(ch.duration)})` : "Local on-demand chapter vault"}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              ${(idx.chapters || []).map((c) => `<button class="chip ${c.id === ovState.activeId ? "active" : ""}" data-ov-pick="${esc(c.id)}">${esc(c.handbookId)} · ${esc(c.title)}</button>`).join("")}
+              ${errCount ? `<button class="btn-subtle" id="ovErrToggleBtn" style="font-size:12px">${ovState.retestOnly ? "Show All Qs" : `Re-test Errors (${errCount})`}</button>` : ""}
+            </div>
+          </div>
+          ${ch ? `
+            <div class="ov-jump">
+              <button class="btn-xs" data-ov-jump="ov-priority">Priority</button>
+              <button class="btn-xs" data-ov-jump="ov-notes">Core Notes (${ch.coreNotes.length})</button>
+              <button class="btn-xs" data-ov-jump="ov-formulas">Formula Sheet (${ch.formulas.length})</button>
+              <button class="btn-xs" data-ov-jump="ov-diagrams">SVG Diagrams (${ch.diagrams.length})</button>
+              <button class="btn-xs" data-ov-jump="ov-tricks">Tricks &amp; Traps (${ch.tricks.length})</button>
+              <button class="btn-xs" data-ov-jump="ov-practice">Practice (${ch.practice.length} Qs)</button>
+              <button class="btn-xs" data-ov-jump="ov-revision">10-Min Card</button>
+              <button class="btn-xs" data-ov-jump="ov-schedule">25-Day Plan</button>
+            </div>
+          ` : ""}
+        </div>
+
+        ${ch ? `
+          <!-- 1. PRIORITY SNAPSHOT -->
+          <section class="ov-sec" id="ov-priority">
+            <h2 class="ov-sec-title">1. Priority Snapshot</h2>
+            <div class="plan-kpi-grid">
+              <div class="plan-kpi"><span class="plan-kpi-lbl">Rank</span><span class="plan-kpi-val" style="font-size:16px">${esc(ch.priority.rank)}</span></div>
+              <div class="plan-kpi"><span class="plan-kpi-lbl">Avg Qs / Paper</span><span class="plan-kpi-val tabular">${ch.priority.avgQs}</span><span class="plan-kpi-sub">${esc(ch.priority.trend)}</span></div>
+              <div class="plan-kpi"><span class="plan-kpi-lbl">Consistency</span><span class="plan-kpi-val tabular">${esc(ch.priority.shiftsSeen)}</span><span class="plan-kpi-sub">58 post-cut shifts</span></div>
+              <div class="plan-kpi"><span class="plan-kpi-lbl">Your Score (+4/−1)</span><span class="plan-kpi-val tabular">${score}</span><span class="plan-kpi-sub">${right}✓ · ${wrong}✕ · ${ch.practice.length - right - wrong} left</span></div>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.6px;color:var(--ink-soft)">
+              <span><strong>Prerequisites:</strong> ${esc(ch.priority.prerequisites.join(", "))}</span>
+              <a class="btn-xs" href="${esc(ch.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Source Video ↗</a>
+              <button class="btn-xs" id="ovOpenStudyBtn">Open in Study (${esc(ch.priority.studyLink)}) →</button>
+              <button class="btn-xs" id="ovOpenPyqBtn">${ch.priority.bankPyqCount} Official PYQs →</button>
+            </div>
+          </section>
+
+          <!-- 2. CORE NOTES -->
+          <section class="ov-sec" id="ov-notes">
+            <h2 class="ov-sec-title">2. Core Notes (Timestamp-Linked, Own Words)</h2>
+            ${ch.coreNotes.map((sec) => `
+              <div class="ov-note-group" id="${esc(sec.id)}">
+                <div class="ov-note-head">
+                  <h4>${esc(sec.title)}</h4>
+                  <a class="ov-ts" href="${esc(sec.url)}" target="_blank" rel="noopener">▶ ${esc(sec.ts)}</a>
+                </div>
+                <ul class="ov-points">
+                  ${sec.points.map((pt) => `<li>${ovRich(pt.text)} <a class="ov-ts" href="${esc(pt.url)}" target="_blank" rel="noopener">${esc(pt.ts)}</a></li>`).join("")}
+                </ul>
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- 3. FORMULA SHEET -->
+          <section class="ov-sec" id="ov-formulas">
+            <h2 class="ov-sec-title">3. Formula Sheet (Units, Conditions &amp; Status)</h2>
+            <div class="ov-fgrid">
+              ${ch.formulas.map((f) => `
+                <div class="ov-fcard">
+                  <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
+                    <strong style="font-size:13px">${esc(f.name)}</strong>
+                    <span class="tag-pill" style="font-size:10.5px">${esc(f.status)}</span>
+                  </div>
+                  <div class="ov-f-eq">${ovDisplayTex(f.latex)}</div>
+                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Units:</strong> ${esc(f.units)}</div>
+                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Conditions:</strong> ${esc(f.condition)} <a class="ov-ts" href="${esc(f.url)}" target="_blank" rel="noopener">▶</a></div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- 4. SVG DIAGRAMS -->
+          <section class="ov-sec" id="ov-diagrams">
+            <h2 class="ov-sec-title">4. Diagrams (Redrawn Inline SVGs)</h2>
+            <div class="ov-svg-grid">
+              ${ch.diagrams.map((d) => `
+                <div class="ov-svg-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
+                    <strong style="font-size:12.6px">${esc(d.title)}</strong>
+                    <a class="ov-ts" href="${esc(d.url)}" target="_blank" rel="noopener">▶</a>
+                  </div>
+                  ${d.svg}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- 5. TRICKS & TRAPS -->
+          <section class="ov-sec" id="ov-tricks">
+            <h2 class="ov-sec-title">5. Tricks, Traps &amp; When Shortcuts FAIL</h2>
+            ${ch.tricks.map((tr) => `
+              <div class="ov-trick-card">
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+                  <strong style="font-size:13.8px">${esc(tr.name)}</strong>
+                  <a class="ov-ts" href="${esc(tr.url)}" target="_blank" rel="noopener">▶ timestamp</a>
+                </div>
+                <div style="font-size:13px;color:var(--ink-soft)">${ovRich(tr.trick)}</div>
+                <div class="ov-fail"><strong>When it fails / trap:</strong> ${ovRich(tr.fails)}</div>
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- 6. PRACTICE (30 DOUBLE-VERIFIED QUESTIONS) -->
+          <section class="ov-sec" id="ov-practice">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <div>
+                <h2 class="ov-sec-title" style="margin:0">6. Practice (${ch.practice.length} Double-Verified Questions · +4 / −1)</h2>
+                <div class="section-sub">Concept check → Single-step → Multi-concept → PYQ level → Timed mixed set. All labeled <strong>Original</strong>; official shift PYQs are in <strong>Practice → PYQ Bank</strong>.</div>
+              </div>
+              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+                <span class="tag-pill tabular" id="ovTimerLbl">Timed Set: ${ovFmtTimer(ovState.timerSec)}</span>
+                <button class="btn-xs" id="ovTimerBtn">${ovState.timerId ? "Pause" : "Start 12m"}</button>
+                <button class="btn-xs" id="ovResetChBtn">Reset Score</button>
+              </div>
+            </div>
+            <div class="filter-group" style="margin-bottom:10px;flex-wrap:wrap">
+              ${stages.map((st) => `<button class="chip ${ovState.stageFilter === st && !ovState.retestOnly ? "active" : ""}" data-ov-stage="${esc(st)}">${esc(st)}</button>`).join("")}
+            </div>
+            ${visibleQs.length ? visibleQs.map((q) => {
+              const qk = `${ch.id}:${q.n}`;
+              const userVal = ansMap[qk];
+              const answered = userVal !== undefined && userVal !== "";
+              const isOk = answered ? ovCheckAnswer(q, userVal) : false;
+              const cls = answered ? (isOk ? "is-right" : "is-wrong") : "";
+              return `
+                <article class="ov-qcard ${cls}" data-ov-q="${q.n}">
+                  <div class="ov-q-meta">
+                    <span class="ts-pill date">Q${q.n}</span>
+                    <span class="tag-pill">${esc(q.stage)}</span>
+                    <span class="tag-pill">${esc(q.type === "num" ? "Numerical" : "MCQ")}</span>
+                    <span class="tag-pill">${esc(q.diff)}</span>
+                    <span class="tag-pill">${esc(q.source)}</span>
+                    ${errorsMap[qk] ? `<span class="ts-pill" style="background:rgba(185,65,50,0.14);color:var(--warn)">Error Log</span>` : ""}
+                    <button class="btn-xs" data-ov-jump="${esc(q.noteId)}" style="margin-left:auto">Related Note ↑</button>
+                  </div>
+                  <div style="font-size:13.6px;line-height:1.5;color:var(--ink)">${ovRich(q.q)}</div>
+                  ${q.type === "mcq" ? `
+                    <div class="ov-opts">
+                      ${q.opts.map((opt) => {
+                        const letter = opt.slice(0, 3); // "(A)"
+                        const picked = answered && String(userVal).toUpperCase() === letter.toUpperCase();
+                        const rightOpt = answered && String(q.ans).toUpperCase() === letter.toUpperCase();
+                        const oCls = picked ? (isOk ? "is-picked-ok" : "is-picked-bad") : (rightOpt ? "is-picked-ok" : "");
+                        return `<button class="ov-opt ${oCls}" data-ov-ans="${q.n}" data-ov-val="${esc(letter)}">${esc(opt)}</button>`;
+                      }).join("")}
+                    </div>
+                  ` : `
+                    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+                      <input type="text" class="search-input" style="max-width:140px;padding:6px 10px" placeholder="Answer…" value="${esc(userVal || "")}" data-ov-numin="${q.n}" />
+                      <button class="btn-primary" style="padding:6px 12px;font-size:12px" data-ov-numsub="${q.n}">Check (+4/−1)</button>
+                      ${answered ? `<span style="font-weight:700;font-size:12.5px;color:${isOk ? "var(--ok)" : "var(--warn)"}">${isOk ? "✓ Correct (+4)" : `✕ Wrong (−1) · Ans: ${esc(q.ans)}`}</span>` : ""}
+                    </div>
+                  `}
+                  <details style="margin-top:8px;font-size:12.8px">
+                    <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Solution (Answer: ${esc(q.ans)})</summary>
+                    <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--ink-soft)">${ovRich(q.sol)}</div>
+                  </details>
+                </article>
+              `;
+            }).join("") : `<div class="empty-state">No questions match this filter.${ovState.retestOnly ? " Error log is clear!" : ""}</div>`}
+          </section>
+
+          <!-- 7. 10-MINUTE REVISION CARD -->
+          <section class="ov-sec" id="ov-revision">
+            <div class="ov-rev-card">
+              <h2 class="ov-sec-title">${esc(ch.revisionCard.title)}</h2>
+              <div class="arch-grid-2">
+                <div>
+                  <h4 style="margin:0 0 6px;font-size:13px">12 Must-Know Truths</h4>
+                  <ul class="arch-list">${ch.revisionCard.mustKnow.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                </div>
+                <div>
+                  <h4 style="margin:0 0 6px;font-size:13px">Core Formulas</h4>
+                  <ul class="arch-list" style="margin-bottom:10px">${ch.revisionCard.formulas.map((x) => `<li><code>${esc(x)}</code></li>`).join("")}</ul>
+                  <h4 style="margin:0 0 6px;font-size:13px">5 Trap Killers</h4>
+                  <ul class="arch-list">${ch.revisionCard.trapKillers.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. HONEST EXTRACTION & UNVERIFIED AUDIT -->
+          <section class="ov-sec">
+            <div class="ov-audit">
+              <strong style="color:var(--ink)">Extraction &amp; UNVERIFIED Audit</strong>
+              <div><strong>Transcript:</strong> ${esc(ch.extractionAudit.transcript)}</div>
+              <div><strong>Board Frames:</strong> ${esc(ch.extractionAudit.boardFrames)}</div>
+              <ul style="margin:6px 0 0;padding-left:18px">${ch.extractionAudit.unverifiedItems.map((u) => `<li><strong>UNVERIFIED:</strong> ${esc(u)}</li>`).join("")}</ul>
+            </div>
+          </section>
+        ` : ""}
+
+        <!-- 25-DAY SEQUENCING SCHEDULE -->
+        <section class="ov-sec" id="ov-schedule">
+          <h2 class="ov-sec-title">Empirical Day-by-Day Order (26 Dec → 19 Jan 2027)</h2>
+          <div class="table-scroll">
+            <table class="data-table" style="font-size:12.5px">
+              <thead><tr><th>Date</th><th>Focus (Ordered by 58-Shift PYQ Frequency &amp; Prerequisites)</th><th>Type</th></tr></thead>
+              <tbody>
+                ${(idx.schedule || []).map((row) => `<tr><td class="tabular" style="white-space:nowrap"><strong>${esc(row.day)}</strong></td><td>${esc(row.focus)}</td><td><span class="tag-pill">${esc(row.type)}</span></td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  `;
+
+  // Wire events
+  view.querySelectorAll("[data-ov-jump]").forEach((b) => b.addEventListener("click", () => {
+    document.getElementById(b.dataset.ovJump)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  view.querySelectorAll("[data-ov-pick]").forEach((b) => b.addEventListener("click", () => {
+    ovState.activeId = b.dataset.ovPick;
+    ovState.retestOnly = false;
+    renderVault();
+  }));
+  view.querySelectorAll("[data-ov-stage]").forEach((b) => b.addEventListener("click", () => {
+    ovState.stageFilter = b.dataset.ovStage;
+    ovState.retestOnly = false;
+    renderVault();
+  }));
+  document.getElementById("ovErrToggleBtn")?.addEventListener("click", () => {
+    ovState.retestOnly = !ovState.retestOnly;
+    renderVault();
+  });
+  document.getElementById("ovOpenStudyBtn")?.addEventListener("click", () => {
+    if (!ch) return;
+    const tCh = chapterById.get(ch.priority.studyLink);
+    if (tCh) { currentChapterId = tCh.id; readerMode = "chapter"; switchView("reader"); }
+  });
+  document.getElementById("ovOpenPyqBtn")?.addEventListener("click", () => {
+    if (!ch) return;
+    qbState.subj = ch.priority.bankLink.subj;
+    qbState.ch = ch.priority.bankLink.ch;
+    qbState.idx = 0;
+    pracState.tab = "pyqbank";
+    switchView("practice");
+  });
+  const recordVaultAnswer = (qNum, val) => {
+    if (!ch) return;
+    const q = ch.practice.find((x) => x.n === Number(qNum));
+    if (!q) return;
+    const k = `${ch.id}:${q.n}`;
+    ansMap[k] = val;
+    if (ovCheckAnswer(q, val)) delete errorsMap[k];
+    else errorsMap[k] = { ch: ch.id, n: q.n, ts: Date.now() };
+    ovSaveJsonStore(OV_ANS_KEY, ansMap);
+    ovSaveJsonStore(OV_ERR_KEY, errorsMap);
+    renderVault();
+  };
+  view.querySelectorAll("[data-ov-ans]").forEach((b) => b.addEventListener("click", () => {
+    recordVaultAnswer(b.dataset.ovAns, b.dataset.ovVal);
+  }));
+  view.querySelectorAll("[data-ov-numsub]").forEach((b) => b.addEventListener("click", () => {
+    const n = b.dataset.ovNumsub;
+    const inp = view.querySelector(`[data-ov-numin="${n}"]`);
+    if (inp && inp.value.trim() !== "") recordVaultAnswer(n, inp.value.trim());
+  }));
+  document.getElementById("ovResetChBtn")?.addEventListener("click", () => {
+    if (!ch) return;
+    for (const q of ch.practice) {
+      const k = `${ch.id}:${q.n}`;
+      delete ansMap[k];
+      delete errorsMap[k];
+    }
+    ovSaveJsonStore(OV_ANS_KEY, ansMap);
+    ovSaveJsonStore(OV_ERR_KEY, errorsMap);
+    ovState.retestOnly = false;
+    renderVault();
+  });
+  document.getElementById("ovTimerBtn")?.addEventListener("click", () => {
+    if (ovState.timerId) {
+      clearInterval(ovState.timerId);
+      ovState.timerId = null;
+    } else {
+      ovState.timerId = setInterval(() => {
+        if (ovState.timerSec > 0) ovState.timerSec--;
+        else { clearInterval(ovState.timerId); ovState.timerId = null; toast("12-minute Timed Mixed Set finished!"); }
+        const lbl = document.getElementById("ovTimerLbl");
+        if (lbl) lbl.textContent = `Timed Set: ${ovFmtTimer(ovState.timerSec)}`;
+      }, 1000);
+    }
+    renderVault();
+  });
 }
 
