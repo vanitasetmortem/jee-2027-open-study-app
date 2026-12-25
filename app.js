@@ -1425,7 +1425,7 @@ function renderHub() {
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>93</strong> Visual Guides</span>
-            <span><strong>7,798</strong> PYQs &amp; practice Qs</span>
+            <span><strong>7,652</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
             <span><strong>1</strong> Unified Study tab</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
@@ -1467,7 +1467,7 @@ function renderHub() {
 
           <div class="readiness-footer">
             <div class="readiness-mini"><strong>74</strong><span>Handbook Chs</span></div>
-            <div class="readiness-mini"><strong>7,798</strong><span>PYQ Bank Qs</span></div>
+            <div class="readiness-mini"><strong>7,652</strong><span>PYQ Bank Qs</span></div>
             <div class="readiness-mini"><strong>477</strong><span>Flashcards</span></div>
           </div>
         </div>
@@ -2907,9 +2907,9 @@ const qbState = {
   invertDark: true,
 };
 const QB_META = {
-  p: { name: "Physics", total: 2882, full: "Physics" },
-  c: { name: "Chemistry", total: 2405, full: "Chemistry" },
-  m: { name: "Maths", total: 2511, full: "Mathematics" },
+  p: { name: "Physics", total: 2832, full: "Physics" },
+  c: { name: "Chemistry", total: 2391, full: "Chemistry" },
+  m: { name: "Maths", total: 2429, full: "Mathematics" },
 };
 const QB_KIND_LABELS = {
   pyq: "JEE Main PYQ",
@@ -3465,7 +3465,7 @@ function ctShuffleArr(arr) {
 
 async function renderCustomTestBuilderInto(mount) {
   if (!mount) return;
-  mount.innerHTML = `<div class="card empty-state">Loading all 7,798 PYQ Bank indexes (Physics, Chemistry, Maths)…</div>`;
+  mount.innerHTML = `<div class="card empty-state">Loading all 7,652 PYQ Bank indexes (Physics, Chemistry, Maths)…</div>`;
   try {
     await Promise.all(["p", "c", "m"].map((s) => qbLoadBank(s)));
   } catch (err) {
@@ -3519,7 +3519,7 @@ async function renderCustomTestBuilderInto(mount) {
       <div class="section-head" style="margin-top:0">
         <div>
           <h2 class="section-title" style="font-size:19px">Build a Customizable CBT Test</h2>
-          <div class="section-sub">Pick exact chapters, subjects, sources, years, types, timer &amp; marking scheme from all 7,798 PYQs &amp; practice questions. Auto-graded in the Open CBT simulator.</div>
+          <div class="section-sub">Pick exact chapters, subjects, sources, years, types, timer &amp; marking scheme from all 7,652 PYQs &amp; practice questions. Auto-graded in the Open CBT simulator.</div>
         </div>
         <div class="ct-chip-group">
           <button class="btn-xs" data-ct-preset="full75">Full NTA 75Q</button>
@@ -4083,7 +4083,7 @@ function tsBestAttempt(testId) {
 
 async function renderTestSeriesInto(mount) {
   if (!mount) return;
-  mount.innerHTML = `<div class="card empty-state">Loading PYQ Bank (7,798 questions) for Theta Batch 3 Practice Tests…</div>`;
+  mount.innerHTML = `<div class="card empty-state">Loading PYQ Bank (7,652 questions) for Theta Batch 3 Practice Tests…</div>`;
   try {
     await Promise.all(["p", "c", "m"].map((s) => qbLoadBank(s)));
   } catch (err) {
@@ -4169,7 +4169,7 @@ async function renderTestSeriesInto(mount) {
             Upcoming Practice Test Series (${doneCount}/20 Completed)
           </h2>
           <div class="section-sub">
-            Every remaining test from <strong>Mon, 28 Dec</strong> (T7, ADV-7, FM-2) through the final <strong>Wed, 20 Jan</strong> mocks — built from your 7,798 PYQ Bank with <strong>zero duplicate questions</strong> across all 15 full mocks.
+            Every remaining test from <strong>Mon, 28 Dec</strong> (T7, ADV-7, FM-2) through the final <strong>Wed, 20 Jan</strong> mocks — built from your 7,652 PYQ Bank with <strong>zero duplicate questions</strong> across all 15 full mocks.
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -4714,7 +4714,7 @@ function renderPractice() {
 
       <nav class="plan-subnav" role="tablist" aria-label="Practice sections">
         <button class="plan-subtab ${pracState.tab === "series" ? "active" : ""}" data-prac-tab="series">Test Series (20)</button>
-        <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,798)</button>
+        <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,652)</button>
         <button class="plan-subtab ${pracState.tab === "build" ? "active" : ""}" data-prac-tab="build">Build Test</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
         <button class="plan-subtab ${pracState.tab === "mocks" ? "active" : ""}" data-prac-tab="mocks">Mock Log (${mocks.length})</button>

@@ -705,7 +705,7 @@
             </div>
           ` : ""}
           <div class="cbt-card">
-            <div class="cbt-eyebrow">CUSTOM CBT TEST · GENERATED FROM 7,798 PYQ BANK</div>
+            <div class="cbt-eyebrow">CUSTOM CBT TEST · GENERATED FROM 7,652 PYQ BANK (2027 SYLLABUS)</div>
             <h1 class="cbt-h1">${esc(PACK.title)}</h1>
             <p class="cbt-sub" style="margin:0;font-size:13.5px">${esc(PACK.subtitle || parts.join(" · "))}</p>
             <div class="cbt-kpi-grid" style="margin-top:14px">
