@@ -225,6 +225,7 @@
       name: label,
       source: "cbt",
       mode: IS_CUSTOM ? "custom" : RUN.mode,
+      seriesId: PACK.seriesId || undefined,
       p: res.bySub.p.score,
       c: res.bySub.c.score,
       m: res.bySub.m.score,
@@ -401,7 +402,12 @@
               <div class="cbt-kpi"><div class="cbt-kpi-lbl">Questions</div><div class="cbt-kpi-val">${PACK.questions.length}</div><div class="cbt-kpi-sub">${parts.join(" · ")}</div></div>
               <div class="cbt-kpi"><div class="cbt-kpi-lbl">Max Marks</div><div class="cbt-kpi-val">${PACK.maxMarks}</div><div class="cbt-kpi-sub">Marking: ${markingLabel()}</div></div>
               <div class="cbt-kpi"><div class="cbt-kpi-lbl">Duration</div><div class="cbt-kpi-val">${PACK.duration}m</div><div class="cbt-kpi-sub">${TIMED ? "Timed mode" : "Untimed practice"}</div></div>
-              <div class="cbt-kpi"><div class="cbt-kpi-lbl">Solutions</div><div class="cbt-kpi-val">${PACK.questions.filter((q) => q.sol).length}</div><div class="cbt-kpi-sub">Chem solutions on review</div></div>
+              ${(() => {
+                const solCount = PACK.questions.filter((q) => q.sol).length;
+                return solCount > 0
+                  ? `<div class="cbt-kpi"><div class="cbt-kpi-lbl">Solutions</div><div class="cbt-kpi-val">${solCount}</div><div class="cbt-kpi-sub">Chem solutions on review</div></div>`
+                  : `<div class="cbt-kpi"><div class="cbt-kpi-lbl">Review</div><div class="cbt-kpi-val">Answer Key</div><div class="cbt-kpi-sub">Auto-graded on submit</div></div>`;
+              })()}
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px">
               <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
@@ -409,7 +415,7 @@
                 <span>Enable countdown timer (${PACK.duration} min)</span>
               </label>
               <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <a class="btn" href="../index.html">Edit Test in Studio</a>
+                <a class="btn" href="../index.html#practice">Edit Test in Studio</a>
                 <button class="btn btn-primary" id="btnStart">Start ${PACK.questions.length}-Question Test →</button>
               </div>
             </div>
@@ -610,7 +616,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
             <button class="btn btn-primary" id="btnRetake">Retake Test</button>
-            <a class="btn" href="../index.html">Open Studio Practice &amp; Logs →</a>
+            <a class="btn" href="../index.html#practice">Open Studio Practice &amp; Logs →</a>
           </div>
         </div>
 

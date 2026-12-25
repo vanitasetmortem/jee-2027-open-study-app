@@ -1,48 +1,48 @@
 /* Warm-themed Open JEE Main CBT Simulator (matches Open Study Studio palette) */
 :root {
-  --bg: #f6f1e9;
-  --bg-elev: #fdfaf5;
-  --bg-sub: #ece4d7;
-  --ink: #241f1a;
-  --ink-2: #4f463c;
-  --ink-muted: #7b7063;
-  --border: #dfd5c5;
-  --accent: #b45309;
-  --accent-soft: #f5e6d3;
+  --bg: #f5efe4;
+  --bg-elev: #fcf9f3;
+  --bg-sub: #ede5d7;
+  --ink: #2b241e;
+  --ink-2: #564b41;
+  --ink-muted: #6e6154;
+  --border: #e0d5c3;
+  --accent: #a95432;
+  --accent-soft: #f5e5da;
   --ok: #2d6a4f;
-  --ok-bg: #e3f0e9;
-  --bad: #9f2d2d;
-  --bad-bg: #f6e3e3;
-  --warn: #a16207;
-  --warn-bg: #f7eed6;
-  --mark: #6b46c1;
-  --mark-bg: #eee8fb;
-  --shadow: 0 2px 10px rgba(36, 31, 26, 0.06);
+  --ok-bg: #e1efe6;
+  --bad: #9e3b33;
+  --bad-bg: #f5dfdc;
+  --warn: #8f5a14;
+  --warn-bg: #f8ecd2;
+  --mark: #2e5280;
+  --mark-bg: #e2eaf4;
+  --shadow: 0 2px 10px rgba(68, 49, 32, 0.06);
   --radius: 12px;
-  --radius-sm: 8px;
-  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-sm: 9px;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
 [data-theme="dark"] {
-  --bg: #1b1916;
-  --bg-elev: #24211d;
-  --bg-sub: #2f2b25;
-  --ink: #efe9df;
-  --ink-2: #cbc1b3;
-  --ink-muted: #9a8f80;
-  --border: #3a342c;
-  --accent: #d99043;
-  --accent-soft: rgba(217, 144, 67, 0.16);
-  --ok: #6bbf91;
-  --ok-bg: rgba(107, 191, 145, 0.16);
-  --bad: #e38181;
-  --bad-bg: rgba(227, 129, 129, 0.16);
-  --warn: #e2b955;
-  --warn-bg: rgba(226, 185, 85, 0.16);
-  --mark: #b794f4;
-  --mark-bg: rgba(183, 148, 244, 0.18);
-  --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --bg: #1a1816;
+  --bg-elev: #23201c;
+  --bg-sub: #2d2924;
+  --ink: #efe7dc;
+  --ink-2: #c8bdae;
+  --ink-muted: #a69989;
+  --border: #3e3831;
+  --accent: #e29b74;
+  --accent-soft: #382a21;
+  --ok: #98cba8;
+  --ok-bg: #203126;
+  --bad: #e69f98;
+  --bad-bg: #362220;
+  --warn: #ebc880;
+  --warn-bg: #362c1b;
+  --mark: #a1c0e2;
+  --mark-bg: #222d3a;
+  --shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
 }
 
 * { box-sizing: border-box; }

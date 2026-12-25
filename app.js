@@ -307,7 +307,11 @@ function switchView(name) {
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById(`view-${name}`)?.classList.add("active");
   document.querySelectorAll(".nav-tab").forEach((b) => {
-    b.classList.toggle("active", b.dataset.nav === name);
+    const isAct = b.dataset.nav === name;
+    b.classList.toggle("active", isAct);
+    if (isAct && b.scrollIntoView) {
+      b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
   });
   if (name === "hub") renderHub();
   if (name === "notes") renderMasterNotes();
@@ -1307,9 +1311,9 @@ function renderHub() {
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="hubResumeBtn">
-              Resume ${lastCh.code}: ${esc(lastCh.title)} (p.${state.lastPage || 3}) →
+              Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500">· p.${state.lastPage || 3}</span> →
             </button>
-            <button class="btn-subtle" data-go="practice">CBT Mock &amp; Practice</button>
+            <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
             <button class="btn-subtle" data-go="ncert77">NCERT 77 Notes</button>
             <button class="btn-subtle" data-go="chem-pyq">Chem PYQs (1,721)</button>
             <button class="btn-subtle" data-go="notes">54 Unit Notes</button>
@@ -1331,12 +1335,13 @@ function renderHub() {
               <div class="readiness-label tabular">${m.masteredCount} mastered · ${m.revisedCount} revised · ${m.readingCount} reading</div>
             </div>
             <div class="ring-wrap">
-              <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
-                <circle cx="32" cy="32" r="26" fill="none" stroke="var(--bg-subtle)" stroke-width="6"/>
+              <svg viewBox="0 0 64 64" width="68" height="68" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="var(--track-bg)" stroke-width="6"/>
                 <circle cx="32" cy="32" r="26" fill="none" stroke="var(--accent)" stroke-width="6"
                   stroke-dasharray="${ringCirc.toFixed(1)}" stroke-dashoffset="${ringOffset.toFixed(1)}"
                   stroke-linecap="round" transform="rotate(-90 32 32)"/>
               </svg>
+              <span class="ring-pct-lbl">${m.overallPct}%</span>
             </div>
           </div>
 
@@ -1353,6 +1358,12 @@ function renderHub() {
                 </div>
               `;
             }).join("")}
+          </div>
+
+          <div class="readiness-footer">
+            <div class="readiness-mini"><strong>74</strong><span>Handbook Chs</span></div>
+            <div class="readiness-mini"><strong>7,798</strong><span>PYQ Bank Qs</span></div>
+            <div class="readiness-mini"><strong>477</strong><span>Flashcards</span></div>
           </div>
         </div>
       </div>
@@ -2215,6 +2226,7 @@ function renderPlan() {
 
   // Shared listeners
   document.getElementById("viewOriginalWeightageBtn")?.addEventListener("click", () => openInReader(1, "weightage"));
+  view.querySelector(".plan-subtab.active")?.scrollIntoView?.({ inline: "center", block: "nearest" });
   view.querySelectorAll("[data-plan-tab]").forEach((b) => {
     b.addEventListener("click", () => { planState.tab = b.dataset.planTab; renderPlan(); });
   });
@@ -2302,7 +2314,7 @@ function renderPlanner() { planState.tab = "schedule"; renderPlan(); }
 
 // ==================== PRACTICE VIEW (CBT, MOCK LOG, MISTAKES, FLASHCARDS, STUDY LOG) ====================
 const pracState = {
-  tab: "pyqbank", // "pyqbank" | "cbt" | "mocks" | "mistakes" | "flashcards" | "studylog"
+  tab: "series", // "series" | "pyqbank" | "build" | "cbt" | "mocks" | "mistakes" | "flashcards" | "studylog"
   mkSubj: "All",
   mkCat: "All",
   mkOnlyOpen: false,
@@ -3262,6 +3274,442 @@ async function renderCustomTestBuilderInto(mount) {
   }));
 }
 
+// ==================== THETA BATCH 3 TEST SERIES (28 DEC 2026 -> 20 JAN 2027) ====================
+const THETA_SERIES = [
+  // Phase 1 — Double Track (remaining tests from Mon, 28 Dec 2026)
+  {
+    id: "tb3-t7", code: "T7", phase: 1, kind: "topic", date: "2026-12-28", dateLabel: "Mon, 28 Dec", slot: "9:00 – 11:00",
+    triple: true, title: "Mains Topic Test · T7",
+    phyDesc: "Ray Optics, Wave Optics, Dual Nature", mathDesc: "Differential Equations, Vectors, 3D Geometry",
+    phyCh: [20, 21, 22], mathCh: [23, 24, 25], mcqEach: 20, numEach: 5, duration: 120,
+    marking: [4, -1], note: "Triple-test Monday (9:00 T7 · 12:00 ADV-7 · 15:30 FM-2)",
+  },
+  {
+    id: "tb3-adv7", code: "ADV-7", phase: 1, kind: "adv", date: "2026-12-28", dateLabel: "Mon, 28 Dec", slot: "12:00 – 14:00",
+    triple: true, title: "Advanced Track · ADV-7",
+    phyDesc: "Ray Optics & Optical Instruments (5.04%)", mathDesc: "Differential Equations (4.16%)",
+    phyCh: [20], mathCh: [23], mcqEach: 9, numEach: 6, duration: 120,
+    marking: [4, -1], advNote: "Prioritizes Booster/RB/HCV & recent PYQs (15P+15M = 120M). Real paper: 4 SCQ (+3/−1), 3 Multi (+4/−2), 6 Num (+4/0), 4 Match (+3/−1).",
+  },
+  {
+    id: "tb3-fm2", code: "FM-2", phase: 1, kind: "full", mockIdx: 0, date: "2026-12-28", dateLabel: "Mon, 28 Dec", slot: "15:30 – 17:30",
+    triple: true, title: "Full-Syllabus Mains · FM-2",
+    phyDesc: "Full Physics Syllabus", mathDesc: "Full Maths Syllabus", chemDesc: "Full Chemistry Syllabus (PCM mode)",
+    phyCh: null, mathCh: null, mcqEach: 20, numEach: 5, duration: 120,
+    marking: [4, -1], note: "Skip untaught chapters; attempt everything you have studied.",
+  },
+  {
+    id: "tb3-adv8", code: "ADV-8", phase: 1, kind: "adv", date: "2027-01-02", dateLabel: "Sat, 2 Jan", slot: "12:00 – 14:00",
+    title: "Advanced Track · ADV-8",
+    phyDesc: "Dual Nature of Radiation & Matter (4.05%)", mathDesc: "Vector Algebra (4.69%)",
+    phyCh: [22], mathCh: [24], mcqEach: 9, numEach: 6, duration: 120,
+    marking: [4, -1], advNote: "No Mains test today. Prioritizes Booster/RB/HCV & recent PYQs (15P+15M = 120M). Real pattern: SCQ/Multi/Num/Match.",
+  },
+  {
+    id: "tb3-t8", code: "T8", phase: 1, kind: "topic", date: "2027-01-04", dateLabel: "Mon, 4 Jan", slot: "9:00 – 11:00",
+    title: "Mains Topic Test · T8",
+    phyDesc: "Atoms, Nuclei, Semiconductors", mathDesc: "Statistics & Probability",
+    phyCh: [22, 23], mathCh: [26, 27], mcqEach: 20, numEach: 5, duration: 120,
+    marking: [4, -1], note: "Final Monday topic test. ADV-9 wrap-up is on Sat, 9 Jan.",
+  },
+  {
+    id: "tb3-adv9", code: "ADV-9", phase: 1, kind: "adv", date: "2027-01-09", dateLabel: "Sat, 9 Jan", slot: "12:00 – 14:00",
+    wrap: true, title: "Advanced Final Wrap-Up · ADV-9",
+    phyDesc: "Nuclei (3.14%), EM Waves (2.96%), Atoms (2.48%), Wave Optics (2.30%)",
+    mathDesc: "Quadratic Eq (3.30%), Probability (3.09%), Area / App. of Integrals (2.97%)",
+    phyCh: [19, 21, 22], mathCh: [3, 22, 27], mcqEach: 9, numEach: 6, duration: 120,
+    marking: [4, -1], advNote: "Final Advanced test before Mains-only sprint (between Mock 2 & Mock 3).",
+  },
+  // Phase 2 — Mains Only (Mocks 1–14, Wed 6 Jan -> Wed 20 Jan 2027)
+  { id: "tb3-m01", code: "Mock 1",  phase: 2, kind: "mock", mockIdx: 1,  date: "2027-01-06", dateLabel: "Wed, 6 Jan",  slot: "Full day" },
+  { id: "tb3-m02", code: "Mock 2",  phase: 2, kind: "mock", mockIdx: 2,  date: "2027-01-08", dateLabel: "Fri, 8 Jan",  slot: "Full day" },
+  { id: "tb3-m03", code: "Mock 3",  phase: 2, kind: "mock", mockIdx: 3,  date: "2027-01-10", dateLabel: "Sun, 10 Jan", slot: "Full day" },
+  { id: "tb3-m04", code: "Mock 4",  phase: 2, kind: "mock", mockIdx: 4,  date: "2027-01-12", dateLabel: "Tue, 12 Jan", slot: "Full day" },
+  { id: "tb3-m05", code: "Mock 5",  phase: 2, kind: "mock", mockIdx: 5,  date: "2027-01-14", dateLabel: "Thu, 14 Jan", slot: "Full day" },
+  { id: "tb3-m06", code: "Mock 6",  phase: 2, kind: "mock", mockIdx: 6,  date: "2027-01-15", dateLabel: "Fri, 15 Jan", slot: "Morning" },
+  { id: "tb3-m07", code: "Mock 7",  phase: 2, kind: "mock", mockIdx: 7,  date: "2027-01-16", dateLabel: "Sat, 16 Jan", slot: "Morning" },
+  { id: "tb3-m08", code: "Mock 8",  phase: 2, kind: "mock", mockIdx: 8,  date: "2027-01-17", dateLabel: "Sun, 17 Jan", slot: "Morning" },
+  { id: "tb3-m09", code: "Mock 9",  phase: 2, kind: "mock", mockIdx: 9,  date: "2027-01-18", dateLabel: "Mon, 18 Jan", slot: "Morning" },
+  { id: "tb3-m10", code: "Mock 10", phase: 2, kind: "mock", mockIdx: 10, date: "2027-01-18", dateLabel: "Mon, 18 Jan", slot: "Afternoon" },
+  { id: "tb3-m11", code: "Mock 11", phase: 2, kind: "mock", mockIdx: 11, date: "2027-01-19", dateLabel: "Tue, 19 Jan", slot: "Morning" },
+  { id: "tb3-m12", code: "Mock 12", phase: 2, kind: "mock", mockIdx: 12, date: "2027-01-19", dateLabel: "Tue, 19 Jan", slot: "Afternoon" },
+  { id: "tb3-m13", code: "Mock 13", phase: 2, kind: "mock", mockIdx: 13, date: "2027-01-20", dateLabel: "Wed, 20 Jan", slot: "Morning" },
+  { id: "tb3-m14", code: "Mock 14", phase: 2, kind: "mock", mockIdx: 14, date: "2027-01-20", dateLabel: "Wed, 20 Jan", slot: "Afternoon" },
+].map((t) => t.kind === "mock" ? {
+  ...t,
+  title: `Mains Full Mock · ${t.code}`,
+  phyDesc: "Full Physics Syllabus", mathDesc: "Full Maths Syllabus", chemDesc: "Full Chemistry Syllabus (PCM mode)",
+  phyCh: null, mathCh: null, mcqEach: 20, numEach: 5, duration: 120, marking: [4, -1],
+} : t);
+
+const tsState = {
+  filter: "all", // "all" | "p1" | "p2" | "pending" | "done"
+  fullMode: "pm", // "pm" (50Q 200M 120m exact Theta Batch 3) | "pcm" (75Q 300M 180m)
+};
+
+function tsMulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function tsSeededShuffle(arr, seed) {
+  const rng = tsMulberry32(seed);
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+function tsDaysFromToday(isoDate) {
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const [y, m, d] = isoDate.split("-").map(Number);
+  const targetUtc = Date.UTC(y, m - 1, d);
+  return Math.round((targetUtc - todayUtc) / 86400000);
+}
+
+function tsPickForSubject(subj, chIndices, mcqWant, numWant, seed, options = {}) {
+  const bank = qbBanks[subj];
+  const valid = (q) => (q.t === "mcq" || q.t === "num") && q.a && String(q.a).trim() !== "";
+  const isAdvHard = (q) => q.k === "boost" || q.k === "rb" || q.k === "hcv" || q.k === "set";
+
+  // Full mock non-overlapping deterministic slice mode
+  if (!chIndices && options.mockIdx !== undefined && !options.salt) {
+    const allMcq = tsSeededShuffle(bank.q.filter((q) => valid(q) && q.t === "mcq"), 202701 + (subj === "p" ? 11 : subj === "c" ? 23 : 37));
+    const allNum = tsSeededShuffle(bank.q.filter((q) => valid(q) && q.t === "num"), 202799 + (subj === "p" ? 13 : subj === "c" ? 29 : 41));
+    const mStart = (options.mockIdx * mcqWant) % Math.max(1, allMcq.length - mcqWant);
+    const nStart = (options.mockIdx * numWant) % Math.max(1, allNum.length - numWant);
+    return [...allMcq.slice(mStart, mStart + mcqWant), ...allNum.slice(nStart, nStart + numWant)];
+  }
+
+  const targetChs = chIndices || bank.chapters.map((_, i) => i);
+  // Build per-chapter buckets for balanced round-robin coverage
+  const pickType = (type, want) => {
+    const buckets = targetChs.map((ci, bi) => {
+      const list = (bank.byCh[ci] || []).filter((q) => valid(q) && q.t === type);
+      if (options.preferAdv) {
+        const hard = tsSeededShuffle(list.filter(isAdvHard), seed + bi * 17 + (type === "mcq" ? 1 : 2));
+        const recent = tsSeededShuffle(list.filter((q) => !isAdvHard(q) && Number(q.y || 0) >= 2024), seed + bi * 19 + 5);
+        const older = tsSeededShuffle(list.filter((q) => !isAdvHard(q) && Number(q.y || 0) < 2024), seed + bi * 23 + 9);
+        return [...hard, ...recent, ...older];
+      }
+      return tsSeededShuffle(list, seed + bi * 31 + (type === "mcq" ? 3 : 7));
+    });
+    const picked = [];
+    const seen = new Set();
+    let round = 0;
+    while (picked.length < want && round < 200) {
+      let added = false;
+      for (const b of buckets) {
+        if (round < b.length && !seen.has(b[round].id)) {
+          seen.add(b[round].id);
+          picked.push(b[round]);
+          added = true;
+          if (picked.length >= want) break;
+        }
+      }
+      if (!added) break;
+      round++;
+    }
+    return picked;
+  };
+
+  return [...pickType("mcq", mcqWant), ...pickType("num", numWant)];
+}
+
+function tsBuildPack(test, fullMode, salt = 0) {
+  const isFull = test.kind === "full" || test.kind === "mock";
+  const includeChem = isFull && fullMode === "pcm";
+  const seed = (test.id.split("").reduce((a, c) => a * 31 + c.charCodeAt(0), 7) + salt * 9973) >>> 0;
+
+  const subjects = includeChem ? ["p", "c", "m"] : ["p", "m"];
+  const questions = [];
+  const key = {};
+  let qn = 1;
+  const counts = { p: 0, c: 0, m: 0 };
+
+  for (const s of subjects) {
+    const chs = s === "p" ? test.phyCh : s === "m" ? test.mathCh : null;
+    const picked = tsPickForSubject(s, chs, test.mcqEach, test.numEach, seed + (s === "p" ? 1 : s === "c" ? 2 : 3), {
+      preferAdv: test.kind === "adv",
+      mockIdx: isFull ? test.mockIdx : undefined,
+      salt,
+    });
+    counts[s] = picked.length;
+    for (const q of picked) {
+      questions.push({
+        n: qn,
+        qid: q.id,
+        sub: s,
+        sec: q.t === "mcq" ? "A" : "B",
+        type: q.t === "num" ? "num" : "mcq",
+        img: q.img,
+        sol: q.sol || null,
+        src: q.src || "",
+        y: q.y || null,
+        w: q.w || 720,
+        h: q.h || 240,
+      });
+      key[String(qn)] = String(q.a);
+      qn++;
+    }
+  }
+
+  const [pos, neg] = test.marking;
+  const duration = includeChem ? 180 : test.duration;
+  const maxMarks = questions.length * pos;
+  const modeTag = isFull ? (includeChem ? "PCM 75Q" : "P+M 50Q") : test.code;
+  const subtitleParts = [
+    `Physics: ${counts.p}`,
+    includeChem ? `Chemistry: ${counts.c}` : null,
+    `Maths: ${counts.m}`,
+    `${test.dateLabel} (${test.slot})`,
+  ].filter(Boolean);
+
+  return {
+    id: `${test.id}-${fullMode}-${salt}-${Date.now()}`,
+    seriesId: test.id,
+    title: `${test.title}${isFull ? ` (${modeTag})` : ""}`,
+    subtitle: `${subtitleParts.join(" · ")} · Theta Batch 3 Schedule`,
+    duration,
+    timed: true,
+    maxMarks,
+    marking: { mcq: [pos, neg], num: [pos, neg], mn: [pos, neg] },
+    key,
+    questions,
+  };
+}
+
+function tsBestAttempt(testId) {
+  const mocks = Array.isArray(state.mockLogs) ? state.mockLogs : [];
+  const hits = mocks.filter((m) => m.seriesId === testId);
+  if (!hits.length) return null;
+  hits.sort((a, b) => (b.total / Math.max(1, b.maxMarks || 1)) - (a.total / Math.max(1, a.maxMarks || 1)));
+  return { count: hits.length, best: hits[0] };
+}
+
+async function renderTestSeriesInto(mount) {
+  if (!mount) return;
+  mount.innerHTML = `<div class="card empty-state">Loading PYQ Bank (7,798 questions) for Theta Batch 3 Practice Tests…</div>`;
+  try {
+    await Promise.all(["p", "c", "m"].map((s) => qbLoadBank(s)));
+  } catch (err) {
+    mount.innerHTML = `<div class="card empty-state">Could not load question banks (${esc(err.message)}).</div>`;
+    return;
+  }
+  if (!document.body.contains(mount)) return;
+
+  const doneCount = THETA_SERIES.filter((t) => tsBestAttempt(t.id)).length;
+  const p1Tests = THETA_SERIES.filter((t) => t.phase === 1);
+  const p2Tests = THETA_SERIES.filter((t) => t.phase === 2);
+  const nextPending = THETA_SERIES.find((t) => !tsBestAttempt(t.id)) || THETA_SERIES[0];
+  const nextDays = tsDaysFromToday(nextPending.date);
+  const nextWhen = nextDays === 0 ? "Today" : nextDays === 1 ? "Tomorrow" : nextDays > 1 ? `In ${nextDays} days` : `${Math.abs(nextDays)}d ago`;
+
+  const matchFilter = (t) => {
+    const done = !!tsBestAttempt(t.id);
+    if (tsState.filter === "p1") return t.phase === 1;
+    if (tsState.filter === "p2") return t.phase === 2;
+    if (tsState.filter === "pending") return !done;
+    if (tsState.filter === "done") return done;
+    return true;
+  };
+
+  const renderCard = (t) => {
+    const att = tsBestAttempt(t.id);
+    const isFull = t.kind === "full" || t.kind === "mock";
+    const includeChem = isFull && tsState.fullMode === "pcm";
+    const qTotal = (t.mcqEach + t.numEach) * (includeChem ? 3 : 2);
+    const maxMarks = qTotal * t.marking[0];
+    const dur = includeChem ? 180 : t.duration;
+    const typeCls = t.kind === "adv" ? "adv" : t.kind === "topic" ? "topic" : t.kind === "full" ? "full" : "mock";
+    const typeLbl = t.kind === "adv" ? "Advanced Track" : t.kind === "topic" ? "Mains Topic" : t.kind === "full" ? "Full Mains" : "Mains Mock";
+    const days = tsDaysFromToday(t.date);
+    const dayTag = days === 0 ? "Today" : days === 1 ? "Tomorrow" : days > 1 ? `in ${days}d` : "";
+
+    return `
+      <article class="ts-card ${att ? "is-done" : ""} ${t.triple && !att ? "is-triple" : ""} ${t.wrap && !att ? "is-wrap" : ""}">
+        <div class="ts-card-head">
+          <div style="min-width:0">
+            <div class="ts-badges">
+              <span class="ts-pill date">${esc(t.dateLabel)}${dayTag ? ` · ${dayTag}` : ""}</span>
+              <span class="ts-pill ${typeCls}">${typeLbl}</span>
+              ${t.triple ? `<span class="ts-pill full">3-Test Day</span>` : ""}
+              ${att ? `<span class="ts-pill done">✓ ${att.best.total}/${att.best.maxMarks || maxMarks}</span>` : ""}
+            </div>
+            <h4 class="ts-card-title">${esc(t.title)}</h4>
+          </div>
+        </div>
+        <div class="ts-syll">
+          <div><strong>Physics:</strong> ${esc(t.phyDesc)}</div>
+          ${includeChem ? `<div><strong>Chemistry:</strong> ${esc(t.chemDesc || "Full Chemistry Syllabus")}</div>` : ""}
+          <div><strong>Maths:</strong> ${esc(t.mathDesc)}</div>
+        </div>
+        <div class="ts-meta">
+          <span>${esc(t.slot)}</span>
+          <span>· ${qTotal} Qs (${t.mcqEach}M+${t.numEach}N/subj)</span>
+          <span>· ${maxMarks} Marks</span>
+          <span>· ${dur}m</span>
+          <span>· +${t.marking[0]}/−${Math.abs(t.marking[1])}</span>
+        </div>
+        ${t.advNote ? `<div class="ts-adv-note">${esc(t.advNote)}</div>` : t.note ? `<div class="ts-adv-note">${esc(t.note)}</div>` : ""}
+        <div class="ts-actions">
+          <button class="btn-primary" style="padding:6px 13px;font-size:12.5px" data-ts-start="${t.id}">
+            ${att ? "Retake Test →" : "Start CBT Test →"}
+          </button>
+          <button class="btn-subtle" style="padding:5px 10px;font-size:12px" data-ts-shuffle="${t.id}" title="Generate a brand-new set of questions">Fresh Set</button>
+          <button class="btn-xs" data-ts-edit="${t.id}" title="Open this test's chapters in Build Test">Customize</button>
+        </div>
+      </article>
+    `;
+  };
+
+  const p1Shown = p1Tests.filter(matchFilter);
+  const p2Shown = p2Tests.filter(matchFilter);
+
+  mount.innerHTML = `
+    <div class="ts-highlight">
+      <div class="ts-highlight-top">
+        <div>
+          <div class="hero-eyebrow">THETA ACADEMY · BATCH 3 DOUBLE TRACK · 28 DEC 2026 → 20 JAN 2027</div>
+          <h2 class="section-title" style="font-size:20px;font-family:var(--font-serif);margin:3px 0 4px">
+            Upcoming Practice Test Series (${doneCount}/20 Completed)
+          </h2>
+          <div class="section-sub">
+            Every remaining test from <strong>Mon, 28 Dec</strong> (T7, ADV-7, FM-2) through the final <strong>Wed, 20 Jan</strong> mocks — built from your 7,798 PYQ Bank with <strong>zero duplicate questions</strong> across all 15 full mocks.
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn-primary" data-ts-start="${nextPending.id}">Start Next: ${esc(nextPending.code)} (${nextWhen}) →</button>
+        </div>
+      </div>
+      <div class="plan-kpi-grid">
+        <div class="plan-kpi">
+          <span class="plan-kpi-lbl">Next Test Day</span>
+          <span class="plan-kpi-val">${esc(nextPending.dateLabel)}</span>
+          <span class="plan-kpi-sub">${esc(nextPending.code)} · ${nextWhen}</span>
+        </div>
+        <div class="plan-kpi">
+          <span class="plan-kpi-lbl">Phase 1 · Double Track</span>
+          <span class="plan-kpi-val">6 Tests</span>
+          <span class="plan-kpi-sub">T7, ADV-7, FM-2, ADV-8, T8, ADV-9</span>
+        </div>
+        <div class="plan-kpi">
+          <span class="plan-kpi-lbl">Phase 2 · Mains Sprint</span>
+          <span class="plan-kpi-val">14 Mocks</span>
+          <span class="plan-kpi-sub">Wed 6 Jan → Wed 20 Jan</span>
+        </div>
+        <div class="plan-kpi">
+          <span class="plan-kpi-lbl">Progress</span>
+          <span class="plan-kpi-val">${doneCount} / 20</span>
+          <span class="plan-kpi-sub">Auto-synced to Mock Log &amp; Heatmap</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ts-controls">
+      <div class="ct-chip-group">
+        ${[
+          ["all", `All (${THETA_SERIES.length})`],
+          ["p1", `Phase 1 · Double Track (${p1Tests.length})`],
+          ["p2", `Phase 2 · Mains Mocks (${p2Tests.length})`],
+          ["pending", `Pending (${THETA_SERIES.length - doneCount})`],
+          ["done", `Completed (${doneCount})`],
+        ].map(([k, lbl]) => `
+          <button class="chip ${tsState.filter === k ? "active" : ""}" data-ts-filter="${k}">${lbl}</button>
+        `).join("")}
+      </div>
+      <div class="ts-mode-toggle" title="Toggle Full-Syllabus mocks between Theta P+M (50Q) and full JEE Main PCM (75Q)">
+        <button class="ts-mode-btn ${tsState.fullMode === "pm" ? "active" : ""}" data-ts-mode="pm">P+M · 50Q (200M)</button>
+        <button class="ts-mode-btn ${tsState.fullMode === "pcm" ? "active" : ""}" data-ts-mode="pcm">+Chem · 75Q (300M)</button>
+      </div>
+    </div>
+
+    ${p1Shown.length ? `
+      <div class="ts-phase-title">
+        <h3>Phase 1 · Double Track (Mon 28 Dec → Sat 9 Jan)</h3>
+        <span class="section-sub">Mains topic tests, Advanced chapter tests &amp; FM-2 · Advanced wraps up Sat 9 Jan</span>
+      </div>
+      <div class="ts-list">${p1Shown.map(renderCard).join("")}</div>
+    ` : ""}
+
+    ${p2Shown.length ? `
+      <div class="ts-phase-title">
+        <h3>Phase 2 · Mains-Only Sprint (Wed 6 Jan → Wed 20 Jan)</h3>
+        <span class="section-sub">Mocks 1–14 · Non-overlapping seeded sets from PYQ Bank · Double-headers on Jan 18, 19 &amp; 20</span>
+      </div>
+      <div class="ts-list">${p2Shown.map(renderCard).join("")}</div>
+    ` : ""}
+
+    ${!p1Shown.length && !p2Shown.length ? `
+      <div class="card empty-state">No tests match this filter yet.</div>
+    ` : ""}
+  `;
+
+  const launchSeriesTest = (id, salt = 0) => {
+    const t = THETA_SERIES.find((x) => x.id === id);
+    if (!t) return;
+    const pack = tsBuildPack(t, tsState.fullMode, salt);
+    if (!pack.questions.length) {
+      toast("Could not build questions for this test.");
+      return;
+    }
+    try {
+      localStorage.setItem(CT_KEY, JSON.stringify(pack));
+      localStorage.removeItem(CT_DRAFT_KEY);
+    } catch {
+      toast("Storage full — clear old saved custom tests first.");
+      return;
+    }
+    location.href = "./cbt/index.html?pack=custom";
+  };
+
+  mount.querySelectorAll("[data-ts-filter]").forEach((b) => b.addEventListener("click", () => {
+    tsState.filter = b.dataset.tsFilter;
+    renderTestSeriesInto(mount);
+  }));
+  mount.querySelectorAll("[data-ts-mode]").forEach((b) => b.addEventListener("click", () => {
+    tsState.fullMode = b.dataset.tsMode;
+    renderTestSeriesInto(mount);
+  }));
+  mount.querySelectorAll("[data-ts-start]").forEach((b) => b.addEventListener("click", () => launchSeriesTest(b.dataset.tsStart, 0)));
+  mount.querySelectorAll("[data-ts-shuffle]").forEach((b) => b.addEventListener("click", () => launchSeriesTest(b.dataset.tsShuffle, Math.floor(Math.random() * 10000) + 1)));
+  mount.querySelectorAll("[data-ts-edit]").forEach((b) => b.addEventListener("click", () => {
+    const t = THETA_SERIES.find((x) => x.id === b.dataset.tsEdit);
+    if (!t) return;
+    const isFull = t.kind === "full" || t.kind === "mock";
+    const includeChem = isFull && tsState.fullMode === "pcm";
+    ctState.title = t.title;
+    ctState.counts = {
+      p: t.mcqEach + t.numEach,
+      c: includeChem ? (t.mcqEach + t.numEach) : 0,
+      m: t.mcqEach + t.numEach,
+    };
+    ctState.chs = {
+      p: new Set(t.phyCh || qbBanks.p.chapters.map((_, i) => i)),
+      c: includeChem ? new Set(qbBanks.c.chapters.map((_, i) => i)) : new Set(),
+      m: new Set(t.mathCh || qbBanks.m.chapters.map((_, i) => i)),
+    };
+    ctState.sources = new Set(t.kind === "adv" ? ["boost", "rb", "hcv", "set", "pyq"] : ["pyq", "boost", "rb", "hcv", "set"]);
+    ctState.years.clear();
+    ctState.types = new Set(["mcq", "num"]);
+    ctState.status = "all";
+    ctState.marking = `${t.marking[0]}:${t.marking[1]}`;
+    ctState.duration = includeChem ? 180 : t.duration;
+    ctState.durationManual = true;
+    ctState.timed = true;
+    pracState.tab = "build";
+    renderPractice();
+  }));
+}
+
 function renderPractice() {
   const view = document.getElementById("view-practice");
   if (!view) return;
@@ -3281,7 +3729,9 @@ function renderPractice() {
 
   let bodyHtml = "";
 
-  if (pracState.tab === "pyqbank") {
+  if (pracState.tab === "series") {
+    bodyHtml = `<div id="tsMount"></div>`;
+  } else if (pracState.tab === "pyqbank") {
     bodyHtml = `<div id="qbMount"></div>`;
   } else if (pracState.tab === "build") {
     bodyHtml = `<div id="ctMount"></div>`;
@@ -3677,6 +4127,7 @@ function renderPractice() {
       </div>
 
       <nav class="plan-subnav" role="tablist" aria-label="Practice sections">
+        <button class="plan-subtab ${pracState.tab === "series" ? "active" : ""}" data-prac-tab="series">Test Series (20)</button>
         <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,798)</button>
         <button class="plan-subtab ${pracState.tab === "build" ? "active" : ""}" data-prac-tab="build">Build Test</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
@@ -3690,6 +4141,9 @@ function renderPractice() {
     </div>
   `;
 
+  if (pracState.tab === "series") {
+    renderTestSeriesInto(document.getElementById("tsMount"));
+  }
   if (pracState.tab === "pyqbank") {
     renderPyqBankInto(document.getElementById("qbMount"));
   }
@@ -3698,6 +4152,7 @@ function renderPractice() {
   }
 
   // Wire Practice navigation
+  view.querySelector(".plan-subtab.active")?.scrollIntoView?.({ inline: "center", block: "nearest" });
   view.querySelectorAll("[data-prac-tab]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracTab; renderPractice(); }));
   view.querySelectorAll("[data-prac-jump]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracJump; renderPractice(); }));
   view.querySelectorAll("[data-open-page]").forEach((b) => b.addEventListener("click", () => openInReader(Number(b.dataset.openPage), "handbook")));
@@ -4086,7 +4541,12 @@ function init() {
   try {
     applyTheme();
     updateTimerUI();
-    renderHub();
+    const h = (location.hash || "").replace(/^#/, "").toLowerCase();
+    if (h === "practice" || h === "series") { pracState.tab = "series"; switchView("practice"); }
+    else if (h === "build") { pracState.tab = "build"; switchView("practice"); }
+    else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
+    else if (["reader", "notes", "ncert77", "chem-pyq", "library", "plan", "saved"].includes(h)) switchView(h);
+    else renderHub();
   } catch (err) {
     const view = document.getElementById("view-hub");
     if (view) {
@@ -4484,13 +4944,16 @@ function renderChemPyqNotes() {
     const refObj = data.refs[chemPyqState.selectedRef] || data.refs["formula-sheet"];
     articleTitle = refObj.title;
     articleMeta = `<span class="chem-ch-badge">25 / 25 Chapters · ${data.totalItems.toLocaleString()} items</span>`;
-    articleHtml = refObj.html;
+    articleHtml = refObj.html
+      .replace(/Complete PDF audit saved inside gitignored\s*<code[^>]*>private\/<\/code>/gi, "Complete chapter-by-chapter pattern summary across all 25 chapters");
   } else {
     const idx = data.chapters.findIndex((c) => c.slug === chemPyqState.selectedSlug);
     const ch = data.chapters[idx >= 0 ? idx : 0];
     articleTitle = `Chapter ${String(ch.no).padStart(2, "0")} · ${ch.title}`;
     articleMeta = `<span class="chem-ch-badge">${ch.branch} · ${ch.pyqs} PYQs + ${ch.boosters} Boosters = ${ch.total}</span>`;
-    articleHtml = ch.html;
+    articleHtml = ch.html
+      .replace(/;\s*full prompts, options, and worked solutions live locally in the gitignored\s*<code[^>]*>[^<]*<\/code>\./gi, ". Practice full questions with official solutions inside Practice → PYQ Bank.")
+      .replace(/Jump straight to any pattern from the right-hand outline\./gi, "Browse each pattern below or use search to jump directly to a concept.");
     const prev = idx > 0 ? data.chapters[idx - 1] : null;
     const next = idx < data.chapters.length - 1 ? data.chapters[idx + 1] : null;
     footerNav = `<div class="chem-pyq-nav-footer">
