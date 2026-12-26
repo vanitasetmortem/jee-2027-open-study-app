@@ -7585,8 +7585,8 @@ async function renderVault() {
                 </div>
               `}
               <details style="margin-top:8px;font-size:12.6px">
-                <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Solution (Answer: ${esc(q.ans)})</summary>
-                <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--ink-soft)">${ovRich(q.sol)}</div>
+                <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Solution${answered ? ` (Answer: ${esc(q.ans)})` : ""}</summary>
+                <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--ink-soft)"><div><strong>Answer:</strong> ${esc(q.ans)}</div>${ovRich(q.sol)}</div>
               </details>
             </article>
           `;
@@ -8314,8 +8314,8 @@ async function renderVault() {
                     </div>
                   `}
                   <details style="margin-top:8px;font-size:12.8px">
-                    <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Solution (Answer: ${esc(q.ans)})</summary>
-                    <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--ink-soft)">${ovRich(q.sol)}</div>
+                    <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Solution${answered ? ` (Answer: ${esc(q.ans)})` : ""}</summary>
+                    <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--ink-soft)"><div><strong>Answer:</strong> ${esc(q.ans)}</div>${ovRich(q.sol)}</div>
                   </details>
                 </article>
               `;
@@ -8422,10 +8422,14 @@ async function renderVault() {
                   `}
                   ${q.sol ? `
                     <details class="ov-bank-sol" style="margin-top:8px;font-size:12.6px" data-ov-solpath="${esc(q.sol)}">
-                      <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Official Solution (Ans: ${esc(q.a)})</summary>
+                      <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Official Solution${answered ? ` (Ans: ${esc(q.a)})` : ""}</summary>
+                      <div style="margin-top:6px;font-size:12px;color:var(--ink-soft)"><strong>Official Answer Key:</strong> ${esc(q.a)}</div>
                       <div class="ov-pyq-img-wrap" style="margin-top:6px"><img class="ov-pyq-img" alt="Solution ${esc(q.id)}" /></div>
                     </details>
-                  ` : `<div style="margin-top:6px;font-size:12px;color:var(--ink-soft)">Official answer key: <strong>${esc(q.a)}</strong></div>`}
+                  ` : (answered
+                    ? `<div style="margin-top:6px;font-size:12px;color:var(--ink-soft)">Official answer key: <strong>${esc(q.a)}</strong></div>`
+                    : `<details style="margin-top:8px;font-size:12.4px"><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Official Answer Key</summary><div style="margin-top:6px;color:var(--ink-soft)">Official answer key: <strong>${esc(q.a)}</strong></div></details>`
+                  )}
                 </article>
               `;
             }).join("") : `<div class="empty-state">No official PYQs match this filter.</div>`}
