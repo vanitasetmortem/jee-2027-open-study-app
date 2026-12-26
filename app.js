@@ -5045,7 +5045,7 @@ function renderPractice() {
           <div class="prac-grid-2" style="margin-top:10px">
             <div class="prac-mistake-card"><strong>📊 Mock Log &amp; Percentile Curve</strong><span class="section-sub">Track coaching + CBT scores out of 300 with trend charts and estimated JEE Main percentile.</span></div>
             <div class="prac-mistake-card"><strong>📝 Mistake &amp; Error Notebook</strong><span class="section-sub">Tag silly errors, concept gaps, and calc misses by chapter (<code>P1–M21</code>) and check them off as resolved.</span></div>
-            <div class="prac-mistake-card"><strong>🗂️ ${allCards.length} KaTeX Flashcards</strong><span class="section-sub">Spaced-repetition flip deck built straight from your NCERT 77 formulas (246) &amp; traps (231).</span></div>
+            <div class="prac-mistake-card"><strong>🗂️ ${allCards.length} KaTeX Flashcards</strong><span class="section-sub">Spaced-repetition flip deck built straight from your NCERT 77 + HCV formulas (${window.JEE_NCERT_77?.meta?.totalFormulas || 297}) &amp; traps (${window.JEE_NCERT_77?.meta?.totalTraps || 257}).</span></div>
             <div class="prac-mistake-card"><strong>🔥 Study Streak &amp; 12-Week Heatmap</strong><span class="section-sub">Auto-logs completed Pomodoro sprints &amp; CBT runs so your daily consistency stays visible.</span></div>
           </div>
         </div>
@@ -5205,8 +5205,8 @@ function renderPractice() {
         </div>
         <div class="filter-group">
           <button class="chip ${pracState.fcDeck === "all" ? "active" : ""}" data-fc-deck="all">All (${allCards.length})</button>
-          <button class="chip ${pracState.fcDeck === "formula" ? "active" : ""}" data-fc-deck="formula">Formulas (246)</button>
-          <button class="chip ${pracState.fcDeck === "trap" ? "active" : ""}" data-fc-deck="trap">Traps (231)</button>
+          <button class="chip ${pracState.fcDeck === "formula" ? "active" : ""}" data-fc-deck="formula">Formulas (${window.JEE_NCERT_77?.meta?.totalFormulas || 297})</button>
+          <button class="chip ${pracState.fcDeck === "trap" ? "active" : ""}" data-fc-deck="trap">Traps (${window.JEE_NCERT_77?.meta?.totalTraps || 257})</button>
           <label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer">
             <input type="checkbox" id="fcDueChk" ${pracState.fcOnlyDue ? "checked" : ""} /> Due only
           </label>
