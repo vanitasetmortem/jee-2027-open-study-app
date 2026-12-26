@@ -380,6 +380,17 @@ const OV_ANS_KEY = "jee2027.vaultAnswers";
 const OV_MASTERED_KEY = "jee2027.vaultMastered";
 const OV_BANK_ANS_KEY = "jee2027.vaultBankAns";
 const OV_BANK_ERR_KEY = "jee2027.vaultBankErr";
+const OV_PAPER_KEY = "jee2027.vaultPapers";
+const OV_ACTIVE_PAPER_KEY = "jee2027.vaultActivePaper";
+const OV_BANK_TO_VAULT = {
+  0: "c01a-mole-concept", 1: "c02-atomic-structure", 2: "c09-periodicity", 3: "c10-chemical-bonding",
+  4: "c03-thermodynamics", 5: "c04-chemical-equilibrium", 6: "c05-ionic-equilibrium", 7: "c01b-redox-stoichiometry",
+  8: "c06-solutions", 9: "c07-electrochemistry", 10: "c08-chemical-kinetics", 11: "c11-p-block", 12: "c11-p-block",
+  13: "c12-d-f-block", 14: "c13-coordination-compounds", 15: "c15-goc", 16: "c14b-isomerism",
+  17: "c13b-purification", 18: "c16-hydrocarbons", 19: "c17-haloalkanes", 20: "c18-alcohols-phenols-ethers",
+  21: "c19-aldehydes-ketones-acids", 22: "c19-aldehydes-ketones-acids", 23: "c20-amines",
+  24: "c21-biomolecules", 25: "c22-salt-analysis",
+};
 const ovState = {
   index: null,
   ref: null,
@@ -388,12 +399,20 @@ const ovState = {
   cache: new Map(),
   loadingAll: false,
   allLoaded: false,
-  hqMode: "chapter",    // "chapter" | "reactions" | "tests" | "exceptions" | "wall" | "cram"
+  hqMode: "chapter",    // "chapter" | "papers" | "patterns" | "cheats" | "reactions" | "tests" | "exceptions" | "wall" | "cram"
   chTab: "notes",       // "notes" | "formulas" | "tricks" | "pyq" | "practice" | "guides" | "card"
   pracSrc: "original",  // "original" | "bank"
   bankFilterYear: "All",
   bankFilterKind: "All",
+  bankFilterPat: "All",
   bankPage: 0,
+  paperYearFilter: "All",
+  paperDurMin: 45,
+  paperActive: null,    // { key, title, qIds, idx, ans, review, submitted, startAt, elapsedSec, limitSec, resultFilter }
+  paperTimerId: null,
+  patChFilter: "All",
+  patStatusFilter: "All",
+  patSort: "freq",
   retestOnly: false,
   globalRetest: false,
   branchFilter: "All",
@@ -6701,7 +6720,24 @@ async function ovEnsureAllChapters() {
 }
 
 function ovStripTags(s) {
-  return String(s || "").replace(/<[^>]+>/g, " ").replace(/\$+/g, " ").replace(/\s+/g, " ").trim();
+  return String(s || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\\(?:text|mathbf|mathrm|mathit|textbf)\{([^}]*)\}/g, "$1")
+    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1)/($2)")
+    .replace(/\\sqrt\{([^}]*)\}/g, "√$1")
+    .replace(/\\xrightarrow\{[^}]*\}/g, "→")
+    .replace(/\\xrightleftharpoons\[[^\]]*\]\{[^}]*\}/g, "⇌")
+    .replace(/\\alpha/g, "α").replace(/\\beta/g, "β").replace(/\\gamma/g, "γ")
+    .replace(/\\Delta/g, "Δ").replace(/\\lambda/g, "λ").replace(/\\mu/g, "μ").replace(/\\pi/g, "π")
+    .replace(/\\circ/g, "°").replace(/\\to|\\rightarrow/g, "→").replace(/\\Rightarrow|\\implies/g, "⇒")
+    .replace(/\\ge|\\geq/g, "≥").replace(/\\le|\\leq/g, "≤").replace(/\\approx/g, "≈")
+    .replace(/\\times/g, "×").replace(/\\cdot/g, "·").replace(/\\equiv/g, "≡").replace(/\\downarrow/g, "↓").replace(/\\uparrow/g, "↑")
+    .replace(/\\!|\\,|\\;|\\ /g, "")
+    .replace(/\$+/g, " ")
+    .replace(/[_^]\{([^}]*)\}/g, "$1")
+    .replace(/[{}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function ovRunGlobalSearch(rawQuery) {
@@ -6997,6 +7033,329 @@ async function ovHydratePyqImages(view) {
   });
 }
 
+function ovBuildChemShifts(bankC) {
+  if (!bankC?.q?.length) return [];
+  const map = new Map();
+  for (const q of bankC.q) {
+    if (!q.src || (q.y || 0) < 2024) continue;
+    const key = q.src.trim();
+    if (!/^JEE Main 202[456] · .*Shift [12]/.test(key)) continue;
+    if (!map.has(key)) map.set(key, { key, year: q.y, qs: [], mcqCount: 0, numCount: 0, solCount: 0 });
+    const entry = map.get(key);
+    entry.qs.push(q);
+    if (q.t === "mcq") entry.mcqCount++; else entry.numCount++;
+    if (q.sol) entry.solCount++;
+  }
+  const monthOrd = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7 };
+  const parseScore = (s) => {
+    const m = s.match(/20(\d\d)\s*·\s*(\d+)\s*([A-Za-z]+)\s*·\s*Shift\s*(\d)/);
+    if (!m) return 0;
+    return Number(m[1]) * 10000 + (monthOrd[m[3]] || 0) * 1000 + Number(m[2]) * 10 + Number(m[4]);
+  };
+  const out = [...map.values()].sort((a, b) => parseScore(b.key) - parseScore(a.key));
+  for (const s of out) {
+    s.qs.sort((a, b) => (a.t === "mcq" ? 0 : 1) - (b.t === "mcq" ? 0 : 1) || String(a.id).localeCompare(String(b.id)));
+    s.isFull = s.qs.length >= 24;
+  }
+  return out;
+}
+
+function ovShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function ovGetPatternMatrix(bankC, bankAnsMap, bankErrMap) {
+  if (!bankC?.chapters?.length) return [];
+  const buckets = new Map();
+  for (let ci = 0; ci < bankC.chapters.length; ci++) {
+    const pats = bankC.chapters[ci].pats || [];
+    for (let pi = 0; pi < pats.length; pi++) {
+      buckets.set(`${ci}:${pi}`, { c: ci, pt: pi, chName: bankC.chapters[ci].n, patName: pats[pi], qs: [], recent: 0, right: 0, wrong: 0, errCount: 0 });
+    }
+  }
+  for (const q of (bankC.q || [])) {
+    const hasPat = q.pt !== undefined && q.pt !== null && bankC.chapters[q.c]?.pats?.[q.pt];
+    const key = hasPat ? `${q.c}:${q.pt}` : `${q.c}:mixed`;
+    if (!buckets.has(key)) {
+      buckets.set(key, { c: q.c, pt: -1, chName: bankC.chapters[q.c]?.n || `Ch ${q.c}`, patName: "2024–2026 Mixed / Additional Official PYQs", qs: [], recent: 0, right: 0, wrong: 0, errCount: 0 });
+    }
+    const b = buckets.get(key);
+    b.qs.push(q);
+    if ((q.y || 0) >= 2024) b.recent++;
+    const u = bankAnsMap[q.id];
+    if (u !== undefined && u !== "") {
+      if (qbCheckAnswer(q, u)) b.right++; else b.wrong++;
+    }
+    if (bankErrMap[q.id]) b.errCount++;
+  }
+  const rows = [];
+  for (const b of buckets.values()) {
+    if (!b.qs.length) continue;
+    b.total = b.qs.length;
+    b.attempted = b.right + b.wrong;
+    b.acc = b.attempted ? Math.round((b.right / b.attempted) * 100) : null;
+    if (b.attempted === 0) b.status = "new";
+    else if (b.acc >= 90 && b.errCount === 0) b.status = "master";
+    else if (b.acc >= 60 && b.errCount <= 1) b.status = "drill";
+    else b.status = "blind";
+    rows.push(b);
+  }
+  return rows;
+}
+
+function ovBuildGeneratedPaper(bankC, kind, bankAnsMap, bankErrMap) {
+  const all = bankC?.q || [];
+  const isPhys = (c) => c <= 10;
+  const isInorg = (c) => c === 11 || c === 12 || c === 13 || c === 14 || c === 25;
+  const isOrg = (c) => c >= 15 && c <= 24;
+  const scorePref = (q) => (bankAnsMap[q.id] ? 10 : 0) + ((q.y || 0) >= 2024 ? 0 : 3) + (q.sol ? 0 : 1) + Math.random();
+
+  if (kind === "mock2027") {
+    const pick = (pred, t, count, used) => {
+      const pool = all.filter((q) => !used.has(q.id) && pred(q) && q.t === t)
+        .sort((a, b) => scorePref(a) - scorePref(b));
+      const res = pool.slice(0, count);
+      res.forEach((q) => used.add(q.id));
+      return res;
+    };
+    const used = new Set();
+    const mcqs = [
+      ...pick((q) => isPhys(q.c), "mcq", 7, used),
+      ...pick((q) => isInorg(q.c), "mcq", 6, used),
+      ...pick((q) => isOrg(q.c), "mcq", 7, used),
+    ];
+    while (mcqs.length < 20) {
+      const extra = pick(() => true, "mcq", 20 - mcqs.length, used);
+      if (!extra.length) break;
+      mcqs.push(...extra);
+    }
+    const nums = [
+      ...pick((q) => isPhys(q.c), "num", 3, used),
+      ...pick((q) => isInorg(q.c), "num", 1, used),
+      ...pick((q) => isOrg(q.c), "num", 1, used),
+    ];
+    while (nums.length < 5) {
+      const extra = pick(() => true, "num", 5 - nums.length, used);
+      if (!extra.length) break;
+      nums.push(...extra);
+    }
+    return { key: `mock2027_${Date.now()}`, title: "Fresh 2027 Pattern Mock (20 MCQ + 5 Num)", qs: [...mcqs, ...nums], limitSec: 45 * 60 };
+  }
+
+  if (kind === "boss") {
+    const errQs = all.filter((q) => bankErrMap[q.id]);
+    const chStats = {};
+    for (const q of all) {
+      const u = bankAnsMap[q.id];
+      if (u === undefined || u === "") continue;
+      if (!chStats[q.c]) chStats[q.c] = { r: 0, w: 0 };
+      if (qbCheckAnswer(q, u)) chStats[q.c].r++; else chStats[q.c].w++;
+    }
+    const weakChs = new Set(Object.entries(chStats).filter(([, v]) => v.w > 0 || (v.r / (v.r + v.w)) < 0.85).map(([k]) => Number(k)));
+    const used = new Set();
+    const picked = [];
+    for (const q of ovShuffle(errQs)) {
+      if (picked.length >= 25) break;
+      if (!used.has(q.id)) { used.add(q.id); picked.push(q); }
+    }
+    const weakPool = all.filter((q) => !used.has(q.id) && weakChs.has(q.c)).sort((a, b) => scorePref(a) - scorePref(b));
+    for (const q of weakPool) { if (picked.length >= 25) break; used.add(q.id); picked.push(q); }
+    const fallback = all.filter((q) => !used.has(q.id) && (q.y || 0) >= 2024).sort((a, b) => scorePref(a) - scorePref(b));
+    for (const q of fallback) { if (picked.length >= 25) break; used.add(q.id); picked.push(q); }
+    picked.sort((a, b) => (a.t === "mcq" ? 0 : 1) - (b.t === "mcq" ? 0 : 1));
+    return { key: `boss_${Date.now()}`, title: `Weak-Spots Boss Paper (${picked.length} Qs)`, qs: picked, limitSec: 45 * 60 };
+  }
+
+  // blindspots: top 15 Qs from highest-frequency 2024-2026 non-mastered patterns
+  const matrix = ovGetPatternMatrix(bankC, bankAnsMap, bankErrMap)
+    .filter((p) => p.pt >= 0 && p.status !== "master")
+    .sort((a, b) => b.recent - a.recent);
+  const used = new Set();
+  const picked = [];
+  for (const p of matrix) {
+    if (picked.length >= 15) break;
+    const cand = p.qs.filter((q) => !used.has(q.id)).sort((a, b) => scorePref(a) - scorePref(b))[0];
+    if (cand) { used.add(cand.id); picked.push(cand); }
+  }
+  picked.sort((a, b) => (a.t === "mcq" ? 0 : 1) - (b.t === "mcq" ? 0 : 1));
+  return { key: `blind_${Date.now()}`, title: `Top ${picked.length} Blind-Spot Archetypes Drill`, qs: picked, limitSec: 0 };
+}
+
+function ovRenderCheatSheets(ref) {
+  const r = ref || {};
+  return `
+    <div class="ov-cs-sec">
+      <h3>Constants, Unit Conversions &amp; Mental Math (${(r.constants || []).length})</h3>
+      <div class="table-scroll">
+        <table class="ov-ref-table">
+          <thead><tr><th>Constant / Shortcut</th><th>Value</th><th>Speed Tip / Validity</th></tr></thead>
+          <tbody>${(r.constants || []).map((c) => `<tr><td><strong>${ovRich(c.name)}</strong></td><td>${ovRich(c.val)}</td><td>${ovRich(c.use)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ov-cs-sec">
+      <h3>Hybridisation &amp; VSEPR Master Chart — #1 Most-Asked 2024–2026 Pattern (${(r.vseprTable || []).length})</h3>
+      <div class="table-scroll">
+        <table class="ov-ref-table">
+          <thead><tr><th>Steric No. (bp / lp)</th><th>Hybridisation</th><th>Shape</th><th>Angle</th><th>Top JEE Examples</th></tr></thead>
+          <tbody>${(r.vseprTable || []).map((v) => `<tr><td><strong>${esc(v.sn)}</strong></td><td>${ovRich(v.hyb)}</td><td>${esc(v.shape)}</td><td>${ovRich(v.angle)}</td><td>${ovRich(v.ex)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ov-cs-sec">
+      <h3>Coordination Stereoisomerism Quick-Count Table (${(r.coordIsomerism || []).length})</h3>
+      <div class="table-scroll">
+        <table class="ov-ref-table">
+          <thead><tr><th>Complex Type</th><th>GI</th><th>OI Pairs</th><th>Total</th><th>Trap</th></tr></thead>
+          <tbody>${(r.coordIsomerism || []).map((c) => `<tr><td><strong>${ovRich(c.type)}</strong></td><td>${esc(c.gi)}</td><td>${esc(c.oi)}</td><td><strong>${esc(c.total)}</strong></td><td>${ovRich(c.trap)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ov-cs-sec">
+      <h3>Biomolecules, Vitamins, DNA/RNA &amp; 2024+ Hormones (${(r.biomoleculesSheet || []).length})</h3>
+      <div class="table-scroll">
+        <table class="ov-ref-table">
+          <thead><tr><th>Topic</th><th>High-Yield Fact</th><th>Exam Trap</th></tr></thead>
+          <tbody>${(r.biomoleculesSheet || []).map((b) => `<tr><td><strong>${esc(b.topic)}</strong></td><td>${ovRich(b.fact)}</td><td>${ovRich(b.trap)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ov-cs-sec" style="margin-bottom:0">
+      <h3>Oxoacids (P/S/Cl), KMnO₄ / K₂Cr₂O₇ &amp; d-Block Alloys (${(r.oxoacidsAndAlloys || []).length})</h3>
+      <div class="table-scroll">
+        <table class="ov-ref-table">
+          <thead><tr><th>Group / Compound</th><th>Formulas &amp; Structures</th><th>Key Fact / n-Factor</th></tr></thead>
+          <tbody>${(r.oxoacidsAndAlloys || []).map((o) => `<tr><td><strong>${esc(o.name)}</strong></td><td>${ovRich(o.formula)}</td><td>${ovRich(o.note)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function ovStopPaperTimer() {
+  if (ovState.paperTimerId) { clearInterval(ovState.paperTimerId); ovState.paperTimerId = null; }
+}
+function ovSaveActivePaper() {
+  if (ovState.paperActive && !ovState.paperActive.submitted) ovSaveJsonStore(OV_ACTIVE_PAPER_KEY, ovState.paperActive);
+  else try { localStorage.removeItem(OV_ACTIVE_PAPER_KEY); } catch {}
+}
+function ovStartPaperTimer() {
+  ovStopPaperTimer();
+  const pa = ovState.paperActive;
+  if (!pa || pa.submitted) return;
+  ovState.paperTimerId = setInterval(() => {
+    const cur = ovState.paperActive;
+    if (!cur || cur.submitted || document.getElementById("view-vault")?.classList.contains("active") === false) {
+      ovStopPaperTimer();
+      return;
+    }
+    cur.elapsedSec = (cur.elapsedSec || 0) + 1;
+    const lbl = document.getElementById("ovPaperTimerLbl");
+    if (lbl) {
+      const rem = cur.limitSec > 0 ? Math.max(0, cur.limitSec - cur.elapsedSec) : cur.elapsedSec;
+      lbl.textContent = cur.limitSec > 0 ? `Left: ${ovFmtTimer(rem)}` : `Time: ${ovFmtTimer(rem)}`;
+    }
+    if (cur.elapsedSec % 5 === 0) ovSaveActivePaper();
+    if (cur.limitSec > 0 && cur.elapsedSec >= cur.limitSec) {
+      ovStopPaperTimer();
+      toast?.("Time's up! Submitting paper for your 100/100 diagnostic.");
+      ovSubmitPaper(qbBanks.c);
+    }
+  }, 1000);
+}
+function ovStartPaper({ key, title, qs, limitSec }) {
+  if (!qs?.length) { toast?.("No questions available for this paper."); return; }
+  ovStopPaperTimer();
+  ovState.paperActive = {
+    key, title, qIds: qs.map((q) => q.id), idx: 0,
+    ans: {}, review: {}, submitted: false, startAt: Date.now(),
+    elapsedSec: 0, limitSec: Number(limitSec || 0), resultFilter: "all",
+  };
+  ovState.hqMode = "papers";
+  ovState.globalRetest = false;
+  ovSaveActivePaper();
+  renderVault();
+  ovStartPaperTimer();
+}
+function ovSubmitPaper(bankC) {
+  const pa = ovState.paperActive;
+  if (!pa || pa.submitted || !bankC) return;
+  ovStopPaperTimer();
+  pa.submitted = true;
+  const qById = new Map((bankC.q || []).map((q) => [q.id, q]));
+  const bankAnsMap = ovLoadJsonStore(OV_BANK_ANS_KEY, {});
+  const bankErrMap = ovLoadJsonStore(OV_BANK_ERR_KEY, {});
+  let right = 0, wrong = 0, skipped = 0;
+  for (const id of pa.qIds) {
+    const q = qById.get(id);
+    if (!q) continue;
+    const u = pa.ans[id];
+    if (u === undefined || u === "") { skipped++; continue; }
+    bankAnsMap[id] = u;
+    if (qbCheckAnswer(q, u)) { right++; delete bankErrMap[id]; }
+    else { wrong++; bankErrMap[id] = { c: q.c, ts: Date.now() }; }
+  }
+  const score = right * 4 - wrong;
+  const maxMarks = pa.qIds.length * 4;
+  const perfect = pa.qIds.length > 0 && right === pa.qIds.length;
+  ovSaveJsonStore(OV_BANK_ANS_KEY, bankAnsMap);
+  ovSaveJsonStore(OV_BANK_ERR_KEY, bankErrMap);
+  if (!/^(mock2027|boss|blind|patdrill)_/.test(pa.key)) {
+    const pMap = ovLoadJsonStore(OV_PAPER_KEY, {});
+    const prev = pMap[pa.key];
+    pMap[pa.key] = {
+      bestScore: prev ? Math.max(prev.bestScore, score) : score,
+      maxMarks,
+      right: prev && prev.bestScore > score ? prev.right : right,
+      wrong: prev && prev.bestScore > score ? prev.wrong : wrong,
+      skipped: prev && prev.bestScore > score ? prev.skipped : skipped,
+      perfect: Boolean(prev?.perfect || perfect),
+      attempts: (prev?.attempts || 0) + 1,
+      lastAt: Date.now(),
+      timeSec: pa.elapsedSec || 0,
+    };
+    ovSaveJsonStore(OV_PAPER_KEY, pMap);
+  }
+  ovSaveActivePaper();
+  renderVault();
+}
+
+let ovKeyBound = false;
+function ovEnsurePaperKeys() {
+  if (ovKeyBound) return;
+  ovKeyBound = true;
+  document.addEventListener("keydown", (e) => {
+    const pa = ovState.paperActive;
+    if (!pa || pa.submitted || ovState.hqMode !== "papers") return;
+    const view = document.getElementById("view-vault");
+    if (!view || !view.classList.contains("active")) return;
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+    const key = e.key.toUpperCase();
+    if (["A", "B", "C", "D"].includes(key)) {
+      const qid = pa.qIds[pa.idx];
+      const q = qbBanks.c?.q?.find((x) => x.id === qid);
+      if (q && q.t === "mcq") {
+        pa.ans[qid] = key;
+        ovSaveActivePaper();
+        renderVault();
+      }
+    } else if (e.key === "ArrowRight" && pa.idx < pa.qIds.length - 1) {
+      pa.idx++; ovSaveActivePaper(); renderVault();
+    } else if (e.key === "ArrowLeft" && pa.idx > 0) {
+      pa.idx--; ovSaveActivePaper(); renderVault();
+    } else if (key === "M") {
+      const qid = pa.qIds[pa.idx];
+      if (pa.review[qid]) delete pa.review[qid]; else pa.review[qid] = true;
+      ovSaveActivePaper(); renderVault();
+    }
+  });
+}
+
 async function renderVault() {
   const view = document.getElementById("view-vault");
   if (!view) return;
@@ -7122,15 +7481,31 @@ async function renderVault() {
     }
   }
 
-  // Ensure bank/c.json is loaded when viewing Official NTA PYQs in Practice
+  // Ensure bank/c.json is loaded when viewing Official NTA PYQs, Paper Lab, or Pattern Matrix
   let bankC = qbBanks.c || null;
-  if (ovState.hqMode === "chapter" && !ovState.globalRetest && ovState.chTab === "practice" && ovState.pracSrc === "bank" && !bankC) {
-    view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading 2,391 Official NTA Chemistry PYQs…</div></div>`;
+  const needsBank = (ovState.hqMode === "papers" || ovState.hqMode === "patterns" || (ovState.hqMode === "chapter" && !ovState.globalRetest && ovState.chTab === "practice" && ovState.pracSrc === "bank"));
+  if (needsBank && !bankC) {
+    view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading 2,391 Official NTA Chemistry PYQs &amp; 58 shift papers…</div></div>`;
     try { bankC = await qbLoadBank("c"); } catch (err) {
       toast?.(`Could not load PYQ bank: ${err.message}`);
+      if (ovState.hqMode === "papers" || ovState.hqMode === "patterns") ovState.hqMode = "chapter";
       ovState.pracSrc = "original";
     }
   }
+  const savedPapers = ovLoadJsonStore(OV_PAPER_KEY, {});
+  if (!ovState.paperActive) {
+    const savedAct = ovLoadJsonStore(OV_ACTIVE_PAPER_KEY, null);
+    if (savedAct?.qIds?.length && !savedAct.submitted) ovState.paperActive = savedAct;
+  }
+  const bankShifts = bankC ? ovBuildChemShifts(bankC) : [];
+  const patMatrixAll = bankC ? ovGetPatternMatrix(bankC, bankAnsMap, bankErrMap) : [];
+  const taggedPats = patMatrixAll.filter((p) => p.pt >= 0);
+  const patMasteredCount = taggedPats.filter((p) => p.status === "master").length;
+  const acedPaperCount = Object.values(savedPapers).filter((p) => p?.perfect).length;
+  const solvedBankCount = Object.keys(bankAnsMap).filter((k) => bankAnsMap[k] !== "" && bankAnsMap[k] !== undefined).length;
+  let paperQById = null;
+  let paperFilteredList = [];
+  let patRowsFiltered = [];
 
   const ref = ovState.ref || {};
   const reagCount = (ref.organicReagents || []).length + (ref.namedReactions || []).length;
@@ -7146,6 +7521,9 @@ async function renderVault() {
 
   const modes = [
     { key: "chapter", lbl: "Chapter HQ" },
+    { key: "papers", lbl: `Paper Lab (${bankShifts.length || 58})` },
+    { key: "patterns", lbl: `Pattern Matrix (${taggedPats.length || 126})` },
+    { key: "cheats", lbl: "100/100 Cheat Sheets" },
     { key: "reactions", lbl: `Reactions & Reagents (${reagCount || 43})` },
     { key: "tests", lbl: `Lab Tests & Colours (${testCount || 21})` },
     { key: "exceptions", lbl: `Exceptions & Trends (${excCount || 12})` },
@@ -7213,6 +7591,331 @@ async function renderVault() {
             </article>
           `;
         }).join("") : `<div class="empty-state">All Chemistry error logs are clear! 🎉</div>`}
+      </section>
+    `;
+  } else if (ovState.hqMode === "papers" && bankC) {
+    paperQById = new Map((bankC.q || []).map((q) => [q.id, q]));
+    const pa = ovState.paperActive;
+    if (pa && pa.qIds?.length) {
+      const qs = pa.qIds.map((id) => paperQById.get(id)).filter(Boolean);
+      if (!pa.submitted) {
+        if (pa.idx >= qs.length) pa.idx = 0;
+        const curQ = qs[pa.idx];
+        const curAns = pa.ans[curQ.id];
+        const ansCount = qs.filter((q) => pa.ans[q.id] !== undefined && pa.ans[q.id] !== "").length;
+        const revCount = qs.filter((q) => pa.review[q.id]).length;
+        const rem = pa.limitSec > 0 ? Math.max(0, pa.limitSec - (pa.elapsedSec || 0)) : (pa.elapsedSec || 0);
+        bodyHtml = `
+          <section class="ov-sec">
+            <div class="ov-runner-bar">
+              <div style="min-width:160px">
+                <strong style="font-size:13.8px">${esc(pa.title)}</strong>
+                <div style="font-size:11.6px;color:var(--ink-soft)">${ansCount}/${qs.length} answered · ${revCount} marked · Shortcuts: A/B/C/D, ←/→, M</div>
+              </div>
+              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+                <span class="tag-pill tabular" id="ovPaperTimerLbl">${pa.limitSec > 0 ? `Left: ${ovFmtTimer(rem)}` : `Time: ${ovFmtTimer(rem)}`}</span>
+                <button class="btn-primary" id="ovPaperSubmitBtn" style="padding:6px 13px;font-size:12.2px">Submit Paper</button>
+                <button class="btn-xs" id="ovPaperExitBtn">Exit</button>
+              </div>
+            </div>
+            <div class="ov-runner-layout">
+              <div class="ov-runner-main">
+                <div class="ov-q-meta">
+                  <span class="ts-pill date">Q ${pa.idx + 1} / ${qs.length}</span>
+                  <span class="tag-pill">${curQ.t === "mcq" ? "MCQ (+4/−1)" : "Numerical (+4/−1)"}</span>
+                  <span class="tag-pill">${esc(curQ.src || `JEE Main ${curQ.y || ""}`)}</span>
+                  ${pa.review[curQ.id] ? `<span class="ts-pill" style="background:rgba(124,58,237,0.16);color:#6d28d9">Marked for Review</span>` : ""}
+                </div>
+                <div class="ov-pyq-img-wrap">
+                  <img class="ov-pyq-img" alt="Question ${esc(curQ.id)}" data-ov-pyqimg="${esc(curQ.img)}" />
+                </div>
+                ${curQ.t === "mcq" ? `
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                    ${["A", "B", "C", "D"].map((L) => `
+                      <button class="ov-opt ${curAns === L ? "is-picked-ok" : ""}" style="min-width:74px;text-align:center;font-weight:700;padding:10px 14px" data-ov-pans="${L}">(${L})</button>
+                    `).join("")}
+                  </div>
+                ` : `
+                  <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
+                    <input type="text" id="ovPaperNumInp" class="search-input" style="max-width:160px;padding:7px 11px;font-size:14px" placeholder="Enter numeric value…" value="${esc(curAns || "")}" />
+                    <button class="btn-primary" id="ovPaperNumSaveBtn" style="padding:7px 14px;font-size:12.5px">Save Answer</button>
+                  </div>
+                `}
+                <div class="ov-runner-nav">
+                  <button class="btn-xs" id="ovPaperPrevBtn" ${pa.idx <= 0 ? "disabled" : ""}>‹ Prev</button>
+                  <button class="btn-xs" id="ovPaperReviewBtn">${pa.review[curQ.id] ? "Unmark Review" : "Mark for Review"}</button>
+                  <button class="btn-xs" id="ovPaperClearBtn">Clear</button>
+                  <button class="btn-xs" id="ovPaperNextUnansBtn">Next Unanswered</button>
+                  <button class="btn-primary" id="ovPaperNextBtn" style="margin-left:auto;padding:6px 13px;font-size:12.2px" ${pa.idx >= qs.length - 1 ? "disabled" : ""}>Next ›</button>
+                </div>
+              </div>
+              <div class="ov-palette-box">
+                <strong style="font-size:12.5px">Question Palette</strong>
+                <div class="ov-palette">
+                  ${qs.map((q, i) => {
+                    const isAns = pa.ans[q.id] !== undefined && pa.ans[q.id] !== "";
+                    const cls = [
+                      i === pa.idx ? "is-cur" : "",
+                      pa.review[q.id] ? "is-rev" : (isAns ? "is-ans" : ""),
+                    ].filter(Boolean).join(" ");
+                    return `<button class="ov-pal-btn ${cls}" data-ov-pidx="${i}">${i + 1}</button>`;
+                  }).join("")}
+                </div>
+                <div style="font-size:11px;color:var(--ink-soft);margin-top:8px;line-height:1.5">
+                  Green = Answered · Purple = Review · Submit writes mistakes straight into your global Mistake Log.
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      } else {
+        // Post-submit 100/100 Diagnostic Report
+        let right = 0, wrong = 0, skipped = 0;
+        const chMap = new Map();
+        const patMap = new Map();
+        const wrongQs = [];
+        const reviewList = [];
+        qs.forEach((q, i) => {
+          const u = pa.ans[q.id];
+          const attempted = u !== undefined && u !== "";
+          const ok = attempted && qbCheckAnswer(q, u);
+          if (!attempted) skipped++; else if (ok) right++; else { wrong++; wrongQs.push(q); }
+          if (!chMap.has(q.c)) chMap.set(q.c, { c: q.c, name: bankC.chapters[q.c]?.n || `Ch ${q.c}`, r: 0, w: 0, s: 0 });
+          const ce = chMap.get(q.c);
+          if (!attempted) ce.s++; else if (ok) ce.r++; else ce.w++;
+          if (!ok) {
+            const pName = (q.pt !== undefined && q.pt !== null && bankC.chapters[q.c]?.pats?.[q.pt]) || "Mixed / Additional Official PYQs";
+            const pk = `${q.c}:${pName}`;
+            if (!patMap.has(pk)) patMap.set(pk, { c: q.c, chName: ce.name, pName, miss: 0 });
+            patMap.get(pk).miss++;
+          }
+          const rf = pa.resultFilter || "all";
+          if (rf === "all" || (rf === "wrong" && attempted && !ok) || (rf === "skipped" && !attempted) || (rf === "right" && ok)) {
+            reviewList.push({ q, i, u, attempted, ok });
+          }
+        });
+        const score = right * 4 - wrong;
+        const maxMarks = qs.length * 4;
+        const pct = maxMarks ? Math.round((Math.max(0, score) / maxMarks) * 100) : 0;
+        const acc = (right + wrong) ? Math.round((right / (right + wrong)) * 100) : 0;
+        const perfect = qs.length > 0 && right === qs.length;
+        const avgSec = qs.length ? Math.round((pa.elapsedSec || 0) / qs.length) : 0;
+        const chRows = [...chMap.values()].sort((a, b) => (b.w * 2 + b.s) - (a.w * 2 + a.s));
+        const patRows = [...patMap.values()].sort((a, b) => b.miss - a.miss).slice(0, 12);
+
+        bodyHtml = `
+          <section class="ov-sec">
+            <div class="ov-score-banner ${perfect ? "is-perfect" : ""}">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+                <div>
+                  <div class="hero-eyebrow">${perfect ? "🏆 PERFECT PAPER ACHIEVED" : "100/100 DIAGNOSTIC REPORT"} · ${esc(pa.title)}</div>
+                  <div style="font-size:28px;font-weight:800;font-family:var(--font-serif);margin:2px 0">${score} / ${maxMarks} <span style="font-size:15px;font-weight:600;color:var(--ink-soft)">(${pct}%)</span></div>
+                  <div style="font-size:12.6px;color:var(--ink-soft)">${right}✓ Right · ${wrong}✕ Wrong · ${skipped} Skipped · Accuracy <strong>${acc}%</strong> · Time <strong>${ovFmtTimer(pa.elapsedSec || 0)}</strong> (${avgSec}s/Q) · Gap to full: <strong>${maxMarks - score} marks</strong></div>
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap">
+                  ${wrongQs.length ? `<button class="btn-primary" id="ovPaperRetestWrongBtn" style="padding:6px 12px;font-size:12px">Re-test Wrong (${wrongQs.length})</button>` : ""}
+                  <button class="btn-subtle" id="ovPaperRetryBtn" style="font-size:12px">Retry Paper</button>
+                  <button class="btn-xs" id="ovPaperDoneBtn">← Back to Paper Lab</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-grid-2" style="margin-bottom:14px">
+              <div class="ov-note-group" style="margin:0">
+                <h4 style="margin:0 0 8px;font-size:13.5px">Chapter-Wise Breakdown (Worst First)</h4>
+                <div class="table-scroll">
+                  <table class="ov-ref-table" style="font-size:12px">
+                    <thead><tr><th>Chapter</th><th>✓ / ✕ / –</th><th>Fix</th></tr></thead>
+                    <tbody>${chRows.map((cr) => `
+                      <tr>
+                        <td><strong>${esc(cr.name)}</strong></td>
+                        <td class="tabular">${cr.r}✓ · ${cr.w}✕ · ${cr.s}–</td>
+                        <td><button class="btn-xs" data-ov-opench="${esc(OV_BANK_TO_VAULT[cr.c] || "c13-coordination-compounds")}" data-ov-opench-tab="notes">Fix →</button></td>
+                      </tr>
+                    `).join("")}</tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="ov-note-group" style="margin:0">
+                <h4 style="margin:0 0 8px;font-size:13.5px">Missed / Skipped Archetypes (${patRows.length})</h4>
+                ${patRows.length ? `
+                  <ul class="ov-points" style="font-size:12.2px">
+                    ${patRows.map((pr) => `<li><strong>${esc(pr.chName)}:</strong> ${esc(pr.pName)} <span class="tag-pill" style="font-size:10px">${pr.miss} missed</span></li>`).join("")}
+                  </ul>
+                ` : `<div style="font-size:13px;color:var(--ok);font-weight:600">Zero missed archetypes — 100/100 perfection!</div>`}
+              </div>
+            </div>
+
+            <div class="filter-group" style="margin-bottom:10px;flex-wrap:wrap">
+              ${[["all", `All (${qs.length})`], ["wrong", `Wrong (${wrong})`], ["skipped", `Skipped (${skipped})`], ["right", `Right (${right})`]].map(([k, lbl]) => `
+                <button class="chip ${(pa.resultFilter || "all") === k ? "active" : ""}" data-ov-resfilter="${k}">${lbl}</button>
+              `).join("")}
+            </div>
+
+            ${reviewList.map(({ q, i, u, attempted, ok }) => `
+              <article class="ov-qcard ${!attempted ? "" : ok ? "is-right" : "is-wrong"}">
+                <div class="ov-q-meta">
+                  <span class="ts-pill date">Q${i + 1}</span>
+                  <span class="tag-pill">${esc(bankC.chapters[q.c]?.n || "")}</span>
+                  <span class="tag-pill">${q.t === "mcq" ? "MCQ" : "Numerical"}</span>
+                  <span style="font-weight:700;color:${!attempted ? "var(--ink-soft)" : ok ? "var(--ok)" : "var(--warn)"}">${!attempted ? "Skipped (0)" : ok ? "✓ Correct (+4)" : "✕ Wrong (−1)"}</span>
+                  <span style="margin-left:auto;font-size:12px">You: <strong>${esc(attempted ? u : "—")}</strong> · Key: <strong>${esc(q.a)}</strong></span>
+                </div>
+                <div class="ov-pyq-img-wrap"><img class="ov-pyq-img" alt="Q${i + 1}" data-ov-pyqimg="${esc(q.img)}" /></div>
+                ${q.sol ? `
+                  <details style="margin-top:6px" ${!ok ? "open" : ""} class="ov-bank-sol" data-ov-solpath="${esc(q.sol)}">
+                    <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Official Solution</summary>
+                    <div class="ov-pyq-img-wrap" style="margin-top:6px"><img class="ov-pyq-img" alt="Solution ${esc(q.id)}" ${!ok ? `data-ov-pyqimg="${esc(q.sol)}"` : ""} /></div>
+                  </details>
+                ` : `<div style="font-size:12px;color:var(--ink-soft)">Official answer key: <strong>${esc(q.a)}</strong></div>`}
+              </article>
+            `).join("")}
+          </section>
+        `;
+      }
+    } else {
+      // Paper Archive + 2027 Mock Generator
+      const yearOpts = ["All", "2026", "2025", "2024"];
+      paperFilteredList = bankShifts.filter((s) => ovState.paperYearFilter === "All" || String(s.year) === ovState.paperYearFilter);
+      const triedCount = bankShifts.filter((s) => savedPapers[s.key]).length;
+      const bestArr = bankShifts.map((s) => savedPapers[s.key]).filter(Boolean);
+      const avgPct = bestArr.length ? Math.round(bestArr.reduce((acc, x) => acc + (x.maxMarks ? Math.max(0, x.bestScore) / x.maxMarks : 0), 0) / bestArr.length * 100) : 0;
+
+      bodyHtml = `
+        <section class="ov-sec">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <h2 class="ov-sec-title" style="margin:0">100/100 Paper Lab — ${bankShifts.length} Official 2024–2026 JEE Main Chemistry Papers</h2>
+              <div class="section-sub">Attempted: <strong>${triedCount}/${bankShifts.length}</strong> · Perfect (100%): <strong>${acedPaperCount}</strong>${bestArr.length ? ` · Avg Best: <strong>${avgPct}%</strong>` : ""} · Every paper has official NTA answer keys &amp; solution PNGs.</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+              <span style="font-size:12px;color:var(--ink-soft)">Timer:</span>
+              ${[[45, "45m Exam"], [35, "35m Speed"], [0, "Untimed"]].map(([m, lbl]) => `
+                <button class="chip ${ovState.paperDurMin === m ? "active" : ""}" data-ov-pdur="${m}">${lbl}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="ov-boss-row">
+            <div class="ov-boss-card">
+              <strong style="font-size:14px">Fresh 2027 Pattern Mock</strong>
+              <span style="font-size:12.2px;color:var(--ink-soft)">Balanced <strong>20 MCQ + 5 Numerical (100 marks)</strong> weighted across Physical, Inorganic &amp; Organic — prioritizes unseen 2024–2026 PYQs.</span>
+              <button class="btn-primary" id="ovGenMockBtn" style="align-self:flex-start;margin-top:auto;padding:7px 13px;font-size:12.2px">Start 2027 Mock →</button>
+            </div>
+            <div class="ov-boss-card" style="border-top-color:var(--warn)">
+              <strong style="font-size:14px">Weak-Spots Boss Paper</strong>
+              <span style="font-size:12.2px;color:var(--ink-soft)">Pulls your Mistake Log + lowest-accuracy chapters into a 25-Q pressure test to kill every recurring error.</span>
+              <button class="btn-primary" id="ovGenBossBtn" style="align-self:flex-start;margin-top:auto;padding:7px 13px;font-size:12.2px">Launch Boss Paper →</button>
+            </div>
+            <div class="ov-boss-card" style="border-top-color:var(--ok)">
+              <strong style="font-size:14px">Top 15 Blind-Spot Archetypes</strong>
+              <span style="font-size:12.2px;color:var(--ink-soft)">Untimed surgical drill from the #1–#15 highest-frequency 2024–2026 question patterns not yet mastered.</span>
+              <button class="btn-subtle" id="ovGenBlindBtn" style="align-self:flex-start;margin-top:auto;font-size:12.2px">Drill Blind Spots →</button>
+            </div>
+          </div>
+
+          <div class="filter-group" style="margin-bottom:10px;flex-wrap:wrap">
+            ${yearOpts.map((y) => `<button class="chip ${ovState.paperYearFilter === y ? "active" : ""}" data-ov-pyear="${y}">${y === "All" ? `All (${bankShifts.length})` : y}</button>`).join("")}
+          </div>
+
+          <div class="ov-paper-grid">
+            ${paperFilteredList.map((sh) => {
+              const rec = savedPapers[sh.key];
+              const cls = rec?.perfect ? "is-perfect" : rec ? "is-tried" : "";
+              return `
+                <article class="ov-paper-card ${cls}">
+                  <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">
+                    <strong style="font-size:13px">${esc(sh.key.replace(/^JEE Main /, ""))}</strong>
+                    ${rec?.perfect ? `<span class="ov-perfect-badge">PERFECT</span>` : (!sh.isFull ? `<span class="ov-source-badge">Partial</span>` : "")}
+                  </div>
+                  <div style="font-size:11.8px;color:var(--ink-soft)">${sh.qs.length} Qs (${sh.mcqCount} MCQ · ${sh.numCount} Num) · ${sh.solCount} w/ solutions</div>
+                  ${rec ? `<div style="font-size:12px">Best: <strong>${rec.bestScore}/${rec.maxMarks}</strong> (${rec.right}✓ · ${rec.wrong}✕ · ${rec.attempts} try)</div>` : `<div style="font-size:11.8px;color:var(--ink-soft)">Not attempted yet</div>`}
+                  <button class="btn-xs" data-ov-startshift="${esc(sh.key)}" style="align-self:flex-start;margin-top:auto">${rec ? "Retake for 100%" : "Solve Paper →"}</button>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+    }
+  } else if (ovState.hqMode === "patterns" && bankC) {
+    const chOpts = [["All", "All 26 Chapters"], ...bankC.chapters.map((c, i) => [String(i), c.n])];
+    patRowsFiltered = patMatrixAll.filter((p) => {
+      if (ovState.patChFilter !== "All" && String(p.c) !== ovState.patChFilter) return false;
+      if (ovState.patStatusFilter !== "All" && p.status !== ovState.patStatusFilter) return false;
+      return true;
+    });
+    if (ovState.patSort === "freq") patRowsFiltered.sort((a, b) => b.recent - a.recent || b.total - a.total);
+    else if (ovState.patSort === "acc") patRowsFiltered.sort((a, b) => (a.acc ?? -1) - (b.acc ?? -1) || b.recent - a.recent);
+    else patRowsFiltered.sort((a, b) => a.c - b.c || a.pt - b.pt);
+
+    const statusCounts = { master: 0, drill: 0, blind: 0, new: 0 };
+    for (const p of taggedPats) statusCounts[p.status]++;
+    const statusLbl = { master: "Mastered", drill: "Needs Drill", blind: "Blind Spot", new: "Untouched" };
+
+    bodyHtml = `
+      <section class="ov-sec">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <h2 class="ov-sec-title" style="margin:0">100/100 Pattern Mastery Matrix (${taggedPats.length} Official Archetypes)</h2>
+            <div class="section-sub">Master every recurring NTA 2024–2026 Chemistry question template (≥90% accuracy, 0 active errors) to eliminate surprises.</div>
+          </div>
+          <button class="btn-primary" id="ovPatBlindBtn" style="padding:7px 13px;font-size:12.2px">Drill Top 15 Blind Spots →</button>
+        </div>
+
+        <div class="plan-kpi-grid" style="margin-bottom:12px">
+          <div class="plan-kpi"><span class="plan-kpi-lbl">Mastered (≥90%)</span><span class="plan-kpi-val tabular" style="color:var(--ok)">${statusCounts.master}/${taggedPats.length}</span></div>
+          <div class="plan-kpi"><span class="plan-kpi-lbl">Blind Spots</span><span class="plan-kpi-val tabular" style="color:var(--warn)">${statusCounts.blind}</span></div>
+          <div class="plan-kpi"><span class="plan-kpi-lbl">Needs Drill</span><span class="plan-kpi-val tabular">${statusCounts.drill}</span></div>
+          <div class="plan-kpi"><span class="plan-kpi-lbl">Untouched</span><span class="plan-kpi-val tabular">${statusCounts.new}</span></div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+          <select id="ovPatChSel" class="search-input" style="max-width:260px;padding:6px 10px;font-size:12.5px">
+            ${chOpts.map(([v, lbl]) => `<option value="${esc(v)}" ${ovState.patChFilter === v ? "selected" : ""}>${esc(lbl)}</option>`).join("")}
+          </select>
+          <select id="ovPatSortSel" class="search-input" style="max-width:190px;padding:6px 10px;font-size:12.5px">
+            <option value="freq" ${ovState.patSort === "freq" ? "selected" : ""}>Sort: 2024–26 Frequency</option>
+            <option value="acc" ${ovState.patSort === "acc" ? "selected" : ""}>Sort: Lowest Accuracy</option>
+            <option value="ch" ${ovState.patSort === "ch" ? "selected" : ""}>Sort: Chapter Order</option>
+          </select>
+          <div class="filter-group" style="flex-wrap:wrap">
+            ${[["All", "All"], ["blind", "Blind Spots"], ["drill", "Needs Drill"], ["new", "Untouched"], ["master", "Mastered"]].map(([k, lbl]) => `
+              <button class="chip ${ovState.patStatusFilter === k ? "active" : ""}" data-ov-pstat="${k}">${lbl}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="ov-ref-table">
+            <thead><tr><th>Chapter</th><th>Official NTA Question Pattern</th><th>2024–26 / All</th><th>Your Accuracy</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              ${patRowsFiltered.map((p) => `
+                <tr>
+                  <td><strong style="font-size:12px">${esc(p.chName)}</strong></td>
+                  <td>${esc(p.patName)}</td>
+                  <td class="tabular" style="white-space:nowrap"><strong>${p.recent}</strong> / ${p.total}</td>
+                  <td class="tabular" style="white-space:nowrap">${p.attempted ? `${p.acc}% (${p.right}/${p.attempted})` : "—"}</td>
+                  <td><span class="ov-pat-status is-${p.status}">${statusLbl[p.status]}</span></td>
+                  <td style="white-space:nowrap">
+                    <button class="btn-xs" data-ov-drillpat="${p.c}:${p.pt}">Drill (${p.total})</button>
+                    <button class="btn-xs" data-ov-opench="${esc(OV_BANK_TO_VAULT[p.c] || "c13-coordination-compounds")}" data-ov-opench-tab="notes">Note</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    `;
+  } else if (ovState.hqMode === "cheats") {
+    bodyHtml = `
+      <section class="ov-sec">
+        <div style="margin-bottom:12px">
+          <h2 class="ov-sec-title" style="margin:0">100/100 Free-4-Mark Cheat Sheets</h2>
+          <div class="section-sub">The exact high-frequency recall tables tested in every JEE Main Chemistry paper: constants, VSEPR SN 2–7 (#1 pattern), stereoisomer counts, biomolecules/vitamins/hormones &amp; oxoacids/alloys.</div>
+        </div>
+        ${ovRenderCheatSheets(ref)}
       </section>
     `;
   } else if (ovState.hqMode === "reactions") {
@@ -7625,13 +8328,23 @@ async function renderVault() {
         for (const ci of bankChs) {
           for (const q of (bankC?.byCh?.[ci] || [])) allBankQs.push(q);
         }
+        const patOptsMap = new Map();
+        for (const q of allBankQs) {
+          const pName = (q.pt !== undefined && q.pt !== null && bankC?.chapters?.[q.c]?.pats?.[q.pt]) || null;
+          if (pName) {
+            const pk = `${q.c}:${q.pt}`;
+            patOptsMap.set(pk, (patOptsMap.get(pk)?.count || 0) ? { label: pName, count: patOptsMap.get(pk).count + 1 } : { label: pName, count: 1 });
+          }
+        }
         const years = ["All", "2026", "2025", "2024", "2023", "2022", "2019–2021"];
-        const kinds = ["All", "MCQ", "Numerical", "Errors Only"];
+        const kinds = ["All", "Unseen", "MCQ", "Numerical", "Errors Only"];
         bankQsFiltered = allBankQs.filter((q) => {
           if (ovState.bankFilterYear !== "All") {
             if (ovState.bankFilterYear === "2019–2021") { if ((q.y || 0) > 2021) return false; }
             else if (String(q.y) !== ovState.bankFilterYear) return false;
           }
+          if (ovState.bankFilterPat !== "All" && `${q.c}:${q.pt}` !== ovState.bankFilterPat) return false;
+          if (ovState.bankFilterKind === "Unseen" && bankAnsMap[q.id] !== undefined && bankAnsMap[q.id] !== "") return false;
           if (ovState.bankFilterKind === "MCQ" && q.t !== "mcq") return false;
           if (ovState.bankFilterKind === "Numerical" && q.t === "mcq") return false;
           if (ovState.bankFilterKind === "Errors Only" && !bankErrMap[q.id]) return false;
@@ -7663,8 +8376,16 @@ async function renderVault() {
             <div class="filter-group" style="margin-bottom:6px;flex-wrap:wrap">
               ${years.map((y) => `<button class="chip ${ovState.bankFilterYear === y ? "active" : ""}" data-ov-byear="${esc(y)}">${esc(y)}</button>`).join("")}
             </div>
-            <div class="filter-group" style="margin-bottom:10px;flex-wrap:wrap">
-              ${kinds.map((k) => `<button class="chip ${ovState.bankFilterKind === k ? "active" : ""}" data-ov-bkind="${esc(k)}">${esc(k)}</button>`).join("")}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+              <div class="filter-group" style="flex-wrap:wrap">
+                ${kinds.map((k) => `<button class="chip ${ovState.bankFilterKind === k ? "active" : ""}" data-ov-bkind="${esc(k)}">${esc(k)}</button>`).join("")}
+              </div>
+              ${patOptsMap.size ? `
+                <select id="ovBankPatSelect" class="search-input" style="max-width:300px;padding:5px 9px;font-size:12px">
+                  <option value="All">All Question Patterns</option>
+                  ${[...patOptsMap.entries()].map(([pk, info]) => `<option value="${esc(pk)}" ${ovState.bankFilterPat === pk ? "selected" : ""}>${esc(info.label)} (${info.count})</option>`).join("")}
+                </select>
+              ` : ""}
             </div>
             ${bankPageSlice.length ? bankPageSlice.map((q, i) => {
               const userVal = bankAnsMap[q.id];
@@ -7870,6 +8591,12 @@ async function renderVault() {
             <div class="ov-prog-track"><div class="ov-prog-fill" style="width:${allChs.length ? Math.round((masteredCount / allChs.length) * 100) : 0}%"></div></div>
             <span class="tabular">Global Vault Original Score: <strong>${globalScore}</strong> (${globalRight}✓ · ${globalWrong}✕)</span>
           </div>
+          <div class="ov-ready-pills">
+            <span class="ov-ready-pill ${acedPaperCount ? "is-gold" : ""}">🏆 Papers Aced (100%): <strong>${acedPaperCount}/${bankShifts.length || 58}</strong></span>
+            <span class="ov-ready-pill">Patterns Mastered: <strong>${bankC ? `${patMasteredCount}/${taggedPats.length}` : "open Matrix"}</strong></span>
+            <span class="ov-ready-pill">Official PYQs Solved: <strong>${solvedBankCount}/${bankTotalC.toLocaleString()}</strong></span>
+            <span class="ov-ready-pill">Errors Pending: <strong>${Object.keys(bankErrMap).length + globalErrCount}</strong></span>
+          </div>
 
           <div class="ov-search-wrap">
             <input type="search" id="ovGlobalSearch" class="search-input" style="width:100%;padding:8px 12px;font-size:13px" placeholder="Search ALL Chemistry HQ (formulas, named reactions, lab tests, exceptions, traps, chapters)…" value="${esc(ovState.globalSearch)}" />
@@ -7990,14 +8717,15 @@ async function renderVault() {
     ovState.activeId = e.target.value;
     ovState.retestOnly = false;
     ovState.bankPage = 0;
+    ovState.bankFilterPat = "All";
     ovState.guideId = null;
     renderVault();
   });
   document.getElementById("ovPrevBtn")?.addEventListener("click", () => {
-    if (curIdx > 0) { ovState.activeId = filteredChs[curIdx - 1].id; ovState.retestOnly = false; ovState.bankPage = 0; ovState.guideId = null; renderVault(); }
+    if (curIdx > 0) { ovState.activeId = filteredChs[curIdx - 1].id; ovState.retestOnly = false; ovState.bankPage = 0; ovState.bankFilterPat = "All"; ovState.guideId = null; renderVault(); }
   });
   document.getElementById("ovNextBtn")?.addEventListener("click", () => {
-    if (curIdx >= 0 && curIdx < filteredChs.length - 1) { ovState.activeId = filteredChs[curIdx + 1].id; ovState.retestOnly = false; ovState.bankPage = 0; ovState.guideId = null; renderVault(); }
+    if (curIdx >= 0 && curIdx < filteredChs.length - 1) { ovState.activeId = filteredChs[curIdx + 1].id; ovState.retestOnly = false; ovState.bankPage = 0; ovState.bankFilterPat = "All"; ovState.guideId = null; renderVault(); }
   });
   document.getElementById("ovMasterBtn")?.addEventListener("click", () => {
     if (!ch) return;
@@ -8140,6 +8868,9 @@ async function renderVault() {
   view.querySelectorAll("[data-ov-bkind]").forEach((b) => b.addEventListener("click", () => {
     ovState.bankFilterKind = b.dataset.ovBkind; ovState.bankPage = 0; renderVault();
   }));
+  document.getElementById("ovBankPatSelect")?.addEventListener("change", (e) => {
+    ovState.bankFilterPat = e.target.value; ovState.bankPage = 0; renderVault();
+  });
   document.getElementById("ovBankPrevBtn")?.addEventListener("click", () => {
     if (ovState.bankPage > 0) { ovState.bankPage--; renderVault(); }
   });
@@ -8164,7 +8895,7 @@ async function renderVault() {
     const inp = view.querySelector(`[data-ov-bnumin="${qid}"]`);
     if (inp && inp.value.trim() !== "") recordBankAnswer(qid, inp.value.trim());
   }));
-  if (ovState.hqMode === "chapter" && ovState.chTab === "practice" && ovState.pracSrc === "bank") {
+  const wireBankSolutions = () => {
     ovHydratePyqImages(view);
     view.querySelectorAll("details.ov-bank-sol").forEach((det) => det.addEventListener("toggle", async () => {
       if (!det.open) return;
@@ -8176,6 +8907,124 @@ async function renderVault() {
         const url = await qbLoadImgUrl("c", rel);
         if (url && document.body.contains(img)) img.src = url;
       } catch {}
+    }));
+  };
+  if ((ovState.hqMode === "chapter" && ovState.chTab === "practice" && ovState.pracSrc === "bank") || ovState.hqMode === "papers") {
+    wireBankSolutions();
+  }
+
+  // Paper Lab handlers
+  if (ovState.hqMode === "papers" && bankC) {
+    ovEnsurePaperKeys();
+    const pa = ovState.paperActive;
+    if (pa && !pa.submitted) {
+      ovStartPaperTimer();
+      const qid = pa.qIds[pa.idx];
+      view.querySelectorAll("[data-ov-pans]").forEach((b) => b.addEventListener("click", () => {
+        pa.ans[qid] = b.dataset.ovPans;
+        ovSaveActivePaper();
+        renderVault();
+      }));
+      document.getElementById("ovPaperNumSaveBtn")?.addEventListener("click", () => {
+        const v = document.getElementById("ovPaperNumInp")?.value?.trim() || "";
+        if (v !== "") pa.ans[qid] = v; else delete pa.ans[qid];
+        ovSaveActivePaper();
+        renderVault();
+      });
+      document.getElementById("ovPaperPrevBtn")?.addEventListener("click", () => {
+        if (pa.idx > 0) { pa.idx--; ovSaveActivePaper(); renderVault(); }
+      });
+      document.getElementById("ovPaperNextBtn")?.addEventListener("click", () => {
+        if (pa.idx < pa.qIds.length - 1) { pa.idx++; ovSaveActivePaper(); renderVault(); }
+      });
+      document.getElementById("ovPaperNextUnansBtn")?.addEventListener("click", () => {
+        const n = pa.qIds.length;
+        for (let step = 1; step <= n; step++) {
+          const j = (pa.idx + step) % n;
+          const v = pa.ans[pa.qIds[j]];
+          if (v === undefined || v === "") { pa.idx = j; ovSaveActivePaper(); renderVault(); return; }
+        }
+        toast?.("Every question has an answer! Ready to submit.");
+      });
+      document.getElementById("ovPaperReviewBtn")?.addEventListener("click", () => {
+        if (pa.review[qid]) delete pa.review[qid]; else pa.review[qid] = true;
+        ovSaveActivePaper(); renderVault();
+      });
+      document.getElementById("ovPaperClearBtn")?.addEventListener("click", () => {
+        delete pa.ans[qid]; ovSaveActivePaper(); renderVault();
+      });
+      view.querySelectorAll("[data-ov-pidx]").forEach((b) => b.addEventListener("click", () => {
+        pa.idx = Number(b.dataset.ovPidx); ovSaveActivePaper(); renderVault();
+      }));
+      document.getElementById("ovPaperSubmitBtn")?.addEventListener("click", () => {
+        ovSubmitPaper(bankC);
+      });
+      document.getElementById("ovPaperExitBtn")?.addEventListener("click", () => {
+        ovStopPaperTimer(); ovSaveActivePaper(); ovState.paperActive = null;
+        try { localStorage.removeItem(OV_ACTIVE_PAPER_KEY); } catch {}
+        renderVault();
+      });
+    } else if (pa && pa.submitted) {
+      view.querySelectorAll("[data-ov-resfilter]").forEach((b) => b.addEventListener("click", () => {
+        pa.resultFilter = b.dataset.ovResfilter; renderVault();
+      }));
+      document.getElementById("ovPaperDoneBtn")?.addEventListener("click", () => {
+        ovState.paperActive = null; renderVault();
+      });
+      document.getElementById("ovPaperRetryBtn")?.addEventListener("click", () => {
+        const qs = pa.qIds.map((id) => paperQById?.get(id)).filter(Boolean);
+        ovStartPaper({ key: pa.key, title: pa.title, qs, limitSec: pa.limitSec });
+      });
+      document.getElementById("ovPaperRetestWrongBtn")?.addEventListener("click", () => {
+        const wrongQs = pa.qIds.map((id) => paperQById?.get(id)).filter((q) => {
+          if (!q) return false;
+          const u = pa.ans[q.id];
+          return u !== undefined && u !== "" && !qbCheckAnswer(q, u);
+        });
+        ovStartPaper({ key: `patdrill_wrong_${Date.now()}`, title: `Re-test Wrong (${wrongQs.length} Qs)`, qs: wrongQs, limitSec: 0 });
+      });
+    } else {
+      view.querySelectorAll("[data-ov-pyear]").forEach((b) => b.addEventListener("click", () => {
+        ovState.paperYearFilter = b.dataset.ovPyear; renderVault();
+      }));
+      view.querySelectorAll("[data-ov-pdur]").forEach((b) => b.addEventListener("click", () => {
+        ovState.paperDurMin = Number(b.dataset.ovPdur); renderVault();
+      }));
+      view.querySelectorAll("[data-ov-startshift]").forEach((b) => b.addEventListener("click", () => {
+        const sh = bankShifts.find((x) => x.key === b.dataset.ovStartshift);
+        if (sh) ovStartPaper({ key: sh.key, title: sh.key, qs: sh.qs, limitSec: ovState.paperDurMin * 60 });
+      }));
+      document.getElementById("ovGenMockBtn")?.addEventListener("click", () => {
+        ovStartPaper(ovBuildGeneratedPaper(bankC, "mock2027", bankAnsMap, bankErrMap));
+      });
+      document.getElementById("ovGenBossBtn")?.addEventListener("click", () => {
+        ovStartPaper(ovBuildGeneratedPaper(bankC, "boss", bankAnsMap, bankErrMap));
+      });
+      document.getElementById("ovGenBlindBtn")?.addEventListener("click", () => {
+        ovStartPaper(ovBuildGeneratedPaper(bankC, "blindspots", bankAnsMap, bankErrMap));
+      });
+    }
+  }
+
+  // Pattern Matrix handlers
+  if (ovState.hqMode === "patterns" && bankC) {
+    document.getElementById("ovPatChSel")?.addEventListener("change", (e) => {
+      ovState.patChFilter = e.target.value; renderVault();
+    });
+    document.getElementById("ovPatSortSel")?.addEventListener("change", (e) => {
+      ovState.patSort = e.target.value; renderVault();
+    });
+    view.querySelectorAll("[data-ov-pstat]").forEach((b) => b.addEventListener("click", () => {
+      ovState.patStatusFilter = b.dataset.ovPstat; renderVault();
+    }));
+    document.getElementById("ovPatBlindBtn")?.addEventListener("click", () => {
+      ovStartPaper(ovBuildGeneratedPaper(bankC, "blindspots", bankAnsMap, bankErrMap));
+    });
+    view.querySelectorAll("[data-ov-drillpat]").forEach((b) => b.addEventListener("click", () => {
+      const [ciStr, piStr] = b.dataset.ovDrillpat.split(":");
+      const ci = Number(ciStr), pi = Number(piStr);
+      const row = patMatrixAll.find((x) => x.c === ci && x.pt === pi);
+      if (row) ovStartPaper({ key: `patdrill_${ci}_${pi}_${Date.now()}`, title: `${row.chName} · ${row.patName}`, qs: row.qs, limitSec: 0 });
     }));
   }
 

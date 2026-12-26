@@ -475,5 +475,284 @@
       "rule": "Gr 15: $\\text{BiH}_3 > \\text{SbH}_3 > \\mathbf{\\text{NH}_3} > \\text{AsH}_3 > \\text{PH}_3$ · Gr 16: $\\mathbf{\\text{H}_2\\text{O}} \\gg \\text{H}_2\\text{Te} > \\text{H}_2\\text{Se} > \\text{H}_2\\text{S}$",
       "why": "Intermolecular H-bonding boosts NH₃, HF, and H₂O sharply above their heavier congeners!"
     }
+  ],
+  "constants": [
+    {
+      "name": "Gas Constant $R$",
+      "val": "$8.314\\ \\text{J mol}^{-1}\\text{K}^{-1}$ · $0.0821\\ \\text{L atm mol}^{-1}\\text{K}^{-1}$ · $2\\ \\text{cal mol}^{-1}\\text{K}^{-1}$",
+      "use": "Use $25/3$ for quick J, $1/12$ for L·atm!"
+    },
+    {
+      "name": "Faraday Constant $F$",
+      "val": "$96485 \\approx 96500\\ \\text{C mol}^{-1}$",
+      "use": "Electrolysis, $\\Delta G^\\circ = -nFE^\\circ$"
+    },
+    {
+      "name": "Nernst Factor ($298\\ \\text{K}$)",
+      "val": "$\\frac{2.303 RT}{F} = 0.0591\\ \\text{V}$",
+      "use": "Valid ONLY at $25^\\circ\\text{C}$ ($298\\ \\text{K}$)"
+    },
+    {
+      "name": "Photon Energy Shortcut",
+      "val": "$hc = 1240\\ \\text{eV}\\!\\cdot\\!\\text{nm} = 12400\\ \\text{eV}\\!\\cdot\\!\\text{Å}$",
+      "use": "$E(\\text{eV}) = 1240 / \\lambda(\\text{nm})$"
+    },
+    {
+      "name": "Bohr Atom Benchmarks",
+      "val": "$a_0 = 0.529\\ \\text{Å}$ · $E_n = -13.6\\,\\frac{Z^2}{n^2}\\ \\text{eV}$ · $v_n = 2.18\\times 10^6\\,\\frac{Z}{n}\\ \\text{m/s}$",
+      "use": "Rydberg $R_H = 1.097\\times 10^7\\ \\text{m}^{-1}$"
+    },
+    {
+      "name": "Atomic Mass & $N_A$, $h$",
+      "val": "$N_A = 6.022\\times 10^{23}$ · $h = 6.626\\times 10^{-34}\\ \\text{J}\\!\\cdot\\!\\text{s}$ · $1\\ \\text{amu} = 931.5\\ \\text{MeV}$",
+      "use": "$1\\ \\text{eV} = 1.6\\times 10^{-19}\\ \\text{J}$"
+    },
+    {
+      "name": "Work / Pressure Conversion",
+      "val": "$1\\ \\text{L}\\!\\cdot\\!\\text{atm} = 101.3\\ \\text{J} = 24.2\\ \\text{cal}$ · $1\\ \\text{bar} = 10^5\\ \\text{Pa} = 0.987\\ \\text{atm}$",
+      "use": "$1\\ \\text{cal} = 4.184\\ \\text{J}$"
+    },
+    {
+      "name": "Water Colligative Constants",
+      "val": "$K_f = 1.86\\ \\text{K kg mol}^{-1}$ · $K_b = 0.52\\ \\text{K kg mol}^{-1}$ · $K_w(298\\ \\text{K}) = 10^{-14}$",
+      "use": "Pure water at $1\\ \\text{atm}$, $298\\ \\text{K}$"
+    },
+    {
+      "name": "Kinetics Quick Ratios",
+      "val": "1st order: $t_{99.9\\%} \\approx 10\\,t_{1/2}$ · $t_{99\\%} \\approx 6.64\\,t_{1/2}$ · $t_{75\\%} = 2\\,t_{1/2}$",
+      "use": "Zero order: $t_{75\\%} = 1.5\\,t_{1/2}$; $t_{100\\%} = 2\\,t_{1/2}$"
+    },
+    {
+      "name": "Logs & Roots (Mental Math)",
+      "val": "$\\log 2 = 0.301,\\ \\log 3 = 0.477,\\ \\log 5 = 0.699,\\ \\log 7 = 0.845,\\ \\ln 10 = 2.303$",
+      "use": "$\\sqrt{2}=1.414,\\ \\sqrt{3}=1.732,\\ \\sqrt{5}=2.236,\\ \\sqrt{8}=2.83$"
+    },
+    {
+      "name": "Magnetic Moment Quick Map",
+      "val": "$n=1:1.73,\\ 2:2.83,\\ 3:3.87,\\ 4:4.90,\\ 5:5.92\\ \\text{BM}$",
+      "use": "Integer part ALWAYS equals $n$ (except $n=1$ → $1.73$)!"
+    },
+    {
+      "name": "Standard Temperature & Molar Vol",
+      "val": "STP ($0^\\circ\\text{C}, 1\\ \\text{bar}$): $22.7\\ \\text{L}$ · Old STP ($1\\ \\text{atm}$): $22.4\\ \\text{L}$",
+      "use": "NTA usually specifies; check bar vs atm!"
+    }
+  ],
+  "vseprTable": [
+    {
+      "sn": "2 (2 bp, 0 lp)",
+      "hyb": "$sp$",
+      "shape": "Linear",
+      "angle": "$180^\\circ$",
+      "ex": "$\\text{BeCl}_2, \\text{CO}_2, \\text{CS}_2, \\text{C}_2\\text{H}_2, \\text{N}_3^-$"
+    },
+    {
+      "sn": "3 (3 bp, 0 lp)",
+      "hyb": "$sp^2$",
+      "shape": "Trigonal planar",
+      "angle": "$120^\\circ$",
+      "ex": "$\\text{BF}_3, \\text{SO}_3, \\text{CO}_3^{2-}, \\text{NO}_3^-$"
+    },
+    {
+      "sn": "3 (2 bp, 1 lp)",
+      "hyb": "$sp^2$",
+      "shape": "Bent / V-shape",
+      "angle": "$< 120^\\circ$",
+      "ex": "$\\text{SO}_2 (119.5^\\circ), \\text{O}_3 (117^\\circ), \\text{SnCl}_2$"
+    },
+    {
+      "sn": "4 (4 bp, 0 lp)",
+      "hyb": "$sp^3$",
+      "shape": "Tetrahedral",
+      "angle": "$109.5^\\circ$",
+      "ex": "$\\text{CH}_4, \\text{NH}_4^+, \\text{SO}_4^{2-}, \\text{ClO}_4^-$"
+    },
+    {
+      "sn": "4 (3 bp, 1 lp / 2 bp, 2 lp)",
+      "hyb": "$sp^3$",
+      "shape": "Pyramidal / Bent",
+      "angle": "$107^\\circ / 104.5^\\circ$",
+      "ex": "$\\text{NH}_3, \\text{XeO}_3$ · $\\text{H}_2\\text{O}, \\text{OF}_2, \\text{SCl}_2$"
+    },
+    {
+      "sn": "5 (5 bp, 0 lp)",
+      "hyb": "$sp^3d$",
+      "shape": "Trigonal bipyramidal",
+      "angle": "$90^\\circ, 120^\\circ$",
+      "ex": "$\\text{PCl}_5, \\text{PF}_5, \\text{AsF}_5$ (axial > eq. bond!)"
+    },
+    {
+      "sn": "5 (4 bp, 1 lp)",
+      "hyb": "$sp^3d$",
+      "shape": "See-saw",
+      "angle": "$<90^\\circ, <120^\\circ$",
+      "ex": "$\\text{SF}_4, \\text{XeO}_2\\text{F}_2, \\text{TeCl}_4$ (lp equatorial!)"
+    },
+    {
+      "sn": "5 (3 bp, 2 lp / 2 bp, 3 lp)",
+      "hyb": "$sp^3d$",
+      "shape": "T-shaped / Linear",
+      "angle": "$<90^\\circ / 180^\\circ$",
+      "ex": "$\\text{ClF}_3, \\text{BrF}_3, \\text{ICl}_3$ · $\\text{XeF}_2, \\text{I}_3^-, \\text{ICl}_2^-$"
+    },
+    {
+      "sn": "6 (6 bp, 0 lp / 5+1 / 4+2)",
+      "hyb": "$sp^3d^2$",
+      "shape": "Octahedral / Sq. pyr / Sq. planar",
+      "angle": "$90^\\circ$",
+      "ex": "$\\text{SF}_6$ · $\\text{BrF}_5, \\text{XeOF}_4, \\text{IF}_5$ · $\\text{XeF}_4, \\text{ICl}_4^-$"
+    },
+    {
+      "sn": "7 (7 bp, 0 lp / 6+1)",
+      "hyb": "$sp^3d^3$",
+      "shape": "Pentagonal bipyramidal / Dist. oct.",
+      "angle": "$72^\\circ, 90^\\circ$",
+      "ex": "$\\text{IF}_7$ · $\\text{XeF}_6$ (capped octahedral / distorted)"
+    }
+  ],
+  "coordIsomerism": [
+    {
+      "type": "Square planar $\\text{Ma}_2\\text{b}_2$, $\\text{Ma}_2\\text{bc}$",
+      "gi": "2",
+      "oi": "0",
+      "total": "2",
+      "trap": "No optical isomerism (molecular plane is a plane of symmetry!)."
+    },
+    {
+      "type": "Square planar $\\text{Mabcd}$",
+      "gi": "3",
+      "oi": "0",
+      "total": "3",
+      "trap": "Pick 1 ligand <em>trans</em> to <strong>a</strong>: 3 choices (<strong>b</strong>, <strong>c</strong>, or <strong>d</strong>)."
+    },
+    {
+      "type": "Octahedral $\\text{Ma}_4\\text{b}_2$, $\\text{Ma}_3\\text{b}_3$",
+      "gi": "2",
+      "oi": "0",
+      "total": "2",
+      "trap": "$\\text{Ma}_4\\text{b}_2$: cis/trans · $\\text{Ma}_3\\text{b}_3$: fac/mer."
+    },
+    {
+      "type": "Octahedral $\\text{Ma}_2\\text{b}_2\\text{c}_2$",
+      "gi": "5",
+      "oi": "1 (all-cis)",
+      "total": "6",
+      "trap": "Enantiomeric pair ONLY for all-cis isomer!"
+    },
+    {
+      "type": "Octahedral $\\text{M(AA)}_2\\text{b}_2$",
+      "gi": "2",
+      "oi": "1 (cis)",
+      "total": "3",
+      "trap": "trans is optically INACTIVE; cis gives $d/l$ pair!"
+    },
+    {
+      "type": "Octahedral $\\text{M(AA)}_3$, $\\text{M(AB)}_3$",
+      "gi": "1 / 2 (fac, mer)",
+      "oi": "1 / 2 (both!)",
+      "total": "2 / 4",
+      "trap": "$\\text{M(AA)}_3$ has no GI but is optically active (e.g. $[\\text{Co(en)}_3]^{3+}$)!"
+    },
+    {
+      "type": "Octahedral $\\text{Mabcdef}$",
+      "gi": "15",
+      "oi": "15 pairs",
+      "total": "30",
+      "trap": "Highest-value exam recall number — 15 GI, 30 total stereoisomers!"
+    }
+  ],
+  "biomoleculesSheet": [
+    {
+      "topic": "Essential Amino Acids (10)",
+      "fact": "<strong>PVT TIM HALL</strong>: Phe, Val, Thr, Trp, Ile, Met, His, Arg, Leu, Lys",
+      "trap": "Glycine is the ONLY achiral $\\alpha$-amino acid!"
+    },
+    {
+      "topic": "Acidic / Basic Amino Acids",
+      "fact": "Acidic: Asp, Glu · Basic: Lys, Arg, His · Sulphur: Cys, Met",
+      "trap": "Zwitterion has zero net charge at pI (isoelectric point)."
+    },
+    {
+      "topic": "Glucose vs Reagents",
+      "fact": "$\\text{HI},\\Delta \\to$ n-hexane · $\\text{Br}_2/\\text{H}_2\\text{O} \\to$ gluconic acid · $\\text{conc. HNO}_3 \\to$ saccharic acid · $\\text{Ac}_2\\text{O} \\to$ pentaacetate",
+      "trap": "Glucose pentaacetate fails to react with $\\text{NH}_2\\text{OH}$ (proves cyclic hemiacetal!)."
+    },
+    {
+      "topic": "Anomers vs Epimers",
+      "fact": "$\\alpha$-D / $\\beta$-D-glucose differ at <strong>C1</strong> (anomers) · D-glucose & D-mannose: <strong>C2</strong> · D-glucose & D-galactose: <strong>C4</strong>",
+      "trap": "D-glucose & D-fructose form the SAME osazone with $3\\text{ eq. PhNHNH}_2$!"
+    },
+    {
+      "topic": "Disaccharides & Hydrolysis",
+      "fact": "Sucrose (Glc $\\alpha1\\text{–}\\beta2$ Fru): non-reducing · Maltose (Glc $\\alpha1\\text{–}4$ Glc): reducing · Lactose (Gal $\\beta1\\text{–}4$ Glc): reducing",
+      "trap": "Sucrose shows <strong>NO mutarotation</strong> and gives invert sugar ($+66.5^\\circ \\to -39.9^\\circ$)!"
+    },
+    {
+      "topic": "Starch & Cellulose",
+      "fact": "Amylose: water-soluble linear $\\alpha(1\\to4)$ · Amylopectin: branched $\\alpha(1\\to4)+\\alpha(1\\to6)$ · Cellulose: $\\beta(1\\to4)$",
+      "trap": "Iodine gives blue colour with amylose helices."
+    },
+    {
+      "topic": "DNA vs RNA",
+      "fact": "DNA: 2-deoxyribose, A/G/C/<strong>T</strong> · RNA: ribose, A/G/C/<strong>U</strong>",
+      "trap": "Chargaff: A=T (2 H-bonds), G≡C (3 H-bonds); purines = A, G."
+    },
+    {
+      "topic": "Fat-Soluble Vitamins",
+      "fact": "<strong>A</strong> (night blindness/xerophthalmia), <strong>D</strong> (rickets/osteomalacia), <strong>E</strong> (RBC fragility/sterility), <strong>K</strong> (blood clotting)",
+      "trap": "Stored in liver & adipose — <strong>ADEK</strong>."
+    },
+    {
+      "topic": "Water-Soluble Vitamins",
+      "fact": "<strong>B₁</strong> (beri-beri), <strong>B₂</strong> (cheilosis), <strong>B₆</strong> (convulsions), <strong>B₁₂</strong> (pernicious anaemia, contains <strong>Co</strong>!), <strong>C</strong> (scurvy)",
+      "trap": "B₁₂ is the ONLY water-soluble vitamin stored in the body!"
+    },
+    {
+      "topic": "2024+ Hormones (NCERT)",
+      "fact": "Steroids: estrogens, androgens · Polypeptides: insulin, glucagon · Amino acid deriv.: thyroxine (contains <strong>I</strong>!), epinephrine",
+      "trap": "Newly emphasized in 2024–2026 shifts (check Vitamin B₁₂ = Co, thyroxine = I!)."
+    }
+  ],
+  "oxoacidsAndAlloys": [
+    {
+      "name": "Phosphorus Oxoacids",
+      "formula": "$\\text{H}_3\\text{PO}_2$ (1, 2 P–H) · $\\text{H}_3\\text{PO}_3$ (2, 1 P–H) · $\\text{H}_3\\text{PO}_4$ (3, 0 P–H) · $\\text{H}_4\\text{P}_2\\text{O}_7$ (4, P–O–P)",
+      "note": "Basicity = # of P–OH groups; P–H bonds make it a <strong>reducing agent</strong>!"
+    },
+    {
+      "name": "Sulphur Oxoacids",
+      "formula": "$\\text{H}_2\\text{SO}_3$ (S=+4) · $\\text{H}_2\\text{SO}_4$ (S=+6) · $\\text{H}_2\\text{SO}_5$ Caro's (S=+6, 1 peroxy!) · $\\text{H}_2\\text{S}_2\\text{O}_8$ Marshall's (S=+6, S–O–O–S!)",
+      "note": "Never compute S=+8 or +10 — peroxide oxygens have OS $-1$!"
+    },
+    {
+      "name": "Halogen Oxoacids",
+      "formula": "$\\text{HOCl} < \\text{HClO}_2 < \\text{HClO}_3 < \\text{HClO}_4$ (acid strength & thermal stability)",
+      "note": "Oxidising power follows the <strong>reverse</strong> order in aq. solution!"
+    },
+    {
+      "name": "KMnO₄ Preparation & Structure",
+      "formula": "Pyrolusite ($\\text{MnO}_2$) + $\\text{KOH/O}_2 \\to \\text{K}_2\\text{MnO}_4$ (green, paramagnetic) $\\xrightarrow{\\text{ox.}} \\text{KMnO}_4$ (purple, diamag.)",
+      "note": "Both tetrahedral; $n$-factor of $\\text{KMnO}_4$: acidic = <strong>5</strong>, neutral = <strong>3</strong>, strong basic = <strong>1</strong>!"
+    },
+    {
+      "name": "K₂Cr₂O₇ pH Equilibrium",
+      "formula": "$\\text{CrO}_4^{2-}$ (yellow, $T_d$) $\\xrightleftharpoons[\\text{OH}^-]{\\text{H}^+}$ $\\text{Cr}_2\\text{O}_7^{2-}$ (orange, 2 $T_d$ sharing O)",
+      "note": "$n$-factor in acidic medium = <strong>6</strong> ($2\\times 3$); Cr–O–Cr angle $\\approx 126^\\circ$, diamagnetic!"
+    },
+    {
+      "name": "Lanthanoid Contraction / Mischmetal",
+      "formula": "Mischmetal: ~95% lanthanoid (Ce) + ~5% Fe + traces S, C, Ca, Al",
+      "note": "Basicity of $\\text{Ln(OH)}_3$: $\\text{La(OH)}_3 > \\dots > \\text{Lu(OH)}_3$ (Fajans!)."
+    },
+    {
+      "name": "Classic d-Block Alloys",
+      "formula": "Brass: Cu+Zn · Bronze: Cu+Sn · German silver: Cu+Zn+Ni (0% Ag!) · Nichrome: Ni+Cr+Fe",
+      "note": "Gun metal: Cu+Sn+Zn · Brass vs Bronze = Z vs N trap!"
+    },
+    {
+      "name": "Paramagnetic Oxides / Ions",
+      "formula": "Odd-$e^-$ oxides: $\\text{NO}(15e^-), \\text{NO}_2(23e^-), \\text{ClO}_2(33e^-)$ · Colourless: $\\text{Zn}^{2+}, \\text{Cd}^{2+}, \\text{Sc}^{3+}, \\text{Ti}^{4+}$",
+      "note": "$\\text{NO}_2$ dimerises to diamagnetic $\\text{N}_2\\text{O}_4$; $\\text{V}_2\\text{O}_5$ is amphoteric & $\\text{CrO}_3/\\text{Mn}_2\\text{O}_7$ acidic!"
+    }
   ]
 }
