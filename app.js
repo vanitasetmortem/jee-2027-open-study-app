@@ -6583,6 +6583,7 @@ function ovRich(raw) {
     return esc(p)
       .replace(/&lt;(\/?(?:strong|em|code)|br\s*\/?)&gt;/gi, "<$1>")
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
       .replace(/\n/g, "<br>");
   }).join("");
 }
@@ -7402,7 +7403,7 @@ function renderMarathon() {
                   <span class="tabular" style="font-size:12px;color:var(--ink-muted)">Card ${marState.deckIdx + 1} / ${marState.deck.length}</span>
                 </div>
                 <div style="font-size:12.5px;color:var(--ink-muted);font-weight:600">${esc(curCard.chapterTitle)} (${esc(curCard.studyId)})</div>
-                <h3 style="margin:0;font-size:18px;font-family:var(--font-serif);color:var(--ink)">${esc(curCard.name)}</h3>
+                <h3 style="margin:0;font-size:18px;font-family:var(--font-serif);color:var(--ink)">${ovRich(curCard.name)}</h3>
                 ${marState.revealed ? (curCard.kind === "formula" ? `
                   <div class="mar-eq-box">${ovDisplayTex(curCard.latex)}</div>
                   ${curCard.symbols ? `<div style="font-size:13px;color:var(--ink-soft)"><strong>Symbols / Units:</strong> ${ovRich(curCard.symbols)}</div>` : ""}
@@ -7435,7 +7436,7 @@ function renderMarathon() {
                       <span class="mar-subj-tag is-${c.s}">${esc(c.subj.slice(0, 3))} · ${esc(c.studyId)}</span>
                       <span class="tabular" style="font-size:11px;color:var(--ink-muted)">${c.avgQs} Qs</span>
                     </div>
-                    <strong style="font-size:13.2px;color:var(--ink)">${esc(c.name)}</strong>
+                    <strong style="font-size:13.2px;color:var(--ink)">${ovRich(c.name)}</strong>
                     ${c.kind === "formula" ? `
                       <div class="ov-f-eq" style="font-size:12.8px">${ovDisplayTex(c.latex)}</div>
                       ${c.symbols ? `<div style="font-size:11.6px;color:var(--ink-soft)">${ovRich(c.symbols)}</div>` : ""}
