@@ -582,7 +582,7 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
 
     const page = await doc.getPage(clamped);
     const stage = document.getElementById("readerStage");
-    const sideReserve = sideNoteShown && stage.clientWidth >= 1020 ? 226 : 0;
+    const sideReserve = sideNoteShown && stage.clientWidth >= 820 ? 236 : 0;
     const availW = Math.max(280, Math.min(stage.clientWidth - 48 - sideReserve, 1080));
     const baseVp = page.getViewport({ scale: 1 });
     lastFitScale = Math.max(0.45, Math.min(2.6, availW / baseVp.width));
