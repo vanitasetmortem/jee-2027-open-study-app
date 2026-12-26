@@ -635,5 +635,33 @@
         "(D) Double"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C5",
+    "masterUnit": 6,
+    "ncertIds": [
+      "chem-11-06-equilibrium"
+    ],
+    "chemPyqSlugs": [
+      "07-ionic-equilibrium"
+    ],
+    "guideIds": [
+      "ionic"
+    ],
+    "cardKeys": [
+      "C5"
+    ],
+    "bankChs": [
+      6
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "IONIC EQUILIBRIUM in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Rahul Dudi Sir",
+      "duration": "6:03:40",
+      "url": "https://www.youtube.com/live/rH7LapTGFvQ?si=XSDe30kiOn90qtyE",
+      "transcript": "Y (hi)"
+    }
   ]
 }

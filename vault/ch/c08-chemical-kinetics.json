@@ -627,5 +627,34 @@
         "(D) $-2.303k$"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C8",
+    "masterUnit": 8,
+    "ncertIds": [
+      "chem-12-03-chemical-kinetics"
+    ],
+    "chemPyqSlugs": [
+      "11-chemical-kinetics"
+    ],
+    "guideIds": [
+      "kin",
+      "pgrand"
+    ],
+    "cardKeys": [
+      "C8"
+    ],
+    "bankChs": [
+      10
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "CHEMICAL KINETICS in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Rahul Dudi Sir",
+      "duration": "5:04:54",
+      "url": "https://www.youtube.com/live/Jt7Rlad12Yk?si=BuYQ_Ugb3OWf6k05",
+      "transcript": "Y (hi)"
+    }
   ]
 }

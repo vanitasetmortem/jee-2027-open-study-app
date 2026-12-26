@@ -652,5 +652,25 @@
         "(D) B₂ & C₂"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C10",
+    "masterUnit": 3,
+    "ncertIds": [
+      "chem-11-04-chemical-bonding"
+    ],
+    "chemPyqSlugs": [
+      "04-chemical-bonding"
+    ],
+    "guideIds": [
+      "bond"
+    ],
+    "cardKeys": [
+      "C10"
+    ],
+    "bankChs": [
+      3
+    ]
+  },
+  "altVideos": []
 }

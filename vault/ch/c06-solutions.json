@@ -609,5 +609,33 @@
       "ans": "7.6",
       "sol": "$\\pi = 2 \\times 0.154 \\times 0.0821 \\times 300 = 7.59 \\approx 7.6\\text{ atm}$."
     }
+  ],
+  "links": {
+    "studyId": "C6",
+    "masterUnit": 5,
+    "ncertIds": [
+      "chem-12-01-solutions"
+    ],
+    "chemPyqSlugs": [
+      "09-solutions"
+    ],
+    "guideIds": [
+      "sol"
+    ],
+    "cardKeys": [
+      "C6"
+    ],
+    "bankChs": [
+      8
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "SOLUTION : Complete Chapter in 1 Video || Concepts+PYQs || Class 12 JEE",
+      "teacher": "Rahul Dudi Sir",
+      "duration": "3:43:45",
+      "url": "https://www.youtube.com/live/YtLIjkemlPA?si=t9F4jsaWQn_N87IG",
+      "transcript": "Y (hi)"
+    }
   ]
 }

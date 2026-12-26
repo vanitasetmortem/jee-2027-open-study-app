@@ -632,5 +632,33 @@
         "(D) $\\Delta S^\\circ / R$"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C4",
+    "masterUnit": 6,
+    "ncertIds": [
+      "chem-11-06-equilibrium"
+    ],
+    "chemPyqSlugs": [
+      "06-chemical-equilibrium"
+    ],
+    "guideIds": [
+      "equil"
+    ],
+    "cardKeys": [
+      "C4"
+    ],
+    "bankChs": [
+      5
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "Chemical Equilibrium FULL CHAPTER | Class 11th Physical Chemistry | Chapter 5 | Arjuna JEE",
+      "teacher": "Rahul Dudi Sir",
+      "duration": "3:41:57",
+      "url": "https://youtu.be/i5l7TBnZ_Js?si=xGVdZiV6bh9C4Gsz",
+      "transcript": "Y (hi)"
+    }
   ]
 }

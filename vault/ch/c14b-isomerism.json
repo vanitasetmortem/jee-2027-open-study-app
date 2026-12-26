@@ -641,5 +641,33 @@
         "(D) Inductive effect"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C14",
+    "masterUnit": 14,
+    "ncertIds": [
+      "chem-11-08-goc"
+    ],
+    "chemPyqSlugs": [
+      "17-isomerism"
+    ],
+    "guideIds": [
+      "goc"
+    ],
+    "cardKeys": [
+      "C14"
+    ],
+    "bankChs": [
+      16
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "ISOMERISM in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Om Pandey Sir",
+      "duration": "7:31:54",
+      "url": "https://www.youtube.com/live/ajG-4UVkdeE?si=n5MRcxLXpDyoUrE9",
+      "transcript": "Y (hi)"
+    }
   ]
 }

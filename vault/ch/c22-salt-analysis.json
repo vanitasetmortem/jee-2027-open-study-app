@@ -645,5 +645,25 @@
         "(D) CoS"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C22",
+    "masterUnit": 20,
+    "ncertIds": [
+      "chem-ext-20-practical"
+    ],
+    "chemPyqSlugs": [
+      "18-purification-analysis"
+    ],
+    "guideIds": [
+      "igrand"
+    ],
+    "cardKeys": [
+      "C22"
+    ],
+    "bankChs": [
+      25
+    ]
+  },
+  "altVideos": []
 }

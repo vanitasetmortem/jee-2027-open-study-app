@@ -652,5 +652,37 @@
         "(D) $\\text{V}_2\\text{O}_5$"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C18",
+    "masterUnit": 17,
+    "ncertIds": [
+      "chem-12-07-alcohols-phenols-ethers"
+    ],
+    "chemPyqSlugs": [
+      "21-alcohols-phenols-ethers"
+    ],
+    "guideIds": [
+      "alc",
+      "red",
+      "oxi"
+    ],
+    "cardKeys": [
+      "C18",
+      "C24",
+      "C25"
+    ],
+    "bankChs": [
+      20
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "ALCOHOLS, PHENOLS & ETHERS in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Om Pandey Sir",
+      "duration": "5:36:51",
+      "url": "https://www.youtube.com/live/RzzabEhT_Sw?si=UtBhlXExnLA8jpJ5",
+      "transcript": "Y (hi)"
+    }
   ]
 }

@@ -631,5 +631,33 @@
         "(D) Neutralisation"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C1",
+    "masterUnit": 7,
+    "ncertIds": [
+      "chem-11-07-redox"
+    ],
+    "chemPyqSlugs": [
+      "08-redox-reactions"
+    ],
+    "guideIds": [
+      "mole"
+    ],
+    "cardKeys": [
+      "C1"
+    ],
+    "bankChs": [
+      7
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "REDOX REACTION in 1 Shot: All Concepts & PYQs Covered || JEE Main & Advanced",
+      "teacher": "Rahul Dudi Sir",
+      "duration": "3:59:15",
+      "url": "https://www.youtube.com/live/Dt_88sinQCY?si=RYTmpnixu6ocJ7wd",
+      "transcript": "Y (hi)"
+    }
   ]
 }

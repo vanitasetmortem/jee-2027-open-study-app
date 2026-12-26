@@ -810,5 +810,26 @@
       "ans": "(C)",
       "sol": "Due to high $+3$ charge on small $\\mathrm{Co^{3+}}$ ($d^6$), $\\Delta_o > P$ even with O-donor $\\mathrm{H_2O}$ / $\\mathrm{C_2O_4^{2-}}$, making $\\mathrm{[Co(H_2O)_6]^{3+}}$ low-spin diamagnetic ($d^2sp^3$)."
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C13",
+    "masterUnit": 12,
+    "ncertIds": [
+      "chem-12-05-coordination-compounds"
+    ],
+    "chemPyqSlugs": [
+      "15-coordination-compounds"
+    ],
+    "guideIds": [
+      "coord",
+      "igrand"
+    ],
+    "cardKeys": [
+      "C13"
+    ],
+    "bankChs": [
+      14
+    ]
+  },
+  "altVideos": []
 }

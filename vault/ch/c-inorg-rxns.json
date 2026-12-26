@@ -77,6 +77,62 @@
           "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=12600s"
         }
       ]
+    },
+    {
+      "id": "thermal-decomp",
+      "title": "Thermal Decomposition Patterns (Nitrates, Carbonates, Dichromates)",
+      "ts": "Bonus NCERT",
+      "url": "",
+      "points": [
+        {
+          "text": "<strong>Group 1 nitrates</strong> ($\\text{NaNO}_3, \\text{KNO}_3$): heat $\\to \\text{MNO}_2 + \\frac{1}{2}\\text{O}_2$ (Exception: $\\text{LiNO}_3$ gives $\\text{Li}_2\\text{O} + \\text{NO}_2 + \\text{O}_2$, diagonal rule with Mg!).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Group 2 & heavy-metal nitrates</strong> ($\\text{Pb(NO}_3)_2, \\text{Cu(NO}_3)_2$): heat $\\to \\text{MO} + \\text{NO}_2(\\text{brown}) + \\text{O}_2$. ($\\text{AgNO}_3 \\to \\text{Ag} + \\text{NO}_2 + \\text{O}_2$; $\\text{NH}_4\\text{NO}_3 \\to \\text{N}_2\\text{O} + 2\\text{H}_2\\text{O}$; $\\text{NH}_4\\text{NO}_2 \\to \\text{N}_2 + 2\\text{H}_2\\text{O}$!)",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Ammonium dichromate volcano</strong>: $(\\text{NH}_4)_2\\text{Cr}_2\\text{O}_7 \\xrightarrow{\\Delta} \\text{N}_2\\uparrow + \\text{Cr}_2\\text{O}_3(\\text{green}) + 4\\text{H}_2\\text{O}$.",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>$\\text{Ag}_2\\text{CO}_3 / \\text{HgO}$</strong> decompose cleanly to free metal ($\\text{Ag}, \\text{Hg}$) + $\\text{O}_2$ (noble metals have unstable oxides).",
+          "ts": "NCERT",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "redox-classic",
+      "title": "Classic KMnO₄, K₂Cr₂O₇ & Halogen Disproportionation",
+      "ts": "Bonus NCERT",
+      "url": "",
+      "points": [
+        {
+          "text": "<strong>$\\text{KMnO}_4$ acidic oxidations</strong>: $\\text{Fe}^{2+}\\to\\text{Fe}^{3+}$, $\\text{C}_2\\text{O}_4^{2-}\\to 2\\text{CO}_2$, $\\text{SO}_3^{2-}\\to\\text{SO}_4^{2-}$, $\\text{NO}_2^-\\to\\text{NO}_3^-$, $\\text{I}^-\\to\\text{I}_2$, $\\text{H}_2\\text{S}\\to\\text{S}$ (while $\\text{MnO}_4^-\\to\\text{Mn}^{2+}$, colourless).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>$\\text{KMnO}_4$ neutral/faintly alkaline</strong>: $\\text{I}^- \\to \\mathbf{\\text{IO}_3^-}$ (iodate, NOT $\\text{I}_2$!), $\\text{S}_2\\text{O}_3^{2-} \\to \\text{SO}_4^{2-}$, $\\text{Mn}^{2+} \\to \\text{MnO}_2$.",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>$\\text{Cl}_2 + \\text{NaOH}$</strong>: cold dilute $\\to \\text{NaCl} + \\text{NaOCl}$ (hypochlorite); hot conc. $\\to \\text{NaCl} + \\text{NaClO}_3$ (chlorate).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>$\\text{CuSO}_4 + \\text{KI}$</strong>: $2\\text{Cu}^{2+} + 4\\text{I}^- \\to \\text{Cu}_2\\text{I}_2(\\text{white ppt}) + \\text{I}_2$ (brown; basis of iodometry!).",
+          "ts": "NCERT",
+          "url": ""
+        }
+      ]
     }
   ],
   "formulas": [
@@ -575,5 +631,31 @@
         "(D) CaO"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C11",
+    "masterUnit": 10,
+    "ncertIds": [
+      "chem-ext-10-p-block",
+      "chem-12-04-d-and-f-block"
+    ],
+    "chemPyqSlugs": [
+      "12-p-block-13-14",
+      "13-p-block-15-18"
+    ],
+    "guideIds": [
+      "igrand",
+      "pbl"
+    ],
+    "cardKeys": [
+      "C11",
+      "C12"
+    ],
+    "bankChs": [
+      11,
+      12,
+      13
+    ]
+  },
+  "altVideos": []
 }

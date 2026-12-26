@@ -646,5 +646,33 @@
         "(D) $\\Delta U = 0$"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C3",
+    "masterUnit": 4,
+    "ncertIds": [
+      "chem-11-05-thermodynamics"
+    ],
+    "chemPyqSlugs": [
+      "05-thermodynamics"
+    ],
+    "guideIds": [
+      "thermo"
+    ],
+    "cardKeys": [
+      "C3"
+    ],
+    "bankChs": [
+      4
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "THERMODYNAMICS in ONE SHOT | All Concepts & PYQs Covered | Basic to Advanced | Class 11 JEE",
+      "teacher": "Faisal Sir",
+      "duration": "11:56:52",
+      "url": "https://youtu.be/k5NoAjpuXww?si=wPstVVcR_kkWSDqG",
+      "transcript": "Y (hi)"
+    }
   ]
 }

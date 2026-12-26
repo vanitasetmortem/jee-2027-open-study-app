@@ -637,5 +637,25 @@
         "(D) Ti³⁺, Co²⁺"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C12",
+    "masterUnit": 11,
+    "ncertIds": [
+      "chem-12-04-d-and-f-block"
+    ],
+    "chemPyqSlugs": [
+      "14-d-and-f-block"
+    ],
+    "guideIds": [
+      "dbl"
+    ],
+    "cardKeys": [
+      "C12"
+    ],
+    "bankChs": [
+      13
+    ]
+  },
+  "altVideos": []
 }

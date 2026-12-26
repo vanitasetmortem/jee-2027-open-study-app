@@ -637,5 +637,31 @@
         "(D) Cortisol"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C21",
+    "masterUnit": 19,
+    "ncertIds": [
+      "chem-12-10-biomolecules"
+    ],
+    "chemPyqSlugs": [
+      "25-biomolecules"
+    ],
+    "guideIds": [],
+    "cardKeys": [
+      "C21"
+    ],
+    "bankChs": [
+      24
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "BIOMOLECULES in 1 Shot: All Concepts & PYQs Covered || JEE Main & Advanced",
+      "teacher": "Om Pandey Sir",
+      "duration": "3:14:14",
+      "url": "https://www.youtube.com/live/H7kPFFy8iyk?si=Ct0KHvaiXziTOso_",
+      "transcript": "Y (hi)"
+    }
   ]
 }

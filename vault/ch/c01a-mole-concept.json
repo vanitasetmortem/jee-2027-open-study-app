@@ -666,5 +666,33 @@
         "(D) Molar mass ratio"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C1",
+    "masterUnit": 1,
+    "ncertIds": [
+      "chem-11-01-basic-concepts"
+    ],
+    "chemPyqSlugs": [
+      "01-some-basic-concepts"
+    ],
+    "guideIds": [
+      "mole"
+    ],
+    "cardKeys": [
+      "C1"
+    ],
+    "bankChs": [
+      0
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "Mole Concept in ONE SHOT | All Concepts & PYQs Covered | Basic to Advanced | Class 11 JEE",
+      "teacher": "Faisal Sir",
+      "duration": "10:37:53",
+      "url": "https://youtu.be/tMHrpmJH5I8?si=ryW07W_OUaAWzdOy",
+      "transcript": "Y (hi)"
+    }
   ]
 }

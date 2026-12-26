@@ -622,5 +622,27 @@
         "(D) N₂O₃"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C11",
+    "masterUnit": 10,
+    "ncertIds": [
+      "chem-ext-10-p-block"
+    ],
+    "chemPyqSlugs": [
+      "12-p-block-13-14",
+      "13-p-block-15-18"
+    ],
+    "guideIds": [
+      "pbl"
+    ],
+    "cardKeys": [
+      "C11"
+    ],
+    "bankChs": [
+      11,
+      12
+    ]
+  },
+  "altVideos": []
 }

@@ -611,5 +611,33 @@
         "(D) $-\\text{CN}$"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C14",
+    "masterUnit": 14,
+    "ncertIds": [
+      "chem-11-08-goc"
+    ],
+    "chemPyqSlugs": [
+      "16-goc"
+    ],
+    "guideIds": [
+      "goc"
+    ],
+    "cardKeys": [
+      "C14"
+    ],
+    "bankChs": [
+      15
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "Manzil 2025: IUPAC NOMENCLATURE in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Om Pandey Sir",
+      "duration": "5:18:14",
+      "url": "https://www.youtube.com/live/MOq0t9wBaXc?si=CmxLFapLRx_iY1m2",
+      "transcript": "Y (hi)"
+    }
   ]
 }

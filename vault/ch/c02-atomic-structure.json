@@ -646,5 +646,33 @@
         "(D) Complex"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C2",
+    "masterUnit": 2,
+    "ncertIds": [
+      "chem-11-02-structure-of-atom"
+    ],
+    "chemPyqSlugs": [
+      "02-structure-of-atom"
+    ],
+    "guideIds": [
+      "atom"
+    ],
+    "cardKeys": [
+      "C2"
+    ],
+    "bankChs": [
+      1
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "ATOMIC STRUCTURE in 1 Shot: All Concepts & PYQs Covered || JEE Main & Advanced",
+      "teacher": "Rahul Dudi Sir",
+      "duration": "6:13:07",
+      "url": "https://www.youtube.com/live/uMWwASLGsPs?si=dvdqcZwhHYCR5yF6",
+      "transcript": "Y (hi)"
+    }
   ]
 }

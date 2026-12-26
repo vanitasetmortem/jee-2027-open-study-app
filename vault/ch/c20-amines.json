@@ -641,5 +641,36 @@
         "(D) Oxime"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C20",
+    "masterUnit": 18,
+    "ncertIds": [
+      "chem-12-09-amines"
+    ],
+    "chemPyqSlugs": [
+      "24-amines-diazonium"
+    ],
+    "guideIds": [
+      "amn",
+      "grand"
+    ],
+    "cardKeys": [
+      "C20",
+      "C23",
+      "C26"
+    ],
+    "bankChs": [
+      23
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "AMINES in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Om Pandey Sir",
+      "duration": "3:40:17",
+      "url": "https://youtu.be/z-E_koEXP8k?si=bRkeXbVKfEiDso2M",
+      "transcript": "Y (hi)"
+    }
   ]
 }

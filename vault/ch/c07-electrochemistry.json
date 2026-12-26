@@ -610,5 +610,33 @@
       "ans": "100",
       "sol": "$\\Lambda_m = 1000(0.02)/0.2 = 100\\text{ S cm}^2\\text{mol}^{-1}$."
     }
+  ],
+  "links": {
+    "studyId": "C7",
+    "masterUnit": 7,
+    "ncertIds": [
+      "chem-12-02-electrochemistry"
+    ],
+    "chemPyqSlugs": [
+      "10-electrochemistry"
+    ],
+    "guideIds": [
+      "elec"
+    ],
+    "cardKeys": [
+      "C7"
+    ],
+    "bankChs": [
+      9
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "ELECTROCHEMISTRY in 55 Minutes || Full Chapter Revision || Class 12th JEE",
+      "teacher": "Rahul Dudi Sir",
+      "duration": "54:22",
+      "url": "https://youtu.be/d4464t6ssCw?si=CgAL6_665KlR4tHp",
+      "transcript": "Y (hi)"
+    }
   ]
 }

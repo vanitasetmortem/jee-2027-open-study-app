@@ -1,0 +1,479 @@
+{
+  "updatedAt": "2026-12-26",
+  "organicReagents": [
+    {
+      "group": "Reduction",
+      "reagent": "$\\text{LiAlH}_4$ (dry ether, then $\\text{H}_3\\text{O}^+$)",
+      "transforms": "Aldehyde/Ketone/Acid/Ester/Acyl-Cl $\\to$ Alcohol; Amide/Nitrile $\\to 1^\\circ$ Amine; Nitro $\\to$ Azo/Amine",
+      "spares": "Isolated $\\text{C=C}$, $\\text{C}\\equiv\\text{C}$, benzene ring",
+      "trap": "Never use in water/alcohol (reacts violently!)."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "$\\text{NaBH}_4$ (MeOH/EtOH)",
+      "transforms": "Aldehyde $\\to 1^\\circ$ alcohol; Ketone $\\to 2^\\circ$ alcohol; Acyl-Cl $\\to 1^\\circ$ alcohol",
+      "spares": "Esters, $-\\text{COOH}$, amides, $-\\text{CN}$, $-\\text{NO}_2$, alkenes",
+      "trap": "Mild & chemoselective — top choice to spare esters!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "DIBAL-H ($-78^\\circ\\text{C}$, then $\\text{H}_3\\text{O}^+$)",
+      "transforms": "Ester or Nitrile ($\\text{R-CN}$) $\\to$ <strong>Aldehyde</strong>",
+      "spares": "Most $\\text{C=C}$ bonds",
+      "trap": "Excess DIBAL-H at RT over-reduces ester to $1^\\circ$ alcohol."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "$\\text{B}_2\\text{H}_6$ (diborane)",
+      "transforms": "Carboxylic acid ($\\text{RCOOH}$) $\\to 1^\\circ$ alcohol selectively",
+      "spares": "Nitro, halo, ester (slow), often spares ketone in competition",
+      "trap": "Best reagent to reduce $-\\text{COOH}$ leaving $-\\text{NO}_2$ intact!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "$\\text{H}_2$ / Lindlar ($\\text{Pd/CaCO}_3$ + quinoline)",
+      "transforms": "Internal alkyne $\\to$ <strong><em>cis</em>-alkene</strong> (syn)",
+      "spares": "Stops at alkene stage",
+      "trap": "Does NOT give <em>trans</em> (use $\\text{Na}/\\text{liq. NH}_3$ for <em>trans</em>!)."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "$\\text{Na}/\\text{liq. NH}_3$ (Birch)",
+      "transforms": "Internal alkyne $\\to$ <strong><em>trans</em>-alkene</strong> (anti); benzene $\\to$ 1,4-cyclohexadiene",
+      "spares": "EWG directs double bond onto ring C; EDG leaves it off",
+      "trap": "Terminal alkynes form acetylide salt instead of alkene!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Clemmensen ($\\text{Zn-Hg / conc. HCl}$)",
+      "transforms": "$\\text{C=O} \\to \\text{CH}_2$ (aldehydes & ketones)",
+      "spares": "Base-sensitive esters, amides, halides",
+      "trap": "Destroys acid-sensitive $-\\text{OH}$ and $\\text{C=C}$ groups!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Wolff–Kishner ($\\text{NH}_2\\text{NH}_2/\\text{KOH}$, glycol, $\\Delta$)",
+      "transforms": "$\\text{C=O} \\to \\text{CH}_2$ (aldehydes & ketones)",
+      "spares": "Acid-sensitive $-\\text{OH}$, acetals, $\\text{C=C}$",
+      "trap": "Destroys base-sensitive esters/halides (E2)!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "$\\text{Sn/HCl}$ or $\\text{Fe/HCl}$",
+      "transforms": "$\\text{Ar-NO}_2 \\to \\text{Ar-NH}_2$ ($\\text{Fe/HCl}$ preferred industrially)",
+      "spares": "Ring aromaticity",
+      "trap": "Use $\\text{Na}_2\\text{S}$ or $(\\text{NH}_4)_2\\text{S}$ to reduce only ONE $-\\text{NO}_2$ in <em>m</em>-DNB!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "$\\text{H}_3\\text{PO}_2$ or $\\text{EtOH}$ (on $\\text{PhN}_2^+$)",
+      "transforms": "$\\text{PhN}_2^+\\text{Cl}^- \\to$ <strong>Benzene</strong>",
+      "spares": "Removes $-\\text{NH}_2$ cleanly after diazotisation",
+      "trap": "Don't confuse with $\\text{H}_3\\text{PO}_4$!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "PCC / PDC ($\\text{CH}_2\\text{Cl}_2$, anhydrous)",
+      "transforms": "$1^\\circ$ alc $\\to$ <strong>Aldehyde</strong>; $2^\\circ$ alc $\\to$ Ketone",
+      "spares": "Stops before carboxylic acid; spares $\\text{C=C}$",
+      "trap": "In water, aldehyde hydrates and over-oxidises to acid!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "Jones ($\\text{CrO}_3/\\text{H}_2\\text{SO}_4$) / $\\text{KMnO}_4/\\text{H}^+$",
+      "transforms": "$1^\\circ$ alc/ald $\\to$ Carboxylic acid; $2^\\circ \\to$ Ketone; $\\text{Ar-R}$ (with $\\alpha$-H) $\\to \\text{Ar-COOH}$",
+      "spares": "$\\text{Ar-C(CH}_3)_3$ (no benzylic H!)",
+      "trap": "Any alkylbenzene with $\\ge 1$ benzylic H gives $\\text{PhCOOH}$!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "$\\text{CrO}_2\\text{Cl}_2/\\text{CS}_2$ (Etard)",
+      "transforms": "Toluene $\\to$ <strong>Benzaldehyde</strong>",
+      "spares": "Prevents over-oxidation to benzoic acid",
+      "trap": "Can also use $\\text{CrO}_3 + \\text{Ac}_2\\text{O}$ (gives gem-diacetate)."
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "Cold dil. alk. $\\text{KMnO}_4$ (Baeyer's) / $\\text{OsO}_4$",
+      "transforms": "Alkene $\\to$ <strong><em>syn</em>-1,2-diol</strong> (purple fades $\\to$ brown $\\text{MnO}_2$)",
+      "spares": "No cleavage in cold dilute conditions",
+      "trap": "Hot acidic $\\text{KMnO}_4$ cleaves $\\text{C=C}$ to acids/ketones/$\\text{CO}_2$!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "$\\text{O}_3$, then $\\text{Zn/H}_2\\text{O}$ or $\\text{Me}_2\\text{S}$",
+      "transforms": "Reductive ozonolysis: cut $\\text{C=C}$, attach <strong>=O</strong> to both ends",
+      "spares": "Stops at aldehydes/ketones",
+      "trap": "Benzene gives $3$ mol glyoxal ($\\text{OHC-CHO}$)."
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "$\\text{MnO}_2$",
+      "transforms": "<strong>Allylic / benzylic</strong> alcohols $\\to$ carbonyls selectively",
+      "spares": "Ordinary saturated $1^\\circ/2^\\circ$ alcohols untouched!",
+      "trap": "Classic JEE selectivity trap."
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "$\\text{Cu}, 573\\text{ K}$",
+      "transforms": "$1^\\circ \\to$ aldehyde; $2^\\circ \\to$ ketone; <strong>$3^\\circ \\to$ alkene</strong>",
+      "spares": "—",
+      "trap": "$3^\\circ$ alcohol dehydrates instead of oxidising!"
+    }
+  ],
+  "namedReactions": [
+    {
+      "name": "Wurtz",
+      "rxn": "$2\\text{RX} + 2\\text{Na} \\xrightarrow{\\text{dry ether}} \\text{R-R}$",
+      "note": "Best for symmetrical even-C alkanes; fails for $\\text{CH}_4$ and $3^\\circ$ RX."
+    },
+    {
+      "name": "Kolbe Electrolysis",
+      "rxn": "$2\\text{RCOOK} \\xrightarrow{\\text{e}^-} \\text{R-R} + 2\\text{CO}_2\\text{ (anode)} + \\text{H}_2 + 2\\text{KOH (cathode)}$",
+      "note": "Solution pH increases; fails for $\\text{CH}_4$."
+    },
+    {
+      "name": "Friedel–Crafts",
+      "rxn": "$\\text{ArH} + \\text{RCl/RCOCl} \\xrightarrow{\\text{anhy. AlCl}_3} \\text{Ar-R / Ar-COR}$",
+      "note": "Alkylation rearranges; FAILS on nitrobenzene & aniline!"
+    },
+    {
+      "name": "Finkelstein",
+      "rxn": "$\\text{R-Cl/Br} + \\text{NaI} \\xrightarrow{\\text{acetone}} \\text{R-I} + \\text{NaX}\\downarrow$",
+      "note": "Prepares alkyl iodides ($\\text{S}_N2$)."
+    },
+    {
+      "name": "Swarts",
+      "rxn": "$\\text{R-Cl/Br} + \\text{AgF} \\to \\text{R-F}$",
+      "note": "Prepares alkyl fluorides ($\\text{Hg}_2\\text{F}_2, \\text{SbF}_3$ also work)."
+    },
+    {
+      "name": "Darzen",
+      "rxn": "$\\text{ROH} + \\text{SOCl}_2 \\to \\text{R-Cl} + \\text{SO}_2\\uparrow + \\text{HCl}\\uparrow$",
+      "note": "Purest $\\text{R-Cl}$; alone = retention ($\\text{S}_Ni$), + pyridine = inversion ($\\text{S}_N2$)."
+    },
+    {
+      "name": "Dow's Process",
+      "rxn": "$\\text{PhCl} + \\text{NaOH} \\xrightarrow{623\\text{ K}, 300\\text{ atm}} \\text{PhOH}$",
+      "note": "Harsh nucleophilic aromatic substitution (benzyne/addition-elim)."
+    },
+    {
+      "name": "Williamson",
+      "rxn": "$\\text{RONa} + \\text{R'X} \\xrightarrow{S_N2} \\text{R-O-R'}$",
+      "note": "$\\text{R'X}$ MUST be $1^\\circ$/methyl ($3^\\circ$ halide gives alkene!)."
+    },
+    {
+      "name": "Reimer–Tiemann",
+      "rxn": "$\\text{PhOH} + \\text{CHCl}_3 + \\text{aq. NaOH} \\to \\text{salicylaldehyde}$",
+      "note": "Electrophile is neutral $:\\!\\text{CCl}_2$. With $\\text{CCl}_4 \\to$ salicylic acid."
+    },
+    {
+      "name": "Kolbe–Schmitt",
+      "rxn": "$\\text{PhONa} + \\text{CO}_2 \\xrightarrow{400\\text{ K}, 4\\text{–}7\\text{ atm}} \\text{salicylic acid}$",
+      "note": "Ortho major; acetylated with $\\text{Ac}_2\\text{O} \\to$ aspirin!"
+    },
+    {
+      "name": "Rosenmund",
+      "rxn": "$\\text{RCOCl} + \\text{H}_2 \\xrightarrow{\\text{Pd-BaSO}_4 + \\text{S}} \\text{RCHO}$",
+      "note": "Stops cleanly at aldehyde; fails for $\\text{HCHO}$."
+    },
+    {
+      "name": "Stephen",
+      "rxn": "$\\text{RCN} + \\text{SnCl}_2/\\text{HCl} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{RCHO}$",
+      "note": "Alternative: DIBAL-H at $-78^\\circ\\text{C}$."
+    },
+    {
+      "name": "Etard",
+      "rxn": "$\\text{PhCH}_3 + \\text{CrO}_2\\text{Cl}_2/\\text{CS}_2 \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{PhCHO}$",
+      "note": "Brown chromium complex intermediate."
+    },
+    {
+      "name": "Gattermann–Koch",
+      "rxn": "$\\text{PhH} + \\text{CO} + \\text{HCl} \\xrightarrow{\\text{AlCl}_3/\\text{CuCl}} \\text{PhCHO}$",
+      "note": "Direct formylation of benzene."
+    },
+    {
+      "name": "Aldol Condensation",
+      "rxn": "$2\\text{RCH}_2\\text{CHO} \\xrightarrow{\\text{dil. NaOH}, \\Delta} \\alpha,\\beta\\text{-unsat. carbonyl}$",
+      "note": "Needs $\\alpha$-H; intramolecular favours 5/6-membered rings."
+    },
+    {
+      "name": "Cannizzaro",
+      "rxn": "$2\\text{ArCHO} \\xrightarrow{50\\%\\text{ NaOH}} \\text{ArCH}_2\\text{OH} + \\text{ArCOONa}$",
+      "note": "Needs NO $\\alpha$-H. Crossed w/ $\\text{HCHO}$: $\\text{HCHO} \\to \\text{HCOO}^-$!"
+    },
+    {
+      "name": "Haloform / Iodoform",
+      "rxn": "$\\text{CH}_3\\text{COR} + 3\\text{I}_2 + 4\\text{NaOH} \\to \\text{CHI}_3\\downarrow(\\text{yellow}) + \\text{RCOONa}$",
+      "note": "Positive for $\\text{CH}_3\\text{CO}-$ and $\\text{CH}_3\\text{CH(OH)}-$."
+    },
+    {
+      "name": "HVZ",
+      "rxn": "$\\text{RCH}_2\\text{COOH} + \\text{X}_2/\\text{red P} \\to \\text{RCH(X)COOH}$",
+      "note": "Needs $\\alpha$-H on carboxylic acid."
+    },
+    {
+      "name": "Soda-Lime Decarbox.",
+      "rxn": "$\\text{RCOONa} + \\text{NaOH/CaO} \\xrightarrow{\\Delta} \\text{R-H} + \\text{Na}_2\\text{CO}_3$",
+      "note": "Step-down reaction ($-1$ carbon)."
+    },
+    {
+      "name": "Hunsdiecker",
+      "rxn": "$\\text{RCOOAg} + \\text{Br}_2 \\xrightarrow{\\text{CCl}_4, \\Delta} \\text{R-Br} + \\text{CO}_2$",
+      "note": "Free-radical decarboxylative bromination ($-1$ C)."
+    },
+    {
+      "name": "Gabriel Phthalimide",
+      "rxn": "$\\text{Phthalimide-K} + \\text{R-X} \\to \\text{pure } 1^\\circ \\text{ aliphatic amine}$",
+      "note": "FAILS for aniline/aromatic amines!"
+    },
+    {
+      "name": "Hofmann Bromamide",
+      "rxn": "$\\text{RCONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\to \\text{R-NH}_2$",
+      "note": "Step-down ($-1$ C), retention of config, isocyanate intermediate."
+    },
+    {
+      "name": "Carbylamine",
+      "rxn": "$\\text{RNH}_2 + \\text{CHCl}_3 + 3\\text{KOH} \\to \\text{R-NC (foul smell)}$",
+      "note": "$1^\\circ$ amines ONLY (aliphatic & aromatic)."
+    },
+    {
+      "name": "Sandmeyer",
+      "rxn": "$\\text{PhN}_2^+\\text{Cl}^- + \\text{CuX/HX} \\to \\text{PhX} \\text{ (Cl, Br, CN)}$",
+      "note": "Uses $\\text{Cu(I)}$ salt (Gattermann uses $\\text{Cu powder}$)."
+    },
+    {
+      "name": "Balz–Schiemann",
+      "rxn": "$\\text{PhN}_2^+\\text{Cl}^- + \\text{HBF}_4 \\xrightarrow{\\Delta} \\text{PhF}$",
+      "note": "Cleanest synthesis of fluorobenzene."
+    },
+    {
+      "name": "Azo Coupling",
+      "rxn": "$\\text{PhN}_2^+ + \\text{PhOH (pH 9–10)} \\to \\text{Orange dye}$",
+      "note": "With aniline (pH 4–5) $\\to$ Yellow dye (POAY!)."
+    }
+  ],
+  "labTests": [
+    {
+      "cat": "Organic",
+      "test": "Tollens' (AgNO₃/NH₄OH)",
+      "detects": "All aldehydes (aliphatic + PhCHO), HCOOH, α-OH ketones, terminal alkynes",
+      "result": "Silver mirror (white ppt for terminal alkynes)",
+      "trap": "Fails for ordinary ketones; benzaldehyde PASSES!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Fehling's / Benedict's",
+      "detects": "Aliphatic aldehydes & HCOOH",
+      "result": "Brick-red Cu₂O ppt",
+      "trap": "Benzaldehyde & aromatic aldehydes are NEGATIVE!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Iodoform (I₂ + NaOH)",
+      "detects": "CH₃CO– (acetaldehyde, methyl ketones) & CH₃CH(OH)– (EtOH, 2-alkanols)",
+      "result": "Yellow CHI₃ crystals (antiseptic smell)",
+      "trap": "Methanol & propanal are NEGATIVE!"
+    },
+    {
+      "cat": "Organic",
+      "test": "2,4-DNP (Brady's)",
+      "detects": "ALL aldehydes & ketones",
+      "result": "Yellow/orange/red hydrazone ppt",
+      "trap": "Does NOT distinguish aldehyde from ketone."
+    },
+    {
+      "cat": "Organic",
+      "test": "NaHCO₃ Effervescence",
+      "detects": "Carboxylic acids & picric acid / sulphonic acids",
+      "result": "Brisk CO₂ bubbles",
+      "trap": "Ordinary phenol is TOO WEAK (no bubbles!)."
+    },
+    {
+      "cat": "Organic",
+      "test": "Neutral FeCl₃",
+      "detects": "Phenols & enols",
+      "result": "Violet/purple/blue colouration",
+      "trap": "Simple alcohols give no colour."
+    },
+    {
+      "cat": "Organic",
+      "test": "Lucas (conc. HCl + anhy. ZnCl₂)",
+      "detects": "1°, 2°, 3° alcohols",
+      "result": "3°: instant turbidity · 2°: ~5 min · 1°: none at RT",
+      "trap": "Benzyl/allyl 1° alcohols react fast (stable carbocation)!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Hinsberg (PhSO₂Cl + KOH)",
+      "detects": "1°, 2°, 3° amines",
+      "result": "1°: soluble in KOH · 2°: insoluble · 3°: no rxn",
+      "trap": "1° keeps one acidic N–H proton!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Carbylamine (CHCl₃ + alc. KOH)",
+      "detects": "1° amines (aliphatic & aromatic)",
+      "result": "Foul-smelling isocyanide (R–NC)",
+      "trap": "2° & 3° amines give NO reaction."
+    },
+    {
+      "cat": "Organic",
+      "test": "Bromine Water (Br₂/H₂O)",
+      "detects": "Alkenes, alkynes, phenol, aniline",
+      "result": "Decolorises (white ppt with phenol/aniline)",
+      "trap": "2,4,6-tribromophenol & 2,4,6-tribromoaniline!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Lassaigne (N / S / N+S / X / P)",
+      "detects": "Heteroatoms via Na fusion",
+      "result": "N: Prussian blue · S: violet/black PbS · N+S: blood-red · P: canary yellow",
+      "trap": "Hydrazine fails N (no carbon); boil w/ HNO₃ before AgNO₃!"
+    },
+    {
+      "cat": "Inorganic — Cations",
+      "test": "Group 0 (NH₄⁺)",
+      "detects": "NH₄⁺",
+      "result": "NaOH/Δ → NH₃ smell; Nessler's reagent → brown ppt",
+      "trap": "Done BEFORE Group I."
+    },
+    {
+      "cat": "Inorganic — Cations",
+      "test": "Group I (dil. HCl)",
+      "detects": "Pb²⁺, Ag⁺, Hg₂²⁺",
+      "result": "White chloride ppt (PbCl₂ soluble in hot H₂O)",
+      "trap": "AgCl soluble in NH₄OH; Hg₂Cl₂ turns black w/ NH₃."
+    },
+    {
+      "cat": "Inorganic — Cations",
+      "test": "Group II (H₂S + dil. HCl)",
+      "detects": "Cu²⁺, Pb²⁺, Bi³⁺, Cd²⁺, Hg²⁺, As³⁺, Sb³⁺, Sn²⁺",
+      "result": "Black/yellow/brown/orange sulphides (low K_sp!)",
+      "trap": "Acid suppresses S²⁻ via common ion so Group IV doesn't ppt!"
+    },
+    {
+      "cat": "Inorganic — Cations",
+      "test": "Group III (NH₄OH + NH₄Cl)",
+      "detects": "Fe³⁺ (red-brown), Al³⁺ (white gel), Cr³⁺ (green)",
+      "result": "Hydroxide ppts",
+      "trap": "NH₄Cl suppresses OH⁻ so Mg²⁺/Group IV don't ppt!"
+    },
+    {
+      "cat": "Inorganic — Cations",
+      "test": "Group IV (H₂S + NH₄OH/NH₄Cl)",
+      "detects": "Co²⁺, Ni²⁺ (black), Mn²⁺ (buff/pink), Zn²⁺ (white)",
+      "result": "Sulphides (higher K_sp)",
+      "trap": "Ni²⁺ + DMG (basic) → rosy-red ppt!"
+    },
+    {
+      "cat": "Inorganic — Cations",
+      "test": "Group V ((NH₄)₂CO₃ + NH₄Cl)",
+      "detects": "Ba²⁺, Sr²⁺, Ca²⁺",
+      "result": "White carbonate ppts",
+      "trap": "Ba²⁺ gives yellow ppt with K₂CrO₄."
+    },
+    {
+      "cat": "Inorganic — Anions",
+      "test": "Brown Ring Test (NO₃⁻)",
+      "detects": "Nitrate ion",
+      "result": "Brown ring [Fe(H₂O)₅(NO)]²⁺ (Fe is +1, n=3, μ=3.87 BM!)",
+      "trap": "Freshly prepared FeSO₄ + conc. H₂SO₄ down tube wall!"
+    },
+    {
+      "cat": "Inorganic — Anions",
+      "test": "Chromyl Chloride (Cl⁻)",
+      "detects": "Ionic chlorides",
+      "result": "Red vapours CrO₂Cl₂ → yellow Na₂CrO₄ → yellow PbCrO₄",
+      "trap": "FAILS for covalent chlorides (HgCl₂, AgCl, PbCl₂, SnCl₂)!"
+    },
+    {
+      "cat": "Inorganic — Anions",
+      "test": "Flame Colours (NCERT)",
+      "detects": "Group 1/2 & Cu",
+      "result": "Li crimson · Na golden yellow · K lilac · Ca brick-red · Sr crimson · Ba apple-green · Cu blue-green",
+      "trap": "Be and Mg give NO flame colour (high IE)!"
+    },
+    {
+      "cat": "Inorganic — d-Block",
+      "test": "3d Aqueous Ion Colours",
+      "detects": "Ti³⁺ to Zn²⁺",
+      "result": "Sc³⁺/Ti⁴⁺/Cu⁺/Zn²⁺ colourless · Ti³⁺ purple · V³⁺ green · Cr³⁺ violet · Mn²⁺ pale pink · Fe²⁺ green · Fe³⁺ yellow · Co²⁺ pink · Ni²⁺ green · Cu²⁺ blue",
+      "trap": "KMnO₄ (purple) & K₂Cr₂O₇ (orange) coloured via LMCT (charge transfer), NOT d–d!"
+    }
+  ],
+  "exceptions": [
+    {
+      "area": "Periodicity",
+      "title": "Period 2 IE₁ Order",
+      "rule": "$\\text{Li} < \\text{B} < \\text{Be} < \\text{C} < \\text{O} < \\text{N} < \\text{F} < \\text{Ne}$",
+      "why": "Full $2s^2$ ($\\text{Be} > \\text{B}$) & half-filled $2p^3$ ($\\text{N} > \\text{O}$). For IE₂, shift right by 1 ($\\text{O}^+ > \\text{N}^+$!)."
+    },
+    {
+      "area": "Periodicity",
+      "title": "Group 13 IE₁ & Radii",
+      "rule": "IE₁: $\\text{B} > \\text{Tl} > \\text{Ga} > \\text{Al} > \\text{In}$ · Radius: $\\text{B} < \\mathbf{\\text{Ga} < \\text{Al}} < \\text{In} < \\text{Tl}$",
+      "why": "Poor shielding of $3d^{10}$ (Ga) & $4f^{14}$ lanthanoid contraction (Tl)!"
+    },
+    {
+      "area": "Periodicity",
+      "title": "Electron Gain Enthalpy (Δ_eg H)",
+      "rule": "Halogens: $\\text{Cl} > \\text{F} > \\text{Br} > \\text{I}$ · Chalcogens: $\\text{S} > \\text{Se} > \\text{Te} > \\text{Po} > \\mathbf{\\text{O}}$",
+      "why": "Compact $2p$ orbitals of F & O suffer severe inter-electronic repulsion; Δ_eg H₂ is ALWAYS endothermic (+ve)!"
+    },
+    {
+      "area": "Periodicity",
+      "title": "Bond Dissociation Energy (X₂)",
+      "rule": "$\\text{Cl}_2 > \\text{Br}_2 > \\mathbf{\\text{F}_2} > \\text{I}_2$",
+      "why": "Strong lone-pair repulsion in tiny F–F bond weakens F₂ below Br₂!"
+    },
+    {
+      "area": "Periodicity",
+      "title": "Neutral & Amphoteric Oxides",
+      "rule": "Neutral: $\\text{CO, NO, N}_2\\text{O}$ · Amphoteric: $\\text{BeO, Al}_2\\text{O}_3, \\text{ZnO, PbO, PbO}_2, \\text{SnO, SnO}_2, \\text{Ga}_2\\text{O}_3, \\text{Cr}_2\\text{O}_3$",
+      "why": "Classic JEE oxide-nature killer; don't mark CO/NO/N₂O acidic!"
+    },
+    {
+      "area": "Periodicity",
+      "title": "Lanthanoid Contraction Pairs",
+      "rule": "$\\text{Zr} \\approx \\text{Hf}$, $\\text{Nb} \\approx \\text{Ta}$, $\\text{Mo} \\approx \\text{W}$",
+      "why": "Poor $4f$ shielding causes $4d$ & $5d$ series to share nearly identical atomic radii & chemistry!"
+    },
+    {
+      "area": "Bonding",
+      "title": "Drago's Rule (No Hybridisation)",
+      "rule": "$\\text{PH}_3 (93.5^\\circ), \\text{AsH}_3 (91.8^\\circ), \\text{SbH}_3 (91.3^\\circ), \\text{H}_2\\text{S} (92^\\circ), \\text{H}_2\\text{Se} (91^\\circ)$",
+      "why": "Period 3+ central atom with low-EN H uses nearly pure $p$-orbitals; bond angles stay ~90°."
+    },
+    {
+      "area": "Bonding",
+      "title": "Bent's Rule",
+      "rule": "More electronegative atoms grab more $p$-character; lone pairs & less-EN groups grab more $s$-character",
+      "why": "In $\\text{PCl}_3\\text{F}_2$, F takes axial (0% s), Cl takes equatorial (33% s)!"
+    },
+    {
+      "area": "Bonding",
+      "title": "Back Bonding Planar Flip",
+      "rule": "$\\text{N(CH}_3)_3$ = pyramidal ($sp^3$) · $\\text{N(SiH}_3)_3$ = <strong>planar ($sp^2$)</strong>!",
+      "why": "N lone pair donates into empty $3d$ orbital of Si, flattening the molecule and cutting basicity!"
+    },
+    {
+      "area": "Bonding",
+      "title": "MOT Paramagnetic Traps",
+      "rule": "$\\text{B}_2 (10e^-)$ & $\\text{O}_2 (16e^-)$ are <strong>paramagnetic</strong> (2 unpaired e⁻); $\\text{C}_2 (12e^-)$ has 2 pure $\\pi$ bonds!",
+      "why": "$\\sigma 2p_z$ sits ABOVE $\\pi 2p$ for $\\le 14e^-$ and BELOW $\\pi 2p$ for $\\ge 15e^-$!"
+    },
+    {
+      "area": "Bonding",
+      "title": "Lewis Acidity of Boron Trihalides",
+      "rule": "$\\text{BF}_3 < \\text{BCl}_3 < \\text{BBr}_3 < \\text{BI}_3$",
+      "why": "$2p\\pi\\text{–}2p\\pi$ back-bonding is strongest in $\\text{BF}_3$, reducing its tendency to accept external lone pairs!"
+    },
+    {
+      "area": "Bonding",
+      "title": "Boiling Point of Hydrides",
+      "rule": "Gr 15: $\\text{BiH}_3 > \\text{SbH}_3 > \\mathbf{\\text{NH}_3} > \\text{AsH}_3 > \\text{PH}_3$ · Gr 16: $\\mathbf{\\text{H}_2\\text{O}} \\gg \\text{H}_2\\text{Te} > \\text{H}_2\\text{Se} > \\text{H}_2\\text{S}$",
+      "why": "Intermolecular H-bonding boosts NH₃, HF, and H₂O sharply above their heavier congeners!"
+    }
+  ]
+}

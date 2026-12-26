@@ -634,5 +634,33 @@
         "(D) $\\text{HBr/AlBr}_3$"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C16",
+    "masterUnit": 15,
+    "ncertIds": [
+      "chem-11-09-hydrocarbons"
+    ],
+    "chemPyqSlugs": [
+      "19-hydrocarbons"
+    ],
+    "guideIds": [
+      "hyd"
+    ],
+    "cardKeys": [
+      "C16"
+    ],
+    "bankChs": [
+      18
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "HYDROCARBON in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Om Pandey Sir",
+      "duration": "6:43:16",
+      "url": "https://www.youtube.com/live/gUCTJ7oVhLg?si=mGicUvOvq_jDCMQC",
+      "transcript": "Y (hi)"
+    }
   ]
 }

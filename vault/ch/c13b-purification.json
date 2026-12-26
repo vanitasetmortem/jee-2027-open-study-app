@@ -661,5 +661,23 @@
         "(D) Fractional distillation"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C14",
+    "masterUnit": 13,
+    "ncertIds": [
+      "chem-11-08-goc"
+    ],
+    "chemPyqSlugs": [
+      "18-purification-analysis"
+    ],
+    "guideIds": [],
+    "cardKeys": [
+      "C14"
+    ],
+    "bankChs": [
+      17
+    ]
+  },
+  "altVideos": []
 }

@@ -639,5 +639,33 @@
         "(D) Hofmann bromamide reaction"
       ]
     }
+  ],
+  "links": {
+    "studyId": "C17",
+    "masterUnit": 16,
+    "ncertIds": [
+      "chem-12-06-haloalkanes"
+    ],
+    "chemPyqSlugs": [
+      "20-haloalkanes-haloarenes"
+    ],
+    "guideIds": [
+      "halo"
+    ],
+    "cardKeys": [
+      "C17"
+    ],
+    "bankChs": [
+      19
+    ]
+  },
+  "altVideos": [
+    {
+      "title": "HALOALKANES & HALOARENES in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+      "teacher": "Om Pandey Sir",
+      "duration": "5:17:34",
+      "url": "https://www.youtube.com/live/9EGXs98Encw?si=b2bGVuqSSQfDmnkO",
+      "transcript": "Y (hi)"
+    }
   ]
 }

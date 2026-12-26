@@ -652,5 +652,32 @@
         "(D) Neither"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C19",
+    "masterUnit": 17,
+    "ncertIds": [
+      "chem-12-08-aldehydes-ketones-acids"
+    ],
+    "chemPyqSlugs": [
+      "22-aldehydes-ketones",
+      "23-carboxylic-acids"
+    ],
+    "guideIds": [
+      "ald",
+      "grand",
+      "red",
+      "oxi"
+    ],
+    "cardKeys": [
+      "C19",
+      "C23",
+      "C26"
+    ],
+    "bankChs": [
+      21,
+      22
+    ]
+  },
+  "altVideos": []
 }

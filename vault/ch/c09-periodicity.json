@@ -668,5 +668,25 @@
         "(D) Al(OH)₃ > Mg(OH)₂ > NaOH"
       ]
     }
-  ]
+  ],
+  "links": {
+    "studyId": "C9",
+    "masterUnit": 9,
+    "ncertIds": [
+      "chem-11-03-periodicity"
+    ],
+    "chemPyqSlugs": [
+      "03-periodicity"
+    ],
+    "guideIds": [
+      "per"
+    ],
+    "cardKeys": [
+      "C9"
+    ],
+    "bankChs": [
+      2
+    ]
+  },
+  "altVideos": []
 }
