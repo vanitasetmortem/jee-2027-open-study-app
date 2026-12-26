@@ -4448,7 +4448,7 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
 .mar-pyq-card.is-c { border-top-color: #16A34A; }
 .mar-pyq-card.is-m { border-top-color: #D97706; }
 .mar-pyq-img {
-  max-width: 100%;
+  max-width: min(100%, 760px);
   height: auto;
   border-radius: 8px;
   border: 1px solid var(--border);

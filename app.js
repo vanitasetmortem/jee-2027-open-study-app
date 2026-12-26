@@ -7155,7 +7155,7 @@ function marInterleavePCM(items, subjectKey = "s") {
 }
 
 function marBuildKnowledgeCards() {
-  const n77List = window.NCERT_77?.chapters || [];
+  const n77List = window.JEE_NCERT_77?.chapters || [];
   const n77Map = new Map(n77List.map((c) => [c.id, c]));
   const cards = [];
   for (const meta of MARATHON_CORE) {
