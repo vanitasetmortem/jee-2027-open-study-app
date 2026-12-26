@@ -1,12 +1,12 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v27";
+const CACHE_NAME = "jee-2027-studio-v28";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=28",
   "./lib/katex/katex.min.css",
   "./lib/katex/katex.min.js",
-  "./app.js",
+  "./app.js?v=28",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -33,9 +33,12 @@ const PRECACHE_URLS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => Promise.all(
+        PRECACHE_URLS.map((u) => fetch(new Request(u, { cache: "reload" }))
+          .then((r) => (r && r.ok ? cache.put(u, r) : null))
+          .catch(() => null))
+      ))
       .then(() => self.skipWaiting())
-      .catch(() => {})
   );
 });
 
@@ -51,6 +54,19 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|styles\.css)$/.test(url.pathname);
+  if (isShell) {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp && resp.status === 200) {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+        }
+        return resp;
+      }).catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
