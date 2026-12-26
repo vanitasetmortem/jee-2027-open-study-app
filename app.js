@@ -9449,7 +9449,7 @@ function renderMarathon() {
                         <button class="btn-xs" id="marPyqPrevBtn" ${marState.pyqIdx <= 0 ? "disabled" : ""}>‹ Prev</button>
                         <button class="btn-xs" id="marPyqNextBtn" ${marState.pyqIdx >= marState.pyqList.length - 1 ? "disabled" : ""}>Next ›</button>
                       </div>
-                      <button class="btn-xs" id="marPyqSolBtn">${marState.pyqShowSol ? "Hide Solution" : `Show Solution (Key: ${curPyqAnswered || marState.pyqShowSol ? esc(curPyq.a) : "••"})`}</button>
+                      <button class="btn-xs" id="marPyqSolBtn">${marState.pyqShowSol ? "Hide Solution" : (curPyqAnswered ? `Show Solution (Key: ${esc(curPyq.a)})` : "Show Solution")}</button>
                     </div>
 
                     ${marState.pyqShowSol ? `
