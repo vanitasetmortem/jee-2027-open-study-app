@@ -6533,6 +6533,53 @@ function ovFmtTimer(sec) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+function ovIdbOpen() {
+  return new Promise((resolve) => {
+    if (!window.indexedDB) return resolve(null);
+    try {
+      const req = indexedDB.open("jee2027_vault_pack", 1);
+      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("kv")) req.result.createObjectStore("kv"); };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch { resolve(null); }
+  });
+}
+async function ovIdbGet(key) {
+  const db = await ovIdbOpen();
+  if (!db) return null;
+  return new Promise((res) => {
+    try {
+      const tx = db.transaction("kv", "readonly").objectStore("kv").get(key);
+      tx.onsuccess = () => res(tx.result ?? null);
+      tx.onerror = () => res(null);
+    } catch { res(null); }
+  });
+}
+async function ovIdbSet(key, val) {
+  const db = await ovIdbOpen();
+  if (!db) return false;
+  return new Promise((res) => {
+    try {
+      const tx = db.transaction("kv", "readwrite");
+      tx.objectStore("kv").put(val, key);
+      tx.oncomplete = () => res(true);
+      tx.onerror = () => res(false);
+    } catch { res(false); }
+  });
+}
+async function ovIdbDel(key) {
+  const db = await ovIdbOpen();
+  if (!db) return;
+  try { db.transaction("kv", "readwrite").objectStore("kv").delete(key); } catch {}
+}
+function ovTsPill(url, label) {
+  if (!url) {
+    if (!label || /^▶/.test(label)) return "";
+    return `<span class="ov-ts" style="opacity:0.65;cursor:default">${esc(label)}</span>`;
+  }
+  return `<a class="ov-ts" href="${esc(url)}" target="_blank" rel="noopener">${esc(label || "▶")}</a>`;
+}
+
 async function renderVault() {
   const view = document.getElementById("view-vault");
   if (!view) return;
@@ -6542,18 +6589,53 @@ async function renderVault() {
       const r = await fetch("./vault/index.json");
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       ovState.index = await r.json();
+      ovState.source = "local";
     } catch (err) {
-      view.innerHTML = `
-        <div class="page-wrap">
-          <div class="ov-hero">
-            <div class="hero-eyebrow">ONE-SHOT VAULT · LOCAL / OFFLINE</div>
-            <h1 class="section-title" style="font-family:var(--font-serif);margin:4px 0">One-Shot Vault (Local Pack Not Present)</h1>
-            <p class="section-sub" style="margin:6px 0 0">
-              Generated video-extracted vault files live inside <code>vault/</code> (excluded from the public GitHub repo via <code>.gitignore</code>). Keep your local <code>vault/</code> folder beside <code>index.html</code> to study offline with full notes, SVGs, and 30-Q double-verified practice drills.
-            </p>
-          </div>
-        </div>`;
-      return;
+      const savedPack = await ovIdbGet("pack");
+      if (savedPack?.index && savedPack?.chapters) {
+        ovState.index = savedPack.index;
+        ovState.source = "imported";
+        for (const [k, v] of Object.entries(savedPack.chapters)) ovState.cache.set(k, v);
+      } else {
+        view.innerHTML = `
+          <div class="page-wrap">
+            <div class="ov-hero">
+              <div class="hero-eyebrow">ONE-SHOT VAULT · CHEMISTRY · LOCAL / OFFLINE</div>
+              <h1 class="section-title" style="font-family:var(--font-serif);margin:4px 0">Import Your Chemistry Vault Pack</h1>
+              <p class="section-sub" style="margin:6px 0 14px">
+                Generated Vault chapters stay out of the public GitHub repo (<code>vault/</code> is in <code>.gitignore</code>). Import your private <code>jee-2027-chem-vault-pack.json</code> (~600 KB) once to save all <strong>26 Chemistry chapters (780 Qs)</strong> offline on this browser, phone, or iPad — no server needed.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                <label class="btn-primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;font-size:13px">
+                  Import Vault Pack (.json)
+                  <input type="file" id="ovImportFile" accept=".json,application/json" style="display:none" />
+                </label>
+                <span style="font-size:12px;color:var(--ink-soft)">Stored locally in IndexedDB · never uploaded</span>
+              </div>
+              <div id="ovImportMsg" style="margin-top:8px;font-size:12.5px;color:var(--warn)"></div>
+            </div>
+          </div>`;
+        document.getElementById("ovImportFile")?.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const msgEl = document.getElementById("ovImportMsg");
+          try {
+            const pack = JSON.parse(await file.text());
+            if (!pack?.index?.chapters?.length || !pack?.chapters) throw new Error("Invalid Vault pack JSON format.");
+            await ovIdbSet("pack", pack);
+            ovState.index = pack.index;
+            ovState.source = "imported";
+            ovState.activeId = pack.index.chapters[0].id;
+            ovState.cache.clear();
+            for (const [k, v] of Object.entries(pack.chapters)) ovState.cache.set(k, v);
+            toast?.(`Imported ${pack.index.chapters.length} Vault chapters offline!`);
+            renderVault();
+          } catch (ex) {
+            if (msgEl) msgEl.textContent = `Could not import pack: ${ex.message}`;
+          }
+        });
+        return;
+      }
     }
   }
   const idx = ovState.index;
@@ -6617,6 +6699,8 @@ async function renderVault() {
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
               ${errCount ? `<button class="btn-subtle" id="ovErrToggleBtn" style="font-size:12px">${ovState.retestOnly ? "Show All Qs" : `Re-test Errors (${errCount})`}</button>` : ""}
+              <button class="btn-xs" id="ovExportPackBtn" title="Download single portable offline Vault JSON">Export Pack</button>
+              ${ovState.source === "imported" ? `<button class="btn-xs" id="ovClearPackBtn" title="Remove imported pack from this browser">Clear Pack</button>` : ""}
             </div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px">
@@ -6657,7 +6741,7 @@ async function renderVault() {
             </div>
             <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.6px;color:var(--ink-soft)">
               <span><strong>Prerequisites:</strong> ${esc(ch.priority.prerequisites.join(", "))}</span>
-              <a class="btn-xs" href="${esc(ch.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Source Video ↗</a>
+              ${ch.videoUrl ? `<a class="btn-xs" href="${esc(ch.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Source Video ↗</a>` : `<span class="tag-pill" style="font-size:11px">NCERT Supplement (No Video)</span>`}
               <button class="btn-xs" id="ovOpenStudyBtn">Open in Study (${esc(ch.priority.studyLink)}) →</button>
               <button class="btn-xs" id="ovOpenPyqBtn">${ch.priority.bankPyqCount} Official PYQs →</button>
             </div>
@@ -6665,15 +6749,15 @@ async function renderVault() {
 
           <!-- 2. CORE NOTES -->
           <section class="ov-sec" id="ov-notes">
-            <h2 class="ov-sec-title">2. Core Notes (Timestamp-Linked, Own Words)</h2>
+            <h2 class="ov-sec-title">2. Core Notes (${ch.videoUrl ? "Timestamp-Linked, Own Words" : "NCERT + PYQ Structured Reference"})</h2>
             ${ch.coreNotes.map((sec) => `
               <div class="ov-note-group" id="${esc(sec.id)}">
                 <div class="ov-note-head">
                   <h4>${esc(sec.title)}</h4>
-                  <a class="ov-ts" href="${esc(sec.url)}" target="_blank" rel="noopener">▶ ${esc(sec.ts)}</a>
+                  ${ovTsPill(sec.url, sec.url ? `▶ ${sec.ts}` : sec.ts)}
                 </div>
                 <ul class="ov-points">
-                  ${sec.points.map((pt) => `<li>${ovRich(pt.text)} <a class="ov-ts" href="${esc(pt.url)}" target="_blank" rel="noopener">${esc(pt.ts)}</a></li>`).join("")}
+                  ${sec.points.map((pt) => `<li>${ovRich(pt.text)} ${ovTsPill(pt.url, pt.ts)}</li>`).join("")}
                 </ul>
               </div>
             `).join("")}
@@ -6691,7 +6775,7 @@ async function renderVault() {
                   </div>
                   <div class="ov-f-eq">${ovDisplayTex(f.latex)}</div>
                   <div style="font-size:12px;color:var(--ink-soft)"><strong>Units:</strong> ${ovRich(f.units)}</div>
-                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Conditions:</strong> ${ovRich(f.condition)} <a class="ov-ts" href="${esc(f.url)}" target="_blank" rel="noopener">▶</a></div>
+                  <div style="font-size:12px;color:var(--ink-soft)"><strong>Conditions:</strong> ${ovRich(f.condition)} ${ovTsPill(f.url, "▶")}</div>
                 </div>
               `).join("")}
             </div>
@@ -6705,7 +6789,7 @@ async function renderVault() {
                 <div class="ov-svg-card">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
                     <strong style="font-size:12.6px">${esc(d.title)}</strong>
-                    <a class="ov-ts" href="${esc(d.url)}" target="_blank" rel="noopener">▶</a>
+                    ${ovTsPill(d.url, "▶")}
                   </div>
                   ${d.svg}
                 </div>
@@ -6720,7 +6804,7 @@ async function renderVault() {
               <div class="ov-trick-card">
                 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
                   <strong style="font-size:13.8px">${esc(tr.name)}</strong>
-                  <a class="ov-ts" href="${esc(tr.url)}" target="_blank" rel="noopener">▶ timestamp</a>
+                  ${ovTsPill(tr.url, "▶ timestamp")}
                 </div>
                 <div style="font-size:13px;color:var(--ink-soft)">${ovRich(tr.trick)}</div>
                 <div class="ov-fail"><strong>When it fails / trap:</strong> ${ovRich(tr.fails)}</div>
@@ -6869,6 +6953,37 @@ async function renderVault() {
   }));
   document.getElementById("ovErrToggleBtn")?.addEventListener("click", () => {
     ovState.retestOnly = !ovState.retestOnly;
+    renderVault();
+  });
+  document.getElementById("ovExportPackBtn")?.addEventListener("click", async () => {
+    try {
+      const chapters = {};
+      for (const c of allChs) {
+        if (ovState.cache.has(c.id)) chapters[c.id] = ovState.cache.get(c.id);
+        else {
+          const r = await fetch(`./vault/ch/${c.id}.json`);
+          if (r.ok) { const d = await r.json(); ovState.cache.set(c.id, d); chapters[c.id] = d; }
+        }
+      }
+      const pack = { format: "jee-2027-vault-pack-v1", updatedAt: idx.updatedAt || "", index: idx, chapters };
+      const blob = new Blob([JSON.stringify(pack)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "jee-2027-chem-vault-pack.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast?.(`Exported ${Object.keys(chapters).length} chapters (~${Math.round(blob.size/1024)} KB)`);
+    } catch (ex) {
+      toast?.(`Export failed: ${ex.message}`);
+    }
+  });
+  document.getElementById("ovClearPackBtn")?.addEventListener("click", async () => {
+    await ovIdbDel("pack");
+    ovState.index = null;
+    ovState.source = null;
+    ovState.activeId = null;
+    ovState.cache.clear();
+    toast?.("Cleared imported Vault pack from this browser.");
     renderVault();
   });
   document.getElementById("ovOpenStudyBtn")?.addEventListener("click", () => {
