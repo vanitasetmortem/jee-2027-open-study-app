@@ -152,13 +152,15 @@
 
           <div class="reader-stage" id="readerStage">
             <div class="chr-wrap" id="chapterReaderWrap"></div>
-            <div class="pdf-canvas-wrap" id="pdfCanvasWrap" style="display:none">
-              <div class="pdf-loading" id="pdfLoading">
-                <span class="spinner"></span>
-                <span>Loading vector handbook page…</span>
+            <div class="pdf-view-layout" id="pdfViewLayout">
+              <div class="pdf-canvas-wrap" id="pdfCanvasWrap" style="display:none">
+                <div class="pdf-loading" id="pdfLoading">
+                  <span class="spinner"></span>
+                  <span>Loading vector handbook page…</span>
+                </div>
+                <canvas id="pdfCanvas"></canvas>
               </div>
-              <canvas id="pdfCanvas"></canvas>
-              <div class="pdf-search-banner" id="pdfSearchBanner" style="display:none"></div>
+              <aside class="pdf-side-note" id="pdfSearchBanner" style="display:none" aria-label="Page side note"></aside>
             </div>
             <div class="reader-bottom-nav">
               <button class="btn-subtle" id="prevChapterBtn">← Previous Chapter</button>

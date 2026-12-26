@@ -974,20 +974,63 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.pdf-search-banner {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #FEF3C7;
-  color: #78350F;
-  border: 1px solid #F59E0B;
-  padding: 4px 11px;
-  border-radius: var(--radius-pill);
-  font-size: 11.5px;
-  font-weight: 600;
+.pdf-view-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.pdf-side-note {
+  flex: 0 0 210px;
+  max-width: 210px;
+  align-self: flex-start;
+  position: sticky;
+  top: 12px;
+  background: var(--bg-elevated);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.45;
   box-shadow: var(--shadow-sm);
-  z-index: 4;
+}
+
+.pdf-side-note-lbl {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.pdf-side-note-close {
+  float: right;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ink-muted);
+  cursor: pointer;
+  padding: 0 2px;
+}
+.pdf-side-note-close:hover { color: var(--ink); }
+
+@media (max-width: 1080px) {
+  .pdf-view-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .pdf-side-note {
+    position: static;
+    flex: 0 0 auto;
+    width: min(100%, 720px);
+    max-width: 100%;
+  }
 }
 
 .reader-bottom-nav {

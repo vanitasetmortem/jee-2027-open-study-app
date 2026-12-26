@@ -556,14 +556,22 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
 
     const banner = document.getElementById("pdfSearchBanner");
     const skipAlert = docName === "handbook" ? (DATA.meta?.skipPageAlerts?.[String(clamped)] || "") : "";
-    if (activeSearchHighlight && docName === "handbook") {
-      banner.textContent = `Search match for “${activeSearchHighlight}” — p.${clamped}${skipAlert ? " · " + skipAlert : ""}`;
-      banner.style.display = "block";
-    } else if (skipAlert) {
-      banner.textContent = `2027 Syllabus: ${skipAlert}`;
-      banner.style.display = "block";
-    } else {
-      banner.style.display = "none";
+    let sideNoteShown = false;
+    if (banner) {
+      if (activeSearchHighlight && docName === "handbook") {
+        banner.innerHTML = `<button class="pdf-side-note-close" id="pdfSideNoteClose" title="Dismiss note" aria-label="Dismiss side note">×</button><span class="pdf-side-note-lbl">Search Match · p.${clamped}</span><div>“${esc(activeSearchHighlight)}”${skipAlert ? `<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border)"><strong>2027 Note:</strong> ${esc(skipAlert)}</div>` : ""}</div>`;
+        banner.style.display = "block";
+        sideNoteShown = true;
+      } else if (skipAlert) {
+        banner.innerHTML = `<button class="pdf-side-note-close" id="pdfSideNoteClose" title="Dismiss note" aria-label="Dismiss side note">×</button><span class="pdf-side-note-lbl">2027 Syllabus Note</span><div>${esc(skipAlert)}</div>`;
+        banner.style.display = "block";
+        sideNoteShown = true;
+      } else {
+        banner.style.display = "none";
+      }
+      document.getElementById("pdfSideNoteClose")?.addEventListener("click", () => {
+        banner.style.display = "none";
+      });
     }
 
     // Cancel prior render
@@ -574,7 +582,8 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
 
     const page = await doc.getPage(clamped);
     const stage = document.getElementById("readerStage");
-    const availW = Math.max(280, Math.min(stage.clientWidth - 48, 1080));
+    const sideReserve = sideNoteShown && stage.clientWidth >= 1020 ? 226 : 0;
+    const availW = Math.max(280, Math.min(stage.clientWidth - 48 - sideReserve, 1080));
     const baseVp = page.getViewport({ scale: 1 });
     lastFitScale = Math.max(0.45, Math.min(2.6, availW / baseVp.width));
     const cssScale = state.zoomMode === "fit"
@@ -623,7 +632,9 @@ function syncReaderToolbarUI() {
   const tocBtn = document.getElementById("toggleTocBtn");
   const stage = document.getElementById("readerStage");
   const chrWrap = document.getElementById("chapterReaderWrap");
+  const pdfLayout = document.getElementById("pdfViewLayout");
   const pdfWrap = document.getElementById("pdfCanvasWrap");
+  const pdfNote = document.getElementById("pdfSearchBanner");
   const chMeta = document.getElementById("readerChMeta");
   const statusSel = document.getElementById("chapterStatusSelect");
 
@@ -634,7 +645,9 @@ function syncReaderToolbarUI() {
   if (statusSel && isChapter) statusSel.style.display = "inline-block";
 
   if (chrWrap) chrWrap.style.display = isChapter ? "flex" : "none";
+  if (pdfLayout) pdfLayout.style.display = isPdf ? "flex" : "none";
   if (pdfWrap) pdfWrap.style.display = isPdf ? "flex" : "none";
+  if (!isPdf && pdfNote) pdfNote.style.display = "none";
 
   const pgCtrl = document.getElementById("readerPageControls");
   const zoomCtrl = document.getElementById("readerZoomControls");
