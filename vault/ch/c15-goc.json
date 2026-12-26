@@ -1,0 +1,635 @@
+{
+  "id": "c15-goc",
+  "handbookId": "C15",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 12 — Some Basic Principles of Organic Chemistry (GOC)",
+  "title": "General Organic Chemistry (GOC), Aromaticity & Acid–Base",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=FFCT-lh86tA",
+  "videoTitle": "GOC in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "5:45:49",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (6,749 Hindi/English auto-caption segments + 22 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; resonance hybrid drawings and carbocation comparison slides are summarised concisely — original visual layouts UNVERIFIED.",
+      "Remember: SIR (Steric Inhibition of Resonance) and Ortho Effect have specific exceptions (e.g., $-\\text{OH}$/$\\text{-F}$ in benzoic acid; check H-bonding & solvation!)."
+    ]
+  },
+  "priority": {
+    "rank": "#2 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.7,
+    "shiftsSeen": "53 / 58 (2024–2026)",
+    "trend": "2024: 2.4 → 2025: 1.4 → 2026: 1.2 Qs/paper",
+    "prerequisites": [
+      "Chemical Bonding (C10)",
+      "Nomenclature (C14a)"
+    ],
+    "bankPyqCount": 167,
+    "bankLink": {
+      "subj": "c",
+      "ch": 15
+    },
+    "studyLink": "C15"
+  },
+  "coreNotes": [
+    {
+      "id": "effects",
+      "title": "Inductive, Resonance/Mesomeric & Hyperconjugation",
+      "ts": "0:29:25",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=1765s",
+      "points": [
+        {
+          "text": "<strong>Strength hierarchy (usually)</strong>: <strong>Resonance ($M$) > Hyperconjugation ($H$) > Inductive ($I$)</strong>. <em>Halogens exception</em>: for halogens on benzene, <strong>$-I$ beats $+M$</strong> (ring-deactivating yet <em>o/p</em>-directing!).",
+          "ts": "2:58:44",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=10724s"
+        },
+        {
+          "text": "<strong>Hyperconjugation ($\\alpha$-H count)</strong>: stabilises carbocations, free radicals, and alkenes. Count $\\alpha$-H on $sp^3$ carbons directly next to the $sp^2$ centre. Remember <strong>$\\text{CH}_3^+$-cyclopropane</strong> (dancing/$\\sigma$-resonance) is exceptionally stable — even beats $3^\\circ$ $(CH_3)_3C^+$!",
+          "ts": "3:06:50",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=11210s"
+        },
+        {
+          "text": "<strong>Heat of Hydrogenation (HOH)</strong>: measures $\\pi$-bond energy; <em>more stable alkene = LOWER HOH!</em> (per $\\pi$ bond). <strong>Heat of Combustion (HOC)</strong>: proportional to # of C first; for isomers, <em>more stable = LOWER HOC!</em>",
+          "ts": "3:41:30",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=13290s"
+        }
+      ]
+    },
+    {
+      "id": "aromaticity",
+      "title": "Aromaticity, Anti-Aromaticity & Bredt's Rule",
+      "ts": "2:12:25",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=7945s",
+      "points": [
+        {
+          "text": "<strong>Four tests</strong>: (1) Cyclic, (2) Planar, (3) Complete conjugation (every atom has an available $p$-orbital), (4) $\\pi$-electron count: <strong>$(4n+2)$ = Aromatic</strong> ($2, 6, 10, 14\\dots$); <strong>$(4n)$ = Anti-aromatic</strong> ($4, 8, 12\\dots$, unstable!). Missing 1–3 = <strong>Non-aromatic</strong>.",
+          "ts": "2:12:25",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=7945s"
+        },
+        {
+          "text": "<strong>Classic aromatic ions</strong>: cyclopropenyl cation ($\\text{C}_3\\text{H}_3^+$, $2\\pi$), cyclopentadienyl anion ($\\text{C}_5\\text{H}_5^-$, $6\\pi$), tropylium cation ($\\text{C}_7\\text{H}_7^+$, $6\\pi$). <strong>Classic anti-aromatic</strong>: cyclobutadiene ($4\\pi$), cyclopentadienyl cation ($4\\pi$). Note COT ($\\text{C}_8\\text{H}_8$) is <em>tub-shaped non-aromatic!</em>",
+          "ts": "2:12:25",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=7945s"
+        },
+        {
+          "text": "<strong>Bredt's Rule</strong>: a bridgehead carbon in a small bicyclic system (like norbornane) cannot hold a double bond or planar carbocation (too strained).",
+          "ts": "4:16:35",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=15395s"
+        }
+      ]
+    },
+    {
+      "id": "acid-base",
+      "title": "Carbocation/Carbanion Stability, Acidic/Basic Strength & Ortho Effect",
+      "ts": "4:52:32",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=17552s",
+      "points": [
+        {
+          "text": "<strong>Acidity test</strong>: stronger acid $\\iff$ <strong>more stable conjugate base</strong> ($\\text{A}^-$). Boosted by EWG ($-\\text{NO}_2, -\\text{CN}, -\\text{CF}_3$), resonance, aromaticity (cyclopentadiene p$K_a\\approx 16$!).",
+          "ts": "4:59:00",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=17940s"
+        },
+        {
+          "text": "<strong>Ortho Effect (Benzoic acids)</strong>: almost ALL <em>ortho</em>-substituted benzoic acids are <strong>stronger</strong> than benzoic acid itself (SIR twists $-\\text{COOH}$ out of plane, killing cross-conjugation from the ring). <strong>SIR in Anilines</strong>: <em>ortho</em>-substituted anilines are <strong>weaker</strong> bases (SIP — steric inhibition of protonation!).",
+          "ts": "4:52:32",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=17552s"
+        },
+        {
+          "text": "<strong>Aqueous Amine Basicity</strong>: Methyl: $2^\\circ > 1^\\circ > 3^\\circ > \\text{NH}_3$; Ethyl: $2^\\circ > 3^\\circ > 1^\\circ > \\text{NH}_3$. (In <em>gas phase</em>, purely $+I$: $3^\\circ > 2^\\circ > 1^\\circ > \\text{NH}_3$!)",
+          "ts": "4:59:00",
+          "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=17940s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Hückel Aromaticity Rule",
+      "latex": "\\pi\\text{-electrons} = 4n + 2 \\quad (n = 0, 1, 2, \\dots)",
+      "units": "$\\text{e}^-$",
+      "condition": "Must be cyclic, planar, fully conjugated",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=7945s"
+    },
+    {
+      "name": "Anti-Aromatic Rule",
+      "latex": "\\pi\\text{-electrons} = 4n \\quad (n = 1, 2, 3, \\dots)",
+      "units": "$\\text{e}^-$",
+      "condition": "Cyclic, planar, fully conjugated (COT escapes into tub shape)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=7945s"
+    },
+    {
+      "name": "pKa vs Ka Acidity Link",
+      "latex": "\\text{p}K_a = -\\log_{10} K_a",
+      "units": "$\\text{dimensionless}$",
+      "condition": "Stronger acid $\\implies$ higher $K_a$, LOWER $\\text{p}K_a$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=17940s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Stability vs HOH & HOC Inversion Card",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Stability Rankings — Three Gold Rules\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Stability Rankings — Three Gold Rules</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">AROMATIC > NON > ANTI</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">6π / 2π / 10π (best)</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">COT (tub) = Non-arom.</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Cyclobutadiene (4π) worst</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">ALKENE HOH (ISOMERS)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Higher α-H = More stable</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">More stable = LOWER HOH</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">trans < cis (sterics)</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">AQUEOUS AMINE BASE</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Me: 2° > 1° > 3° > NH₃</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Et: 2° > 3° > 1° > NH₃</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Gas: 3° > 2° > 1° > NH₃</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Halogen anomaly on benzene: −I > +M (deactivating), yet +M still directs EAS to ortho/para!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=7945s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "COT Is NOT Anti-Aromatic!",
+      "trick": "Cyclooctatetraene ($\\text{C}_8\\text{H}_8$) has $8\\pi$ e⁻, so students pick anti-aromatic — WRONG! It bends into a non-planar <strong>tub shape</strong> to become <strong>non-aromatic</strong>.",
+      "fails": "Fails nowhere — classic #1 JEE trap.",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=7945s"
+    },
+    {
+      "name": "Halogen Dual Personality",
+      "trick": "On benzene, $-\\text{F}, -\\text{Cl}, -\\text{Br}, -\\text{I}$ pull rate <strong>down</strong> ($-I > +M$, deactivating) yet push incoming $\\text{E}^+$ to <strong>ortho/para</strong> ($+M$ stabilises $\\sigma$-complex at <em>o/p</em>!).",
+      "fails": "Fails only in $\\text{S}_N\\text{Ar}$ where strong $-I$ actually helps stabilise the Meisenheimer carbanion.",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=10724s"
+    },
+    {
+      "name": "213 / 231 Amine Basicity Code",
+      "trick": "In water: <strong>Me = 2-1-3</strong> ($2^\\circ > 1^\\circ > 3^\\circ$), <strong>Et = 2-3-1</strong> ($2^\\circ > 3^\\circ > 1^\\circ$). In gas phase: always <strong>3-2-1</strong>!",
+      "fails": "Fails in non-polar aprotic solvents where H-bond solvation disappears.",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=17940s"
+    },
+    {
+      "name": "HOH = Count Less-Stable Double Bonds",
+      "trick": "For isomeric alkenes, count $\\alpha$-H: MORE $\\alpha$-H $\\implies$ more stable $\\implies$ <strong>LOWER</strong> Heat of Hydrogenation (less heat released).",
+      "fails": "Fails if comparing alkenes with different numbers of $\\pi$-bonds (always normalise per mole of $\\text{H}_2$!).",
+      "url": "https://www.youtube.com/watch?v=FFCT-lh86tA&t=13994s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — GOC",
+    "mustKnow": [
+      "Effect power: M/R > H > I. Halogen exception: −I > +M (deactivating, o/p-directing).",
+      "Aromatic (4n+2): C₃H₃⁺ (2π), benzene (6π), C₅H₅⁻ (6π), C₇H₇⁺ (6π). COT (C₈H₈) is NON-aromatic (tub).",
+      "Cyclopropylmethyl cation (dancing resonance) > benzyl / 3° carbocation.",
+      "Lower HOH = more stable alkene. Lower HOC (isomers) = more stable.",
+      "Ortho effect: o-substituted benzoic acids > benzoic acid; o-anilines < aniline.",
+      "Aqueous amines: Me (2°>1°>3°>NH₃), Et (2°>3°>1°>NH₃). Gas: 3°>2°>1°>NH₃."
+    ],
+    "formulas": [
+      "Aromatic: 4n+2 π e⁻",
+      "Anti-aromatic: 4n π e⁻",
+      "pK_a = −log₁₀ K_a"
+    ],
+    "trapKillers": [
+      "Cyclooctatetraene is NON-aromatic (tub-shaped), NOT anti-aromatic!",
+      "Cyclopentadiene is surprisingly acidic (pK_a ≈ 16) because C₅H₅⁻ is aromatic (6π).",
+      "Dipole moment of pyrrole points toward the ring; furan/pyridine toward electronegative atom."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "Cyclooctatetraene ($\\text{C}_8\\text{H}_8$) at room temperature is classified as:",
+      "ans": "(C)",
+      "sol": "To escape anti-aromatic destabilisation ($8\\pi$), it adopts a non-planar tub conformation.",
+      "opts": [
+        "(A) Aromatic",
+        "(B) Anti-aromatic",
+        "(C) Non-aromatic (tub-shaped)",
+        "(D) Quasi-aromatic"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "Which species is <strong>anti-aromatic</strong> (assuming planar)?",
+      "ans": "(C)",
+      "sol": "Cyclopentadienyl cation ($\\text{C}_5\\text{H}_5^+$) is cyclic, planar, fully conjugated with $4\\pi$ electrons.",
+      "opts": [
+        "(A) $\\text{C}_3\\text{H}_3^+$",
+        "(B) $\\text{C}_5\\text{H}_5^-$",
+        "(C) $\\text{C}_5\\text{H}_5^+$",
+        "(D) $\\text{C}_7\\text{H}_7^+$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "On a benzene ring, halogens ($-\\text{Cl}, -\\text{Br}$) are:",
+      "ans": "(B)",
+      "sol": "$-I$ outweighs $+M$ (deactivating), while $+M$ stabilises the <em>o/p</em> $\\sigma$-complex.",
+      "opts": [
+        "(A) Activating and <em>meta</em>-directing",
+        "(B) Deactivating and <em>ortho/para</em>-directing",
+        "(C) Activating and <em>ortho/para</em>-directing",
+        "(D) Deactivating and <em>meta</em>-directing"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "In aqueous solution, the correct basic strength order for ethylamines is:",
+      "ans": "(C)",
+      "sol": "Ethylamines in water follow the <strong>2-3-1</strong> order due to balanced $+I$ and H-bond solvation.",
+      "opts": [
+        "(A) $3^\\circ > 2^\\circ > 1^\\circ > \\text{NH}_3$",
+        "(B) $2^\\circ > 1^\\circ > 3^\\circ > \\text{NH}_3$",
+        "(C) $2^\\circ > 3^\\circ > 1^\\circ > \\text{NH}_3$",
+        "(D) $\\text{NH}_3 > 1^\\circ > 2^\\circ > 3^\\circ$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "In the <strong>gas phase</strong>, the basic strength order of methylamines is:",
+      "ans": "(B)",
+      "sol": "No solvation in gas phase — purely inductive $+I$ dominates.",
+      "opts": [
+        "(A) $2^\\circ > 1^\\circ > 3^\\circ$",
+        "(B) $3^\\circ > 2^\\circ > 1^\\circ > \\text{NH}_3$",
+        "(C) $1^\\circ > 2^\\circ > 3^\\circ$",
+        "(D) $\\text{NH}_3 > 1^\\circ > 2^\\circ > 3^\\circ$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "Which ion has the highest thermodynamic stability in the gas phase?",
+      "ans": "(C)",
+      "sol": "Tropylium cation is cyclic, planar, fully conjugated with $6\\pi$ electrons (aromatic).",
+      "opts": [
+        "(A) $\\text{CH}_3^+$",
+        "(B) $\\text{C}_5\\text{H}_5^+$",
+        "(C) $\\text{C}_7\\text{H}_7^+$ (tropylium)",
+        "(D) $\\text{CH}_2=\\text{CH}^+$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "How many $\\alpha$-hydrogen atoms participate in hyperconjugation in the <em>tert</em>-butyl carbocation, $(\\text{CH}_3)_3\\text{C}^+$?",
+      "ans": "9",
+      "sol": "Three $-\\text{CH}_3$ groups directly on $C^+ \\implies 3 \\times 3 = 9$ $\\alpha$-H atoms."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "How many $\\pi$-electrons are delocalised in the aromatic cyclopentadienyl anion ($\\text{C}_5\\text{H}_5^-$)?",
+      "ans": "6",
+      "sol": "Two double bonds ($4$) + one lone pair in $p$-orbital ($2$) $= 6\\pi$ electrons."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "How many $\\alpha$-hydrogen atoms are present in 2,3-dimethylbut-2-ene?",
+      "ans": "12",
+      "sol": "Four methyl groups attached directly to the $\\text{C=C}$ carbons $\\implies 12$ $\\alpha$-H."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "How many $\\pi$-electrons does the aromatic cyclopropenyl cation ($\\text{C}_3\\text{H}_3^+$) contain?",
+      "ans": "2",
+      "sol": "Matches $4n+2$ with $n=0$ ($2\\pi$ electrons)."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "How many equivalent resonating structures exist for the carbonate ion ($\\text{CO}_3^{2-}$)?",
+      "ans": "3",
+      "sol": "The double bond rotates equivalently across the 3 oxygen atoms."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "Which alkene has the <strong>lowest</strong> heat of hydrogenation (is most stable)?",
+      "ans": "(D)",
+      "sol": "12 $\\alpha$-H atoms make tetramethylethene the most stabilised alkene $\\Rightarrow$ lowest HOH.",
+      "opts": [
+        "(A) Ethene",
+        "(B) Propene",
+        "(C) <em>cis</em>-But-2-ene",
+        "(D) 2,3-Dimethylbut-2-ene"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "Which substituted benzoic acid is the <strong>strongest</strong> acid?",
+      "ans": "(C)",
+      "sol": "Strong $-I/-M$ of $-\\text{NO}_2$ plus the ortho effect dramatically stabilises the benzoate anion.",
+      "opts": [
+        "(A) Benzoic acid",
+        "(B) <em>p</em>-Methylbenzoic acid",
+        "(C) <em>o</em>-Nitrobenzoic acid",
+        "(D) <em>p</em>-Methoxybenzoic acid"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "Why is cyclopropylmethyl carbocation unusually stable?",
+      "ans": "(B)",
+      "sol": "High $p$-character bent cyclopropane C–C $\\sigma$-orbitals overlap directly with the empty $p$-orbital.",
+      "opts": [
+        "(A) Anti-aromatic stabilisation",
+        "(B) Dancing ($\\sigma$-bond / bent-orbital) resonance",
+        "(C) Hydrogen bonding",
+        "(D) Bredt's rule"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "Among $\\text{CH}_3\\text{CH}_2^+, (\\text{CH}_3)_2\\text{CH}^+, (\\text{CH}_3)_3\\text{C}^+$, how many $\\alpha$-H atoms does the <strong>least</strong> stable one have?",
+      "ans": "3",
+      "sol": "Ethyl carbocation ($\\text{CH}_3\\text{CH}_2^+$) has only 3 $\\alpha$-H atoms."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "Arrange acidity in descending order: $\\text{HCOOH}$ (I), $\\text{CH}_3\\text{COOH}$ (II), $\\text{FCH}_2\\text{COOH}$ (III).",
+      "ans": "(A)",
+      "sol": "Strong $-I$ of F makes fluoroacetic acid strongest; $+I$ of $-\\text{CH}_3$ weakens acetic acid below formic acid.",
+      "opts": [
+        "(A) $\\text{III} > \\text{I} > \\text{II}$",
+        "(B) $\\text{I} > \\text{III} > \\text{II}$",
+        "(C) $\\text{II} > \\text{I} > \\text{III}$",
+        "(D) $\\text{III} > \\text{II} > \\text{I}$"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "Which compound is <strong>non-planar</strong> and therefore avoids being anti-aromatic?",
+      "ans": "(C)",
+      "sol": "COT adopts a tub shape to avoid $8\\pi$ anti-aromaticity.",
+      "opts": [
+        "(A) Benzene",
+        "(B) Pyrrole",
+        "(C) Cyclooctatetraene",
+        "(D) Furan"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "How many $\\pi$-electrons are involved in the aromatic sextet of <strong>pyrrole</strong> ($\\text{C}_4\\text{H}_5\\text{N}$)?",
+      "ans": "6",
+      "sol": "Two C=C bonds ($4$) + N lone pair ($2$, delocalised in ring $p$-orbital) $= 6\\pi$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "Which nitrogen-containing base is the <strong>weakest</strong> in aqueous solution?",
+      "ans": "(B)",
+      "sol": "$-\\text{NO}_2$ exerts strong $-M$ and $-I$, pulling the aniline lone pair deeply into the ring.",
+      "opts": [
+        "(A) Aniline",
+        "(B) <em>p</em>-Nitroaniline",
+        "(C) <em>p</em>-Methoxyaniline",
+        "(D) Cyclohexylamine"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "Compare acidic strength: <em>o</em>-nitrophenol vs <em>p</em>-nitrophenol.",
+      "ans": "(B)",
+      "sol": "Intramolecular H-bonding (chelation) makes <em>o</em>-nitrophenol slightly less acidic (and much more volatile!) than <em>p</em>-nitrophenol.",
+      "opts": [
+        "(A) <em>o</em>-nitrophenol > <em>p</em>-nitrophenol",
+        "(B) <em>p</em>-nitrophenol > <em>o</em>-nitrophenol (intramolecular H-bond locks H in ortho)",
+        "(C) Equal",
+        "(D) Both neutral"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "How many total acidic protons can be abstracted from $\\text{CH}_3\\text{COCH}_2\\text{COCH}_3$ vs cyclopentadiene by a single strong base equivalent? Enter the number of $\\alpha$-H in the active methylene $-\\text{CH}_2-$ group of acetylacetone.",
+      "ans": "2",
+      "sol": "The central $-\\text{CH}_2-$ sits between two carbonyls (2 doubly activated acidic protons)."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "Which bond in propene ($\\text{CH}_3-\\text{CH}=\\text{CH}_2$) is shortened relative to a normal single C–C bond due to hyperconjugation?",
+      "ans": "(B)",
+      "sol": "No-bond resonance gives partial double-bond character to the $\\text{C2}-\\text{C3}$ ($\\text{C}_{sp^2}-\\text{C}_{sp^3}$) bond.",
+      "opts": [
+        "(A) $\\text{C1}-\\text{C2}$",
+        "(B) $\\text{C2}-\\text{C3}$",
+        "(C) $\\text{C}-\\text{H}$ on C1",
+        "(D) None"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "Which hydrocarbon has an unusually low $\\text{p}K_a \\approx 16$ (comparable to water/alcohols)?",
+      "ans": "(B)",
+      "sol": "Deprotonating cyclopentadiene produces the aromatic $6\\pi$ $\\text{C}_5\\text{H}_5^-$ anion.",
+      "opts": [
+        "(A) Cyclohexane",
+        "(B) Cyclopentadiene",
+        "(C) Propene",
+        "(D) Toluene"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "How many $\\pi$-electrons are present in the naphthalene molecule?",
+      "ans": "10",
+      "sol": "$4n+2$ with $n=2 \\implies 10\\pi$ electrons (aromatic)."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "Inductive effect operates strictly through:",
+      "ans": "(B)",
+      "sol": "Inductive polarisation transmits along $\\sigma$-bonds and fades sharply after 3 bonds.",
+      "opts": [
+        "(A) $\\pi$-bonds",
+        "(B) $\\sigma$-bonds",
+        "(C) Lone pairs only",
+        "(D) Empty $d$-orbitals"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "What is the hybridisation state of a singlet methyl carbocation $\\text{CH}_3^+$? Enter 2 for $sp^2$, 3 for $sp^3$.",
+      "ans": "2",
+      "sol": "3 $\\sigma$ bonds + 0 lone pairs $\\Rightarrow sp^2$ trigonal planar with empty $p$-orbital."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "acid-base",
+      "q": "Stronger acids always have:",
+      "ans": "(B)",
+      "sol": "$K_a\\uparrow \\implies \\text{p}K_a\\downarrow$.",
+      "opts": [
+        "(A) Higher $\\text{p}K_a$",
+        "(B) Lower $\\text{p}K_a$ and more stable conjugate base",
+        "(C) Stronger conjugate base",
+        "(D) Zero resonance"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aromaticity",
+      "q": "In Hückel's rule $4n+2$, what integer $n$ corresponds to benzene?",
+      "ans": "1",
+      "sol": "$4(1)+2 = 6\\pi$ electrons."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "Homolytic cleavage of a covalent bond generates:",
+      "ans": "(B)",
+      "sol": "Symmetric bond breaking gives each fragment one electron.",
+      "opts": [
+        "(A) Carbocation + carbanion",
+        "(B) Two free radicals",
+        "(C) Carbene",
+        "(D) Zwitterion"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "effects",
+      "q": "According to Bredt's rule, a double bond is forbidden at the:",
+      "ans": "(B)",
+      "sol": "Geometric constraint prevents parallel $p$-orbital overlap at small bridgeheads.",
+      "opts": [
+        "(A) Terminal carbon",
+        "(B) Bridgehead carbon of small bicyclic rings",
+        "(C) Benzylic carbon",
+        "(D) Allylic carbon"
+      ]
+    }
+  ]
+}

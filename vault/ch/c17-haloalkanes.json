@@ -1,0 +1,643 @@
+{
+  "id": "c17-haloalkanes",
+  "handbookId": "C17",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 15 — Organic Compounds Containing Halogens",
+  "title": "Haloalkanes & Haloarenes (SN1, SN2, E1, E2 & Haloform)",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=7iJFvPI8vMM",
+  "videoTitle": "HALOALKANES & HALOARENES in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "6:06:05",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (6,026 Hindi/English auto-caption segments + 21 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; energy diagrams for SN1/SN2 and Walden inversion wedges are summarised cleanly — original board art UNVERIFIED.",
+      "Note: Remember ambident nucleophiles ($\\text{CN}^-/\\text{AgCN}$, $\\text{NO}_2^-/\\text{AgNO}_2$) switch attack site between ionic ($\\text{K}$) and covalent ($\\text{Ag}$) salts!"
+    ]
+  },
+  "priority": {
+    "rank": "#15 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.0,
+    "shiftsSeen": "44 / 58 (2024–2026)",
+    "trend": "2024: 1.1 → 2025: 0.9 → 2026: 0.8 Qs/paper",
+    "prerequisites": [
+      "GOC (C15)",
+      "Isomerism (C14b)"
+    ],
+    "bankPyqCount": 93,
+    "bankLink": {
+      "subj": "c",
+      "ch": 19
+    },
+    "studyLink": "C17"
+  },
+  "coreNotes": [
+    {
+      "id": "sn-mech",
+      "title": "SN1 vs SN2 vs SNAr & Ambident Nucleophiles",
+      "ts": "1:13:40",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=4420s",
+      "points": [
+        {
+          "text": "<strong>$\\text{S}_N2$</strong>: 1-step concerted, rate $= k[\\text{RX}][\\text{Nu}^-]$, <strong>100% Walden inversion</strong>, NO rearrangement! Reactivity: $\\text{CH}_3 > 1^\\circ > 2^\\circ > 3^\\circ$ (blocked by sterics!). Favoured by <strong>polar aprotic solvents</strong> (DMSO, DMF, acetone, ACN) & strong $\\text{Nu}^-$.",
+          "ts": "1:13:40",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=4420s"
+        },
+        {
+          "text": "<strong>$\\text{S}_N1$</strong>: 2-step via planar carbocation, rate $= k[\\text{RX}]$, <strong>racemisation</strong> (slightly more inversion due to ion pair), <strong>YES rearrangement!</strong> Reactivity: benzyl/allyl $> 3^\\circ > 2^\\circ > 1^\\circ$. Favoured by <strong>polar protic solvents</strong> ($\\text{H}_2\\text{O}$, ROH).",
+          "ts": "1:13:40",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=4420s"
+        },
+        {
+          "text": "<strong>Ambident Nucleophiles</strong>: $\\text{KCN}$ (ionic) $\\to \\text{R-CN}$ (nitrile); $\\text{AgCN}$ (covalent) $\\to \\text{R-NC}$ (isocyanide). $\\text{KNO}_2$ $\\to \\text{R-ONO}$ (alkyl nitrite); $\\text{AgNO}_2$ $\\to \\text{R-NO}_2$ (nitroalkane).",
+          "ts": "2:24:50",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=8690s"
+        },
+        {
+          "text": "<strong>Aryl / Vinyl halides resist $\\text{S}_N1/\\text{S}_N2$</strong> due to partial double-bond C–X resonance. $\\text{S}_N\\text{Ar}$ runs smoothly only with strong EWGs ($-\\text{NO}_2$) at <em>ortho/para</em> positions (Dow's process needs 623 K, 300 atm for chlorobenzene!).",
+          "ts": "0:21:58",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=1318s"
+        }
+      ]
+    },
+    {
+      "id": "prep-swap",
+      "title": "Alcohol → Halide, Finkelstein & Swarts",
+      "ts": "2:43:33",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=9813s",
+      "points": [
+        {
+          "text": "<strong>Lucas Test</strong> ($\\text{conc. HCl + anhy. ZnCl}_2$): $3^\\circ$ alcohol = <em>instant</em> turbidity; $2^\\circ$ = ~5 min; $1^\\circ$ = none at room temp (needs heating).",
+          "ts": "2:48:00",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=10080s"
+        },
+        {
+          "text": "<strong>$\\text{SOCl}_2$ (Darzen's process)</strong>: cleanest route to $\\text{R-Cl}$ because byproducts ($\\text{SO}_2, \\text{HCl}$) are gases! In pyridine $\\to$ <em>inversion</em> ($\\text{S}_N2$); without base $\\to$ <em>retention</em> ($\\text{S}_N i$).",
+          "ts": "2:48:00",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=10080s"
+        },
+        {
+          "text": "<strong>Finkelstein</strong>: $\\text{R-Cl/Br} + \\text{NaI} \\xrightarrow{\\text{acetone}} \\text{R-I} + \\text{NaCl/Br}\\downarrow$. <strong>Swarts</strong>: $\\text{R-Cl/Br} + \\text{AgF}/\\text{Hg}_2\\text{F}_2 \\to \\text{R-F}$.",
+          "ts": "2:43:33",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=9813s"
+        }
+      ]
+    },
+    {
+      "id": "elim-poly",
+      "title": "E1/E2 Eliminations & Polyhalogen Compounds",
+      "ts": "4:15:12",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=15312s",
+      "points": [
+        {
+          "text": "<strong>E2</strong>: 1-step, <strong>anti-periplanar</strong> $\\beta$-H required. Small base ($\\text{EtO}^-/\\text{alc. KOH}$) $\\to$ <strong>Zaitsev</strong> (more substituted alkene). Bulky base ($t\\text{-BuO}^-$) or poor leaving group ($\\text{F}^-$) $\\to$ <strong>Hofmann</strong> (less substituted alkene!).",
+          "ts": "4:32:34",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=16354s"
+        },
+        {
+          "text": "<strong>Chloroform ($\\text{CHCl}_3$)</strong>: air + sunlight oxidises it to poisonous <strong>phosgene ($\\text{COCl}_2$)</strong> — stored in dark amber bottles filled to the brim with 1% ethanol (converts phosgene to harmless diethyl carbonate!).",
+          "ts": "4:15:12",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=15312s"
+        },
+        {
+          "text": "<strong>Haloform / Carbylamine</strong>: $\\text{CHCl}_3 + \\text{alc. KOH} + 1^\\circ\\text{amine} \\to \\text{R-NC}$ (foul smell). $\\text{CCl}_4$ is non-flammable (fire extinguisher 'Pyrene', depletes ozone).",
+          "ts": "4:15:12",
+          "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=15312s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "SN1 vs SN2 Rate Laws",
+      "latex": "\\text{Rate}_{S_N1} = k[\\text{RX}], \\qquad \\text{Rate}_{S_N2} = k[\\text{RX}][\\text{Nu}^-]",
+      "units": "$\\text{M s}^{-1}$",
+      "condition": "Leaving group ability: $\\text{I}^- > \\text{Br}^- > \\text{Cl}^- \\gg \\text{F}^-$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=4420s"
+    },
+    {
+      "name": "Ambident Ag vs K Rule",
+      "latex": "\\text{KCN}\\to\\text{RCN}, \\;\\; \\text{AgCN}\\to\\text{RNC} \\quad|\\quad \\text{KNO}_2\\to\\text{RONO}, \\;\\; \\text{AgNO}_2\\to\\text{RNO}_2",
+      "units": "$\\text{regiochem}$",
+      "condition": "Ionic K-salt attacks via softer/more $-$ end; covalent Ag-salt via lone pair",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=8690s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "SN1 vs SN2 Master Comparison Matrix",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"SN1 vs SN2 — Exam Comparison Card\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">SN1 vs SN2 — Exam Comparison Card</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">SN2 (1-STEP)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">CH₃ > 1° > 2° > 3°</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Polar APROTIC (DMSO)</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">100% Walden Inversion</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">NO rearrangement</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">SN1 (2-STEP)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Benzyl/Allyl > 3° > 2°</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Polar PROTIC (H₂O)</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Racemic (±) product</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">YES rearrangement</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">ELIMINATION (E2)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Small base → Zaitsev</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Bulky t-BuO⁻ → Hofmann</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Needs anti-periplanar β-H</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Alcohol + SOCl₂ (Darzen): gases SO₂ + HCl escape cleanly — best prep of R–Cl!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=4420s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Leaving Group Rule Always Wins",
+      "trick": "For the same R group, rate of $\\text{S}_N1, \\text{S}_N2$, E1, and E2 ALL follow: $\\text{R-I} > \\text{R-Br} > \\text{R-Cl} > \\text{R-F}$ (weakest C–I bond breaks fastest!).",
+      "fails": "Fails only in $\\text{S}_N\\text{Ar}$ (addition-elimination where Ar–F is FASTEST because F stabilises the Meisenheimer anion!).",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=4420s"
+    },
+    {
+      "name": "Ag = Nitrogen, K = Carbon/Oxygen",
+      "trick": "With <strong>AgCN</strong> and <strong>AgNO₂</strong>, bond forms through <strong>N</strong> ($\\text{R-NC}$ and $\\text{R-NO}_2$)! With <strong>KCN</strong> $\\to \\text{R-CN}$ (C), <strong>KNO₂</strong> $\\to \\text{R-ONO}$ (O).",
+      "fails": "Fails nowhere — instant 4-mark winner.",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=8690s"
+    },
+    {
+      "name": "Bulky Base or F⁻ = Hofmann!",
+      "trick": "If you see $t\\text{-BuOK}$, LDA, or $\\text{R-F}$ undergoing E2, draw the <strong>less substituted</strong> alkene immediately.",
+      "fails": "Fails if only one type of $\\beta$-H exists.",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=16354s"
+    },
+    {
+      "name": "Phosgene Bottle Guard",
+      "trick": "$\\text{CHCl}_3 + \\frac{1}{2}\\text{O}_2 \\xrightarrow{h\\nu} \\text{COCl}_2 + \\text{HCl}$. Dark amber bottle + filled to brim + 1% EtOH prevents poisoning.",
+      "fails": "Fails nowhere — frequent NCERT assertion-reason Q.",
+      "url": "https://www.youtube.com/watch?v=7iJFvPI8vMM&t=15312s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Haloalkanes & Haloarenes",
+    "mustKnow": [
+      "SN2: CH₃ > 1° > 2° > 3°; polar aprotic (DMSO/DMF); Walden inversion; no rearr.",
+      "SN1: 3° > 2° > 1° (benzyl/allyl fastest); polar protic; racemic; YES rearr.",
+      "Ambident: KCN→RCN, AgCN→RNC; KNO₂→RONO, AgNO₂→RNO₂.",
+      "Finkelstein: NaI/acetone → R-I. Swarts: AgF → R-F. Darzen: SOCl₂ (best R-Cl).",
+      "E2: bulky base (t-BuO⁻) or R-F → Hofmann; alc. KOH → Zaitsev.",
+      "Chloroform + O₂ + light → toxic phosgene (COCl₂). Ar–F fastest in SNAr!"
+    ],
+    "formulas": [
+      "Leaving group: I⁻ > Br⁻ > Cl⁻ > F⁻",
+      "SNAr rate: Ar-F > Ar-Cl > Ar-Br > Ar-I"
+    ],
+    "trapKillers": [
+      "Aryl halides resist SN1/SN2, yet nitro-aryl FLUORIDES fly in SNAr!",
+      "SOCl₂ alone gives retention (SNi); SOCl₂ + pyridine gives inversion (SN2).",
+      "Lucas test turbidity: 3° instant, 2° ~5 min, 1° none at RT."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Which alkyl halide reacts <strong>fastest</strong> by the $\\text{S}_N2$ mechanism?",
+      "ans": "(D)",
+      "sol": "$\\text{S}_N2$ is governed by steric hindrance; methyl bromide has minimal crowding.",
+      "opts": [
+        "(A) $(\\text{CH}_3)_3\\text{C-Br}$",
+        "(B) $(\\text{CH}_3)_2\\text{CH-Br}$",
+        "(C) $\\text{CH}_3\\text{CH}_2\\text{-Br}$",
+        "(D) $\\text{CH}_3\\text{-Br}$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Which solvent strongly accelerates an $\\text{S}_N2$ reaction?",
+      "ans": "(C)",
+      "sol": "Polar aprotic solvents solvate cations while leaving nucleophiles naked and reactive.",
+      "opts": [
+        "(A) Water",
+        "(B) Ethanol",
+        "(C) DMSO (dimethyl sulphoxide)",
+        "(D) Acetic acid"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Reaction of $\\text{C}_2\\text{H}_5\\text{Br}$ with covalent $\\text{AgCN}$ yields predominantly:",
+      "ans": "(B)",
+      "sol": "$\\text{AgCN}$ is largely covalent, forcing attack via the free lone pair on nitrogen.",
+      "opts": [
+        "(A) Propanenitrile ($\\text{C}_2\\text{H}_5\\text{CN}$)",
+        "(B) Ethyl isocyanide ($\\text{C}_2\\text{H}_5\\text{NC}$)",
+        "(C) Ethene",
+        "(D) Ethanol"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-swap",
+      "q": "Which reagent gives the <strong>purest</strong> alkyl chloride from an alcohol because both byproducts are gases?",
+      "ans": "(C)",
+      "sol": "Darzen's process produces gaseous $\\text{SO}_2$ and $\\text{HCl}$ which escape cleanly.",
+      "opts": [
+        "(A) $\\text{PCl}_5$",
+        "(B) $\\text{PCl}_3$",
+        "(C) $\\text{SOCl}_2$ (thionyl chloride)",
+        "(D) $\\text{HCl}$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "elim-poly",
+      "q": "Chloroform exposed to air and sunlight slowly oxidises to poisonous:",
+      "ans": "(B)",
+      "sol": "$2\\text{CHCl}_3 + \\text{O}_2 \\xrightarrow{h\\nu} 2\\text{COCl}_2 + 2\\text{HCl}$.",
+      "opts": [
+        "(A) $\\text{CCl}_4$",
+        "(B) $\\text{COCl}_2$ (phosgene)",
+        "(C) $\\text{CO}_2$",
+        "(D) $\\text{CH}_2\\text{Cl}_2$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-swap",
+      "q": "The Finkelstein reaction prepares alkyl iodides using:",
+      "ans": "(B)",
+      "sol": "$\\text{NaCl}/\\text{NaBr}$ precipitates in dry acetone, driving the equilibrium forward.",
+      "opts": [
+        "(A) $\\text{AgF}$",
+        "(B) $\\text{NaI}$ in dry acetone",
+        "(C) $\\text{KI}$ in water",
+        "(D) $\\text{I}_2/\\text{H}_2\\text{O}$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "In the $\\text{S}_N1$ rate law $\\text{Rate} = k[\\text{RX}]$, what is the overall kinetic order of the reaction?",
+      "ans": "1",
+      "sol": "Rate depends only on the substrate concentration."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "How many transition states appear on the reaction coordinate diagram of a 2-step $\\text{S}_N1$ reaction?",
+      "ans": "2",
+      "sol": "One peak for carbocation formation (RDS), one peak for nucleophilic capture."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "How many intermediates (energy valleys) appear in a concerted 1-step $\\text{S}_N2$ reaction?",
+      "ans": "0",
+      "sol": "$\\text{S}_N2$ has 1 transition state and 0 intermediates."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "elim-poly",
+      "q": "Heating 2-bromobutane with bulky potassium <em>tert</em>-butoxide ($t\\text{-BuOK}$) gives mainly:",
+      "ans": "(B)",
+      "sol": "Sterically bulky base abstracts the more accessible terminal $\\beta$-H.",
+      "opts": [
+        "(A) But-2-ene (Zaitsev)",
+        "(B) But-1-ene (Hofmann)",
+        "(C) Butan-2-ol",
+        "(D) Butyne"
+      ]
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-swap",
+      "q": "Swarts reaction is specifically used to prepare:",
+      "ans": "(B)",
+      "sol": "Heating $\\text{R-Cl/Br}$ with $\\text{AgF, Hg}_2\\text{F}_2, \\text{CoF}_2$, or $\\text{SbF}_3$ gives $\\text{R-F}$.",
+      "opts": [
+        "(A) Alkyl iodides",
+        "(B) Alkyl fluorides",
+        "(C) Alkyl bromides",
+        "(D) Aryl chlorides"
+      ]
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Reaction of $\\text{CH}_3\\text{Br}$ with $\\text{KNO}_2$ gives primarily:",
+      "ans": "(B)",
+      "sol": "Ionic $\\text{KNO}_2$ attacks preferentially through the negatively charged oxygen.",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{NO}_2$",
+        "(B) $\\text{CH}_3\\text{ONO}$ (methyl nitrite)",
+        "(C) $\\text{CH}_3\\text{NH}_2$",
+        "(D) $\\text{CH}_3\\text{CN}$"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "For nucleophilic aromatic substitution ($\\text{S}_N\\text{Ar}$) of 2,4-dinitrohalobenzenes with $\\text{OH}^-$, the <strong>fastest</strong> reacting halide is:",
+      "ans": "(A)",
+      "sol": "RDS is formation of the Meisenheimer carbanion; the strongly electronegative F stabilises it best!",
+      "opts": [
+        "(A) $\\text{Ar-F}$",
+        "(B) $\\text{Ar-Cl}$",
+        "(C) $\\text{Ar-Br}$",
+        "(D) $\\text{Ar-I}$"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "prep-swap",
+      "q": "Which alcohol gives turbidity <strong>instantaneously</strong> with Lucas reagent ($\\text{conc. HCl + ZnCl}_2$)?",
+      "ans": "(D)",
+      "sol": "Tertiary carbocation forms instantly at room temperature.",
+      "opts": [
+        "(A) Methanol",
+        "(B) Butan-1-ol",
+        "(C) Propan-2-ol",
+        "(D) 2-Methylpropan-2-ol ($3^\\circ$)"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "If an optically pure $(R)$-alkyl halide undergoes $\\text{S}_N2$ with $\\text{OH}^-$, what % of inverted product forms ideally?",
+      "ans": "100",
+      "sol": "Backside attack guarantees complete Walden inversion."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "elim-poly",
+      "q": "When 2-chlorobutane reacts with alcoholic $\\text{KOH}$, the major product is:",
+      "ans": "(B)",
+      "sol": "Zaitsev product is but-2-ene; <em>trans</em> dominates over <em>cis</em> due to lower steric repulsion.",
+      "opts": [
+        "(A) But-1-ene",
+        "(B) <em>trans</em>-But-2-ene",
+        "(C) <em>cis</em>-But-2-ene",
+        "(D) Butan-2-ol"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Which halide is <strong>virtually unreactive</strong> in both $\\text{S}_N1$ and $\\text{S}_N2$ under normal conditions?",
+      "ans": "(C)",
+      "sol": "Resonance partial double bond + $sp^2$ C + ring repulsion block both pathways.",
+      "opts": [
+        "(A) Benzyl chloride",
+        "(B) Allyl chloride",
+        "(C) Chlorobenzene",
+        "(D) <em>tert</em>-Butyl chloride"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "prep-swap",
+      "q": "In the reaction of 1 mol $\\text{C}_2\\text{H}_5\\text{OH}$ with $\\text{SOCl}_2$, how many moles of gaseous byproducts ($\\text{SO}_2 + \\text{HCl}$) evolve?",
+      "ans": "2",
+      "sol": "$\\text{C}_2\\text{H}_5\\text{OH} + \\text{SOCl}_2 \\to \\text{C}_2\\text{H}_5\\text{Cl} + \\text{SO}_2(g) + \\text{HCl}(g)$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Arrange rate of $\\text{S}_N1$ solvolysis: (I) $\\text{PhCH}_2\\text{Cl}$, (II) $\\text{CH}_3\\text{CH}_2\\text{Cl}$, (III) $\\text{Ph}_2\\text{CHCl}$.",
+      "ans": "(A)",
+      "sol": "Two phenyl rings stabilise the carbocation by resonance far more than one ring or none.",
+      "opts": [
+        "(A) $\\text{III} > \\text{I} > \\text{II}$",
+        "(B) $\\text{I} > \\text{III} > \\text{II}$",
+        "(C) $\\text{II} > \\text{I} > \\text{III}$",
+        "(D) $\\text{III} > \\text{II} > \\text{I}$"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "elim-poly",
+      "q": "Why is a small amount (~1%) of ethanol added to dark chloroform bottles?",
+      "ans": "(B)",
+      "sol": "$\\text{COCl}_2 + 2\\text{C}_2\\text{H}_5\\text{OH} \\to (\\text{C}_2\\text{H}_5\\text{O})_2\\text{CO} + 2\\text{HCl}$.",
+      "opts": [
+        "(A) To increase boiling point",
+        "(B) To convert toxic phosgene into harmless diethyl carbonate",
+        "(C) To act as a catalyst",
+        "(D) To prevent freezing"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "In the Grignard reagent $\\text{CH}_3\\text{MgBr}$, what is the formal charge sign on the carbon atom bonded to Mg? Enter $-1$ for negative, $+1$ for positive.",
+      "ans": "-1",
+      "sol": "C ($2.55$) is much more electronegative than Mg ($1.31$), making the alkyl group strongly nucleophilic/carbanionic."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Heating chlorobenzene with $\\text{NaOH}$ at $623\\text{ K}, 300\\text{ atm}$ followed by acidification to yield phenol is known as:",
+      "ans": "(B)",
+      "sol": "Industrial synthesis of phenol via benzyne/harsh nucleophilic aromatic substitution.",
+      "opts": [
+        "(A) Finkelstein reaction",
+        "(B) Dow's process",
+        "(C) Wurtz–Fittig reaction",
+        "(D) Sandmeyer reaction"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Wurtz–Fittig reaction couples an aryl halide and an alkyl halide using:",
+      "ans": "(B)",
+      "sol": "Gives alkylbenzene (e.g., bromobenzene + bromomethane $\\to$ toluene).",
+      "opts": [
+        "(A) $\\text{Mg}/\\text{ether}$",
+        "(B) $\\text{Na}/\\text{dry ether}$",
+        "(C) $\\text{Zn}/\\text{HCl}$",
+        "(D) $\\text{Cu}/\\Delta$"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "How many moles of $\\text{Na}$ atoms are consumed per mole of product formed in a symmetrical Wurtz coupling $2\\text{RX} + 2\\text{Na} \\to \\text{R-R} + 2\\text{NaX}$?",
+      "ans": "2",
+      "sol": "Two Na atoms remove two halide ions as $2\\text{NaX}$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Which halide is the <strong>best</strong> leaving group in aqueous $\\text{S}_N1$?",
+      "ans": "(D)",
+      "sol": "Weakest C–I bond and best charge dispersal in large $\\text{I}^-$.",
+      "opts": [
+        "(A) $\\text{F}^-$",
+        "(B) $\\text{Cl}^-$",
+        "(C) $\\text{Br}^-$",
+        "(D) $\\text{I}^-$"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "How many stereochemical outcomes dominate in a 1-step $\\text{S}_N2$ reaction at a chiral carbon? Enter 1 (inversion only) or 2 (racemic).",
+      "ans": "1",
+      "sol": "Strictly backside inversion."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "$\\text{CH}_3\\text{Br} + \\text{KCN} \\to$ major product is:",
+      "ans": "(B)",
+      "sol": "Ionic KCN attacks via carbon to form the nitrile.",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{NC}$",
+        "(B) $\\text{CH}_3\\text{CN}$",
+        "(C) $\\text{CH}_4$",
+        "(D) $\\text{CH}_3\\text{OH}$"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-swap",
+      "q": "Lucas reagent uses $\\text{conc. HCl}$ mixed with anhydrous _____ (atomic number of the metal cation = ?).",
+      "ans": "30",
+      "sol": "Anhydrous $\\text{ZnCl}_2$; atomic number of Zn is 30."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "elim-poly",
+      "q": "Reagent causing dehydrohalogenation of ethyl bromide to ethene is:",
+      "ans": "(B)",
+      "sol": "Aqueous $\\text{KOH}$ substitutes ($\\to$ ethanol); alcoholic $\\text{KOH}$ eliminates ($\\to$ ethene)!",
+      "opts": [
+        "(A) Aqueous $\\text{KOH}$",
+        "(B) Alcoholic $\\text{KOH}$",
+        "(C) Water",
+        "(D) $\\text{NaI}$/acetone"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "sn-mech",
+      "q": "Reaction of chloroform with primary amine and alcoholic $\\text{KOH}$ is the:",
+      "ans": "(B)",
+      "sol": "Forms foul-smelling isocyanide ($\\text{R-NC}$); detects $1^\\circ$ amines exclusively.",
+      "opts": [
+        "(A) Reimer–Tiemann reaction",
+        "(B) Carbylamine (isocyanide) test",
+        "(C) Cannizzaro reaction",
+        "(D) Hofmann bromamide reaction"
+      ]
+    }
+  ]
+}

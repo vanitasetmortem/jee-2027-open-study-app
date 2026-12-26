@@ -1,0 +1,656 @@
+{
+  "id": "c18-alcohols-phenols-ethers",
+  "handbookId": "C18",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 16 — Organic Compounds Containing Oxygen (Alcohols, Phenols, Ethers)",
+  "title": "Alcohols, Phenols & Ethers (Williamson, HI, Kolbe & RT)",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=vJIUOCilzxA",
+  "videoTitle": "ALCOHOLS, PHENOLS AND ETHERS in 1 Shot | From Zero to Hero | JEE Main & Advanced",
+  "duration": "3:59:07",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (3,955 Hindi/English auto-caption segments + 0 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Video vJIUOCilzxA has 0 official YouTube chapter markers; timestamps below are approximate anchors sampled directly from the Hindi auto-transcript (3,955 segments) — exact subtopic start times are UNVERIFIED.",
+      "Board frames returned HTTP 403 from cloud VM; mechanism arrows and phenol substitution diagrams are summarised cleanly in NCERT-verified prose — slide drawings UNVERIFIED.",
+      "Note: PDF entry IDo8B0c5Xis was mislabeled as Aldehydes (actually Alcohols duplicate) and was skipped."
+    ]
+  },
+  "priority": {
+    "rank": "#17 Chemistry Overall (58-shift audit)",
+    "avgQs": 0.9,
+    "shiftsSeen": "36 / 58 (2024–2026)",
+    "trend": "2024: 1.0 → 2025: 0.6 → 2026: 1.0 Qs/paper",
+    "prerequisites": [
+      "GOC (C15)",
+      "Haloalkanes (C17)"
+    ],
+    "bankPyqCount": 69,
+    "bankLink": {
+      "subj": "c",
+      "ch": 20
+    },
+    "studyLink": "C18"
+  },
+  "coreNotes": [
+    {
+      "id": "alc-ox",
+      "title": "Alcohols: Acidity, Dehydration & Oxidation Selectivity",
+      "ts": "0:10:22",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=622s",
+      "points": [
+        {
+          "text": "<strong>Acidic strength</strong>: Phenol $\\gg \\text{H}_2\\text{O} > \\text{CH}_3\\text{OH} > 1^\\circ > 2^\\circ > 3^\\circ$ alcohol. (Wait: methanol beats water slightly in water p$K_a$ ~15.5 vs 15.7; ethanol ~15.9!).",
+          "ts": "0:10:22",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=622s"
+        },
+        {
+          "text": "<strong>Dehydration</strong> ($\\text{conc. H}_2\\text{SO}_4/\\Delta$): ease is $3^\\circ > 2^\\circ > 1^\\circ$ (via carbocation; rearranges to most stable alkene!). Temperature matters: ethanol at $170^\\circ\\text{C} \\to$ ethene; at $140^\\circ\\text{C} \\to$ diethyl ether.",
+          "ts": "0:34:17",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=2057s"
+        },
+        {
+          "text": "<strong>Oxidation selectivity</strong>: $1^\\circ$ alcohol + <strong>PCC / PDC / $\\text{Cu}, 573\\text{ K}$</strong> $\\to$ <strong>aldehyde</strong> (stops cleanly!). $1^\\circ$ + $\\text{KMnO}_4 / \\text{Jones} (\\text{CrO}_3/\\text{H}_2\\text{SO}_4)$ $\\to$ <strong>carboxylic acid</strong>. $2^\\circ \\to$ ketone. $3^\\circ$ resists oxidation (with $\\text{Cu}, 573\\text{ K} \\to$ <em>dehydrates to alkene!</em>).",
+          "ts": "1:07:32",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=4052s"
+        }
+      ]
+    },
+    {
+      "id": "phenols",
+      "title": "Phenols: Acidity, Reimer–Tiemann, Kolbe & Br₂ Water",
+      "ts": "1:41:17",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=6077s",
+      "points": [
+        {
+          "text": "<strong>Industrial Cumene Process</strong>: benzene + propene $\\to$ cumene $\\xrightarrow{\\text{O}_2, \\;\\text{H}^+}$ <strong>phenol + acetone</strong> (both valuable!).",
+          "ts": "1:41:17",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=6077s"
+        },
+        {
+          "text": "<strong>$\\text{Br}_2$ solvent switch</strong>: phenol + $\\text{Br}_2/\\text{H}_2\\text{O}$ (polar) $\\to$ <strong>2,4,6-tribromophenol</strong> (white ppt!). Phenol + $\\text{Br}_2/\\text{CS}_2$ or $\\text{CHCl}_3$ (non-polar, low $T$) $\\to$ mainly <strong><em>p</em>-bromophenol</strong>.",
+          "ts": "2:14:52",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=8092s"
+        },
+        {
+          "text": "<strong>Reimer–Tiemann Reaction</strong>: phenol + $\\text{CHCl}_3 + \\text{aq. NaOH}$ $\\to$ <strong>salicylaldehyde</strong> (<em>o</em>-hydroxybenzaldehyde; electrophile is neutral dichlorocarbene <strong>$:\\text{CCl}_2$</strong>!). Using $\\text{CCl}_4$ gives salicylic acid.",
+          "ts": "3:20:28",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=12028s"
+        },
+        {
+          "text": "<strong>Kolbe–Schmitt Reaction</strong>: sodium phenoxide + $\\text{CO}_2$ ($4\\text{-}7\\text{ atm}, 400\\text{ K}$), then $\\text{H}^+$ $\\to$ <strong>salicylic acid</strong> (aspirin precursor!). Neutral $\\text{FeCl}_3$ gives a violet colour test with phenols.",
+          "ts": "2:48:58",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=10138s"
+        }
+      ]
+    },
+    {
+      "id": "ethers-hi",
+      "title": "Ethers: Williamson Synthesis & HI Cleavage Mechanism",
+      "ts": "3:43:02",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s",
+      "points": [
+        {
+          "text": "<strong>Williamson Synthesis</strong> ($\\text{R-O}^-\\text{Na}^+ + \\text{R'-X} \\xrightarrow{S_N2} \\text{R-O-R'}$): the <strong>alkyl halide $\\text{R'-X}$ MUST be $1^\\circ$ (or methyl)</strong>! If you pick a $3^\\circ$ halide, $\\text{E2}$ elimination gives an alkene instead of an ether!",
+          "ts": "3:43:02",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s"
+        },
+        {
+          "text": "<strong>HI Cleavage Golden Switch</strong>: (a) If <em>NO</em> $3^\\circ$/benzylic/allylic group $\\to$ <strong>$\\text{S}_N2$</strong>: $\\text{I}^-$ attacks the <strong>smaller/less hindered</strong> alkyl group ($\\text{CH}_3-\\text{O}-\\text{CH}_2\\text{CH}_3 + \\text{HI} \\to \\text{CH}_3\\text{I} + \\text{EtOH}$). (b) If <em>ONE</em> group is $3^\\circ$/benzyl/allyl $\\to$ <strong>$\\text{S}_N1$</strong>: $\\text{I}^-$ attacks the <strong>$3^\\circ$/benzyl/allyl</strong> carbon (gives $3^\\circ$ iodide + smaller alcohol!).",
+          "ts": "3:43:02",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s"
+        },
+        {
+          "text": "<strong>Aryl alkyl ether (anisole) + HI</strong>: $\\text{C}_{sp^2}-\\text{O}$ bond has partial double-bond character and NEVER breaks $\\to$ always gives <strong>phenol + $\\text{CH}_3\\text{I}$</strong>!",
+          "ts": "3:43:02",
+          "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Reimer–Tiemann Electrophile",
+      "latex": "\\text{CHCl}_3 + \\text{OH}^- \\longrightarrow \\,:\\!\\text{CCl}_2 \\;\\;(\\text{neutral electrophile})",
+      "units": "$\\text{intermediate}$",
+      "condition": "6-electron singlet carbene; gives salicylaldehyde",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=12028s"
+    },
+    {
+      "name": "HI Cleavage Decision Rule",
+      "latex": "1^\\circ/2^\\circ \\implies S_N2\\;(\\text{smaller R–I}) \\quad|\\quad 3^\\circ/\\text{Bn} \\implies S_N1\\;(3^\\circ/\\text{Bn–I})",
+      "units": "$\\text{regiochem}$",
+      "condition": "Anisole + HI ALWAYS gives Phenol + $\\text{CH}_3\\text{I}$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Ether Cleavage by HI — SN1 vs SN2 vs Aryl Rule",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"HI Cleavage of Unsymmetrical Ethers (3 Cases)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">HI Cleavage of Unsymmetrical Ethers (3 Cases)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">1° & 2° ONLY (SN2)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">I⁻ hits SMALLER R</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Me–O–Et + HI →</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MeI + EtOH</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">3° / BENZYL (SN1)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Carbocation forms!</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">t-Bu–O–Me + HI →</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">t-BuI + MeOH</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">ARYL ETHER (ANISOLE)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Ar–O bond resists!</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Ph–O–Me + HI →</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Phenol + MeI (always)</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">With EXCESS HI (and heat), the resulting alcohol also converts to R–I (except phenol, which stays phenol!).</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "3° Alcohol + Williamson = Put 3° on O⁻!",
+      "trick": "To make <em>tert</em>-butyl methyl ether, ALWAYS pair <strong>$(CH_3)_3\\text{CO}^-\\text{Na}^+$</strong> (bulky alkoxide) with <strong>$\\text{CH}_3\\text{Br}$</strong> ($1^\\circ$ halide). Reversing them yields isobutene!",
+      "fails": "Fails nowhere — classic JEE Main trap.",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s"
+    },
+    {
+      "name": "Anisole + HI Never Gives Iodobenzene",
+      "trick": "The $\\text{Ph}-\\text{O}$ bond enjoys resonance partial double-bond strength. Answer is ALWAYS <strong>phenol + alkyl iodide</strong>!",
+      "fails": "Fails nowhere under standard HI cleavage.",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=13382s"
+    },
+    {
+      "name": "Hot Cu 573 K Triple Outcome",
+      "trick": "$1^\\circ$ alcohol $\\to$ aldehyde; $2^\\circ \\to$ ketone; <strong>$3^\\circ \\to$ alkene</strong> (dehydration, NOT oxidation!).",
+      "fails": "Fails only if temperature is far below 573 K.",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=4052s"
+    },
+    {
+      "name": "Phenol Br₂ Polar vs Non-Polar",
+      "trick": "Water (polar) ionises phenol to phenoxide (ultra-activating!) $\\to$ <strong>2,4,6-tribromophenol</strong>. $\\text{CS}_2$ (non-polar) keeps neutral phenol $\\to$ <strong>monobromo (major <em>para</em>)</strong>.",
+      "fails": "Fails nowhere — tested repeatedly.",
+      "url": "https://www.youtube.com/watch?v=vJIUOCilzxA&t=8092s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Alcohols, Phenols & Ethers",
+    "mustKnow": [
+      "PCC/PDC/Cu-573 K: 1°→aldehyde, 2°→ketone, 3°(+Cu)→alkene.",
+      "Ethanol + H₂SO₄: 170 °C → ethene; 140 °C → diethyl ether.",
+      "Phenol + Br₂/H₂O → 2,4,6-tribromophenol (white ppt); Br₂/CS₂ → p-bromophenol.",
+      "Reimer–Tiemann: CHCl₃/NaOH → salicylaldehyde (electrophile :CCl₂). Kolbe: CO₂/NaOH → salicylic acid.",
+      "Williamson: R'-X MUST be 1°/methyl (3° gives E2 alkene!).",
+      "HI cleavage: 1°/2°→SN2 (small R-I); 3°/Bn→SN1 (3°/Bn-I); anisole → PhOH + MeI."
+    ],
+    "formulas": [
+      "Cumene + O₂ / H⁺ → Phenol + Acetone",
+      "Phenol + neutral FeCl₃ → violet"
+    ],
+    "trapKillers": [
+      "Don't react t-BuCl with NaOMe expecting an ether — you get 2-methylpropene!",
+      "Reimer–Tiemann electrophile is neutral dichlorocarbene (:CCl₂), NOT Cl⁺.",
+      "In excess HI, anisole still yields phenol + CH₃I (never iodobenzene)."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ethers-hi",
+      "q": "The electrophile attacking the phenoxide ring in the <strong>Reimer–Tiemann reaction</strong> is:",
+      "ans": "(B)",
+      "sol": "$\\text{CHCl}_3 + \\text{OH}^- \\to \\text{CCl}_3^- \\to \\,:\\!\\text{CCl}_2 + \\text{Cl}^-$.",
+      "opts": [
+        "(A) $\\text{CCl}_3^+$",
+        "(B) $:\\!\\text{CCl}_2$ (dichlorocarbene)",
+        "(C) $\\text{CHO}^+$",
+        "(D) $\\text{Cl}^+$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ethers-hi",
+      "q": "Cleavage of <strong>anisole</strong> ($\\text{C}_6\\text{H}_5\\text{OCH}_3$) with concentrated $\\text{HI}$ produces:",
+      "ans": "(B)",
+      "sol": "The $\\text{C}_{sp^2}-\\text{O}$ bond has partial double-bond character and resists cleavage.",
+      "opts": [
+        "(A) Iodobenzene + methanol",
+        "(B) Phenol + methyl iodide",
+        "(C) Benzene + $\\text{CH}_3\\text{OH}$",
+        "(D) Iodobenzene + $\\text{CH}_3\\text{I}$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Reaction of phenol with <strong>bromine water</strong> ($\\text{Br}_2/\\text{H}_2\\text{O}$) gives:",
+      "ans": "(C)",
+      "sol": "Polar aqueous solvent generates strongly activating phenoxide ions.",
+      "opts": [
+        "(A) <em>o</em>-Bromophenol",
+        "(B) <em>p</em>-Bromophenol",
+        "(C) 2,4,6-Tribromophenol (white ppt)",
+        "(D) Bromobenzene"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ethers-hi",
+      "q": "Which pair successfully prepares <em>tert</em>-butyl methyl ether via Williamson synthesis?",
+      "ans": "(B)",
+      "sol": "The halide must be $1^\\circ$/methyl so $\\text{S}_N2$ beats E2 elimination.",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{ONa} + (\\text{CH}_3)_3\\text{CBr}$",
+        "(B) $(\\text{CH}_3)_3\\text{CONa} + \\text{CH}_3\\text{Br}$",
+        "(C) $\\text{CH}_3\\text{OH} + (\\text{CH}_3)_3\\text{COH}$",
+        "(D) $\\text{NaOH} + \\text{CH}_3\\text{Br}$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "Passing vapours of a <strong>$3^\\circ$ alcohol</strong> over heated copper at $573\\text{ K}$ yields:",
+      "ans": "(C)",
+      "sol": "No $\\alpha$-H is present for dehydrogenation, so dehydration dominates.",
+      "opts": [
+        "(A) Aldehyde",
+        "(B) Ketone",
+        "(C) Alkene (dehydration)",
+        "(D) Carboxylic acid"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Which reagent gives a characteristic <strong>violet colour</strong> test with phenol?",
+      "ans": "(B)",
+      "sol": "Enolic/phenolic $-\\text{OH}$ forms coloured coordination complexes with $\\text{Fe}^{3+}$.",
+      "opts": [
+        "(A) Tollens' reagent",
+        "(B) Neutral $\\text{FeCl}_3$ solution",
+        "(C) Fehling's solution",
+        "(D) Lucas reagent"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ethers-hi",
+      "q": "Reaction of <em>tert</em>-butyl methyl ether with 1 equivalent of $\\text{HI}$ gives:",
+      "ans": "(B)",
+      "sol": "$\\text{S}_N1$ proceeds via stable $3^\\circ$ carbocation $\\Rightarrow t\\text{-BuI} + \\text{MeOH}$.",
+      "opts": [
+        "(A) <em>tert</em>-Butanol + $\\text{CH}_3\\text{I}$",
+        "(B) <em>tert</em>-Butyl iodide + $\\text{CH}_3\\text{OH}$",
+        "(C) Methane + acetone",
+        "(D) No reaction"
+      ]
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ethers-hi",
+      "q": "Reaction of ethyl methyl ether with 1 equivalent of $\\text{HI}$ gives:",
+      "ans": "(B)",
+      "sol": "$\\text{S}_N2$ pathway directs $\\text{I}^-$ to the less hindered methyl carbon.",
+      "opts": [
+        "(A) Ethyl iodide + methanol",
+        "(B) Methyl iodide + ethanol",
+        "(C) Ethane + methanol",
+        "(D) Iodomethane + water"
+      ]
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "Which reagent oxidises propan-1-ol cleanly to <strong>propanal</strong> without over-oxidising to propanoic acid?",
+      "ans": "(C)",
+      "sol": "Anhydrous PCC stops neatly at the aldehyde stage.",
+      "opts": [
+        "(A) Acidified $\\text{KMnO}_4$",
+        "(B) Jones reagent ($\\text{CrO}_3/\\text{H}_2\\text{SO}_4$)",
+        "(C) PCC (pyridinium chlorochromate) in $\\text{CH}_2\\text{Cl}_2$",
+        "(D) Conc. $\\text{HNO}_3$"
+      ]
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "How many $-\\text{OH}$ groups are present in catechol (benzene-1,2-diol)?",
+      "ans": "2",
+      "sol": "Catechol = 1,2-dihydroxybenzene (2 phenolic $-\\text{OH}$ groups)."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "How many bromine atoms are substituted onto the benzene ring in 2,4,6-tribromophenol?",
+      "ans": "3",
+      "sol": "Positions 2, 4, and 6 are brominated."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "The industrial cumene process yields phenol together with which valuable byproduct?",
+      "ans": "(B)",
+      "sol": "Acidic cleavage of cumene hydroperoxide produces phenol + acetone.",
+      "opts": [
+        "(A) Formaldehyde",
+        "(B) Acetone",
+        "(C) Ethanol",
+        "(D) Benzaldehyde"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Heating sodium phenoxide with $\\text{CO}_2$ ($4\\text{-}7\\text{ atm}, 400\\text{ K}$) followed by acidification produces:",
+      "ans": "(B)",
+      "sol": "Kolbe–Schmitt carboxylation introduces $-\\text{COOH}$ at the ortho position.",
+      "opts": [
+        "(A) Salicylaldehyde",
+        "(B) Salicylic acid (2-hydroxybenzoic acid)",
+        "(C) Benzoic acid",
+        "(D) Picric acid"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Treating phenol with <strong>concentrated $\\text{HNO}_3$</strong> produces:",
+      "ans": "(C)",
+      "sol": "Strong nitration introduces $-\\text{NO}_2$ at all three activated <em>o/p</em> sites.",
+      "opts": [
+        "(A) <em>o</em>-Nitrophenol only",
+        "(B) <em>p</em>-Nitrophenol only",
+        "(C) Picric acid (2,4,6-trinitrophenol)",
+        "(D) Nitrobenzene"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "Heating ethanol with conc. $\\text{H}_2\\text{SO}_4$ at $413\\text{ K}$ ($140^\\circ\\text{C}$) gives predominantly:",
+      "ans": "(B)",
+      "sol": "At $140^\\circ\\text{C}$, intermolecular $\\text{S}_N2$ yields ether; at $170^\\circ\\text{C}$, intramolecular E2 yields ethene.",
+      "opts": [
+        "(A) Ethene",
+        "(B) Diethyl ether",
+        "(C) Acetaldehyde",
+        "(D) Ethyl hydrogen sulphate"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Distillation of phenol with <strong>zinc dust</strong> produces:",
+      "ans": "(A)",
+      "sol": "Zinc dust removes oxygen as $\\text{ZnO}$, reducing phenol directly to benzene.",
+      "opts": [
+        "(A) Benzene",
+        "(B) Cyclohexanol",
+        "(C) Toluene",
+        "(D) Aniline"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "How many moles of $\\text{NaOH}$ are consumed to completely neutralise $1\\text{ mol}$ of picric acid (2,4,6-trinitrophenol)?",
+      "ans": "1",
+      "sol": "Only 1 ionisable phenolic $-\\text{OH}$ proton exists (very acidic, p$K_a\\approx 0.4$)."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "Why do alcohols have much higher boiling points than ethers of comparable molar mass?",
+      "ans": "(B)",
+      "sol": "Ethers lack $-\\text{OH}$ protons and cannot form H-bonds with themselves.",
+      "opts": [
+        "(A) Higher dipole repulsion",
+        "(B) Intermolecular hydrogen bonding",
+        "(C) Ionic bonding",
+        "(D) Greater molar volume"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Which phenol is <strong>steam volatile</strong> due to intramolecular hydrogen bonding?",
+      "ans": "(B)",
+      "sol": "Intramolecular chelation prevents intermolecular association, sharply lowering boiling point.",
+      "opts": [
+        "(A) <em>p</em>-Nitrophenol",
+        "(B) <em>o</em>-Nitrophenol",
+        "(C) <em>m</em>-Nitrophenol",
+        "(D) Catechol"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Acetylation of salicylic acid with acetic anhydride ($\\text{H}^+$ catalyst) gives:",
+      "ans": "(B)",
+      "sol": "Acetylates the phenolic $-\\text{OH}$ to yield 2-acetoxybenzoic acid.",
+      "opts": [
+        "(A) Oil of wintergreen",
+        "(B) Aspirin (acetylsalicylic acid)",
+        "(C) Salol",
+        "(D) Benzoic acid"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Which compound is <strong>acidic enough</strong> to effervesce with $\\text{NaHCO}_3$?",
+      "ans": "(C)",
+      "sol": "Three $-\\text{NO}_2$ groups make picric acid stronger than carbonic acid ($\\text{H}_2\\text{CO}_3$).",
+      "opts": [
+        "(A) Phenol",
+        "(B) <em>p</em>-Cresol",
+        "(C) Picric acid",
+        "(D) Ethanol"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ethers-hi",
+      "q": "In the cleavage of $\\text{CH}_3-\\text{O}-\\text{CH}_2\\text{CH}_3$ with <strong>excess</strong> hot $\\text{HI}$, how many moles of alkyl iodide molecules form per mole of ether?",
+      "ans": "2",
+      "sol": "First $\\text{MeI}+\\text{EtOH}$, then $\\text{EtOH}+\\text{HI}\\to\\text{EtI}+\\text{H}_2\\text{O}$ $\\implies 2$ mol alkyl iodide."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "Reagent that converts phenol into <strong>salicylic acid</strong> (replacing $\\text{CHCl}_3$ in Reimer–Tiemann) is:",
+      "ans": "(A)",
+      "sol": "Hydrolysis of the intermediate trichloromethyl phenol yields $-\\text{COOH}$.",
+      "opts": [
+        "(A) $\\text{CCl}_4 + \\text{aq. NaOH}$",
+        "(B) $\\text{CH}_2\\text{Cl}_2 + \\text{NaOH}$",
+        "(C) $\\text{CH}_3\\text{Cl} + \\text{AlCl}_3$",
+        "(D) $\\text{CO} + \\text{HCl}$"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "How many moles of $\\text{NaHCO}_3$ release $\\text{CO}_2$ when reacting with $1\\text{ mol}$ of pure phenol?",
+      "ans": "0",
+      "sol": "Phenol ($\\text{p}K_a\\approx 10$) is weaker than $\\text{H}_2\\text{CO}_3$ ($\\text{p}K_a\\approx 6.3$), so it gives NO effervescence!"
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "Order of boiling point of isomeric butyl alcohols is:",
+      "ans": "(B)",
+      "sol": "Less branching gives larger surface area and stronger van der Waals/H-bonding.",
+      "opts": [
+        "(A) $3^\\circ > 2^\\circ > 1^\\circ$",
+        "(B) $1^\\circ > 2^\\circ > 3^\\circ$",
+        "(C) $2^\\circ > 1^\\circ > 3^\\circ$",
+        "(D) Equal"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "At $25^\\circ\\text{C}$, how many OH groups are in glycerol (propane-1,2,3-triol)?",
+      "ans": "3",
+      "sol": "Three $-\\text{OH}$ groups."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "Phenol + $\\text{Br}_2$ in $\\text{CS}_2$ at $273\\text{ K}$ gives major product:",
+      "ans": "(B)",
+      "sol": "Non-polar solvent suppresses phenoxide formation $\\to$ monobromination.",
+      "opts": [
+        "(A) 2,4,6-Tribromophenol",
+        "(B) <em>p</em>-Bromophenol",
+        "(C) <em>m</em>-Bromophenol",
+        "(D) Bromobenzene"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "phenols",
+      "q": "How many bonds link the two rings in diphenyl ether ($\\text{Ph}-\\text{O}-\\text{Ph}$)? Count the C–O single bonds.",
+      "ans": "2",
+      "sol": "One oxygen bridges two phenyl rings via 2 C–O bonds."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ethers-hi",
+      "q": "Williamson synthesis fails to make ethers cleanly when the alkyl halide is:",
+      "ans": "(C)",
+      "sol": "Steric crowding forces E2 elimination instead of $\\text{S}_N2$.",
+      "opts": [
+        "(A) Methyl",
+        "(B) $1^\\circ$",
+        "(C) $3^\\circ$",
+        "(D) Benzyl"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alc-ox",
+      "q": "Industrial methanol (wood spirit) is synthesised from $\\text{CO} + 2\\text{H}_2$ over catalyst:",
+      "ans": "(A)",
+      "sol": "Standard NCERT preparation of methanol from synthesis gas.",
+      "opts": [
+        "(A) $\\text{ZnO}-\\text{Cr}_2\\text{O}_3$ at 573–673 K, 200–300 atm",
+        "(B) $\\text{Pt}$ black at RT",
+        "(C) $\\text{Fe}/\\text{Mo}$",
+        "(D) $\\text{V}_2\\text{O}_5$"
+      ]
+    }
+  ]
+}

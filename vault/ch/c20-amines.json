@@ -1,0 +1,645 @@
+{
+  "id": "c20-amines",
+  "handbookId": "C20",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 17 — Organic Compounds Containing Nitrogen",
+  "title": "Amines, Hinsberg Test, Diazonium Salts & Coupling",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=SKHrfD34Kkc",
+  "videoTitle": "AMINES in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "3:14:11",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (3,480 Hindi/English auto-caption segments + 17 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; Sandmeyer flowcharts and diazonium substitution wheels are summarised cleanly — original slide art UNVERIFIED.",
+      "Check the exact aniline nitration product percentages (51% para, 47% meta, 2% ortho) — NCERT verbatim!"
+    ]
+  },
+  "priority": {
+    "rank": "#13 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.1,
+    "shiftsSeen": "46 / 58 (2024–2026)",
+    "trend": "2024: 0.6 → 2025: 1.1 → 2026: 1.6 Qs/paper (fastest rising!)",
+    "prerequisites": [
+      "GOC (C15)",
+      "Haloalkanes (C17)"
+    ],
+    "bankPyqCount": 104,
+    "bankLink": {
+      "subj": "c",
+      "ch": 23
+    },
+    "studyLink": "C20"
+  },
+  "coreNotes": [
+    {
+      "id": "prep-amines",
+      "title": "Preparations: Gabriel, Hofmann Bromamide & Selective Reduction",
+      "ts": "0:04:50",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=290s",
+      "points": [
+        {
+          "text": "<strong>Gabriel Phthalimide Synthesis</strong>: makes <strong>PURE aliphatic $1^\\circ$ amines ONLY</strong>. <strong>FAILS for aniline/aromatic amines</strong> because aryl halides resist $\\text{S}_N2$ attack by phthalimide anion!",
+          "ts": "0:42:10",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=2530s"
+        },
+        {
+          "text": "<strong>Hofmann Bromamide Degradation</strong> ($\\text{RCONH}_2 + \\text{Br}_2 + 4\\text{NaOH} \\to \\text{R-NH}_2$): <strong>step-down (−1 carbon!)</strong>, proceeds via acyl nitrene/isocyanate with <em>retention of configuration</em> at migrating chiral centre!",
+          "ts": "0:31:08",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=1868s"
+        },
+        {
+          "text": "<strong>Selective Reduction of <em>m</em>-dinitrobenzene</strong>: $\\text{Na}_2\\text{S}$ or $(\\text{NH}_4)_2\\text{S}$ reduces ONLY ONE $-\\text{NO}_2$ group $\\to$ <em>m</em>-nitroaniline!",
+          "ts": "2:49:48",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=10188s"
+        }
+      ]
+    },
+    {
+      "id": "tests-amines",
+      "title": "Distinguishing Tests: Carbylamine & Hinsberg Reagent",
+      "ts": "0:57:45",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=3465s",
+      "points": [
+        {
+          "text": "<strong>Carbylamine Test</strong> ($\\text{CHCl}_3 + \\text{alc. KOH}$): foul-smelling isocyanide ($\\text{R-NC}$) given by <strong>$1^\\circ$ amines ONLY</strong> (both aliphatic & aromatic!). $2^\\circ$ and $3^\\circ$ give NO reaction.",
+          "ts": "0:04:50",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=290s"
+        },
+        {
+          "text": "<strong>Hinsberg Test</strong> (benzenesulphonyl chloride, $\\text{PhSO}_2\\text{Cl}$): (1) <strong>$1^\\circ$ amine</strong> $\\to$ N-alkylsulphonamide, <strong>SOLUBLE in KOH</strong> (acidic N–H!). (2) <strong>$2^\\circ$ amine</strong> $\\to$ N,N-dialkylsulphonamide, <strong>INSOLUBLE in KOH</strong> (no N–H!). (3) <strong>$3^\\circ$ amine</strong> $\\to$ <strong>no reaction</strong>.",
+          "ts": "1:42:08",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=6128s"
+        },
+        {
+          "text": "<strong>Aniline Nitration Surprise</strong> ($\\text{HNO}_3/\\text{H}_2\\text{SO}_4, 288\\text{ K}$): gives <strong>51% <em>para</em> + 47% <em>meta</em> + 2% <em>ortho</em>!</strong> Why? In strong acid, aniline protonates to anilinium ($\\text{-NH}_3^+$), which is strongly <em>meta</em>-directing! Protect first via acetylation ($\\text{Ac}_2\\text{O}$) for clean <em>p</em>-nitroaniline.",
+          "ts": "1:57:18",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=7038s"
+        }
+      ]
+    },
+    {
+      "id": "diazonium",
+      "title": "Diazonium Salts (PhN₂⁺Cl⁻), Sandmeyer & Azo Coupling",
+      "ts": "2:10:45",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=7845s",
+      "points": [
+        {
+          "text": "<strong>Diazotisation</strong> ($273\\text{-}278\\text{ K}$, $\\text{NaNO}_2+\\text{HCl}$): aromatic $1^\\circ$ amine gives stable $\\text{PhN}_2^+\\text{Cl}^-$; aliphatic $1^\\circ$ gives unstable ion that yields <strong>alcohol + $\\text{N}_2\\uparrow$</strong>.",
+          "ts": "2:10:45",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=7845s"
+        },
+        {
+          "text": "<strong>Sandmeyer vs Gattermann</strong>: $\\text{CuCl/HCl} \\to \\text{PhCl}$; $\\text{CuBr/HBr} \\to \\text{PhBr}$; $\\text{CuCN/KCN} \\to \\text{PhCN}$. (Gattermann uses $\\text{Cu powder/HX}$.) Others: $\\text{KI} \\to \\text{PhI}$; $\\text{HBF}_4/\\Delta \\to \\text{PhF}$ (Balz–Schiemann); <strong>$\\text{H}_3\\text{PO}_2$ or $\\text{EtOH} \\to \\text{Benzene!}$</strong>; warm $\\text{H}_2\\text{O} \\to \\text{Phenol}$.",
+          "ts": "2:10:45",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=7845s"
+        },
+        {
+          "text": "<strong>Azo Coupling (retention of $\\text{N}_2$!)</strong>: $\\text{PhN}_2^+\\text{Cl}^- + \\text{phenol}$ ($\\text{pH } 9\\text{-}10$, mild base) $\\to$ <strong>orange dye</strong>. $+ \\text{aniline}$ ($\\text{pH } 4\\text{-}5$, mild acid) $\\to$ <strong>yellow dye</strong>.",
+          "ts": "2:28:00",
+          "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=8880s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Hinsberg Test Outcome",
+      "latex": "1^\\circ:\\text{ ppt, KOH sol.} \\quad|\\quad 2^\\circ:\\text{ ppt, KOH insol.} \\quad|\\quad 3^\\circ:\\text{ no rxn}",
+      "units": "$\\text{test rule}$",
+      "condition": "Reagent: benzenesulphonyl chloride ($\\text{PhSO}_2\\text{Cl}$)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=6128s"
+    },
+    {
+      "name": "Aniline Nitration Split (NCERT)",
+      "latex": "51\\%\\;\\text{para} \\;\\;+\\;\\; 47\\%\\;\\text{meta} \\;\\;+\\;\\; 2\\%\\;\\text{ortho}",
+      "units": "$\\%\\text{ yield}$",
+      "condition": "Due to $-\\text{NH}_3^+$ anilinium ion formation in acid",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=7038s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Benzene Diazonium Chloride (PhN₂⁺Cl⁻) Master Wheel",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Diazonium Salt Transformations (Guaranteed 1 Q/Year!)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Diazonium Salt Transformations (Guaranteed 1 Q/Year!)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">HALIDES / −CN</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">CuX/HX → PhCl, PhBr</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">KI → PhI (no Cu needed!)</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">HBF₄/Δ → PhF</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">CuCN → PhCN</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">REDUCTION / −OH</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">H₃PO₂ or EtOH → PhH</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Warm H₂O → Phenol</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">No N₂ kept!</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">AZO DYES (KEEP N₂)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">+ Phenol (pH 9–10)</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">→ ORANGE dye</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">+ Aniline (pH 4–5)</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">→ YELLOW dye</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Diazotisation must stay cold (0–5 °C); warming turns PhN₂⁺Cl⁻ directly into phenol + N₂↑!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=7845s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "P-O-A-Y Dye Colour Code",
+      "trick": "<strong>P</strong>henol = <strong>O</strong>range (basic, pH 9–10); <strong>A</strong>niline = <strong>Y</strong>ellow (acidic, pH 4–5). Remember <strong>POAY</strong>!",
+      "fails": "Fails nowhere — instant 4-mark memory lock.",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=8880s"
+    },
+    {
+      "name": "Gabriel Says NO to Aniline",
+      "trick": "Any MCQ asking 'which amine CANNOT be prepared by Gabriel phthalimide?' → immediately pick <strong>aniline</strong> (or any aryl amine / $2^\\circ$ / $3^\\circ$ amine)!",
+      "fails": "Fails nowhere — aryl halides cannot undergo $\\text{S}_N2$.",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=2530s"
+    },
+    {
+      "name": "H₃PO₂ Erases Diazonium!",
+      "trick": "To convert aniline → benzene (removing $-\\text{NH}_2$), diazotise ($\\text{NaNO}_2/\\text{HCl}, 0\\text{-}5^\\circ\\text{C}$) and reduce with <strong>$\\text{H}_3\\text{PO}_2$</strong> (or $\\text{CH}_3\\text{CH}_2\\text{OH}$).",
+      "fails": "Fails if you accidentally pick $\\text{H}_3\\text{PO}_4$ (must be hypophosphorous acid $\\text{H}_3\\text{PO}_2$!).",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=7845s"
+    },
+    {
+      "name": "Bromine Water on Aniline",
+      "trick": "Just like phenol, aniline + $\\text{Br}_2/\\text{H}_2\\text{O}$ yields a white ppt of <strong>2,4,6-tribromoaniline</strong> (protect with $\\text{Ac}_2\\text{O}$ first for <em>p</em>-bromoaniline!).",
+      "fails": "Fails nowhere.",
+      "url": "https://www.youtube.com/watch?v=SKHrfD34Kkc&t=6635s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Amines",
+    "mustKnow": [
+      "Gabriel phthalimide: pure aliphatic 1° ONLY (fails for aniline!).",
+      "Hofmann bromamide: amide → 1° amine (−1 C, retention).",
+      "Hinsberg (PhSO₂Cl): 1° soluble in KOH, 2° insoluble, 3° no reaction.",
+      "Carbylamine (CHCl₃/KOH): foul R-NC for 1° amines ONLY.",
+      "Aniline nitration (direct): 51% p, 47% m, 2% o (anilinium ion!).",
+      "Diazonium: H₃PO₂/EtOH→PhH, HBF₄/Δ→PhF, KI→PhI; POAY dyes (Phenol=Orange, Aniline=Yellow)."
+    ],
+    "formulas": [
+      "Br₂ + 4NaOH → Hofmann (−1 C)",
+      "PhN₂⁺ + Phenol → Orange dye",
+      "PhN₂⁺ + Aniline → Yellow dye"
+    ],
+    "trapKillers": [
+      "Aniline + AlCl₃ fails Friedel–Crafts (acid-base salt complex).",
+      "Direct nitration of aniline gives a HUGE 47% meta fraction!",
+      "To remove −NH₂ from a benzene ring: NaNO₂/HCl (0–5 °C) then H₃PO₂."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "Which amine <strong>CANNOT</strong> be prepared by Gabriel phthalimide synthesis?",
+      "ans": "(C)",
+      "sol": "Aryl halides do not undergo $\\text{S}_N2$ nucleophilic substitution with potassium phthalimide.",
+      "opts": [
+        "(A) Ethanamine",
+        "(B) Propan-1-amine",
+        "(C) Aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$)",
+        "(D) Benzylamine ($\\text{PhCH}_2\\text{NH}_2$)"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "In the <strong>Hinsberg test</strong> ($\\text{PhSO}_2\\text{Cl}$), which amine gives a precipitate <strong>soluble in aqueous KOH</strong>?",
+      "ans": "(A)",
+      "sol": "N-alkylbenzenesulphonamide retains one acidic N–H proton, dissolving in base.",
+      "opts": [
+        "(A) $1^\\circ$ amine",
+        "(B) $2^\\circ$ amine",
+        "(C) $3^\\circ$ amine",
+        "(D) Quaternary ammonium salt"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "Direct nitration of aniline with $\\text{HNO}_3 + \\text{H}_2\\text{SO}_4$ gives a surprisingly high (~47%) yield of <strong><em>m</em>-nitroaniline</strong> because:",
+      "ans": "(B)",
+      "sol": "In strongly acidic medium, protonated $-\\text{NH}_3^+$ withdraws electrons strongly via $-I$.",
+      "opts": [
+        "(A) $-\\text{NH}_2$ is naturally <em>meta</em>-directing",
+        "(B) Aniline protonates to $-\\text{NH}_3^+$ (anilinium), which is <em>meta</em>-directing",
+        "(C) Steric hindrance blocks <em>para</em>",
+        "(D) Nitration only hits <em>meta</em>"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "Coupling of benzene diazonium chloride with <strong>phenol</strong> in mildly alkaline medium produces:",
+      "ans": "(B)",
+      "sol": "By POAY: Phenol = Orange (pH 9–10), Aniline = Yellow (pH 4–5).",
+      "opts": [
+        "(A) Yellow dye",
+        "(B) Orange dye (<em>p</em>-hydroxyazobenzene)",
+        "(C) No reaction",
+        "(D) Salicylaldehyde"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "Which reagent converts benzene diazonium chloride directly into <strong>benzene</strong>?",
+      "ans": "(B)",
+      "sol": "$\\text{H}_3\\text{PO}_2 + \\text{H}_2\\text{O}$ reduces $\\text{PhN}_2^+$ to benzene while oxidising to $\\text{H}_3\\text{PO}_3$.",
+      "opts": [
+        "(A) $\\text{H}_3\\text{PO}_4$",
+        "(B) $\\text{H}_3\\text{PO}_2$ (hypophosphorous acid) or ethanol",
+        "(C) $\\text{CuCl/HCl}$",
+        "(D) $\\text{NaOH}$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "The <strong>Balz–Schiemann reaction</strong> prepares fluorobenzene from $\\text{PhN}_2^+\\text{Cl}^-$ using:",
+      "ans": "(B)",
+      "sol": "Precipitates $\\text{PhN}_2^+\\text{BF}_4^-$, which decomposes smoothly on gentle heating to $\\text{PhF}$.",
+      "opts": [
+        "(A) $\\text{KF}$",
+        "(B) $\\text{HBF}_4$ followed by heating",
+        "(C) $\\text{F}_2$ gas",
+        "(D) $\\text{CuF/HF}$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "In the Hofmann bromamide reaction $\\text{RCONH}_2 + \\text{Br}_2 + x\\,\\text{NaOH} \\to \\text{RNH}_2 + \\text{Na}_2\\text{CO}_3 + 2\\text{NaBr} + 2\\text{H}_2\\text{O}$, what is the coefficient $x$?",
+      "ans": "4",
+      "sol": "Exactly $4\\text{ mol NaOH}$ are consumed per mole of amide."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "If propanamide ($\\text{C}_3$) undergoes Hofmann bromamide degradation, how many carbon atoms does the resulting amine have?",
+      "ans": "2",
+      "sol": "One carbonyl carbon is lost as carbonate $\\implies$ ethanamine (2 carbons)."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "According to NCERT, approximately what percentage of <em>para</em>-nitroaniline forms in direct nitration of aniline?",
+      "ans": "51",
+      "sol": "NCERT gives 51% <em>para</em>, 47% <em>meta</em>, 2% <em>ortho</em>."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "Reaction of aniline with excess bromine water gives a white precipitate of:",
+      "ans": "(C)",
+      "sol": "$-\\text{NH}_2$ is strongly activating, brominating all <em>o/p</em> positions simultaneously.",
+      "opts": [
+        "(A) <em>o</em>-Bromoaniline",
+        "(B) <em>p</em>-Bromoaniline",
+        "(C) 2,4,6-Tribromoaniline",
+        "(D) Bromobenzene"
+      ]
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "Conversion of $\\text{PhN}_2^+\\text{Cl}^-$ to <strong>iodobenzene</strong> requires simply shaking with:",
+      "ans": "(B)",
+      "sol": "Unlike Cl/Br, no copper(I) catalyst is needed for $\\text{I}^-$ substitution.",
+      "opts": [
+        "(A) $\\text{CuI/HI}$",
+        "(B) Warm aqueous $\\text{KI}$",
+        "(C) $\\text{I}_2/\\text{CCl}_4$",
+        "(D) $\\text{HIO}_3$"
+      ]
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "Selective reduction of <strong>one</strong> $-\\text{NO}_2$ group in <em>m</em>-dinitrobenzene is done using:",
+      "ans": "(B)",
+      "sol": "Ammonium sulphide reduces only one nitro group cleanly to <em>m</em>-nitroaniline.",
+      "opts": [
+        "(A) $\\text{Sn/HCl}$",
+        "(B) $\\text{Na}_2\\text{S}$ or $(\\text{NH}_4)_2\\text{S}$",
+        "(C) $\\text{Fe/HCl}$",
+        "(D) $\\text{LiAlH}_4$"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "Which temperature range is required to keep benzene diazonium chloride stable during diazotisation?",
+      "ans": "(A)",
+      "sol": "Above $5\\text{-}10^\\circ\\text{C}$, it hydrolyses rapidly to phenol and $\\text{N}_2$ gas.",
+      "opts": [
+        "(A) $273\\text{-}278\\text{ K}$ ($0\\text{-}5^\\circ\\text{C}$)",
+        "(B) $350\\text{ K}$",
+        "(C) $400\\text{ K}$",
+        "(D) $573\\text{ K}$"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "Which amine gives a positive <strong>carbylamine test</strong>?",
+      "ans": "(C)",
+      "sol": "Only $1^\\circ$ amines (including aniline) yield foul-smelling isocyanide.",
+      "opts": [
+        "(A) Dimethylamine",
+        "(B) Triethylamine",
+        "(C) Aniline",
+        "(D) N-Methylaniline"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "Using $\\text{Cu powder + HCl}$ (instead of $\\text{CuCl/HCl}$) on $\\text{PhN}_2^+\\text{Cl}^-$ to obtain chlorobenzene is called:",
+      "ans": "(B)",
+      "sol": "$\\text{Cu}$ powder = Gattermann; $\\text{Cu(I)}$ salt = Sandmeyer.",
+      "opts": [
+        "(A) Sandmeyer reaction",
+        "(B) Gattermann reaction",
+        "(C) Balz–Schiemann reaction",
+        "(D) Dow's process"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "Why do we protect aniline with acetic anhydride ($\\text{Ac}_2\\text{O}$) before nitration or bromination?",
+      "ans": "(B)",
+      "sol": "The lone pair on N cross-conjugates with the acetyl carbonyl, moderating ring activation to give clean <em>para</em> mono-substitution.",
+      "opts": [
+        "(A) To increase basicity",
+        "(B) To reduce activating power of $-\\text{NH}_2$ & block protonation/multi-substitution",
+        "(C) To make it water-soluble",
+        "(D) To trigger <em>meta</em> substitution"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "How many moles of $\\text{N}_2$ gas are liberated when $1\\text{ mol}$ of ethylamine reacts with $\\text{HNO}_2$ ($\\text{NaNO}_2+\\text{HCl}$)?",
+      "ans": "1",
+      "sol": "Aliphatic diazonium decomposes quantitatively to ethanol + $1\\text{ mol N}_2$."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "Azo dye coupling between $\\text{PhN}_2^+$ and aniline requires:",
+      "ans": "(B)",
+      "sol": "Mild acid maintains reactive $\\text{PhN}_2^+$ while keeping enough unprotonated aniline.",
+      "opts": [
+        "(A) Strong base (pH 12)",
+        "(B) Mild acid (pH 4–5)",
+        "(C) Dry ether",
+        "(D) Boiling water"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "Which amine sequence correctly ranks <strong>aqueous</strong> basicity ($\\text{p}K_b$ smallest first)?",
+      "ans": "(A)",
+      "sol": "Ethylamines in water: 2-3-1 > $\\text{NH}_3$ > aniline (resonance-weakened).",
+      "opts": [
+        "(A) $(\\text{C}_2\\text{H}_5)_2\\text{NH} > (\\text{C}_2\\text{H}_5)_3\\text{N} > \\text{C}_2\\text{H}_5\\text{NH}_2 > \\text{NH}_3 > \\text{PhNH}_2$",
+        "(B) $\\text{PhNH}_2 > \\text{NH}_3 > (\\text{C}_2\\text{H}_5)_2\\text{NH}$",
+        "(C) $(\\text{C}_2\\text{H}_5)_3\\text{N} > (\\text{C}_2\\text{H}_5)_2\\text{NH} > \\text{C}_2\\text{H}_5\\text{NH}_2$",
+        "(D) $\\text{NH}_3 > \\text{C}_2\\text{H}_5\\text{NH}_2 > (\\text{C}_2\\text{H}_5)_2\\text{NH}$"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "Which compound is formed when a $2^\\circ$ amine reacts with $\\text{PhSO}_2\\text{Cl}$ in the Hinsberg test?",
+      "ans": "(B)",
+      "sol": "No ionisable N–H remains on N,N-dialkylsulphonamide.",
+      "opts": [
+        "(A) $\\text{PhSO}_2\\text{NHR}$ (soluble in KOH)",
+        "(B) $\\text{PhSO}_2\\text{NR}_2$ (insoluble in KOH)",
+        "(C) No reaction",
+        "(D) $\\text{R-NC}$"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "How many nitrogen atoms remain in the final <em>p</em>-hydroxyazobenzene orange dye molecule?",
+      "ans": "2",
+      "sol": "Azo linkage $-\\text{N=N}-$ retains both nitrogens from the diazonium ion."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "Reduction of methyl isocyanide ($\\text{CH}_3\\text{NC}$) with $\\text{LiAlH}_4$ gives:",
+      "ans": "(B)",
+      "sol": "Isocyanides always reduce to $2^\\circ$ N-methylamines; nitriles reduce to $1^\\circ$ amines.",
+      "opts": [
+        "(A) Ethanamine ($1^\\circ$)",
+        "(B) Dimethylamine ($2^\\circ$: $\\text{CH}_3\\text{NHCH}_3$)",
+        "(C) Trimethylamine ($3^\\circ$)",
+        "(D) Methane"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "Aniline fails to undergo Friedel–Crafts alkylation because:",
+      "ans": "(B)",
+      "sol": "$-\\text{NH}_2$ coordinates tightly to $\\text{AlCl}_3$, producing a strongly deactivating positive charge.",
+      "opts": [
+        "(A) It oxidises instantly",
+        "(B) It forms a salt complex with Lewis acid $\\text{AlCl}_3$",
+        "(C) It is too volatile",
+        "(D) It is <em>meta</em>-directing"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "How many grams of $\\text{NaOH}$ ($M=40$) are needed in Hofmann bromamide reaction to convert $1\\text{ mol}$ acetamide cleanly?",
+      "ans": "160",
+      "sol": "$4\\text{ mol NaOH} \\times 40 = 160\\text{ g}$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "Reduction of alkyl nitrile ($\\text{R-CN}$) with $\\text{H}_2/\\text{Ni}$ or $\\text{LiAlH}_4$ gives:",
+      "ans": "(A)",
+      "sol": "Adds 2 mol $\\text{H}_2$ across $\\text{C}\\equiv\\text{N}$.",
+      "opts": [
+        "(A) $1^\\circ$ amine ($\\text{R-CH}_2\\text{NH}_2$)",
+        "(B) $2^\\circ$ amine",
+        "(C) $3^\\circ$ amine",
+        "(D) Amide"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "How many hydrogen atoms are attached directly to nitrogen in a secondary ($2^\\circ$) amine?",
+      "ans": "1",
+      "sol": "General formula $\\text{R}_2\\text{NH}$ has 1 H on N."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "diazonium",
+      "q": "Warming benzene diazonium chloride with water produces:",
+      "ans": "(B)",
+      "sol": "Simple hydrolysis yields phenol + $\\text{N}_2\\uparrow + \\text{HCl}$.",
+      "opts": [
+        "(A) Benzene",
+        "(B) Phenol",
+        "(C) Chlorobenzene",
+        "(D) Aniline"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "How many carbons are in the product of Hofmann bromamide degradation of benzamide ($\\text{C}_6\\text{H}_5\\text{CONH}_2$)?",
+      "ans": "6",
+      "sol": "Gives aniline ($\\text{C}_6\\text{H}_5\\text{NH}_2$), 6 carbons."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-amines",
+      "q": "Boiling points of isomeric amines follow:",
+      "ans": "(B)",
+      "sol": "$1^\\circ$ forms max intermolecular H-bonds; $3^\\circ$ has zero N–H bonds!",
+      "opts": [
+        "(A) $3^\\circ > 2^\\circ > 1^\\circ$",
+        "(B) $1^\\circ > 2^\\circ > 3^\\circ$",
+        "(C) $2^\\circ > 1^\\circ > 3^\\circ$",
+        "(D) All identical"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "prep-amines",
+      "q": "The intermediate formed during rearrangement in Hofmann bromamide degradation is:",
+      "ans": "(B)",
+      "sol": "Hydrolysis of isocyanate yields carbamic acid, which loses $\\text{CO}_2$ to give $\\text{RNH}_2$.",
+      "opts": [
+        "(A) Carbocation",
+        "(B) Isocyanate ($\\text{R}-\\text{N}=\\text{C}=\\text{O}$)",
+        "(C) Carbene",
+        "(D) Oxime"
+      ]
+    }
+  ]
+}

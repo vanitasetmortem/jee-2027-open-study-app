@@ -1,0 +1,626 @@
+{
+  "id": "c11-p-block",
+  "handbookId": "C11",
+  "subject": "Chemistry",
+  "branch": "Inorganic",
+  "ntaUnit": "Unit 10: p-Block Elements (Groups 13–18 General Trends)",
+  "title": "p-Block Elements (Groups 13–18)",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=b0k5LOk_uPk",
+  "videoTitle": "P-BLOCK in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "5:25:40",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (7,331 Hindi/English auto-caption segments + 32 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Detailed compound prep sections (boron halides, silicones, silicates, xenon compounds) at 02:38:12–03:41:40 are beyond the trimmed 2027 general-trends syllabus — kept minimal as low-priority reference.",
+      "Exact board oxo-acid pKa numbers at 03:09:28 (standard NCERT trends verified)."
+    ]
+  },
+  "priority": {
+    "rank": "2027 Trimmed Unit (General Trends + Inert Pair)",
+    "avgQs": 0.9,
+    "shiftsSeen": "27/58 (G15–18) · 21/58 (G13–14)",
+    "trend": "G13–14: 0.4 + G15–18: 0.5 Qs/paper",
+    "prerequisites": [
+      "Periodicity (C9)",
+      "Chemical Bonding (C10)"
+    ],
+    "bankPyqCount": 75,
+    "bankLink": {
+      "subj": "c",
+      "ch": 11
+    },
+    "studyLink": "C11"
+  },
+  "coreNotes": [
+    {
+      "id": "ov-sec-inert",
+      "title": "Inert Pair Effect & Oxidation State Stability",
+      "ts": "00:34:02",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=2042s",
+      "points": [
+        {
+          "text": "Down Groups 13, 14, 15, the lower oxidation state ($+1, +2, +3$ respectively) becomes more stable due to relativistic contraction & poor $d$/$f$ shielding stabilising $ns^2$ electrons.",
+          "ts": "00:34:02",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=2042s"
+        },
+        {
+          "text": "Stability orders: Group 13 $\\mathrm{Tl^+ > Tl^{3+}}$, Group 14 $\\mathrm{Pb^{2+} > Pb^{4+}}$ ($\\mathrm{PbO_2}$ is a strong oxidising agent, $\\mathrm{SnCl_2}$ is reducing!), Group 15 $\\mathrm{Bi^{3+} > Bi^{5+}}$ ($\\mathrm{BiF_5}$ is a strong oxidant).",
+          "ts": "00:46:30",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=2790s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-anom",
+      "title": "Anomalous First Member, Catenation & Allotropy",
+      "ts": "01:08:10",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=4090s",
+      "points": [
+        {
+          "text": "2nd-period elements (B, C, N, O, F) lack vacant $d$-orbitals ⇒ max covalency = **4** (so $\\mathrm{NCl_5, OF_6, BF_6^{3-}}$ do NOT exist), and form strong $p\\pi$–$p\\pi$ multiple bonds ($\\mathrm{C=C, N\\equiv N, O=O}$).",
+          "ts": "01:08:10",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=4090s"
+        },
+        {
+          "text": "Bond-energy anomaly: single bond $\\mathrm{F-F < Cl-Cl}$ (and $\\mathrm{O-O < S-S}$, $\\mathrm{N-N < P-P}$) due to lone-pair repulsion on tiny 2nd-period atoms! Catenation: $\\mathrm{C \\gg Si > Ge \\approx Sn}$.",
+          "ts": "01:24:10",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=5050s"
+        },
+        {
+          "text": "Allotropes: Carbon (diamond $sp^3$ insulator, graphite $sp^2$ conductor, fullerene $\\mathrm{C_{60}}$); Phosphorus (white $P_4$ reactive/poisonous, red polymeric, black most stable); Sulphur ($\\alpha$-rhombic stable <369 K, $\\beta$-monoclinic >369 K).",
+          "ts": "01:39:14",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=5954s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-hydrides",
+      "title": "Oxides, Hydrides, Back Bonding & Lewis Acidity",
+      "ts": "03:54:54",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=14094s",
+      "points": [
+        {
+          "text": "Group 15–17 hydrides boiling point (H-bond spike on Period 2!): $\\mathrm{NH_3 > SbH_3 > AsH_3 > PH_3}$; $\\mathrm{H_2O > H_2Te > H_2Se > H_2S}$; $\\mathrm{HF > HI > HBr > HCl}$.",
+          "ts": "04:08:12",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=14892s"
+        },
+        {
+          "text": "Thermal stability & reducing power of hydrides: down the group, M–H bond weakens ⇒ thermal stability ↓, reducing power ↑, bond angle ↓, acidic strength ↑ (for G16/17: $\\mathrm{HI > HBr > HCl > HF}$).",
+          "ts": "04:21:06",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=15666s"
+        },
+        {
+          "text": "Back bonding makes Lewis acidity of boron trihalides reverse the inductive expectation: **$\\mathrm{BF_3 < BCl_3 < BBr_3 < BI_3}$** (strongest $2p\\pi$–$2p\\pi$ donation in $\\mathrm{BF_3}$).",
+          "ts": "04:26:28",
+          "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=15988s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Covalency Limit (Period 2)",
+      "latex": "\\text{Max Covalency (B, C, N, O, F)} = 4",
+      "units": "bonds",
+      "condition": "No vacant 2d orbital; Period 3+ can expand octet via d-orbitals.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=4090s"
+    },
+    {
+      "name": "Hydride Acidic Strength (G17)",
+      "latex": "\\mathrm{HF < HCl < HBr < HI}",
+      "units": "pKa trend",
+      "condition": "Bond dissociation enthalpy dominates over EN down a group.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=15666s"
+    },
+    {
+      "name": "Boron Trihalide Lewis Acidity",
+      "latex": "\\mathrm{BF_3 < BCl_3 < BBr_3 < BI_3}",
+      "units": "acceptor strength",
+      "condition": "2pπ–2pπ back-bonding in BF₃ fills boron's empty 2p orbital.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=17365s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Boiling Point Spike in p-Block Hydrides (H-Bonding)",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Period 2 Anomaly (H-bonding jumps BP)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Period 2 Anomaly (H-bonding jumps BP)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">Group 15</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">NH₃ > SbH₃</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">AsH₃ > PH₃</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">Group 16</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">H₂O >> H₂Te</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">H₂Se > H₂S</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">Group 17</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">HF > HI</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">HBr > HCl</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">PH₃, H₂S, and HCl sit at the MINIMUM BP of their respective groups</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=14892s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "2027 Scope Filter for p-Block",
+      "trick": "Focus 80% of time on electronic configs, periodic anomalies, inert pair effect, hydride BP/acidity, oxide nature, and back bonding.",
+      "fails": "Skip spending hours memorizing old bulky compound-prep equations (borax/silicones/silicates) unless targeting JEE Advanced.",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=9492s"
+    },
+    {
+      "name": "Redox Identity via Inert Pair",
+      "trick": "If a heavy element is stuck in its **group** oxidation state ($\\mathrm{Tl^{3+}, Pb^{4+}, Bi^{5+}}$), it acts as a strong **oxidising agent**.",
+      "fails": "FAILS for lower-state ions: $\\mathrm{Sn^{2+}}$ and $\\mathrm{Pb^{2+}}$ behave differently — $\\mathrm{Sn^{2+}}$ is a strong **reducing agent**, whereas $\\mathrm{Pb^{2+}}$ is already stable!",
+      "url": "https://www.youtube.com/watch?v=b0k5LOk_uPk&t=2790s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — p-Block (2027 Scope)",
+    "mustKnow": [
+      "Inert pair effect: Tl⁺ > Tl³⁺, Pb²⁺ > Pb⁴⁺, Bi³⁺ > Bi⁵⁺.",
+      "Period 2 max covalency = 4 (no NCl₅, no BF₆³⁻, no OF₆).",
+      "Single-bond energy: Cl–Cl > F–F, S–S > O–O, P–P > N–N (lone-pair repulsion!).",
+      "Boiling points: NH₃ > SbH₃ > AsH₃ > PH₃ | H₂O > H₂Te > H₂Se > H₂S | HF > HI > HBr > HCl.",
+      "HX acidity: HI > HBr > HCl > HF. Thermal stability: HF > HCl > HBr > HI.",
+      "Lewis acidity of BX₃: BI₃ > BBr₃ > BCl₃ > BF₃ (2p–2p back-bonding).",
+      "Transition temp of sulphur: 369 K (α-rhombic below, β-monoclinic above).",
+      "Amphoteric oxides: Al₂O₃, Ga₂O₃, SnO, SnO₂, PbO, As₂O₃."
+    ],
+    "formulas": [
+      "Max covalency (2nd period) = 4",
+      "Lewis acidity: BF₃ < BCl₃ < BBr₃ < BI₃",
+      "HX acid: HF < HCl < HBr < HI"
+    ],
+    "trapKillers": [
+      "Cl–Cl is STRONGER than F–F (not weaker)!",
+      "HF is the WEAKEST hydrohalic acid in water, despite F being most EN.",
+      "PH₃ is NOT the highest BP — it is the LOWEST BP in Group 15."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-inert",
+      "q": "Due to the inert pair effect, which ion is the strongest **oxidising agent**?",
+      "ans": "(B)",
+      "sol": "$\\mathrm{Pb^{4+}}$ strongly prefers reducing to $\\mathrm{Pb^{2+}}$, making it a strong oxidant.",
+      "opts": [
+        "(A) Pb²⁺",
+        "(B) Pb⁴⁺",
+        "(C) Sn²⁺",
+        "(D) Tl⁺"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Which molecule does NOT exist due to absence of $d$-orbitals on the central atom?",
+      "ans": "(C)",
+      "sol": "Nitrogen (Period 2) has max covalency = 4.",
+      "opts": [
+        "(A) PCl₅",
+        "(B) SF₆",
+        "(C) NCl₅",
+        "(D) IF₇"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Which halogen has the HIGHEST single-bond dissociation enthalpy?",
+      "ans": "(B)",
+      "sol": "$\\mathrm{Cl_2 > Br_2 > F_2 > I_2}$ due to lone-pair repulsion in tiny F–F.",
+      "opts": [
+        "(A) F₂",
+        "(B) Cl₂",
+        "(C) Br₂",
+        "(D) I₂"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Which boron trihalide is the STRONGEST Lewis acid?",
+      "ans": "(D)",
+      "sol": "Weakest back-bonding leaves B most electron-deficient in $\\mathrm{BI_3}$.",
+      "opts": [
+        "(A) BF₃",
+        "(B) BCl₃",
+        "(C) BBr₃",
+        "(D) BI₃"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Which hydrohalic acid is the WEAKEST acid in aqueous solution?",
+      "ans": "(A)",
+      "sol": "Very strong H–F bond keeps HF weakly dissociated.",
+      "opts": [
+        "(A) HF",
+        "(B) HCl",
+        "(C) HBr",
+        "(D) HI"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Which element shows maximum catenation?",
+      "ans": "(B)",
+      "sol": "Small size + high C–C bond energy (~348 kJ/mol).",
+      "opts": [
+        "(A) Si",
+        "(B) C",
+        "(C) S",
+        "(D) P"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Lowest boiling point in Group 15 hydrides belongs to:",
+      "ans": "(B)",
+      "sol": "PH₃ lacks H-bonding and has lowest molar mass among non-H-bonded hydrides.",
+      "opts": [
+        "(A) NH₃",
+        "(B) PH₃",
+        "(C) AsH₃",
+        "(D) SbH₃"
+      ]
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Lowest boiling point in Group 16 hydrides belongs to:",
+      "ans": "(B)",
+      "sol": "H₂S has no H-bonding and lowest molar mass.",
+      "opts": [
+        "(A) H₂O",
+        "(B) H₂S",
+        "(C) H₂Se",
+        "(D) H₂Te"
+      ]
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-inert",
+      "q": "Which ion is MORE stable in aqueous solution?",
+      "ans": "(B)",
+      "sol": "$\\mathrm{Tl^+}$ (inert pair effect).",
+      "opts": [
+        "(A) Tl³⁺",
+        "(B) Tl⁺",
+        "(C) Bi⁵⁺",
+        "(D) Pb⁴⁺"
+      ]
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Maximum covalency of boron in $\\mathrm{[BF_4]^-}$ is:",
+      "ans": "4",
+      "sol": "Boron has only $2s$ + three $2p$ orbitals = 4."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "How many P–P single bonds exist in one white phosphorus ($\\mathrm{P_4}$) molecule?",
+      "ans": "6",
+      "sol": "$\\mathrm{P_4}$ is a tetrahedron with 6 edges = **6** P–P bonds."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "What is the oxidation state of S in $\\mathrm{S_8}$?",
+      "ans": "0",
+      "sol": "Elemental form ⇒ OS = 0."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Correct order of **boiling points** for Group 17 hydrides:",
+      "ans": "(A)",
+      "sol": "H-bonding lifts HF to #1 (~19.5 °C); HCl is lowest.",
+      "opts": [
+        "(A) HF > HI > HBr > HCl",
+        "(B) HI > HBr > HCl > HF",
+        "(C) HF > HCl > HBr > HI",
+        "(D) HCl > HBr > HI > HF"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Correct order of **reducing power** of Group 15 hydrides:",
+      "ans": "(B)",
+      "sol": "Weaker M–H bond down the group makes $\\mathrm{BiH_3}$ the strongest reducing agent.",
+      "opts": [
+        "(A) NH₃ > PH₃ > AsH₃ > BiH₃",
+        "(B) BiH₃ > SbH₃ > AsH₃ > PH₃ > NH₃",
+        "(C) PH₃ > NH₃ > AsH₃ > BiH₃",
+        "(D) Equal"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Correct order of single-bond energies:",
+      "ans": "(C)",
+      "sol": "Period 3 exceeds Period 2 for N/P, O/S, F/Cl single bonds.",
+      "opts": [
+        "(A) O–O > S–S",
+        "(B) N–N > P–P",
+        "(C) Cl–Cl > F–F",
+        "(D) F–F > Cl–Cl"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-inert",
+      "q": "Among $\\mathrm{PbO_2, BiF_5, TlCl_3, SnCl_2}$, how many act primarily as **strong oxidising agents**?",
+      "ans": "3",
+      "sol": "$\\mathrm{PbO_2, BiF_5, TlCl_3}$ (3) want to drop by 2 units. $\\mathrm{SnCl_2}$ is reducing."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Which allotrope of sulphur is stable ABOVE 369 K?",
+      "ans": "(B)",
+      "sol": "369 K is the transition temperature between α (below) and β (above).",
+      "opts": [
+        "(A) α-Rhombic",
+        "(B) β-Monoclinic",
+        "(C) Both equally",
+        "(D) Neither"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "How many lone pairs sit on each phosphorus atom in $\\mathrm{P_4}$?",
+      "ans": "1",
+      "sol": "Each P forms 3 σ bonds and keeps 1 lone pair."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Statement I: $\\mathrm{BF_3}$ is weaker Lewis acid than $\\mathrm{BCl_3}$. Statement II: F exerts stronger $2p\\pi$–$2p\\pi$ back-donation into B than Cl does via $3p\\pi$–$2p\\pi$.",
+      "ans": "(A)",
+      "sol": "Matching orbital size gives strong 2p–2p overlap in $\\mathrm{BF_3}$.",
+      "opts": [
+        "(A) Both true",
+        "(B) Both false",
+        "(C) I true, II false",
+        "(D) I false, II true"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "In $\\mathrm{H_3PO_3}$ (phosphorous acid), what is its **basicity** (number of replaceable H)?",
+      "ans": "2",
+      "sol": "Structure has two P–OH and one P–H bond ⇒ **dibasic** (basicity = 2)."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Basicity of $\\mathrm{H_3PO_2}$ (hypophosphorous acid) is:",
+      "ans": "1",
+      "sol": "Only one P–OH bond (plus two P–H bonds) ⇒ **monobasic** (1)."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-inert",
+      "q": "Which order of **basicity** of Group 15 hydrides is correct?",
+      "ans": "(A)",
+      "sol": "Compact lone pair on N is most available for protonation.",
+      "opts": [
+        "(A) NH₃ > PH₃ > AsH₃ > SbH₃ > BiH₃",
+        "(B) BiH₃ > SbH₃ > AsH₃ > PH₃ > NH₃",
+        "(C) PH₃ > NH₃ > AsH₃",
+        "(D) Equal"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Which allotrope of carbon is thermodynamically MOST stable at 298 K, 1 bar?",
+      "ans": "(B)",
+      "sol": "$\\Delta_f H^\\circ(\\text{graphite}) = 0$.",
+      "opts": [
+        "(A) Diamond",
+        "(B) Graphite",
+        "(C) Fullerene C₆₀",
+        "(D) Charcoal"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "How many $\\mathrm{P-O-P}$ linkages are in $\\mathrm{P_4O_{10}}$?",
+      "ans": "6",
+      "sol": "$\\mathrm{P_4O_{10}}$ inserts one O into each of the 6 P–P edges ⇒ **6** P–O–P bridges."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "Thermal stability order of HX:",
+      "ans": "(A)",
+      "sol": "Strongest bond = highest thermal stability.",
+      "opts": [
+        "(A) HF > HCl > HBr > HI",
+        "(B) HI > HBr > HCl > HF",
+        "(C) HCl > HF > HBr > HI",
+        "(D) Equal"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Hybridisation of carbon in diamond corresponds to coordination number:",
+      "ans": "4",
+      "sol": "Each C is $sp^3$ bonded to 4 other carbons."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Number of 5-membered and 6-membered rings in $\\mathrm{C_{60}}$ (pentagons only):",
+      "ans": "12",
+      "sol": "Fullerene $\\mathrm{C_{60}}$ has **12** pentagons (and 20 hexagons)."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-inert",
+      "q": "Which Group 13 element has the highest tendency to show $+1$ OS?",
+      "ans": "(D)",
+      "sol": "Bottom-most element Tl shows strongest inert pair effect.",
+      "opts": [
+        "(A) B",
+        "(B) Al",
+        "(C) Ga",
+        "(D) Tl"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-hydrides",
+      "q": "In $\\mathrm{H_2O, H_2S, H_2Se, H_2Te}$, acidic strength is highest for:",
+      "ans": "(D)",
+      "sol": "Weakest H–Te bond makes $\\mathrm{H_2Te}$ the strongest acid.",
+      "opts": [
+        "(A) H₂O",
+        "(B) H₂S",
+        "(C) H₂Se",
+        "(D) H₂Te"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anom",
+      "q": "Which oxide is **neutral**?",
+      "ans": "(C)",
+      "sol": "N₂O (and NO, CO) are neutral; NO₂, N₂O₃, N₂O₅ are acidic.",
+      "opts": [
+        "(A) NO₂",
+        "(B) N₂O₅",
+        "(C) N₂O",
+        "(D) N₂O₃"
+      ]
+    }
+  ]
+}

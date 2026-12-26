@@ -1,0 +1,656 @@
+{
+  "id": "c19-aldehydes-ketones-acids",
+  "handbookId": "C19",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 16 — Organic Compounds Containing Oxygen (Carbonyls & Acids)",
+  "title": "Aldehydes, Ketones & Carboxylic Acids (Named Reactions & Tests)",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=1wP3hVr7JEQ",
+  "videoTitle": "ALDEHYDES, KETONES & CARBOXYLIC ACIDS in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "6:50:12",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (7,791 Hindi/English auto-caption segments + 49 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; aldol ring-closure arrows and named-reaction summary charts are distilled in text/SVG — slide art UNVERIFIED.",
+      "Remember: Benzaldehyde gives Tollens' (+ve), Cannizzaro (+ve), and Fehling's (−ve — aromatic aldehydes do NOT reduce Fehling's!)."
+    ]
+  },
+  "priority": {
+    "rank": "#18 + #25 Chemistry Overall (combined 1.0 Qs/paper)",
+    "avgQs": 1.0,
+    "shiftsSeen": "42 / 58 (2024–2026)",
+    "trend": "2024: 0.9 → 2025: 1.2 → 2026: 1.0 Qs/paper",
+    "prerequisites": [
+      "GOC (C15)",
+      "Alcohols (C18)"
+    ],
+    "bankPyqCount": 133,
+    "bankLink": {
+      "subj": "c",
+      "ch": 21
+    },
+    "studyLink": "C19"
+  },
+  "coreNotes": [
+    {
+      "id": "named-prep",
+      "title": "Named Preparations & Reductions (Rosenmund, Stephen, Etard, Wolf-Kishner)",
+      "ts": "1:07:09",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=4029s",
+      "points": [
+        {
+          "text": "<strong>Aldehyde-only preparations</strong>: <strong>Rosenmund</strong> ($\\text{RCOCl} + \\text{H}_2/\\text{Pd-BaSO}_4$ + S/quinoline), <strong>Stephen</strong> ($\\text{RCN} + \\text{SnCl}_2/\\text{HCl}$, then $\\text{H}_3\\text{O}^+$), <strong>DIBAL-H</strong> (reduces nitrile/ester at $-78^\\circ\\text{C} \\to$ aldehyde!), <strong>Etard</strong> (toluene + $\\text{CrO}_2\\text{Cl}_2 \\to \\text{PhCHO}$), <strong>Gattermann–Koch</strong> (benzene + $\\text{CO}+\\text{HCl}/\\text{AlCl}_3 \\to \\text{PhCHO}$).",
+          "ts": "1:07:09",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=4029s"
+        },
+        {
+          "text": "<strong>$\\text{C=O} \\to \\text{CH}_2$</strong>: <strong>Clemmensen</strong> ($\\text{Zn-Hg}/\\text{conc. HCl}$ — avoid acid-sensitive groups like $-\\text{OH}$!) vs <strong>Wolff–Kishner</strong> ($\\text{NH}_2\\text{NH}_2/\\text{KOH}$, ethylene glycol, $\\Delta$ — avoid base-sensitive groups like esters/halides!).",
+          "ts": "1:45:54",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=6354s"
+        },
+        {
+          "text": "<strong>Selective Reducing Agents</strong>: $\\text{NaBH}_4$ reduces <em>aldehydes, ketones, acid chlorides ONLY</em> (spares esters, acids, amides, alkenes!). $\\text{LiAlH}_4$ reduces almost everything except isolated alkenes/alkynes.",
+          "ts": "0:38:10",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=2290s"
+        }
+      ]
+    },
+    {
+      "id": "aldol-cann",
+      "title": "Nucleophilic Addition, Aldol & Cannizzaro Reactions",
+      "ts": "1:59:53",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=7193s",
+      "points": [
+        {
+          "text": "<strong>NAR Reactivity</strong>: $\\text{HCHO} > \\text{RCHO} > \\text{PhCHO} > \\text{RCOR} > \\text{ArCOR} > \\text{Ar}_2\\text{CO}$ (sterics + electrophilicity!).",
+          "ts": "1:59:53",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=7193s"
+        },
+        {
+          "text": "<strong>Aldol Condensation</strong>: requires <strong>$\\alpha$-H</strong> + dil. base ($\\text{NaOH}$). Gives $\\beta$-hydroxy carbonyl $\\xrightarrow{\\Delta} \\alpha,\\beta$-unsaturated carbonyl. Intramolecular aldol favours <strong>5- and 6-membered rings</strong>.",
+          "ts": "3:08:39",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=11319s"
+        },
+        {
+          "text": "<strong>Cannizzaro Reaction</strong>: <strong>NO $\\alpha$-H</strong> ($\\text{HCHO}, \\text{PhCHO}, \\text{Me}_3\\text{CCHO}$) + conc. $50\\%\\text{ NaOH}$ $\\to$ disproportionation into <strong>alcohol + carboxylate salt</strong>! (In crossed Cannizzaro with $\\text{HCHO}$, $\\text{HCHO}$ ALWAYS gets oxidised to $\\text{HCOO}^-$!)",
+          "ts": "3:53:05",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=13985s"
+        }
+      ]
+    },
+    {
+      "id": "tests-acids",
+      "title": "Distinguishing Tests & Carboxylic Acid Reactions",
+      "ts": "4:29:00",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=16140s",
+      "points": [
+        {
+          "text": "<strong>Tollens' Test</strong> ($\\text{AgNO}_3/\\text{NH}_4\\text{OH}$, silver mirror): positive for <em>ALL aldehydes (aliphatic & aromatic), $\\text{HCOOH}$, and $\\alpha$-hydroxy ketones</em>!",
+          "ts": "4:29:00",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=16140s"
+        },
+        {
+          "text": "<strong>Fehling's / Benedict's</strong> (red $\\text{Cu}_2\\text{O}$ ppt): positive for <em>aliphatic aldehydes</em> ONLY — <strong>NEGATIVE for benzaldehyde & aromatic aldehydes!</strong>",
+          "ts": "4:50:48",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=17448s"
+        },
+        {
+          "text": "<strong>Iodoform Test</strong> ($\\text{I}_2 + \\text{NaOH}$, yellow $\\text{CHI}_3$ ppt): positive for $\\text{CH}_3\\text{CO}-$ (methyl ketones & acetaldehyde), $\\text{CH}_3\\text{CH(OH)}-$ (ethanol & 2-alkanols).",
+          "ts": "5:15:39",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=18939s"
+        },
+        {
+          "text": "<strong>Decarboxylation</strong>: <strong>Soda-lime</strong> ($\\text{NaOH}+\\text{CaO}, \\Delta$) drops 1 carbon ($\\text{RCOONa} \\to \\text{RH}$). <strong>HVZ reaction</strong> ($\\text{X}_2/\\text{red P}$) halogenates $\\alpha$-C of carboxylic acids (needs $\\alpha$-H). <strong>Hunsdiecker</strong> ($\\text{RCOOAg}+\\text{Br}_2 \\to \\text{R-Br} + \\text{CO}_2$).",
+          "ts": "6:31:06",
+          "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=23466s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "NAR Reactivity Order",
+      "latex": "\\text{HCHO} > \\text{RCHO} > \\text{RCOR} > \\text{Ar}_2\\text{CO}",
+      "units": "$\\text{rate trend}$",
+      "condition": "Driven by lower steric hindrance & higher $\\delta^+$ on carbonyl C",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=7193s"
+    },
+    {
+      "name": "Carboxylic Acid Acidity Trick",
+      "latex": "\\text{EWG }(-I/-M)\\uparrow \\implies \\text{Acidity}\\uparrow \\;\\;(\\text{p}K_a\\downarrow)",
+      "units": "$\\text{trend}$",
+      "condition": "$\\text{F}_3\\text{CCOOH} > \\text{Cl}_3\\text{CCOOH} > \\text{HCOOH} > \\text{PhCOOH} > \\text{CH}_3\\text{COOH}$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=20778s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Four Golden Carbonyl Tests — Instant Distinction Table",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Distinguishing Tests Matrix (All 4 Exam Classics)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Distinguishing Tests Matrix (All 4 Exam Classics)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">TOLLENS' (Ag MIRROR)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Aliphatic RCHO: +ve</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Benzaldehyde (PhCHO): +ve</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">HCOOH, α-OH ketone: +ve</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--bad)\">FEHLING'S (RED Cu₂O)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Aliphatic RCHO: +ve</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Benzaldehyde: −VE!</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Ketones: −VE</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">IODOFORM (CHI₃)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">CH₃CO– (acetaldehyde,</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">methyl ketones) &</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">CH₃CH(OH)– (EtOH, 2°)</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">2,4-DNP (Brady's reagent) gives orange-red ppt for ALL aldehydes & ketones. NaHCO₃ tests −COOH (CO₂↑)!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=16140s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Benzaldehyde = Tollens + / Fehling −",
+      "trick": "The #1 single-question distinction in JEE Organic: <strong>Tollens'</strong> oxidises benzaldehyde ($\\text{Ag}$ mirror); <strong>Fehling's</strong> does <em>NOT</em>!",
+      "fails": "Fails nowhere — staple Board + JEE Main question.",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=17448s"
+    },
+    {
+      "name": "Formic Acid Gives Tollens'!",
+      "trick": "$\\text{HCOOH}$ contains a hidden $-\\text{CHO}$ motif, so it uniquely reduces Tollens' & Fehling's (unlike acetic acid!).",
+      "fails": "Fails nowhere — always watch for $\\text{HCOOH}$ in 'which gives silver mirror' MCQs.",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=16140s"
+    },
+    {
+      "name": "Crossed Cannizzaro: HCHO Loses!",
+      "trick": "Mix $\\text{HCHO}$ + $\\text{PhCHO}$ + conc. $\\text{NaOH}$: $\\text{HCHO}$ is <em>always</em> oxidised to $\\text{HCOO}^-\\text{Na}^+$, while $\\text{PhCHO}$ is reduced to benzyl alcohol ($\\text{PhCH}_2\\text{OH}$)!",
+      "fails": "Fails if either partner has an $\\alpha$-H (runs aldol instead).",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=13985s"
+    },
+    {
+      "name": "Clemmensen vs Wolff–Kishner Safety",
+      "trick": "Has $-\\text{OH}$ or $\\text{C=C}$ (acid-sensitive)? Choose <strong>Wolff–Kishner</strong>! Has ester/amide/halide (base-sensitive)? Choose <strong>Clemmensen</strong>!",
+      "fails": "Fails only if molecule has BOTH acid- and base-sensitive groups (use Mozingo/thioacetal).",
+      "url": "https://www.youtube.com/watch?v=1wP3hVr7JEQ&t=6354s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Aldehydes, Ketones & Acids",
+    "mustKnow": [
+      "Rosenmund (Pd/BaSO₄), Stephen (SnCl₂/HCl), Etard (CrO₂Cl₂), DIBAL-H (−78 °C) → Aldehydes.",
+      "Aldol = HAS α-H (dil. NaOH); Cannizzaro = NO α-H (50% NaOH → alc + salt).",
+      "Crossed Cannizzaro with HCHO: HCHO → HCOO⁻, other → alcohol.",
+      "Tollens': ALL aldehydes + HCOOH + α-OH ketones. Fehling's: aliphatic RCHO ONLY (PhCHO −ve!).",
+      "Iodoform (CHI₃ yellow): CH₃CO– and CH₃CH(OH)– (acetaldehyde, methyl ketones, EtOH).",
+      "Acids: HVZ (X₂/red P → α-halo acid); Soda-lime (decarboxylation, −1 C); NaHCO₃ (CO₂↑)."
+    ],
+    "formulas": [
+      "NAR: HCHO > RCHO > RCOR",
+      "Acidity: HCOOH > PhCOOH > CH₃COOH",
+      "NaBH₄ spares esters & acids"
+    ],
+    "trapKillers": [
+      "Benzaldehyde FAILS Fehling's test yet PASSES Tollens'!",
+      "Methanol gives −ve iodoform; ethanol gives +ve iodoform!",
+      "Clemmensen destroys −OH (use Wolff–Kishner instead)."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Which compound gives a <strong>positive Tollens' test</strong> but a <strong>negative Fehling's test</strong>?",
+      "ans": "(C)",
+      "sol": "Aromatic aldehydes reduce mild Tollens' reagent but fail weaker Fehling's solution.",
+      "opts": [
+        "(A) Acetaldehyde",
+        "(B) Propanal",
+        "(C) Benzaldehyde",
+        "(D) Acetone"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "Which aldehyde undergoes the <strong>Cannizzaro reaction</strong> with $50\\%\\text{ NaOH}$?",
+      "ans": "(C)",
+      "sol": "Cannizzaro requires NO $\\alpha$-H; benzaldehyde lacks $\\alpha$-H.",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{CHO}$",
+        "(B) $\\text{CH}_3\\text{CH}_2\\text{CHO}$",
+        "(C) $\\text{PhCHO}$ (benzaldehyde)",
+        "(D) $\\text{CH}_3\\text{COCH}_3$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Which alcohol gives a <strong>positive iodoform test</strong> ($\\text{I}_2/\\text{NaOH}$)?",
+      "ans": "(B)",
+      "sol": "Ethanol contains the $\\text{CH}_3\\text{CH(OH)}-$ unit (oxidises in situ to $\\text{CH}_3\\text{CHO}$).",
+      "opts": [
+        "(A) Methanol",
+        "(B) Ethanol",
+        "(C) Propan-1-ol",
+        "(D) 2-Methylpropan-2-ol"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "named-prep",
+      "q": "Which reducing agent converts $\\text{CH}_3\\text{CO}-\\text{CH}_2\\text{CH}_2-\\text{COOC}_2\\text{H}_5$ selectively to $\\text{CH}_3\\text{CH(OH)}-\\text{CH}_2\\text{CH}_2-\\text{COOC}_2\\text{H}_5$ (leaving the ester untouched)?",
+      "ans": "(B)",
+      "sol": "$\\text{NaBH}_4$ reduces aldehydes/ketones selectively without reducing esters.",
+      "opts": [
+        "(A) $\\text{LiAlH}_4$",
+        "(B) $\\text{NaBH}_4$",
+        "(C) $\\text{H}_2/\\text{Ni}$ (high $P$)",
+        "(D) $\\text{Zn-Hg/HCl}$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "named-prep",
+      "q": "The Etard reaction converts toluene into benzaldehyde using:",
+      "ans": "(B)",
+      "sol": "Chromyl chloride in $\\text{CS}_2$ forms a brown complex that hydrolyses to benzaldehyde.",
+      "opts": [
+        "(A) $\\text{KMnO}_4/\\text{H}^+$",
+        "(B) $\\text{CrO}_2\\text{Cl}_2$ (chromyl chloride)",
+        "(C) $\\text{CO}+\\text{HCl}/\\text{AlCl}_3$",
+        "(D) $\\text{SnCl}_2/\\text{HCl}$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "named-prep",
+      "q": "Which reagent is used in the <strong>Rosenmund reduction</strong> of acyl chlorides to aldehydes?",
+      "ans": "(A)",
+      "sol": "Partial poisoning with $\\text{BaSO}_4$ + S/quinoline stops reduction at the aldehyde.",
+      "opts": [
+        "(A) $\\text{H}_2/\\text{Pd-BaSO}_4$ (poisoned)",
+        "(B) $\\text{LiAlH}_4$",
+        "(C) $\\text{Zn-Hg/HCl}$",
+        "(D) $\\text{NH}_2\\text{NH}_2/\\text{KOH}$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "Order of reactivity towards nucleophilic addition (HCN) among $\\text{HCHO}, \\text{CH}_3\\text{CHO}, \\text{CH}_3\\text{COCH}_3$ is:",
+      "ans": "(B)",
+      "sol": "Increasing alkyl groups add $+I$ donation and steric hindrance, slowing NAR.",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{COCH}_3 > \\text{CH}_3\\text{CHO} > \\text{HCHO}$",
+        "(B) $\\text{HCHO} > \\text{CH}_3\\text{CHO} > \\text{CH}_3\\text{COCH}_3$",
+        "(C) $\\text{CH}_3\\text{CHO} > \\text{HCHO} > \\text{CH}_3\\text{COCH}_3$",
+        "(D) All equal"
+      ]
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "In a crossed Cannizzaro reaction between $\\text{HCHO}$ and $\\text{PhCHO}$, the products are:",
+      "ans": "(B)",
+      "sol": "More electrophilic $\\text{HCHO}$ accepts $\\text{OH}^-$ first and always transfers hydride (gets oxidised to formate).",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{OH} + \\text{PhCOONa}$",
+        "(B) $\\text{HCOONa} + \\text{PhCH}_2\\text{OH}$",
+        "(C) $\\text{CH}_3\\text{OH} + \\text{PhCH}_2\\text{OH}$",
+        "(D) $\\text{HCOONa} + \\text{PhCOONa}$"
+      ]
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Heating a carboxylic acid with $\\text{Cl}_2/\\text{red P}$ followed by $\\text{H}_2\\text{O}$ introduces Cl at the $\\alpha$-carbon. This is:",
+      "ans": "(B)",
+      "sol": "HVZ selectively $\\alpha$-halogenates carboxylic acids containing an $\\alpha$-H.",
+      "opts": [
+        "(A) Cannizzaro reaction",
+        "(B) Hell–Volhard–Zelinsky (HVZ) reaction",
+        "(C) Kolbe electrolysis",
+        "(D) Reimer–Tiemann reaction"
+      ]
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "named-prep",
+      "q": "Wolff–Kishner reduction uses which reagent pair to convert $>\\text{C=O}$ into $>\\text{CH}_2$?",
+      "ans": "(B)",
+      "sol": "Basic hydrazone decomposition spares acid-sensitive groups.",
+      "opts": [
+        "(A) $\\text{Zn-Hg/conc. HCl}$",
+        "(B) $\\text{NH}_2\\text{NH}_2/\\text{KOH}$ in ethylene glycol, $\\Delta$",
+        "(C) $\\text{NaBH}_4$/MeOH",
+        "(D) $\\text{SOCl}_2$/pyridine"
+      ]
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "How many $\\alpha$-hydrogen atoms exist in acetone ($\\text{CH}_3\\text{COCH}_3$)?",
+      "ans": "6",
+      "sol": "Two methyl groups flanking the carbonyl give $3+3=6$ $\\alpha$-H."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "In the balanced iodoform test for acetone, how many moles of $\\text{I}_2$ are consumed per mole of acetone?",
+      "ans": "3",
+      "sol": "Three $\\alpha$-H atoms of one $-\\text{CH}_3$ are replaced by iodine $\\implies 3\\text{ mol I}_2$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "Which compound undergoes <strong>self-aldol condensation</strong>?",
+      "ans": "(D)",
+      "sol": "Only acetaldehyde possesses $\\alpha$-hydrogen atoms.",
+      "opts": [
+        "(A) $\\text{HCHO}$",
+        "(B) $\\text{PhCHO}$",
+        "(C) $(\\text{CH}_3)_3\\text{CCHO}$",
+        "(D) $\\text{CH}_3\\text{CHO}$"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Which carboxylic acid reduces Tollens' reagent?",
+      "ans": "(B)",
+      "sol": "Formic acid features an aldehydic $-\\text{CHO}$ fragment attached to $-\\text{OH}$.",
+      "opts": [
+        "(A) Acetic acid",
+        "(B) Formic acid ($\\text{HCOOH}$)",
+        "(C) Benzoic acid",
+        "(D) Propanoic acid"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Heating $\\text{CH}_3\\text{COONa}$ with soda-lime ($\\text{NaOH}+\\text{CaO}$) gives:",
+      "ans": "(B)",
+      "sol": "Decarboxylation removes $-\\text{COONa}$ as $\\text{Na}_2\\text{CO}_3$, giving $\\text{CH}_4$ ($-1$ carbon).",
+      "opts": [
+        "(A) Ethane",
+        "(B) Methane",
+        "(C) Ethene",
+        "(D) Acetone"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "named-prep",
+      "q": "Conversion of $\\text{CH}_3\\text{CN}$ to $\\text{CH}_3\\text{CHO}$ cleanly is achieved by:",
+      "ans": "(B)",
+      "sol": "DIBAL-H (or Stephen $\\text{SnCl}_2/\\text{HCl}$) stops reduction at the imine → aldehyde.",
+      "opts": [
+        "(A) $\\text{LiAlH}_4$",
+        "(B) DIBAL-H at $-78^\\circ\\text{C}$ then $\\text{H}_2\\text{O}$",
+        "(C) $\\text{NaBH}_4$",
+        "(D) $\\text{KMnO}_4$"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "Self-aldol condensation of 2 molecules of propanal ($\\text{C}_3$) followed by dehydration gives a product with how many carbons?",
+      "ans": "6",
+      "sol": "$3 + 3 = 6$ carbons (2-methylpent-2-enal)."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Which test distinguishes pentan-2-one from pentan-3-one?",
+      "ans": "(C)",
+      "sol": "Pentan-2-one has a $\\text{CH}_3\\text{CO}-$ group (+ve iodoform); pentan-3-one does not.",
+      "opts": [
+        "(A) 2,4-DNP test",
+        "(B) Tollens' test",
+        "(C) Iodoform test ($\\text{I}_2/\\text{NaOH}$)",
+        "(D) Fehling's test"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "Intramolecular aldol condensation of hexane-2,5-dione yields a ring of how many carbons (major product)?",
+      "ans": "(C)",
+      "sol": "Enolate from C1 attacks C5 carbonyl to give the thermodynamically favoured 5-membered ring (3-methylcyclopent-2-en-1-one).",
+      "opts": [
+        "(A) $3$",
+        "(B) $4$",
+        "(C) $5$",
+        "(D) $6$"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Arrange acidic strength: $\\text{HCOOH}$ (I), $\\text{PhCOOH}$ (II), $\\text{CH}_3\\text{COOH}$ (III), $\\text{ClCH}_2\\text{COOH}$ (IV).",
+      "ans": "(A)",
+      "sol": "p$K_a$: $\\text{ClCH}_2\\text{COOH} (2.86) < \\text{HCOOH} (3.75) < \\text{PhCOOH} (4.20) < \\text{CH}_3\\text{COOH} (4.76)$.",
+      "opts": [
+        "(A) $\\text{IV} > \\text{I} > \\text{II} > \\text{III}$",
+        "(B) $\\text{I} > \\text{IV} > \\text{II} > \\text{III}$",
+        "(C) $\\text{II} > \\text{I} > \\text{III} > \\text{IV}$",
+        "(D) $\\text{IV} > \\text{II} > \\text{I} > \\text{III}$"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "named-prep",
+      "q": "Best reagent to reduce the ketone group in 4-hydroxybutan-2-one to a $\\text{CH}_2$ without harming $-\\text{OH}$ is:",
+      "ans": "(B)",
+      "sol": "Acidic Clemmensen converts $-\\text{OH}$ to $-\\text{Cl}$/alkene; basic Wolff–Kishner leaves $-\\text{OH}$ intact.",
+      "opts": [
+        "(A) Clemmensen ($\\text{Zn-Hg/HCl}$)",
+        "(B) Wolff–Kishner ($\\text{NH}_2\\text{NH}_2/\\text{KOH}$)",
+        "(C) $\\text{HBr}$",
+        "(D) $\\text{PCl}_5$"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "aldol-cann",
+      "q": "In a crossed aldol condensation of acetaldehyde and propanal, how many total distinct $\\beta$-hydroxy carbonyl products can form (ignoring stereoisomers)?",
+      "ans": "4",
+      "sol": "2 self-aldols + 2 crossed aldols = 4 products."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "$\\text{RCOOAg} + \\text{Br}_2 \\xrightarrow{\\text{CCl}_4, \\Delta} \\text{R-Br} + \\text{CO}_2 + \\text{AgBr}$ is the:",
+      "ans": "(A)",
+      "sol": "Free-radical decarboxylative bromination drops one carbon.",
+      "opts": [
+        "(A) Hunsdiecker reaction",
+        "(B) Kolbe electrolysis",
+        "(C) HVZ reaction",
+        "(D) Wurtz reaction"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "How many moles of $\\text{CO}_2$ evolve when $1\\text{ mol}$ of oxalic acid ($\\text{H}_2\\text{C}_2\\text{O}_4$) reacts with excess $\\text{NaHCO}_3$?",
+      "ans": "2",
+      "sol": "Two $-\\text{COOH}$ groups liberate $2\\text{ mol CO}_2$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Brady's reagent used to identify ALL aldehydes and ketones is:",
+      "ans": "(B)",
+      "sol": "Gives bright yellow/orange/red hydrazone crystals.",
+      "opts": [
+        "(A) Tollens' reagent",
+        "(B) 2,4-DNP (2,4-dinitrophenylhydrazine)",
+        "(C) $\\text{FeCl}_3$",
+        "(D) Lucas reagent"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "What is the oxidation state of Ag in the silver mirror formed during Tollens' test?",
+      "ans": "0",
+      "sol": "$\\text{Ag}^+$ is reduced to metallic $\\text{Ag}^0$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Carboxylic acids dimerise in benzene via H-bonding, giving an observed molar mass that is:",
+      "ans": "(B)",
+      "sol": "Dimerisation gives $i \\approx 0.5 \\implies M_{\\text{obs}} \\approx 2 M_{\\text{theo}}$.",
+      "opts": [
+        "(A) Half the true value",
+        "(B) Twice the true value",
+        "(C) Unchanged",
+        "(D) Zero"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "How many oxygen atoms are in one molecule of acetic anhydride ($(\\text{CH}_3\\text{CO})_2\\text{O}$)?",
+      "ans": "3",
+      "sol": "Two carbonyl O + one bridging O $= 3$."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "named-prep",
+      "q": "Benzene + $\\text{CO} + \\text{HCl}$ with anhy. $\\text{AlCl}_3/\\text{CuCl}$ gives benzaldehyde via:",
+      "ans": "(B)",
+      "sol": "Standard industrial formylation of benzene.",
+      "opts": [
+        "(A) Etard reaction",
+        "(B) Gattermann–Koch reaction",
+        "(C) Stephen reaction",
+        "(D) Clemmensen reduction"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "tests-acids",
+      "q": "Which aldehyde gives a <strong>negative</strong> iodoform test?",
+      "ans": "(B)",
+      "sol": "Propanal lacks a terminal $\\text{CH}_3\\text{CO}-$ group.",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{CHO}$",
+        "(B) $\\text{CH}_3\\text{CH}_2\\text{CHO}$",
+        "(C) Both give +ve",
+        "(D) Neither"
+      ]
+    }
+  ]
+}

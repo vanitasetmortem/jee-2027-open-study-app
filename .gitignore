@@ -1,4 +1,5 @@
-# Generated One-Shot Vault chapter data & raw extraction artifacts (kept out of public repo)
-vault/
+# Raw extraction transcripts & duplicate local bundles (keep live vault/ch/ published for the Vault tab)
 *.vtt
 *.srt
+vault/manifest.csv
+vault/jee-2027-chem-vault-pack.json

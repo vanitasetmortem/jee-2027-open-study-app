@@ -1,0 +1,650 @@
+{
+  "id": "c02-atomic-structure",
+  "handbookId": "C2",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 2 — Atomic Structure",
+  "title": "Structure of Atom & Quantum Numbers",
+  "teacher": "Faisal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=7OkNy8vhDaw",
+  "videoTitle": "STRUCTURE OF ATOM in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "5:35:05",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (7,221 Hindi/English auto-caption segments + 27 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; radial probability distribution $4\\pi r^2 \\psi^2$ plots and orbital lobe drawings are redrawn cleanly as SVG/notes — slide drawings UNVERIFIED.",
+      "Confirm exact photoelectric & Bohr constant rounding used on screen ($hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$ vs $1242\\text{ eV}\\cdot\\text{nm}$)."
+    ]
+  },
+  "priority": {
+    "rank": "#12 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.1,
+    "shiftsSeen": "55 / 58 (2024–2026)",
+    "trend": "2024: 1.0 → 2025: 1.0 → 2026: 1.4 Qs/paper",
+    "prerequisites": [
+      "Basic vectors/waves & Mole Concept"
+    ],
+    "bankPyqCount": 110,
+    "bankLink": {
+      "subj": "c",
+      "ch": 1
+    },
+    "studyLink": "C2"
+  },
+  "coreNotes": [
+    {
+      "id": "photo-planck",
+      "title": "EM Radiation, Planck Quantum & Photoelectric Effect",
+      "ts": "0:47:24",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=2844s",
+      "points": [
+        {
+          "text": "<strong>Photon energy</strong>: $E = h\\nu = \\dfrac{hc}{\\lambda} \\approx \\dfrac{12400}{\\lambda(\\text{\\AA})}\\text{ eV} = \\dfrac{1240}{\\lambda(\\text{nm})}\\text{ eV}$. Faster mental math than multiplying by $6.626\\times 10^{-34}$.",
+          "ts": "1:07:15",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4035s"
+        },
+        {
+          "text": "<strong>Photoelectric Effect (Einstein)</strong>: $h\\nu = W_0 + K_{\\max} = h\\nu_0 + eV_s$. Intensity controls <em>number of photons/s</em> (photocurrent); frequency controls <em>$K_{\\max}$ and stopping potential $V_s$</em>.",
+          "ts": "1:15:53",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4553s"
+        },
+        {
+          "text": "Slope of $K_{\\max}$ vs $\\nu$ is $h$; slope of $V_s$ vs $\\nu$ is $h/e$ (universal, independent of metal).",
+          "ts": "1:15:53",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4553s"
+        }
+      ]
+    },
+    {
+      "id": "bohr-spec",
+      "title": "Bohr Model & Hydrogen Spectrum",
+      "ts": "2:08:22",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=7702s",
+      "points": [
+        {
+          "text": "Valid <strong>ONLY for single-electron species</strong> ($\\text{H}, \\text{He}^+, \\text{Li}^{2+}, \\text{Be}^{3+}$). Quantised angular momentum: $mvr = \\dfrac{nh}{2\\pi}$.",
+          "ts": "2:08:22",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=7702s"
+        },
+        {
+          "text": "Scaling with $n,Z$: $r_n = 0.529\\,\\dfrac{n^2}{Z}\\text{ \\AA}$; $v_n = 2.18\\times 10^6\\,\\dfrac{Z}{n}\\text{ m/s}$; $E_n = -13.6\\,\\dfrac{Z^2}{n^2}\\text{ eV}$. Note $E_n = -K_n = U_n/2$ (Virial relation).",
+          "ts": "2:14:00",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=8040s"
+        },
+        {
+          "text": "<strong>Rydberg formula</strong>: $\\bar{\\nu} = \\dfrac{1}{\\lambda} = R_H Z^2\\!\\left(\\dfrac{1}{n_1^2} - \\dfrac{1}{n_2^2}\\right)$, $R_H \\approx 1.097\\times 10^7\\text{ m}^{-1}$. Series: Lyman ($n_1=1$, UV), Balmer ($n_1=2$, Vis), Paschen ($3$, IR), Brackett ($4$, IR), Pfund ($5$, IR).",
+          "ts": "3:01:08",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10868s"
+        },
+        {
+          "text": "<strong>Max distinct spectral lines</strong>: from level $n_2$ to $n_1$ for a <em>sample</em> of H atoms $= \\dfrac{(n_2-n_1+1)(n_2-n_1)}{2}$; for a <em>single</em> H atom jumping $n_2 \\to 1$, max $= n_2 - 1$.",
+          "ts": "3:33:14",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=12794s"
+        }
+      ]
+    },
+    {
+      "id": "wave-qm",
+      "title": "de Broglie, Heisenberg & Quantum Mechanical Model",
+      "ts": "3:43:52",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=13432s",
+      "points": [
+        {
+          "text": "<strong>de Broglie wavelength</strong>: $\\lambda = \\dfrac{h}{p} = \\dfrac{h}{\\sqrt{2mK}}$. For an electron accelerated through $V$ volts: $\\lambda \\approx \\dfrac{12.27}{\\sqrt{V}}\\text{ \\AA}$. In Bohr orbit, $2\\pi r_n = n\\lambda$.",
+          "ts": "3:43:52",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=13432s"
+        },
+        {
+          "text": "<strong>Heisenberg Uncertainty Principle</strong>: $\\Delta x \\cdot \\Delta p \\ge \\dfrac{h}{4\\pi}$ (equivalently $\\Delta x \\cdot \\Delta v \\ge \\dfrac{h}{4\\pi m}$). Rules out fixed classical Bohr orbits for electrons.",
+          "ts": "4:01:39",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=14499s"
+        },
+        {
+          "text": "<strong>Quantum Numbers</strong>: $n$ (size/energy), $l \\in [0,n-1]$ (shape, orbital angular momentum $= \\sqrt{l(l+1)}\\,\\hbar$), $m_l \\in [-l,+l]$ (orientation), $m_s = \\pm 1/2$ (spin).",
+          "ts": "4:46:58",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=17218s"
+        },
+        {
+          "text": "<strong>Nodes</strong>: Radial (spherical) nodes $= n - l - 1$; Angular (planar/conical) nodes $= l$; Total nodes $= n - 1$. (Note: $d_{z^2}$ has 2 conical nodal surfaces, NOT planar!)",
+          "ts": "4:38:30",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=16710s"
+        },
+        {
+          "text": "<strong>Aufbau $(n+l)$, Pauli, Hund</strong>: lower $(n+l)$ fills first; on tie, lower $n$ fills first. Half-filled ($d^5$) and full-filled ($d^{10}$) gain stability via exchange energy: $\\text{Cr}=[\\text{Ar}]3d^5 4s^1$, $\\text{Cu}=[\\text{Ar}]3d^{10} 4s^1$.",
+          "ts": "5:01:50",
+          "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=18110s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Bohr Radius & Energy",
+      "latex": "r_n = 0.529\\,\\frac{n^2}{Z}\\;\\text{\\AA}, \\quad E_n = -13.6\\,\\frac{Z^2}{n^2}\\;\\text{eV}",
+      "units": "$\\text{\\AA, eV}$",
+      "condition": "1-electron species only ($\\text{H}, \\text{He}^+, \\text{Li}^{2+}$)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=8040s"
+    },
+    {
+      "name": "Rydberg Equation",
+      "latex": "\\frac{1}{\\lambda} = R_H Z^2\\!\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+      "units": "$\\text{m}^{-1}$",
+      "condition": "$R_H = 1.097\\times 10^7\\text{ m}^{-1}$; $n_2 > n_1$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10868s"
+    },
+    {
+      "name": "de Broglie (Accelerated e⁻)",
+      "latex": "\\lambda = \\frac{h}{\\sqrt{2mqV}} \\approx \\frac{12.27}{\\sqrt{V}}\\;\\text{\\AA}",
+      "units": "$\\text{\\AA}$",
+      "condition": "Non-relativistic electron accelerated by $V$ volts",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=13432s"
+    },
+    {
+      "name": "Heisenberg Uncertainty",
+      "latex": "\\Delta x \\cdot \\Delta p \\ge \\frac{h}{4\\pi}",
+      "units": "$\\text{J}\\cdot\\text{s}$",
+      "condition": "Same direction component $x, p_x$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=14499s"
+    },
+    {
+      "name": "Orbital & Spin Angular Momentum",
+      "latex": "L = \\sqrt{l(l+1)}\\,\\frac{h}{2\\pi}, \\quad \\mu_s = \\sqrt{n(n+2)}\\;\\text{BM}",
+      "units": "$\\text{J}\\cdot\\text{s, BM}$",
+      "condition": "$n$ = number of unpaired electrons for $\\mu_s$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=17218s"
+    },
+    {
+      "name": "Node Counts",
+      "latex": "\\text{Radial} = n-l-1, \\quad \\text{Angular} = l, \\quad \\text{Total} = n-1",
+      "units": "$\\text{dimensionless}$",
+      "condition": "$d_{z^2}$ has 2 conical nodal surfaces",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=16710s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Hydrogen Spectral Series & Energy Levels (n = 1 to ∞)",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Hydrogen Atom Energy Transitions (1-Electron)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Hydrogen Atom Energy Transitions (1-Electron)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">LYMAN (n₁ = 1)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">UV Region</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">E₁ = −13.6 eV</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">1st line: 2 → 1</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Series limit: ∞ → 1</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">BALMER (n₁ = 2)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Visible (n=3–6)</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">E₂ = −3.4 eV</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Hα: 3→2 (656 nm)</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Series limit: 365 nm</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">PASCHEN+ (n₁ ≥ 3)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">IR Region</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">E₃ = −1.51 eV</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Brackett: n₁ = 4</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Pfund: n₁ = 5</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Total spectral lines for a SAMPLE dropping n₂ → n₁ is (n₂−n₁+1)(n₂−n₁)/2; for a SINGLE atom, max n₂−n₁.</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=10868s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "1240 eV·nm Photon Shortcut",
+      "trick": "Skip $h$ and $c$: $E(\\text{eV}) = 1240/\\lambda(\\text{nm}) = 12400/\\lambda(\\text{\\AA})$.",
+      "fails": "Fails only if answer requires 5+ significant digits (use exact $1239.84\\text{ eV}\\cdot\\text{nm}$).",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=4035s"
+    },
+    {
+      "name": "Single Atom vs Sample Lines",
+      "trick": "Read the word 'sample' vs 'one atom'. For $n=4 \\to 1$: sample gives $4\\times 3/2 = 6$ lines; single atom gives at most $4-1 = 3$ photons!",
+      "fails": "Fails if the question specifies 'only in Balmer/visible region' (count only transitions ending at $n_1=2$).",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=12794s"
+    },
+    {
+      "name": "Virial Relation Energy Hack",
+      "trick": "For any Bohr orbit, $E = -K = U/2$ and $U = -2K$. Memorise only $E_n = -13.6 Z^2/n^2$ to get $K$ and $U$ instantly.",
+      "fails": "Fails for multi-electron atoms where inter-electronic repulsion breaks pure Coulombic $1/r$ symmetry.",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=8040s"
+    },
+    {
+      "name": "Radial Nodes = Peaks − 1",
+      "trick": "Count peaks in the radial probability curve $4\\pi r^2\\psi^2$ vs $r$: number of radial nodes $= (\\text{peaks}) - 1$.",
+      "fails": "Fails if the plot shown is $\\psi(r)$ vs $r$ instead of $4\\pi r^2\\psi^2$ (for $\\psi(r)$, count zero crossings at $r>0$).",
+      "url": "https://www.youtube.com/watch?v=7OkNy8vhDaw&t=16710s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Atomic Structure",
+    "mustKnow": [
+      "E_n = −13.6 Z²/n² eV; r_n = 0.529 n²/Z Å; v_n = 2.18×10⁶ Z/n m/s (1-e⁻ ONLY).",
+      "Virial: E = −K = U/2. Series: Lyman (1, UV), Balmer (2, Vis), Paschen (3, IR).",
+      "de Broglie e⁻: λ ≈ 12.27/√V Å. In Bohr orbit: 2πr = nλ (waves = n).",
+      "Heisenberg: Δx·Δp ≥ h/(4π). Orbital L = √(l(l+1)) ħ.",
+      "Nodes: radial = n−l−1, angular = l, total = n−1 (d_z² has 2 conical nodes).",
+      "Aufbau exception: Cr ([Ar]3d⁵4s¹), Cu ([Ar]3d¹⁰4s¹)."
+    ],
+    "formulas": [
+      "E(eV) ≈ 1240/λ(nm)",
+      "λ(e⁻) ≈ 12.27/√V Å",
+      "Lines = n(n−1)/2 (sample)",
+      "Radial nodes = n−l−1"
+    ],
+    "trapKillers": [
+      "Photoelectric K_max depends on frequency, NOT intensity.",
+      "Bohr model fails completely for He (2 e⁻) — only He⁺, Li²⁺ work.",
+      "A 2p orbital has l=1 so angular node = 1 and radial node = 0."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "For which of the following species is Bohr's atomic model strictly valid?",
+      "ans": "(C)",
+      "sol": "Bohr's model applies only to one-electron species. $\\text{Be}^{3+}$ has $Z=4$ and $4-3=1$ electron.",
+      "opts": [
+        "(A) $\\text{He}$",
+        "(B) $\\text{Li}^+$",
+        "(C) $\\text{Be}^{3+}$",
+        "(D) $\\text{H}_2$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "photo-planck",
+      "q": "Increasing the intensity of incident light (above threshold frequency) in the photoelectric effect increases:",
+      "ans": "(C)",
+      "sol": "Intensity determines photon flux (electrons emitted per second), hence photocurrent; $K_{\\max}$ depends solely on frequency.",
+      "opts": [
+        "(A) $K_{\\max}$ of photoelectrons",
+        "(B) Stopping potential $V_s$",
+        "(C) Saturation photocurrent",
+        "(D) Work function $W_0$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "Which orbital has <strong>zero</strong> planar nodal surfaces yet two angular (conical) nodes?",
+      "ans": "(C)",
+      "sol": "$d_{z^2}$ has $l=2$, so it has 2 angular nodes, which are two cones around the $z$-axis rather than flat planes.",
+      "opts": [
+        "(A) $d_{xy}$",
+        "(B) $d_{x^2-y^2}$",
+        "(C) $d_{z^2}$",
+        "(D) $p_z$"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "Which set of quantum numbers $(n, l, m_l, m_s)$ is NOT permissible?",
+      "ans": "(B)",
+      "sol": "$l$ must satisfy $0 \\le l \\le n-1$. For $n=2$, $l=2$ is forbidden.",
+      "opts": [
+        "(A) $(3, 2, -2, +1/2)$",
+        "(B) $(2, 2, 0, -1/2)$",
+        "(C) $(4, 0, 0, +1/2)$",
+        "(D) $(3, 1, 0, -1/2)$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "The correct ground-state electronic configuration of $\\text{Cr}$ ($Z=24$) is:",
+      "ans": "(B)",
+      "sol": "Half-filled $3d^5$ gains extra exchange energy and symmetry stability.",
+      "opts": [
+        "(A) $[\\text{Ar}]\\,3d^4 4s^2$",
+        "(B) $[\\text{Ar}]\\,3d^5 4s^1$",
+        "(C) $[\\text{Ar}]\\,3d^6 4s^0$",
+        "(D) $[\\text{Ar}]\\,3d^3 4s^2 4p^1$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "The Balmer series of the hydrogen spectrum lies mainly in which region?",
+      "ans": "(B)",
+      "sol": "Transitions ending at $n_1=2$ (especially $3\\to 2$ through $6\\to 2$) fall in the visible spectrum.",
+      "opts": [
+        "(A) Ultraviolet",
+        "(B) Visible",
+        "(C) Infrared",
+        "(D) Microwave"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "Calculate the radius (in Å, to 2 decimal places) of the 2nd Bohr orbit ($n=2$) of a hydrogen atom.",
+      "ans": "2.12",
+      "sol": "$r_2 = 0.529 \\times 2^2 / 1 = 2.116 \\approx 2.12\\text{ \\AA}$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "What is the total energy (in eV) of an electron in the $n=2$ orbit of $\\text{He}^+$ ($Z=2$)?",
+      "ans": "-13.6",
+      "sol": "$E_2 = -13.6 \\times 2^2 / 2^2 = -13.6\\text{ eV}$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "What is the maximum number of distinct spectral lines emitted when a large sample of H atoms de-excites from $n=4$ to $n=1$?",
+      "ans": "6",
+      "sol": "$n(n-1)/2 = 4(3)/2 = 6$ lines."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "How many radial nodes are present in a $4p$ orbital?",
+      "ans": "2",
+      "sol": "Radial nodes $= n - l - 1 = 4 - 1 - 1 = 2$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "Calculate the de Broglie wavelength (in Å, to 2 decimal places) of an electron accelerated from rest through $100\\text{ V}$.",
+      "ans": "1.23",
+      "sol": "$\\lambda = 12.27 / \\sqrt{100} = 1.227 \\approx 1.23\\text{ \\AA}$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "photo-planck",
+      "q": "Photons of energy $5.0\\text{ eV}$ strike a metal of work function $3.0\\text{ eV}$. Find the stopping potential (in V).",
+      "ans": "2",
+      "sol": "$eV_s = E - W_0 = 5 - 3 = 2\\text{ eV} \\Rightarrow V_s = 2\\text{ V}$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "What is the spin-only magnetic moment (in BM, to 2 decimal places) of $\\text{Fe}^{3+}$ ($Z=26$)?",
+      "ans": "5.92",
+      "sol": "$\\text{Fe}^{3+} = [\\text{Ar}]\\,3d^5$ has $5$ unpaired electrons: $\\mu_s = \\sqrt{5(7)} = \\sqrt{35} = 5.92\\text{ BM}$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "In a single hydrogen atom, an electron jumps from $n=5$ to $n=1$. The maximum number of photons it can emit is:",
+      "ans": "(D)",
+      "sol": "For a <em>single</em> atom, max steps is $5\\to 4\\to 3\\to 2\\to 1$, which is $n-1 = 4$ photons.",
+      "opts": [
+        "(A) $10$",
+        "(B) $6$",
+        "(C) $5$",
+        "(D) $4$"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "The orbital angular momentum of an electron in a $3d$ orbital is:",
+      "ans": "(B)",
+      "sol": "For $d$, $l=2 \\Rightarrow L = \\sqrt{2(2+1)}\\,\\hbar = \\sqrt{6}\\,\\hbar$.",
+      "opts": [
+        "(A) $\\sqrt{2}\\,\\hbar$",
+        "(B) $\\sqrt{6}\\,\\hbar$",
+        "(C) $\\sqrt{12}\\,\\hbar$",
+        "(D) $0$"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "If the potential energy of an electron in a Bohr orbit is $-6.8\\text{ eV}$, what is its kinetic energy (in eV)?",
+      "ans": "3.4",
+      "sol": "By the Virial relation, $K = -U/2 = -(-6.8)/2 = 3.4\\text{ eV}$."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "How many de Broglie waves fit completely along the circumference of the 3rd Bohr orbit?",
+      "ans": "(C)",
+      "sol": "From $2\\pi r_n = n\\lambda$, the number of complete waves equals $n=3$.",
+      "opts": [
+        "(A) $1$",
+        "(B) $2$",
+        "(C) $3$",
+        "(D) $9$"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "photo-planck",
+      "q": "Using $hc \\approx 1240\\text{ eV}\\cdot\\text{nm}$, find the energy (in eV) of a photon of wavelength $310\\text{ nm}$.",
+      "ans": "4",
+      "sol": "$E = 1240 / 310 = 4\\text{ eV}$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "What is the ratio of the first-line wavelength of the Lyman series ($2\\to 1$) to the first-line wavelength of the Balmer series ($3\\to 2$) in hydrogen (to 3 decimal places)?",
+      "ans": "0.185",
+      "sol": "$\\frac{1/\\lambda_L}{1/\\lambda_B} = \\frac{3/4}{5/36} = \\frac{27}{5} \\Rightarrow \\frac{\\lambda_L}{\\lambda_B} = \\frac{5}{27} \\approx 0.185$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "Which orbital has 2 radial nodes and 1 angular node?",
+      "ans": "(B)",
+      "sol": "Angular $= l = 1$ ($p$). Radial $= n - l - 1 = 2 \\Rightarrow n = 4 \\implies 4p$.",
+      "opts": [
+        "(A) $3p$",
+        "(B) $4p$",
+        "(C) $4s$",
+        "(D) $5d$"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "Which quantum level $n$ of $\\text{He}^+$ ($Z=2$) has the exact same electron energy as the ground state ($n=1$) of hydrogen?",
+      "ans": "2",
+      "sol": "$-13.6(2^2)/n^2 = -13.6(1^2)/1^2 \\Rightarrow n^2 = 4 \\Rightarrow n = 2$ (1st excited state of $\\text{He}^+$)."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "If $\\Delta x = \\Delta p$ in Heisenberg's uncertainty relation, the minimum uncertainty in velocity $\\Delta v$ is:",
+      "ans": "(C)",
+      "sol": "$(\\Delta p)^2 \\ge h/(4\\pi) \\Rightarrow m\\Delta v \\ge \\sqrt{h/(4\\pi)} = \\frac{1}{2}\\sqrt{h/\\pi}$ — A and B are algebraically identical!",
+      "opts": [
+        "(A) $\\frac{1}{2m}\\sqrt{\\frac{h}{\\pi}}$",
+        "(B) $\\frac{1}{m}\\sqrt{\\frac{h}{4\\pi}}$",
+        "(C) Both A and B",
+        "(D) $\\sqrt{\\frac{h}{4\\pi m}}$"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "How many electrons in a neutral ground-state $\\text{Mn}$ atom ($Z=25$) have $m_l = 0$?",
+      "ans": "13",
+      "sol": "Config: $1s^2(2), 2s^2(2), 2p^6(2), 3s^2(2), 3p^6(2), 3d^5(1), 4s^2(2)$. Each $s$ has 2, each full $p$ has 2, half-filled $3d^5$ has 1 ($d_{z^2}$) $\\Rightarrow 6(2)+1 = 13$."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "photo-planck",
+      "q": "The slope of a plot of stopping potential $V_s$ versus frequency $\\nu$ equals:",
+      "ans": "(B)",
+      "sol": "$V_s = \\frac{h}{e}\\nu - \\frac{W_0}{e}$, so slope $= h/e$, independent of the metal.",
+      "opts": [
+        "(A) $h$",
+        "(B) $h/e$",
+        "(C) $e/h$",
+        "(D) $W_0$"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "What is the total number of nodes in a $5f$ orbital?",
+      "ans": "4",
+      "sol": "Total nodes $= n - 1 = 5 - 1 = 4$ (3 angular + 1 radial)."
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "Maximum number of electrons in a shell with principal quantum number $n=3$ is:",
+      "ans": "(B)",
+      "sol": "$2n^2 = 2(3^2) = 18$ electrons.",
+      "opts": [
+        "(A) $8$",
+        "(B) $18$",
+        "(C) $32$",
+        "(D) $10$"
+      ]
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "What is the ionisation energy (in eV) of $\\text{Li}^{2+}$ ($Z=3$) from its ground state?",
+      "ans": "122.4",
+      "sol": "$\\text{IE} = 13.6 Z^2 = 13.6 \\times 9 = 122.4\\text{ eV}$."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "Following $(n+l)$ rule, which subshell fills immediately AFTER $4s$?",
+      "ans": "(B)",
+      "sol": "$3d$: $n+l = 5$ ($n=3$); $4p$: $n+l = 5$ ($n=4$). Lower $n$ wins $\\Rightarrow 3d$ fills before $4p$.",
+      "opts": [
+        "(A) $4p$",
+        "(B) $3d$",
+        "(C) $4d$",
+        "(D) $5s$"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "bohr-spec",
+      "q": "What is the energy difference (in eV) between $n=2$ and $n=1$ of hydrogen?",
+      "ans": "10.2",
+      "sol": "$E_2 - E_1 = -3.4 - (-13.6) = 10.2\\text{ eV}$."
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "wave-qm",
+      "q": "For a $p$ orbital ($l=1$), the shape of the probability boundary surface is:",
+      "ans": "(B)",
+      "sol": "$s$ is spherical, $p$ is dumb-bell, $d$ is double dumb-bell (except $d_{z^2}$).",
+      "opts": [
+        "(A) Spherical",
+        "(B) Dumb-bell",
+        "(C) Double dumb-bell",
+        "(D) Complex"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "id": "c01b-redox-stoichiometry",
+  "handbookId": "C1b",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 7 — Redox Reactions and Electrochemistry (Redox part)",
+  "title": "Redox Reactions, n-Factor & Volumetric Titration",
+  "teacher": "Faisal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=8oypjDXAXZc",
+  "videoTitle": "REDOX REACTION in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "6:31:02",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (8,700 Hindi/English auto-caption segments + 23 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; slide-specific balancing tables and double-titration numericals at 6:22:32 are UNVERIFIED.",
+      "Note on NCERT 2027 alignment: Volume strength of H2O2 and % oleum are classic Physical Chemistry applications linked to stoichiometry; verify exact exam emphasis against bank/c.json.",
+      "Transcript segments are auto-generated Hindi; chemical terms cross-checked with NCERT Class 11 Redox Reactions."
+    ]
+  },
+  "priority": {
+    "rank": "#23 Chemistry Overall (58-shift audit)",
+    "avgQs": 0.4,
+    "shiftsSeen": "23 / 58 (2024–2026)",
+    "trend": "2024: 0.6 → 2025: 0.3 → 2026: 0.4 Qs/paper",
+    "prerequisites": [
+      "Mole Concept (C1)"
+    ],
+    "bankPyqCount": 36,
+    "bankLink": {
+      "subj": "c",
+      "ch": 7
+    },
+    "studyLink": "C7"
+  },
+  "coreNotes": [
+    {
+      "id": "ox-state",
+      "title": "Oxidation State Rules & Special Structures",
+      "ts": "0:18:22",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=1102s",
+      "points": [
+        {
+          "text": "<strong>Oxidation</strong> = loss of $e^-$ (increase in OS); <strong>Reduction</strong> = gain of $e^-$ (decrease in OS). Oxidising agent (OA) gets reduced; reducing agent (RA) gets oxidised.",
+          "ts": "0:11:07",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=667s"
+        },
+        {
+          "text": "<strong>Fractional OS is an average</strong>: use structure when needed — $\\text{CrO}_5$ (butterfly peroxide: Cr is $+6$, NOT $+10$), $\\text{H}_2\\text{SO}_5$ (Caro's acid: S is $+6$), $\\text{H}_2\\text{S}_2\\text{O}_8$ (Marshall's acid: S is $+6$), $\\text{Na}_2\\text{S}_4\\text{O}_6$ (average $+2.5$, actual $0,0,+5,+5$).",
+          "ts": "1:01:25",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=3685s"
+        },
+        {
+          "text": "<strong>OA vs RA test</strong>: element at max OS acts only as OA ($\\text{KMnO}_4$, $\\text{K}_2\\text{Cr}_2\\text{O}_7$, $\\text{HNO}_3$); min OS acts only as RA ($\\text{H}_2\\text{S}$, $\\text{HI}$, $\\text{NH}_3$); intermediate OS acts as both ($\\text{H}_2\\text{O}_2$, $\\text{SO}_2$, $\\text{HNO}_2$).",
+          "ts": "2:06:00",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=7560s"
+        },
+        {
+          "text": "<strong>Disproportionation</strong>: same element in an intermediate OS undergoes both oxidation and reduction simultaneously (e.g., $\\text{Cl}_2 + \\text{OH}^- \\to \\text{Cl}^- + \\text{ClO}_3^-$; $\\text{H}_2\\text{O}_2 \\to \\text{H}_2\\text{O} + \\text{O}_2$).",
+          "ts": "2:21:00",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=8460s"
+        }
+      ]
+    },
+    {
+      "id": "n-factor",
+      "title": "n-Factor, Equivalents & Normality",
+      "ts": "3:47:52",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=13672s",
+      "points": [
+        {
+          "text": "<strong>$\\text{KMnO}_4$ n-factor (must memorise)</strong>: acidic medium ($+7 \\to \\text{Mn}^{2+}$): $n_f = 5$; neutral/faintly alkaline ($+7 \\to \\text{MnO}_2$): $n_f = 3$; strongly alkaline ($+7 \\to \\text{MnO}_4^{2-}$): $n_f = 1$.",
+          "ts": "3:56:42",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=14202s"
+        },
+        {
+          "text": "<strong>$\\text{K}_2\\text{Cr}_2\\text{O}_7$ in acidic medium</strong>: $\\text{Cr}_2\\text{O}_7^{2-} \\to 2\\text{Cr}^{3+}$ gives $n_f = 2 \\times (6-3) = 6$. Oxalate $\\text{C}_2\\text{O}_4^{2-} \\to 2\\text{CO}_2$ gives $n_f = 2$.",
+          "ts": "3:56:42",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=14202s"
+        },
+        {
+          "text": "<strong>Disproportionation n-factor</strong>: $\\dfrac{1}{n_f} = \\dfrac{1}{n_{\\text{ox}}} + \\dfrac{1}{n_{\\text{red}}} \\Rightarrow n_f = \\dfrac{n_{\\text{ox}}\\,n_{\\text{red}}}{n_{\\text{ox}} + n_{\\text{red}}}$ (per mole of disproportionating species).",
+          "ts": "4:42:08",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=16928s"
+        },
+        {
+          "text": "<strong>Law of Equivalence</strong>: at equivalence point, $\\text{eq}_{\\text{OA}} = \\text{eq}_{\\text{RA}} \\Rightarrow N_1 V_1 = N_2 V_2 \\Rightarrow (n_1 M_1 V_1) = (n_2 M_2 V_2)$. Balancing the full equation is NOT required!",
+          "ts": "4:54:36",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=17676s"
+        }
+      ]
+    },
+    {
+      "id": "titrations",
+      "title": "Redox Balancing, H₂O₂ Volume Strength & Oleum",
+      "ts": "5:37:16",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=20236s",
+      "points": [
+        {
+          "text": "<strong>Ion-Electron Balancing</strong>: split into oxidation & reduction half-reactions $\\to$ balance main atoms $\\to$ O using $\\text{H}_2\\text{O}$ $\\to$ H using $\\text{H}^+$ (in base, add equal $\\text{OH}^-$ to both sides and cancel $\\text{H}_2\\text{O}$) $\\to$ charge using $e^-$.",
+          "ts": "5:37:16",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=20236s"
+        },
+        {
+          "text": "<strong>Volume Strength of $\\text{H}_2\\text{O}_2$</strong>: 'X V' means 1 L of solution gives X L of $\\text{O}_2$ at STP ($22.4\\text{ L/mol}$). Hence $M = X/11.2$ and $N = X/5.6$; strength (g/L) $= 34\\,M$.",
+          "ts": "5:56:46",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=21406s"
+        },
+        {
+          "text": "<strong>% Labelling of Oleum ($\\text{H}_2\\text{S}_2\\text{O}_7$)</strong>: '$(100 + y)\\%$' means $y\\text{ g}$ of $\\text{H}_2\\text{O}$ is required to react with free $\\text{SO}_3$ in $100\\text{ g}$ oleum. Since $18\\text{ g H}_2\\text{O} \\equiv 80\\text{ g SO}_3$, $\\%\\text{free SO}_3 = \\dfrac{80\\,y}{18}$.",
+          "ts": "6:04:38",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=21878s"
+        },
+        {
+          "text": "<strong>Double Titration (Phenolphthalein vs Methyl Orange)</strong>: HPh detects $\\text{NaOH}$ (complete) + $\\text{Na}_2\\text{CO}_3 \\to \\text{NaHCO}_3$ (half). MO detects full $\\text{NaOH} + \\text{Na}_2\\text{CO}_3 + \\text{NaHCO}_3$. Thus $V_{\\text{MO}} - V_{\\text{HPh}} = \\frac{1}{2} V_{\\text{eq}(\\text{Na}_2\\text{CO}_3)} + V_{\\text{eq}(\\text{NaHCO}_3)}$.",
+          "ts": "6:22:32",
+          "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=22952s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Law of Equivalence",
+      "latex": "N_1 V_1 = N_2 V_2 \\iff n_{f1} M_1 V_1 = n_{f2} M_2 V_2",
+      "units": "$\\text{eq (or meq)}$",
+      "condition": "Always true at equivalence without balancing",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=17676s"
+    },
+    {
+      "name": "Disproportionation n-Factor",
+      "latex": "n_f = \\frac{n_{\\text{ox}}\\,n_{\\text{red}}}{n_{\\text{ox}} + n_{\\text{red}}}",
+      "units": "$\\text{eq/mol}$",
+      "condition": "Single species both oxidised and reduced",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=16928s"
+    },
+    {
+      "name": "H₂O₂ Volume Strength",
+      "latex": "M = \\frac{V_{\\text{str}}}{11.2}, \\quad N = \\frac{V_{\\text{str}}}{5.6}",
+      "units": "$\\text{mol/L, eq/L}$",
+      "condition": "At 273 K, 1 atm (22.4 L/mol $\\text{O}_2$)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=21406s"
+    },
+    {
+      "name": "% Free SO₃ in Oleum",
+      "latex": "\\%\\text{SO}_3 = \\frac{80}{18}\\,y \\quad (\\text{label} = 100+y)",
+      "units": "$\\%\\text{w/w}$",
+      "condition": "Maximum valid oleum label is 122.5% (pure $\\text{SO}_3$)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=21878s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "KMnO₄ Reduction Pathways & n-Factors by Medium",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"KMnO₄ (Mn is +7) — Medium Controls n-Factor\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">KMnO₄ (Mn is +7) — Medium Controls n-Factor</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">ACIDIC (pH < 7)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MnO₄⁻ → Mn²⁺</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">+7 → +2</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">n-factor = 5</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Colourless</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">NEUTRAL / FAINT BASE</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MnO₄⁻ → MnO₂</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">+7 → +4</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">n-factor = 3</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Brown ppt</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">STRONG BASE</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MnO₄⁻ → MnO₄²⁻</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">+7 → +6</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">n-factor = 1</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Green soln</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Mnemonics: A-N-B = 5-3-1 (acidic 5, neutral 3, strongly basic 1).</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=14202s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "5-3-1 KMnO₄ Rule",
+      "trick": "Memorise $\\text{KMnO}_4$ $n_f$: Acidic = <strong>5</strong>, Neutral/weak base = <strong>3</strong>, Strong base = <strong>1</strong>. Convert any molarity to normality instantaneously.",
+      "fails": "Fails if the question involves $\\text{MnO}_4^-$ acting as a spectator rather than OA.",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=14202s"
+    },
+    {
+      "name": "11.2 / 5.6 H₂O₂ Bridge",
+      "trick": "Divide volume strength by $11.2$ for Molarity, by $5.6$ for Normality (since $n_f$ of $\\text{H}_2\\text{O}_2$ is 2).",
+      "fails": "Fails if STP is defined at 1 bar (22.7 L/mol → divide by 11.35 instead of 11.2).",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=21406s"
+    },
+    {
+      "name": "Oleum 40/9 Multiplier",
+      "trick": "For $(100+y)\\%$ oleum, multiply $y$ by $40/9$ ($\\approx 4.44$) to get % free $\\text{SO}_3$. Example: $109\\% \\implies 9 \\times 40/9 = 40\\%$ free $\\text{SO}_3$.",
+      "fails": "Fails if the result exceeds $100\\%$ (means $y > 22.5$, physically impossible for oleum).",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=21878s"
+    },
+    {
+      "name": "Equivalent Mass Shortcut",
+      "trick": "$E = M / n_f$; at complete reaction, $\\dfrac{w_1}{E_1} = \\dfrac{w_2}{E_2}$ directly links masses without writing coefficients.",
+      "fails": "Fails if an element exhibits different $n_f$ values in two competing parallel reactions.",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=13672s"
+    },
+    {
+      "name": "Peroxide OS Cap Check",
+      "trick": "If a naive algebraic OS calculation for a transition metal or Group 16 atom exceeds its group number (e.g., Cr $=+10$ in $\\text{CrO}_5$, S $=+8$ in $\\text{H}_2\\text{SO}_5$), peroxide (O–O) bonds are present; cap OS at group number.",
+      "fails": "Fails for non-metal fluorides/noble gas compounds if you don't check actual electronegativity first (F is always $-1$).",
+      "url": "https://www.youtube.com/watch?v=8oypjDXAXZc&t=3685s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Redox & Volumetric",
+    "mustKnow": [
+      "CrO₅ (Cr = +6, 2 peroxide rings), H₂SO₅ (S = +6), H₂S₂O₈ (S = +6), Na₂S₄O₆ (S: 0,0,+5,+5).",
+      "KMnO₄ n-factor: Acidic 5, Neutral 3, Strongly Basic 1.",
+      "K₂Cr₂O₇ (acidic) n-factor = 6; Oxalate (C₂O₄²⁻ → 2CO₂) n-factor = 2; H₂O₂ n-factor = 2.",
+      "Disproportionation: n_f = (n_ox · n_red) / (n_ox + n_red).",
+      "H₂O₂ volume strength: M = V/11.2, N = V/5.6, g/L = 34M.",
+      "Oleum (100+y)%: % free SO₃ = (80/18)y = (40/9)y (max label 122.5%)."
+    ],
+    "formulas": [
+      "n₁M₁V₁ = n₂M₂V₂",
+      "n_f(disp) = n₁n₂/(n₁+n₂)",
+      "M(H₂O₂) = V_str/11.2",
+      "%SO₃ = 40y/9"
+    ],
+    "trapKillers": [
+      "F cannot disproportionate — its only possible oxidation states are 0 and −1.",
+      "In H₂O₂ + KMnO₄ (acidic), H₂O₂ is the RA (→ O₂), not OA.",
+      "In double titration, NaHCO₃ does NOT turn phenolphthalein pink."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "The true oxidation state of chromium in $\\text{CrO}_5$ (blue peroxo compound) is:",
+      "ans": "(C)",
+      "sol": "$\\text{CrO}_5$ has a butterfly structure with two peroxide ($\\text{O}-\\text{O}$, each O is $-1$) linkages and one oxo O ($-2$): $x + 4(-1) + (-2) = 0 \\Rightarrow x = +6$.",
+      "opts": [
+        "(A) $+10$",
+        "(B) $+8$",
+        "(C) $+6$",
+        "(D) $+5$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "Which halogen does NOT show disproportionation reactions in alkaline solution?",
+      "ans": "(D)",
+      "sol": "Fluorine is the most electronegative element and cannot show positive oxidation states; it only shows $-1$ and $0$.",
+      "opts": [
+        "(A) $\\text{Cl}_2$",
+        "(B) $\\text{Br}_2$",
+        "(C) $\\text{I}_2$",
+        "(D) $\\text{F}_2$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "The $n$-factor of $\\text{KMnO}_4$ in acidic, neutral, and strongly alkaline media respectively is:",
+      "ans": "(B)",
+      "sol": "$\\text{Mn}^{7+} \\to \\text{Mn}^{2+}$ (5), $\\text{MnO}_2$ (3), $\\text{MnO}_4^{2-}$ (1).",
+      "opts": [
+        "(A) $1, 3, 5$",
+        "(B) $5, 3, 1$",
+        "(C) $3, 5, 1$",
+        "(D) $5, 1, 3$"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "The oxidation states of the four sulphur atoms in sodium tetrathionate ($\\text{Na}_2\\text{S}_4\\text{O}_6$) are:",
+      "ans": "(B)",
+      "sol": "The two terminal S atoms bonded to 3 O's each are $+5$; the two bridging S atoms bonded only to S are $0$ (average $= 10/4 = +2.5$).",
+      "opts": [
+        "(A) All $+2.5$",
+        "(B) $0, 0, +5, +5$",
+        "(C) $+1, +1, +4, +4$",
+        "(D) $-2, +2, +4, +6$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "Which species can act as BOTH an oxidising agent and a reducing agent?",
+      "ans": "(C)",
+      "sol": "Oxygen in $\\text{H}_2\\text{O}_2$ is $-1$ (intermediate between $-2$ and $0$), so it can both oxidise and reduce.",
+      "opts": [
+        "(A) $\\text{KMnO}_4$",
+        "(B) $\\text{H}_2\\text{S}$",
+        "(C) $\\text{H}_2\\text{O}_2$",
+        "(D) $\\text{HNO}_3$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "In acidic medium, the $n$-factor of $\\text{K}_2\\text{Cr}_2\\text{O}_7$ as an oxidising agent is:",
+      "ans": "(C)",
+      "sol": "Each Cr changes $+6 \\to +3$ (3); 2 Cr atoms per formula unit give $n_f = 6$.",
+      "opts": [
+        "(A) $2$",
+        "(B) $3$",
+        "(C) $6$",
+        "(D) $12$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "What is the % of free $\\text{SO}_3$ (by mass) in an oleum sample labelled $109\\%$?",
+      "ans": "40",
+      "sol": "$y = 9\\text{ g H}_2\\text{O} \\Rightarrow \\%\\text{free SO}_3 = 9 \\times (80/18) = 40\\%$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "Calculate the molarity (in M) of an $11.2\\text{ V}$ $\\text{H}_2\\text{O}_2$ solution at STP ($22.4\\text{ L/mol}$).",
+      "ans": "1",
+      "sol": "$M = V_{\\text{str}} / 11.2 = 11.2 / 11.2 = 1\\text{ M}$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "How many moles of $\\text{Fe}^{2+}$ are oxidised to $\\text{Fe}^{3+}$ by $0.2\\text{ mol}$ of $\\text{KMnO}_4$ in acidic medium?",
+      "ans": "1",
+      "sol": "$\\text{eq}(\\text{Fe}^{2+}) = \\text{eq}(\\text{KMnO}_4) \\Rightarrow 1 \\cdot n = 5 \\cdot 0.2 = 1\\text{ mol}$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "How many moles of $\\text{Fe}^{2+}$ can $1\\text{ mol}$ of $\\text{K}_2\\text{Cr}_2\\text{O}_7$ oxidise in acidic medium?",
+      "ans": "6",
+      "sol": "$n_f(\\text{K}_2\\text{Cr}_2\\text{O}_7) = 6$, $n_f(\\text{Fe}^{2+}) = 1 \\Rightarrow 6\\text{ mol Fe}^{2+}$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "For the disproportionation $3\\text{Cl}_2 + 6\\text{OH}^- \\to 5\\text{Cl}^- + \\text{ClO}_3^- + 3\\text{H}_2\\text{O}$, find the $n$-factor of $\\text{Cl}_2$ (to 2 decimal places).",
+      "ans": "1.67",
+      "sol": "Per $\\text{Cl}_2$: $n_{\\text{red}} = 2(0\\to -1) = 2$; $n_{\\text{ox}} = 2(0\\to +5) = 10$. $n_f = \\dfrac{2 \\times 10}{2 + 10} = \\dfrac{20}{12} = 1.67$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "What is the oxidation state of S in Caro's acid ($\\text{H}_2\\text{SO}_5$)?",
+      "ans": "(B)",
+      "sol": "$\\text{H}_2\\text{SO}_5$ has one peroxide bond ($\\text{O}-\\text{O}$, $-1$ each) and 3 normal O's ($-2$): $2 + x + 2(-1) + 3(-2) = 0 \\Rightarrow x = +6$.",
+      "opts": [
+        "(A) $+4$",
+        "(B) $+6$",
+        "(C) $+8$",
+        "(D) $+7$"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "A $100\\text{ mL}$ solution containing $0.1\\text{ M Na}_2\\text{CO}_3$ and $0.1\\text{ M NaOH}$ is titrated with $0.1\\text{ M HCl}$. Find the total volume (in mL) of $\\text{HCl}$ required to reach the methyl orange end point.",
+      "ans": "300",
+      "sol": "$\\text{NaOH}$ takes $100\\text{ mL}$ ($n_f=1$); $\\text{Na}_2\\text{CO}_3$ takes $2 \\times 100 = 200\\text{ mL}$ ($n_f=2$). Total $= 300\\text{ mL}$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "In the same mixture ($100\\text{ mL}$ of $0.1\\text{ M Na}_2\\text{CO}_3 + 0.1\\text{ M NaOH}$), what volume (in mL) of $0.1\\text{ M HCl}$ corresponds to the phenolphthalein end point?",
+      "ans": "200",
+      "sol": "HPh reacts with all $\\text{NaOH}$ ($100\\text{ mL}$) + half of $\\text{Na}_2\\text{CO}_3$ ($100\\text{ mL}$) $= 200\\text{ mL}$."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "An aqueous $\\text{H}_2\\text{O}_2$ solution has a concentration of $34\\text{ g/L}$. What is its volume strength (in V) at STP ($22.4\\text{ L/mol}$)?",
+      "ans": "11.2",
+      "sol": "$M = 34/34 = 1\\text{ M} \\Rightarrow V_{\\text{str}} = 11.2 \\times 1 = 11.2\\text{ V}$."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "How many moles of $\\text{KMnO}_4$ are required to completely oxidise $1\\text{ mol}$ of ferrous oxalate ($\\text{FeC}_2\\text{O}_4$) in acidic medium?",
+      "ans": "(C)",
+      "sol": "$\\text{Fe}^{2+} \\to \\text{Fe}^{3+}$ ($1 e^-$) and $\\text{C}_2\\text{O}_4^{2-} \\to 2\\text{CO}_2$ ($2 e^-$) $\\Rightarrow n_f(\\text{FeC}_2\\text{O}_4) = 3$. $5 \\cdot n_{\\text{KMnO}_4} = 3 \\cdot 1 \\Rightarrow n = 0.6$.",
+      "opts": [
+        "(A) $0.2$",
+        "(B) $0.4$",
+        "(C) $0.6$",
+        "(D) $1.0$"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "What volume (in mL) of $0.1\\text{ M K}_2\\text{Cr}_2\\text{O}_7$ in acidic medium oxidises $60\\text{ mL}$ of $0.5\\text{ M FeSO}_4$?",
+      "ans": "50",
+      "sol": "$6(0.1)(V) = 1(0.5)(60) \\Rightarrow 0.6 V = 30 \\Rightarrow V = 50\\text{ mL}$."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "Which reaction is NOT a redox reaction?",
+      "ans": "(B)",
+      "sol": "In thermal decomposition of $\\text{CaCO}_3$, Ca ($+2$), C ($+4$), and O ($-2$) keep identical oxidation states.",
+      "opts": [
+        "(A) $\\text{CuSO}_4 + \\text{Zn} \\to \\text{ZnSO}_4 + \\text{Cu}$",
+        "(B) $\\text{CaCO}_3 \\to \\text{CaO} + \\text{CO}_2$",
+        "(C) $2\\text{H}_2\\text{O}_2 \\to 2\\text{H}_2\\text{O} + \\text{O}_2$",
+        "(D) $\\text{MnO}_2 + 4\\text{HCl} \\to \\text{MnCl}_2 + \\text{Cl}_2 + 2\\text{H}_2\\text{O}$"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "What is the maximum physically possible percentage labelling of oleum (to 1 decimal place)?",
+      "ans": "122.5",
+      "sol": "For $100\\%$ free $\\text{SO}_3$: $y = 100 \\times 18/80 = 22.5\\text{ g H}_2\\text{O} \\Rightarrow 100 + 22.5 = 122.5\\%$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "In the balanced reaction $a\\,\\text{MnO}_4^- + b\\,\\text{C}_2\\text{O}_4^{2-} + c\\,\\text{H}^+ \\to d\\,\\text{Mn}^{2+} + e\\,\\text{CO}_2 + f\\,\\text{H}_2\\text{O}$, what is the value of $a + b$ (lowest integer coefficients)?",
+      "ans": "7",
+      "sol": "$2\\text{MnO}_4^- + 5\\text{C}_2\\text{O}_4^{2-} + 16\\text{H}^+ \\to 2\\text{Mn}^{2+} + 10\\text{CO}_2 + 8\\text{H}_2\\text{O}$. So $a=2, b=5 \\Rightarrow a+b=7$."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "The oxidation states of the two nitrogen atoms in $\\text{NH}_4\\text{NO}_3$ are:",
+      "ans": "(B)",
+      "sol": "$\\text{NH}_4^+$ gives N $= -3$; $\\text{NO}_3^-$ gives N $= +5$.",
+      "opts": [
+        "(A) Both $+1$",
+        "(B) $-3$ and $+5$",
+        "(C) $-3$ and $+3$",
+        "(D) $0$ and $+2$"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "In iodometric titration, $2\\text{S}_2\\text{O}_3^{2-} + \\text{I}_2 \\to \\text{S}_4\\text{O}_6^{2-} + 2\\text{I}^-$. What is the $n$-factor of $\\text{Na}_2\\text{S}_2\\text{O}_3$?",
+      "ans": "1",
+      "sol": "S average changes $+2 \\to +2.5$ ($0.5$ per S). Since there are $2$ S atoms per $\\text{S}_2\\text{O}_3^{2-}$, $n_f = 2 \\times 0.5 = 1$."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "A $2\\text{ N}$ $\\text{H}_2\\text{O}_2$ solution has what volume strength at STP ($22.4\\text{ L/mol}$)?",
+      "ans": "(B)",
+      "sol": "$V_{\\text{str}} = 5.6 \\times N = 5.6 \\times 2 = 11.2\\text{ V}$.",
+      "opts": [
+        "(A) $5.6\\text{ V}$",
+        "(B) $11.2\\text{ V}$",
+        "(C) $22.4\\text{ V}$",
+        "(D) $44.8\\text{ V}$"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "Calculate the equivalent mass (in g/eq) of $\\text{KMnO}_4$ ($M=158$) when acting in neutral medium.",
+      "ans": "52.67",
+      "sol": "In neutral medium $n_f = 3 \\Rightarrow E = 158/3 = 52.67\\text{ g/eq}$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ox-state",
+      "q": "Which element always shows $-1$ oxidation state in all its compounds?",
+      "ans": "(C)",
+      "sol": "Fluorine is the most electronegative element; its combined OS is always $-1$.",
+      "opts": [
+        "(A) $\\text{Cl}$",
+        "(B) $\\text{O}$",
+        "(C) $\\text{F}$",
+        "(D) $\\text{N}$"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "An oleum sample labelled $104.5\\%$ contains what percentage of free $\\text{SO}_3$?",
+      "ans": "20",
+      "sol": "$y = 4.5 \\Rightarrow 4.5 \\times (80/18) = 20\\%$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "What is the $n$-factor of $\\text{H}_3\\text{PO}_2$ (hypophosphorous acid)?",
+      "ans": "1",
+      "sol": "$\\text{H}_3\\text{PO}_2$ has only $1$ ionisable $-\\text{OH}$ group (two H's are directly bonded to P)."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "What is the equivalent weight of $\\text{H}_3\\text{PO}_3$ (molar mass $M$) in complete neutralisation by $\\text{NaOH}$?",
+      "ans": "(B)",
+      "sol": "$\\text{H}_3\\text{PO}_3$ is dibasic (2 $-\\text{OH}$ groups, 1 $\\text{P}-\\text{H}$ bond), so $E = M/2$.",
+      "opts": [
+        "(A) $M/1$",
+        "(B) $M/2$",
+        "(C) $M/3$",
+        "(D) $2M$"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "titrations",
+      "q": "Find the normality (in N) of a $22.4\\text{ V}$ $\\text{H}_2\\text{O}_2$ solution.",
+      "ans": "4",
+      "sol": "$N = 22.4 / 5.6 = 4\\text{ N}$."
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "n-factor",
+      "q": "In the reaction $\\text{H}_2\\text{S} + \\text{SO}_2 \\to \\text{S} + \\text{H}_2\\text{O}$, this process is classified as:",
+      "ans": "(B)",
+      "sol": "$\\text{S}^{2-}$ ($-2$) and $\\text{S}^{4+}$ ($+4$) combine to give intermediate $\\text{S}^0$ ($0$) — comproportionation.",
+      "opts": [
+        "(A) Disproportionation",
+        "(B) Comproportionation",
+        "(C) Non-redox",
+        "(D) Neutralisation"
+      ]
+    }
+  ]
+}

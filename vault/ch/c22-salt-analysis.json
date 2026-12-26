@@ -1,0 +1,649 @@
+{
+  "id": "c22-salt-analysis",
+  "handbookId": "C22",
+  "subject": "Chemistry",
+  "branch": "Inorganic",
+  "ntaUnit": "Unit 20: Principles Related to Practical Chemistry",
+  "title": "Salt Analysis & Practical Chemistry",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=8rRnn4ECwXI",
+  "videoTitle": "SALT ANALYSIS in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "6:32:12",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (8,272 Hindi/English auto-caption segments + 26 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Exact ppt colour swatches shown on slides at 04:47:04–06:16:55 (verified against NCERT Lab Manual Class XI–XII).",
+      "Note: 2027 NTA Unit 20 excludes insoluble salts & focuses on Pb²⁺, Cu²⁺, Al³⁺, Fe³⁺, Zn²⁺, Ni²⁺, Ca²⁺, Ba²⁺, Mg²⁺, NH₄⁺ and CO₃²⁻, S²⁻, SO₄²⁻, NO₃⁻, NO₂⁻, Cl⁻, Br⁻, I⁻."
+    ]
+  },
+  "priority": {
+    "rank": "High-ROI Unit 20 (Inorganic Practical)",
+    "avgQs": 0.6,
+    "shiftsSeen": "29 / 58 (2024–2026)",
+    "trend": "2024: 0.8 → 2025: 0.4 → 2026: 0.6 Qs/paper",
+    "prerequisites": [
+      "Ionic Equilibrium (C5)",
+      "Coordination Compounds (C13)"
+    ],
+    "bankPyqCount": 31,
+    "bankLink": {
+      "subj": "c",
+      "ch": 25
+    },
+    "studyLink": "C22"
+  },
+  "coreNotes": [
+    {
+      "id": "ov-sec-anions",
+      "title": "Anion Groups (Dil. H₂SO₄, Conc. H₂SO₄ & Independent)",
+      "ts": "01:18:10",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=4690s",
+      "points": [
+        {
+          "text": "Group A (dil. $\\mathrm{H_2SO_4}$): $\\mathrm{CO_3^{2-}}$ (colourless $\\mathrm{CO_2}$, turns limewater milky), $\\mathrm{S^{2-}}$ (rotten-egg $\\mathrm{H_2S}$, blackens lead acetate paper), $\\mathrm{SO_3^{2-}}$ (pungent $\\mathrm{SO_2}$), $\\mathrm{NO_2^-}$ (brown $\\mathrm{NO_2}$ fumes!).",
+          "ts": "01:42:07",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=6127s"
+        },
+        {
+          "text": "Group B (conc. $\\mathrm{H_2SO_4}$): $\\mathrm{Cl^-}$ (white dense $\\mathrm{NH_4Cl}$ fumes with $\\mathrm{NH_3}$; **chromyl chloride test** gives red $\\mathrm{CrO_2Cl_2}$ vapours!), $\\mathrm{Br^-}$ (red-brown $\\mathrm{Br_2}$, orange in $\\mathrm{CS_2/CCl_4}$), $\\mathrm{I^-}$ (violet $\\mathrm{I_2}$, violet in $\\mathrm{CS_2/CCl_4}$), $\\mathrm{NO_3^-}$ (brown $\\mathrm{NO_2}$ + **brown ring test**).",
+          "ts": "02:39:30",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=9570s"
+        },
+        {
+          "text": "Group C (independent): $\\mathrm{SO_4^{2-}}$ gives white $\\mathrm{BaSO_4}$ ppt insoluble in conc. $\\mathrm{HCl}$ / $\\mathrm{HNO_3}$.",
+          "ts": "01:42:07",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=6127s"
+        },
+        {
+          "text": "Sodium carbonate extract (`SCE`) eliminates interfering cations before testing anions via $\\mathrm{AgNO_3}$ / $\\mathrm{BaCl_2}$.",
+          "ts": "01:35:54",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=5754s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-cations",
+      "title": "Cation Qualitative Analysis Groups 0 → 6",
+      "ts": "04:21:50",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=15710s",
+      "points": [
+        {
+          "text": "Group 0: $\\mathrm{NH_4^+}$ (Nessler's reagent $\\mathrm{K_2[HgI_4]}$ alkaline → brown ppt of Millon's base). Group 1 (dil. $\\mathrm{HCl}$): $\\mathrm{Pb^{2+}}$ (white $\\mathrm{PbCl_2}$, soluble in hot water!).",
+          "ts": "04:47:04",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=17224s"
+        },
+        {
+          "text": "Group 2 ($\\mathrm{H_2S}$ in acidic HCl): $\\mathrm{Cu^{2+}}$ (black $\\mathrm{CuS}$; deep blue $\\mathrm{[Cu(NH_3)_4]^{2+}}$; choc-brown $\\mathrm{Cu_2[Fe(CN)_6]}$), $\\mathrm{Pb^{2+}}$ (black $\\mathrm{PbS}$).",
+          "ts": "05:14:45",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=18885s"
+        },
+        {
+          "text": "Group 3 ($\\mathrm{NH_4OH + NH_4Cl}$): $\\mathrm{Fe^{3+}}$ (reddish-brown $\\mathrm{Fe(OH)_3}$; blood-red $\\mathrm{[Fe(SCN)]^{2+}}$; Prussian blue $\\mathrm{Fe_4[Fe(CN)_6]_3}$), $\\mathrm{Al^{3+}}$ (white gelatinous $\\mathrm{Al(OH)_3}$, soluble in excess NaOH).",
+          "ts": "05:41:55",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=20515s"
+        },
+        {
+          "text": "Group 4 ($\\mathrm{H_2S + NH_4OH}$): $\\mathrm{Zn^{2+}}$ (dirty-white $\\mathrm{ZnS}$), $\\mathrm{Ni^{2+}}$ (black $\\mathrm{NiS}$; **scarlet-red ppt with DMG** in $\\mathrm{NH_4OH}$!).",
+          "ts": "05:59:32",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=21572s"
+        },
+        {
+          "text": "Group 5 ($\\mathrm{(NH_4)_2CO_3 + NH_4OH}$): $\\mathrm{Ba^{2+}, Ca^{2+}}$ (white carbonates; flame: Ba = apple-green, Ca = brick-red). Group 6: $\\mathrm{Mg^{2+}}$ (white $\\mathrm{MgNH_4PO_4}$).",
+          "ts": "06:16:55",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=22615s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-org-pract",
+      "title": "Unit 20 Practical Additions (Titration & Sols)",
+      "ts": "00:54:28",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=3268s",
+      "points": [
+        {
+          "text": "Redox titrations: oxalic acid vs $\\mathrm{KMnO_4}$ (heat to ~60–70 °C, self-indicator), Mohr's salt vs $\\mathrm{KMnO_4}$ (room temp, self-indicator).",
+          "ts": "00:54:28",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=3268s"
+        },
+        {
+          "text": "Chromyl chloride test FAILURES: **covalent chlorides** $\\mathrm{AgCl, HgCl_2, Hg_2Cl_2, PbCl_2, SnCl_2}$ do NOT give red $\\mathrm{CrO_2Cl_2}$ vapours!",
+          "ts": "01:42:07",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=6127s"
+        },
+        {
+          "text": "Layer test: $\\mathrm{Br_2}$ gives orange/brown in $\\mathrm{CS_2/CHCl_3}$; $\\mathrm{I_2}$ gives violet. Nitrite ($\\mathrm{NO_2^-}$) gives brown ring even with dil. acid (interferes with $\\mathrm{NO_3^-}$!).",
+          "ts": "03:30:18",
+          "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=12618s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Common-Ion Suppression (G2)",
+      "latex": "[\\mathrm{S^{2-}}] = K_{a1}K_{a2}\\frac{[\\mathrm{H_2S}]}{[\\mathrm{H^+}]^2}",
+      "units": "mol L⁻¹",
+      "condition": "Acidic HCl keeps [S²⁻] tiny so only low-Ksp Group 2 sulphides (CuS, PbS) precipitate.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=18885s"
+    },
+    {
+      "name": "Solubility Product Rule",
+      "latex": "Q_{sp} > K_{sp} \\Rightarrow \\text{precipitation}",
+      "units": "molⁿ L⁻ⁿ",
+      "condition": "Group 4 needs alkaline NH₄OH to raise [S²⁻] enough for ZnS/NiS.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=21572s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Flame Test Colours & Group 3/4 Key Tests",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"High-Yield Salt Analysis Tests\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">High-Yield Salt Analysis Tests</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">Flame Tests</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Ca²⁺: Brick red</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Ba²⁺: Apple green</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Cu²⁺: Bluish green</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">Fe³⁺ / Ni²⁺ / Cu²⁺</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Fe³⁺+SCN⁻: Blood red</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Ni²⁺+DMG: Scarlet red</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Cu²⁺+NH₃: Deep blue</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">Special Failures</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Chromyl Cl fails:</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">AgCl, HgCl₂, Hg₂Cl₂,</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">PbCl₂, SnCl₂</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Brown ring complex = [Fe(H₂O)₅(NO)]SO₄ (Fe⁺¹, d⁷, μ = 3.87 BM)</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=20515s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Chromyl Chloride Trap",
+      "trick": "Red $\\mathrm{CrO_2Cl_2}$ vapours confirm ionic $\\mathrm{Cl^-}$, turning NaOH solution yellow ($\\mathrm{Na_2CrO_4}$).",
+      "fails": "FAILS for covalent/insoluble chlorides: $\\mathrm{AgCl, Hg_2Cl_2, HgCl_2, PbCl_2, SnCl_2}$!",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=6127s"
+    },
+    {
+      "name": "NO₂⁻ vs NO₃⁻ Brown Ring Distinction",
+      "trick": "Both give brown ring — but $\\mathrm{NO_2^-}$ gives brown fumes with **dilute** $\\mathrm{H_2SO_4}$ (and brown ring even with dil. acid), whereas $\\mathrm{NO_3^-}$ needs **conc.** $\\mathrm{H_2SO_4}$.",
+      "fails": "Remove $\\mathrm{NO_2^-}$ (e.g., via sulfamic acid/urea) before confirming $\\mathrm{NO_3^-}$!",
+      "url": "https://www.youtube.com/watch?v=8rRnn4ECwXI&t=9570s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Salt Analysis",
+    "mustKnow": [
+      "Dil. H₂SO₄ anions: CO₃²⁻, S²⁻, SO₃²⁻, NO₂⁻. Conc. H₂SO₄: Cl⁻, Br⁻, I⁻, NO₃⁻.",
+      "Group 1 (dil HCl): Pb²⁺ (white PbCl₂, hot-water soluble).",
+      "Group 2 (H₂S + HCl): Cu²⁺ (black CuS), Pb²⁺ (black PbS). Acidic medium suppresses [S²⁻].",
+      "Group 3 (NH₄OH + NH₄Cl): Fe³⁺ (red-brown ppt), Al³⁺ (white gelatinous).",
+      "Group 4 (H₂S + NH₄OH): Zn²⁺ (dirty white), Ni²⁺ (black; DMG → scarlet red ppt).",
+      "Group 5 ((NH₄)₂CO₃): Ba²⁺ (apple green flame), Ca²⁺ (brick red flame).",
+      "Prussian blue = Fe₄[Fe(CN)₆]₃ | Choc brown = Cu₂[Fe(CN)₆] | Blood red = [Fe(SCN)]²⁺.",
+      "Chromyl chloride fails for AgCl, HgCl₂, Hg₂Cl₂, PbCl₂, SnCl₂."
+    ],
+    "formulas": [
+      "[S²⁻] = Ka₁Ka₂[H₂S]/[H⁺]²",
+      "Q_sp > K_sp ⇒ ppt"
+    ],
+    "trapKillers": [
+      "Don't skip NH₄Cl in Group 3 — it suppresses [OH⁻] so Mg(OH)₂ doesn't co-precipitate!",
+      "NO₂⁻ gives brown fumes with DILUTE acid; NO₃⁻ needs CONC acid.",
+      "PbCl₂ dissolves in hot water, re-crystallizes on cooling."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anions",
+      "q": "Which anion evolves a gas turning lead acetate paper black?",
+      "ans": "(B)",
+      "sol": "$\\mathrm{H_2S + Pb(CH_3COO)_2 \\to PbS}$ (black).",
+      "opts": [
+        "(A) CO₃²⁻",
+        "(B) S²⁻",
+        "(C) SO₃²⁻",
+        "(D) Cl⁻"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Reagent used for confirming $\\mathrm{Ni^{2+}}$ as a scarlet-red precipitate is:",
+      "ans": "(B)",
+      "sol": "Bis(dimethylglyoximato)nickel(II) = scarlet-red square-planar chelate.",
+      "opts": [
+        "(A) K₄[Fe(CN)₆]",
+        "(B) DMG in NH₄OH",
+        "(C) Nessler's reagent",
+        "(D) KSCN"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Nessler's reagent ($\\mathrm{K_2[HgI_4]}$ in base) tests for:",
+      "ans": "(B)",
+      "sol": "Gives brown ppt of iodide of Millon's base.",
+      "opts": [
+        "(A) Na⁺",
+        "(B) NH₄⁺",
+        "(C) Ba²⁺",
+        "(D) Mg²⁺"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Apple-green flame colour indicates:",
+      "ans": "(B)",
+      "sol": "Ba²⁺ = apple green, Ca²⁺ = brick red, Sr²⁺ = crimson red.",
+      "opts": [
+        "(A) Ca²⁺",
+        "(B) Ba²⁺",
+        "(C) Sr²⁺",
+        "(D) K⁺"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anions",
+      "q": "White ppt of $\\mathrm{BaSO_4}$ is:",
+      "ans": "(C)",
+      "sol": "Distinguishes $\\mathrm{SO_4^{2-}}$ from $\\mathrm{SO_3^{2-}/CO_3^{2-}}$. ",
+      "opts": [
+        "(A) Soluble in dil. HCl",
+        "(B) Soluble in conc. HNO₃",
+        "(C) Insoluble in conc. HCl & HNO₃",
+        "(D) Yellow in water"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "In Group 3, $\\mathrm{NH_4Cl}$ is added before $\\mathrm{NH_4OH}$ to:",
+      "ans": "(B)",
+      "sol": "Prevents premature precipitation of Group 4/5/6 hydroxides like $\\mathrm{Mg(OH)_2}$.",
+      "opts": [
+        "(A) Oxidise Fe²⁺",
+        "(B) Suppress [OH⁻] via common-ion effect",
+        "(C) Raise [S²⁻]",
+        "(D) Dissolve Al(OH)₃"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Deep blue solution formed when excess $\\mathrm{NH_4OH}$ reacts with $\\mathrm{Cu^{2+}}$ is:",
+      "ans": "(B)",
+      "sol": "Tetraamminecopper(II) ion.",
+      "opts": [
+        "(A) [CuCl₄]²⁻",
+        "(B) [Cu(NH₃)₄]²⁺",
+        "(C) Cu(OH)₂",
+        "(D) Cu₂O"
+      ]
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Prussian blue formed by $\\mathrm{Fe^{3+} + K_4[Fe(CN)_6]}$ has formula:",
+      "ans": "(B)",
+      "sol": "Iron(III) hexacyanoferrate(II).",
+      "opts": [
+        "(A) Fe₃[Fe(CN)₆]₂",
+        "(B) Fe₄[Fe(CN)₆]₃",
+        "(C) K₂Fe[Fe(CN)₆]",
+        "(D) Fe(SCN)₃"
+      ]
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-anions",
+      "q": "In the layer test with $\\mathrm{Cl_2}$ water and $\\mathrm{CHCl_3}$, a **violet** organic layer confirms:",
+      "ans": "(C)",
+      "sol": "$\\mathrm{I_2}$ dissolves violet in non-polar solvents; $\\mathrm{Br_2}$ is orange/brown.",
+      "opts": [
+        "(A) Cl⁻",
+        "(B) Br⁻",
+        "(C) I⁻",
+        "(D) NO₃⁻"
+      ]
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "In the group reagent for Group 2 ($\\mathrm{H_2S}$ + dil. $\\mathrm{HCl}$), what is the oxidation state of S in $\\mathrm{H_2S}$?",
+      "ans": "-2",
+      "sol": "H = +1 each ⇒ S = −2."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Which Group 1 chloride is soluble in HOT water?",
+      "ans": "(C)",
+      "sol": "$\\mathrm{PbCl_2}$ dissolves in hot water and crystallizes as silky needles on cooling.",
+      "opts": [
+        "(A) AgCl",
+        "(B) Hg₂Cl₂",
+        "(C) PbCl₂",
+        "(D) None"
+      ]
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-org-pract",
+      "q": "During Mohr's salt vs $\\mathrm{KMnO_4}$ titration, the indicator used is:",
+      "ans": "(C)",
+      "sol": "First permanent faint pink drop marks endpoint.",
+      "opts": [
+        "(A) Phenolphthalein",
+        "(B) Methyl orange",
+        "(C) Self-indicator (KMnO₄)",
+        "(D) Starch"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-org-pract",
+      "q": "Which chloride **fails** the chromyl chloride test?",
+      "ans": "(C)",
+      "sol": "Covalent/insoluble chlorides ($\\mathrm{HgCl_2, AgCl, Hg_2Cl_2, PbCl_2, SnCl_2}$) fail.",
+      "opts": [
+        "(A) NaCl",
+        "(B) KCl",
+        "(C) HgCl₂",
+        "(D) BaCl₂"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-org-pract",
+      "q": "Among $\\mathrm{NaCl, AgCl, PbCl_2, KCl, Hg_2Cl_2}$, how many give a POSITIVE chromyl chloride test?",
+      "ans": "2",
+      "sol": "Only ionic $\\mathrm{NaCl, KCl}$ (2)."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anions",
+      "q": "Which anion gives brown fumes with **dilute** $\\mathrm{H_2SO_4}$?",
+      "ans": "(B)",
+      "sol": "Nitrite gives $\\mathrm{NO_2}$ even with dilute acid; nitrate needs conc. $\\mathrm{H_2SO_4}$.",
+      "opts": [
+        "(A) NO₃⁻",
+        "(B) NO₂⁻",
+        "(C) Cl⁻",
+        "(D) Br⁻"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Addition of excess NaOH to $\\mathrm{Al^{3+}}$ white ppt produces:",
+      "ans": "(B)",
+      "sol": "Amphoteric $\\mathrm{Al(OH)_3}$ dissolves in excess NaOH.",
+      "opts": [
+        "(A) Insoluble red ppt",
+        "(B) Soluble [Al(OH)₄]⁻",
+        "(C) Al₂O₃ black",
+        "(D) No reaction"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "How many cations in the 2027 Unit 20 list ($\\mathrm{Pb^{2+}, Cu^{2+}, Al^{3+}, Fe^{3+}, Zn^{2+}, Ni^{2+}, Ca^{2+}, Ba^{2+}, Mg^{2+}, NH_4^+}$) precipitate in **Group 3**?",
+      "ans": "2",
+      "sol": "$\\mathrm{Al^{3+}, Fe^{3+}}$ (2)."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anions",
+      "q": "In the brown ring complex $\\mathrm{[Fe(H_2O)_5(NO)]SO_4}$, what is the oxidation state of Fe?",
+      "ans": "1",
+      "sol": "NO coordinates as $\\mathrm{NO^+}$ ⇒ Fe is **+1**."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Why is $\\mathrm{H_2S}$ passed in **acidic** medium for Group 2 rather than alkaline?",
+      "ans": "(B)",
+      "sol": "Common-ion $\\mathrm{H^+}$ shifts $\\mathrm{H_2S \\rightleftharpoons 2H^+ + S^{2-}}$ left.",
+      "opts": [
+        "(A) To raise [S²⁻]",
+        "(B) To suppress [S²⁻] so only low-Ksp sulphides ppt",
+        "(C) To dissolve CuS",
+        "(D) To precipitate ZnS first"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-org-pract",
+      "q": "Number of moles of $\\mathrm{CrO_2Cl_2}$ formed per mole of $\\mathrm{K_2Cr_2O_7}$ in excess $\\mathrm{NaCl}$ + conc. $\\mathrm{H_2SO_4}$:",
+      "ans": "2",
+      "sol": "$\\mathrm{K_2Cr_2O_7 + 4NaCl + 6H_2SO_4 \\to 2KHSO_4 + 4NaHSO_4 + 2CrO_2Cl_2 + 3H_2O}$."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Blood-red colour with $\\mathrm{KSCN}$ confirms:",
+      "ans": "(B)",
+      "sol": "Forms $\\mathrm{[Fe(SCN)(H_2O)_5]^{2+}}$. ",
+      "opts": [
+        "(A) Cu²⁺",
+        "(B) Fe³⁺",
+        "(C) Fe²⁺",
+        "(D) Ni²⁺"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Chocolate-brown ppt with $\\mathrm{K_4[Fe(CN)_6]}$ confirms:",
+      "ans": "(A)",
+      "sol": "$\\mathrm{Cu_2[Fe(CN)_6]}$.",
+      "opts": [
+        "(A) Cu²⁺",
+        "(B) Fe³⁺",
+        "(C) Zn²⁺",
+        "(D) Al³⁺"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "In $\\mathrm{[Ni(DMG)_2]}$, how many **intramolecular H-bonds** stabilise the planar complex?",
+      "ans": "2",
+      "sol": "Two symmetrical O–H···O intramolecular hydrogen bonds."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-org-pract",
+      "q": "During oxalic acid vs $\\mathrm{KMnO_4}$ titration, the flask is warmed to ~60–70 °C because:",
+      "ans": "(B)",
+      "sol": "Heating accelerates the initial sluggish step before $\\mathrm{Mn^{2+}}$ autocatalysis takes over.",
+      "opts": [
+        "(A) KMnO₄ decomposes below 60 °C",
+        "(B) Initial reaction is slow until autocatalyst Mn²⁺ forms",
+        "(C) Oxalic acid precipitates cold",
+        "(D) CO₂ freezes"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Brick-red flame test indicates:",
+      "ans": "(A)",
+      "sol": "Calcium = brick red.",
+      "opts": [
+        "(A) Ca²⁺",
+        "(B) Ba²⁺",
+        "(C) Na⁺",
+        "(D) Cu²⁺"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Coordination number of Ni in the scarlet-red $\\mathrm{[Ni(DMG)_2]}$ ppt is:",
+      "ans": "4",
+      "sol": "Two bidentate DMG⁻ ligands ⇒ square planar CN = 4."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-anions",
+      "q": "Among $\\mathrm{CO_3^{2-}, S^{2-}, Cl^-, Br^-, I^-, SO_4^{2-}}$, how many belong to **Group A (dil. H₂SO₄)**?",
+      "ans": "2",
+      "sol": "$\\mathrm{CO_3^{2-}, S^{2-}}$ (2)."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "White ppt of $\\mathrm{MgNH_4PO_4}$ identifies:",
+      "ans": "(C)",
+      "sol": "Group 6 confirmatory test for $\\mathrm{Mg^{2+}}$. ",
+      "opts": [
+        "(A) Ca²⁺",
+        "(B) Ba²⁺",
+        "(C) Mg²⁺",
+        "(D) Zn²⁺"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-anions",
+      "q": "Which gas bleaches damp coloured flowers **temporarily** by reduction?",
+      "ans": "(B)",
+      "sol": "$\\mathrm{SO_2}$ bleaches by reduction (reversible on air exposure); $\\mathrm{Cl_2}$ by oxidation (permanent).",
+      "opts": [
+        "(A) Cl₂",
+        "(B) SO₂",
+        "(C) O₃",
+        "(D) H₂S"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-cations",
+      "q": "Dirty-white ppt in Group 4 indicates:",
+      "ans": "(A)",
+      "sol": "ZnS = dirty white; MnS = buff/flesh; NiS/CoS = black.",
+      "opts": [
+        "(A) ZnS",
+        "(B) MnS",
+        "(C) NiS",
+        "(D) CoS"
+      ]
+    }
+  ]
+}

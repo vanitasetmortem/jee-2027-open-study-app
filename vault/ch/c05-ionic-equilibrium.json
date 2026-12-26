@@ -1,0 +1,639 @@
+{
+  "id": "c05-ionic-equilibrium",
+  "handbookId": "C5",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 6 — Equilibrium (Ionic Equilibrium part)",
+  "title": "Ionic Equilibrium: pH, Buffers, Hydrolysis & Ksp",
+  "teacher": "Faisal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=1W-UvePUAKo",
+  "videoTitle": "IONIC EQUILIBRIUM in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "5:58:05",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (7,940 Hindi/English auto-caption segments + 30 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; titration curve sketches and selective precipitation tables are redrawn cleanly — slide layouts UNVERIFIED.",
+      "Always check whether $\\alpha = \\sqrt{K_a/C}$ exceeds $0.05$ (5%); if it does, solve the exact quadratic $C\\alpha^2 + K_a\\alpha - K_a = 0$!"
+    ]
+  },
+  "priority": {
+    "rank": "#21 Chemistry Overall (58-shift audit)",
+    "avgQs": 0.6,
+    "shiftsSeen": "30 / 58 (2024–2026)",
+    "trend": "2024: 0.4 → 2025: 0.7 → 2026: 0.7 Qs/paper",
+    "prerequisites": [
+      "Chemical Equilibrium (C4)"
+    ],
+    "bankPyqCount": 58,
+    "bankLink": {
+      "subj": "c",
+      "ch": 6
+    },
+    "studyLink": "C5"
+  },
+  "coreNotes": [
+    {
+      "id": "ph-weak",
+      "title": "Acids/Bases, Kw & pH of Strong/Weak Solutions",
+      "ts": "0:07:08",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=428s",
+      "points": [
+        {
+          "text": "<strong>Conjugate pair</strong>: $\\text{acid} - \\text{H}^+ = \\text{conjugate base}$. At $25^\\circ\\text{C}$, $K_a \\cdot K_b = K_w = 10^{-14}$ and $\\text{p}K_a + \\text{p}K_b = \\text{p}K_w = 14$. Stronger acid $\\implies$ weaker conjugate base.",
+          "ts": "0:14:39",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=879s"
+        },
+        {
+          "text": "<strong>Temperature effect on $K_w$</strong>: water auto-ionisation is endothermic, so as $T\\uparrow$, $K_w\\uparrow$ and neutral pH drops below $7$ (e.g., at $90^\\circ\\text{C}$, $K_w \\approx 10^{-12} \\Rightarrow$ neutral pH $= 6$, yet water stays neutral!).",
+          "ts": "0:23:18",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=1398s"
+        },
+        {
+          "text": "<strong>Very dilute strong acid</strong> (e.g., $10^{-8}\\text{ M HCl}$): NEVER say pH $= 8$! Include water's $[\\text{H}^+]$: $[\\text{H}^+]^2 - C[\\text{H}^+] - K_w = 0 \\implies$ pH $= 6.98$.",
+          "ts": "0:50:05",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=3005s"
+        },
+        {
+          "text": "<strong>Weak monobasic acid</strong> (Ostwald dilution law): $\\alpha = \\sqrt{K_a/C}$ (valid if $\\alpha < 0.05$); $[\\text{H}^+] = \\sqrt{K_a C}$; $\\text{pH} = \\frac{1}{2}(\\text{p}K_a - \\log_{10}C)$.",
+          "ts": "1:59:51",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=7191s"
+        }
+      ]
+    },
+    {
+      "id": "hydro-buf",
+      "title": "Salt Hydrolysis & Buffer Solutions",
+      "ts": "2:54:57",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=10497s",
+      "points": [
+        {
+          "text": "<strong>Salt of SA + SB</strong> ($\\text{NaCl}$): NO hydrolysis, pH $= 7$.",
+          "ts": "2:54:57",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=10497s"
+        },
+        {
+          "text": "<strong>Salt of WA + SB</strong> ($\\text{CH}_3\\text{COONa}$, anionic hydrolysis, basic): $K_h = K_w/K_a$, $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a + \\log_{10} C)$.",
+          "ts": "2:54:57",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=10497s"
+        },
+        {
+          "text": "<strong>Salt of SA + WB</strong> ($\\text{NH}_4\\text{Cl}$, cationic hydrolysis, acidic): $K_h = K_w/K_b$, $\\text{pH} = 7 - \\frac{1}{2}(\\text{p}K_b + \\log_{10} C)$.",
+          "ts": "3:28:43",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=12523s"
+        },
+        {
+          "text": "<strong>Salt of WA + WB</strong> ($\\text{CH}_3\\text{COONH}_4$): $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b)$ — <strong>independent of concentration $C$!</strong>",
+          "ts": "3:28:43",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=12523s"
+        },
+        {
+          "text": "<strong>Henderson–Hasselbalch (Buffers)</strong>: Acidic buffer: $\\text{pH} = \\text{p}K_a + \\log_{10}\\dfrac{[\\text{Salt}]}{[\\text{Acid}]}$. Basic buffer: $\\text{pOH} = \\text{p}K_b + \\log_{10}\\dfrac{[\\text{Salt}]}{[\\text{Base}]}$. Maximum buffer capacity when $[\\text{Salt}] = [\\text{Acid}]$ ($\\text{pH} = \\text{p}K_a$).",
+          "ts": "4:21:15",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=15675s"
+        }
+      ]
+    },
+    {
+      "id": "ksp-ind",
+      "title": "Solubility Product (Ksp), Common Ion & Indicators",
+      "ts": "5:05:11",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=18311s",
+      "points": [
+        {
+          "text": "For $A_x B_y(s) \\rightleftharpoons xA^{y+} + yB^{x-}$: $K_{sp} = x^x y^y\\,s^{x+y}$. Quick table: $AB \\to s^2$; $AB_2 / A_2B \\to 4s^3$; $AB_3 / A_3B \\to 27s^4$; $A_2B_3 \\to 108s^5$.",
+          "ts": "5:05:11",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=18311s"
+        },
+        {
+          "text": "<strong>Precipitation rule</strong>: $Q_{ip} > K_{sp} \\implies$ precipitate forms; $Q_{ip} = K_{sp} \\implies$ saturated; $Q_{ip} < K_{sp} \\implies$ unsaturated (no ppt).",
+          "ts": "5:20:30",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=19230s"
+        },
+        {
+          "text": "<strong>Common Ion Effect</strong>: adding a soluble salt sharing an ion suppresses solubility $s$ sharply (e.g., $\\text{AgCl}$ in $0.1\\text{ M NaCl}$: $s \\approx K_{sp}/0.1$).",
+          "ts": "5:20:30",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=19230s"
+        },
+        {
+          "text": "<strong>Indicator selection</strong>: indicator transition range ($\\text{p}K_{\\text{In}} \\pm 1$) must overlap the steep vertical pH jump of the titration curve. WA+SB $\\to$ phenolphthalein; SA+WB $\\to$ methyl orange; WA+WB $\\to$ no sharp jump (no standard indicator).",
+          "ts": "5:41:21",
+          "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=20481s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Weak Acid pH (α < 5%)",
+      "latex": "\\text{pH} = \\frac{1}{2}(\\text{p}K_a - \\log_{10} C)",
+      "units": "$\\text{dimensionless}$",
+      "condition": "Valid only when $\\sqrt{K_a/C} < 0.05$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=7191s"
+    },
+    {
+      "name": "Salt Hydrolysis pH",
+      "latex": "\\text{WA+SB: } 7 + \\tfrac{1}{2}(\\text{p}K_a + \\log C), \\quad \\text{SA+WB: } 7 - \\tfrac{1}{2}(\\text{p}K_b + \\log C)",
+      "units": "$\\text{dimensionless}$",
+      "condition": "At $25^\\circ\\text{C}$ ($\\text{p}K_w = 14$)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=10497s"
+    },
+    {
+      "name": "Henderson Buffer Equation",
+      "latex": "\\text{pH} = \\text{p}K_a + \\log_{10}\\!\\left(\\frac{[\\text{Salt}]}{[\\text{Acid}]}\\right)",
+      "units": "$\\text{dimensionless}$",
+      "condition": "Effective buffer range: $\\text{p}K_a \\pm 1$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=15675s"
+    },
+    {
+      "name": "Ksp General Relation",
+      "latex": "K_{sp} = x^x y^y\\,s^{x+y}",
+      "units": "$\\text{M}^{x+y}$",
+      "condition": "$AB: s^2$; $AB_2: 4s^3$; $AB_3: 27s^4$; $A_2B_3: 108s^5$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=18311s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Solubility Product (Ksp) Multiplier Cheat-Sheet",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Quick Ksp vs Molar Solubility (s) Table\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Quick Ksp vs Molar Solubility (s) Table</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">1:1 & 1:2 SALTS</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">AB (AgCl): s²</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">AB₂ (PbCl₂): 4s³</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">A₂B (Ag₂CrO₄): 4s³</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">1:3 & 2:3 SALTS</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">AB₃ (Fe(OH)₃): 27s⁴</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">A₃B: 27s⁴</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">A₂B₃ (Ca₃(PO₄)₂): 108s⁵</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">PRECIPITATION TEST</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Q_ip > K_sp → PPT</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Q_ip = K_sp → Sat.</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Q_ip < K_sp → Clear</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Never compare K_sp values directly to rank solubility unless salts have identical stoichiometry!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=18311s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Never-pH-8 Strong Acid Guard",
+      "trick": "For $10^{-7}$ or $10^{-8}\\text{ M}$ strong acid at $25^\\circ\\text{C}$, the answer is ALWAYS just below $7$ ($6.79$ for $10^{-7}\\text{ M}$, $6.98$ for $10^{-8}\\text{ M}$). Eliminate options $\\ge 7$ instantly.",
+      "fails": "Fails only at elevated $T$ where neutral pH itself drops below $7$.",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=3005s"
+    },
+    {
+      "name": "Same-Stoichiometry Rule for Ksp",
+      "trick": "Larger $K_{sp}$ means higher solubility $s$ ONLY when both salts share the same ion ratio (e.g., both $AB$). Otherwise compute $s$ explicitly!",
+      "fails": "Fails catastrophically when comparing $AB$ ($K_{sp}=s^2$) vs $A_2B$ ($K_{sp}=4s^3$).",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=18311s"
+    },
+    {
+      "name": "Half-Equivalence = pKa",
+      "trick": "During titration of a weak acid with strong base, at exactly <strong>half the equivalence volume</strong>, $[\\text{Salt}] = [\\text{Acid}] \\implies \\text{pH} = \\text{p}K_a$ instantaneously.",
+      "fails": "Fails for polyprotic acids with overlapping $K_{a1}, K_{a2}$ values ($K_{a1}/K_{a2} < 10^3$).",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=15867s"
+    },
+    {
+      "name": "WA+WB Salt Ignores Dilution",
+      "trick": "For $\\text{CH}_3\\text{COONH}_4$, $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b)$. Diluting it 100× leaves pH unchanged!",
+      "fails": "Fails if hydrolysis is extreme and $\\text{p}K_a$ or $\\text{p}K_b$ makes the approximation $h \\ll 1$ break down.",
+      "url": "https://www.youtube.com/watch?v=1W-UvePUAKo&t=12523s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Ionic Equilibrium",
+    "mustKnow": [
+      "pK_a + pK_b = pK_w = 14 (25 °C). As T↑, K_w↑ so neutral pH < 7.",
+      "10⁻⁸ M HCl has pH ≈ 6.98 (NEVER 8!).",
+      "Weak acid: pH = ½(pK_a − log C) when α < 5%.",
+      "Salts: WA+SB → 7+½(pK_a+log C); SA+WB → 7−½(pK_b+log C); WA+WB → 7+½(pK_a−pK_b).",
+      "Buffer: pH = pK_a + log([Salt]/[Acid]); max capacity when [Salt]=[Acid].",
+      "K_sp: AB→s², AB₂→4s³, AB₃→27s⁴, A₂B₃→108s⁵. PPT iff Q_ip > K_sp."
+    ],
+    "formulas": [
+      "pH = pK_a + log([Salt]/[Acid])",
+      "K_a·K_b = K_w",
+      "K_sp = x^x y^y s^(x+y)",
+      "pH(WA+WB) = 7+½(pK_a−pK_b)"
+    ],
+    "trapKillers": [
+      "Compare molar solubility s, NOT raw K_sp, for different stoichiometry types.",
+      "Adding pure water to a buffer leaves pH practically unchanged.",
+      "WA+SB titration → phenolphthalein; SA+WB → methyl orange."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "The pH of a $10^{-8}\\text{ M HCl}$ aqueous solution at $25^\\circ\\text{C}$ is closest to:",
+      "ans": "(C)",
+      "sol": "Water contributes $\\approx 10^{-7}\\text{ M H}^+$; solving $[\\text{H}^+]^2 - 10^{-8}[\\text{H}^+] - 10^{-14} = 0$ gives $[\\text{H}^+]\\approx 1.05\\times 10^{-7}\\text{ M} \\Rightarrow \\text{pH} = 6.98$.",
+      "opts": [
+        "(A) $8.00$",
+        "(B) $7.00$",
+        "(C) $6.98$",
+        "(D) $6.00$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "As temperature increases from $25^\\circ\\text{C}$ to $90^\\circ\\text{C}$, the pH of pure water:",
+      "ans": "(B)",
+      "sol": "Auto-ionisation is endothermic, so $K_w$ rises and $[\\text{H}^+] = [\\text{OH}^-] > 10^{-7}$, lowering pH while remaining neutral.",
+      "opts": [
+        "(A) Increases above 7",
+        "(B) Decreases below 7, but stays neutral",
+        "(C) Stays exactly 7",
+        "(D) Becomes acidic"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "Which hydrolysable salt's aqueous solution has a pH <strong>independent</strong> of its concentration?",
+      "ans": "(A)",
+      "sol": "For a WA+WB salt ($\\text{CH}_3\\text{COONH}_4$), $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b)$ contains no $C$ term!",
+      "opts": [
+        "(A) $\\text{CH}_3\\text{COONH}_4$",
+        "(B) $\\text{CH}_3\\text{COONa}$",
+        "(C) $\\text{NH}_4\\text{Cl}$",
+        "(D) $\\text{Na}_2\\text{CO}_3$"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "Which indicator is best suited for titrating a weak acid ($\\text{CH}_3\\text{COOH}$) with a strong base ($\\text{NaOH}$)?",
+      "ans": "(B)",
+      "sol": "Equivalence point is basic ($\\text{CH}_3\\text{COONa}$ hydrolysis, pH $\\approx 8.8$), matching phenolphthalein's transition range.",
+      "opts": [
+        "(A) Methyl orange (3.1–4.4)",
+        "(B) Phenolphthalein (8.2–10.0)",
+        "(C) Methyl red (4.2–6.3)",
+        "(D) Thymol blue (1.2–2.8)"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "An acidic buffer exhibits <strong>maximum</strong> buffer capacity when:",
+      "ans": "(B)",
+      "sol": "At $[\\text{Salt}]/[\\text{Acid}] = 1$ ($\\text{pH} = \\text{p}K_a$), equal resistance to added acid and base exists.",
+      "opts": [
+        "(A) $[\\text{Salt}] = 10[\\text{Acid}]$",
+        "(B) $[\\text{Salt}] = [\\text{Acid}]$",
+        "(C) $[\\text{Acid}] = 10[\\text{Salt}]$",
+        "(D) $\\text{pH} = 7$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "The conjugate base of $\\text{HCO}_3^-$ is:",
+      "ans": "(B)",
+      "sol": "Remove one $\\text{H}^+$: $\\text{HCO}_3^- - \\text{H}^+ \\to \\text{CO}_3^{2-}$.",
+      "opts": [
+        "(A) $\\text{H}_2\\text{CO}_3$",
+        "(B) $\\text{CO}_3^{2-}$",
+        "(C) $\\text{CO}_2$",
+        "(D) $\\text{OH}^-$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "Calculate the pH (to 2 decimal places) of a $0.1\\text{ M}$ weak acid with $\\text{p}K_a = 4.76$ ($\\alpha \\ll 1$).",
+      "ans": "2.88",
+      "sol": "$\\text{pH} = \\frac{1}{2}(4.76 - \\log_{10}0.1) = \\frac{1}{2}(4.76 + 1) = 2.88$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "Find the pH (to 2 decimal places) of a $0.1\\text{ M CH}_3\\text{COONa}$ solution ($\\text{p}K_a$ of $\\text{CH}_3\\text{COOH} = 4.76$).",
+      "ans": "8.88",
+      "sol": "$\\text{pH} = 7 + \\frac{1}{2}(4.76 + \\log_{10}0.1) = 7 + 1.88 = 8.88$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "An acidic buffer contains $0.1\\text{ M CH}_3\\text{COOH}$ ($\\text{p}K_a = 4.76$) and $0.2\\text{ M CH}_3\\text{COONa}$. Calculate its pH (to 2 decimal places; $\\log_{10}2 = 0.30$).",
+      "ans": "5.06",
+      "sol": "$\\text{pH} = 4.76 + \\log_{10}(0.2/0.1) = 4.76 + 0.30 = 5.06$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "If $K_{sp}(\\text{AgCl}) = 1.0\\times 10^{-10}$, find its molar solubility in $0.1\\text{ M NaCl}$ in units of $10^{-9}\\text{ M}$.",
+      "ans": "1",
+      "sol": "$s(0.1+s) = 10^{-10} \\Rightarrow s \\approx 10^{-9}\\text{ M}$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "What is the pH of a $0.005\\text{ M Ba(OH)}_2$ solution at $25^\\circ\\text{C}$?",
+      "ans": "12",
+      "sol": "$[\\text{OH}^-] = 2(0.005) = 10^{-2}\\text{ M} \\Rightarrow \\text{pOH} = 2 \\Rightarrow \\text{pH} = 12$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "For a sparingly soluble salt of type $A_2B_3$, the relation between $K_{sp}$ and molar solubility $s$ is:",
+      "ans": "(C)",
+      "sol": "$K_{sp} = (2s)^2(3s)^3 = 4s^2 \\cdot 27s^3 = 108s^5$.",
+      "opts": [
+        "(A) $6s^5$",
+        "(B) $36s^5$",
+        "(C) $108s^5$",
+        "(D) $27s^4$"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "When $100\\text{ mL}$ of $0.2\\text{ M CH}_3\\text{COOH}$ ($\\text{p}K_a = 4.76$) is mixed with $100\\text{ mL}$ of $0.1\\text{ M NaOH}$, what is the resulting pH (to 2 decimal places)?",
+      "ans": "4.76",
+      "sol": "Half neutralised: $10\\text{ mmol}$ acid left, $10\\text{ mmol}$ salt formed $\\Rightarrow \\text{pH} = \\text{p}K_a + \\log(1) = 4.76$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "For $\\text{Mg(OH)}_2$, $K_{sp} = 1.08\\times 10^{-23}$. Calculate its molar solubility in pure water (in units of $10^{-8}\\text{ M}$, to 2 decimal places).",
+      "ans": "1.39",
+      "sol": "$4s^3 = 1.08\\times 10^{-23} \\Rightarrow s^3 = 2.7\\times 10^{-24} \\Rightarrow s = 1.39\\times 10^{-8}\\text{ M}$."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "What is $K_b$ of the conjugate base of a weak acid with $K_a = 2\\times 10^{-5}$ at $25^\\circ\\text{C}$?",
+      "ans": "(A)",
+      "sol": "$K_b = K_w / K_a = 10^{-14} / (2\\times 10^{-5}) = 5\\times 10^{-10}$.",
+      "opts": [
+        "(A) $5\\times 10^{-10}$",
+        "(B) $2\\times 10^{-9}$",
+        "(C) $5\\times 10^{-9}$",
+        "(D) $1\\times 10^{-14}$"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "Find the pH of a $0.1\\text{ M NH}_4\\text{Cl}$ solution given $\\text{p}K_b(\\text{NH}_3) = 4.74$ (to 2 decimal places).",
+      "ans": "5.13",
+      "sol": "$\\text{pH} = 7 - \\frac{1}{2}(4.74 + \\log_{10}0.1) = 7 - \\frac{1}{2}(3.74) = 7 - 1.87 = 5.13$."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "Adding $\\text{HCl}$ increases the solubility of which salt significantly?",
+      "ans": "(B)",
+      "sol": "$\\text{H}^+$ removes the weak-acid anion $\\text{CH}_3\\text{COO}^-$ as $\\text{CH}_3\\text{COOH}$, pulling the dissolution equilibrium forward.",
+      "opts": [
+        "(A) $\\text{AgCl}$",
+        "(B) $\\text{CH}_3\\text{COOAg}$",
+        "(C) $\\text{BaSO}_4$",
+        "(D) $\\text{PbCl}_2$"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "How many times must a $0.1\\text{ M}$ strong acid be diluted to increase its pH from $1$ to $3$?",
+      "ans": "100",
+      "sol": "$\\Delta\\text{pH} = 2 \\Rightarrow [\\text{H}^+]$ drops by $10^2 = 100\\times$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "A $100\\text{ mL}$ buffer has $0.1\\text{ M}$ weak acid ($\\text{p}K_a = 5.0$) and $0.1\\text{ M}$ salt. After adding $0.005\\text{ mol NaOH}$ (no volume change), calculate the new pH (to 2 decimal places; $\\log_{10}3 = 0.48$).",
+      "ans": "5.48",
+      "sol": "Acid: $0.01 - 0.005 = 0.005\\text{ mol}$; Salt: $0.01 + 0.005 = 0.015\\text{ mol}$. $\\text{pH} = 5 + \\log_{10}(3) = 5.48$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "Which salt precipitates FIRST when $\\text{AgNO}_3$ is added slowly to a solution $0.01\\text{ M}$ in $\\text{Cl}^-$ ($K_{sp}=10^{-10}$) and $0.01\\text{ M}$ in $\\text{CrO}_4^{2-}$ ($K_{sp}=10^{-12}$)?",
+      "ans": "(A)",
+      "sol": "For $\\text{AgCl}$: $[\\text{Ag}^+]=10^{-10}/10^{-2}=10^{-8}\\text{ M}$. For $\\text{Ag}_2\\text{CrO}_4$: $[\\text{Ag}^+]=\\sqrt{10^{-12}/10^{-2}}=10^{-5}\\text{ M}$. Smaller $[\\text{Ag}^+]$ wins!",
+      "opts": [
+        "(A) $\\text{AgCl}$ (needs $[\\text{Ag}^+]=10^{-8}\\text{ M}$)",
+        "(B) $\\text{Ag}_2\\text{CrO}_4$ (needs $[\\text{Ag}^+]=10^{-5}\\text{ M}$)",
+        "(C) Both simultaneously",
+        "(D) Neither"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "What is the pH of a saturated solution of $\\text{Mg(OH)}_2$ if $K_{sp} = 4\\times 10^{-12}$ (take $\\log_{10}2 = 0.30$)?",
+      "ans": "10.3",
+      "sol": "$4s^3 = 4\\times 10^{-12} \\Rightarrow s = 10^{-4}\\text{ M}$. $[\\text{OH}^-] = 2s = 2\\times 10^{-4}\\text{ M} \\Rightarrow \\text{pOH} = 3.7 \\Rightarrow \\text{pH} = 10.3$."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "Which pair forms a valid buffer solution in water?",
+      "ans": "(B)",
+      "sol": "A buffer requires a weak acid/base paired with its conjugate salt.",
+      "opts": [
+        "(A) $\\text{HCl} + \\text{NaCl}$",
+        "(B) $\\text{CH}_3\\text{COOH} + \\text{CH}_3\\text{COONa}$",
+        "(C) $\\text{NaOH} + \\text{NaCl}$",
+        "(D) $\\text{H}_2\\text{SO}_4 + \\text{K}_2\\text{SO}_4$"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "When $50\\text{ mL}$ of $0.1\\text{ M HCl}$ is mixed with $50\\text{ mL}$ of $0.1\\text{ M NaOH}$ at $25^\\circ\\text{C}$, the final pH is:",
+      "ans": "7",
+      "sol": "Complete SA+SB neutralisation yields neutral $\\text{NaCl}$ ($\\text{pH} = 7$)."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "For a weak acid with $K_a = 10^{-5}$, at what concentration $C$ does $\\alpha = 0.1$ (using approximate formula)?",
+      "ans": "(A)",
+      "sol": "$\\alpha^2 = K_a/C \\Rightarrow C = 10^{-5}/10^{-2} = 10^{-3}\\text{ M}$.",
+      "opts": [
+        "(A) $10^{-3}\\text{ M}$",
+        "(B) $10^{-2}\\text{ M}$",
+        "(C) $10^{-4}\\text{ M}$",
+        "(D) $10^{-1}\\text{ M}$"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "What is $\\text{pH} + \\text{pOH}$ at $25^\\circ\\text{C}$?",
+      "ans": "14",
+      "sol": "$\\text{p}K_w = 14$ at $25^\\circ\\text{C}$."
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "If $Q_{ip} < K_{sp}$, the ionic solution is:",
+      "ans": "(C)",
+      "sol": "Precipitation requires $Q_{ip} > K_{sp}$.",
+      "opts": [
+        "(A) Supersaturated",
+        "(B) Saturated",
+        "(C) Unsaturated (no ppt)",
+        "(D) Boiling"
+      ]
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "hydro-buf",
+      "q": "A weak acid has $\\text{p}K_a = 4.2$ and weak base has $\\text{p}K_b = 4.8$. Find the pH of their salt solution (WA+WB).",
+      "ans": "6.7",
+      "sol": "$\\text{pH} = 7 + \\frac{1}{2}(4.2 - 4.8) = 7 - 0.3 = 6.7$."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ph-weak",
+      "q": "Which of the following is a Lewis acid?",
+      "ans": "(C)",
+      "sol": "$\\text{BF}_3$ is electron-deficient (6-electron octet) and accepts a lone pair.",
+      "opts": [
+        "(A) $\\text{NH}_3$",
+        "(B) $\\text{H}_2\\text{O}$",
+        "(C) $\\text{BF}_3$",
+        "(D) $\\text{Cl}^-$"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "For $\\text{PbI}_2$ ($AB_2$), if molar solubility is $s = 10^{-3}\\text{ M}$, find $K_{sp}$ in units of $10^{-9}\\text{ M}^3$.",
+      "ans": "4",
+      "sol": "$K_{sp} = 4s^3 = 4(10^{-9})\\text{ M}^3$."
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ksp-ind",
+      "q": "Adding $\\text{NaCl}$ to a saturated aqueous $\\text{AgCl}$ solution causes $\\text{AgCl}$ solubility to:",
+      "ans": "(B)",
+      "sol": "Extra $\\text{Cl}^-$ shifts $\\text{AgCl}(s) \\rightleftharpoons \\text{Ag}^+ + \\text{Cl}^-$ backward.",
+      "opts": [
+        "(A) Increase",
+        "(B) Decrease (common ion effect)",
+        "(C) Remain unchanged",
+        "(D) Double"
+      ]
+    }
+  ]
+}

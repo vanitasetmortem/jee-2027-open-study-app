@@ -1,0 +1,641 @@
+{
+  "id": "c21-biomolecules",
+  "handbookId": "C21",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 19 — Biomolecules",
+  "title": "Biomolecules: Carbohydrates, Amino Acids, DNA & Vitamins",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=LcVNwEWJtyI",
+  "videoTitle": "BIOMOLECULES in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "5:26:40",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (5,605 Hindi/English auto-caption segments + 18 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; Haworth pyranose/furanose ring drawings and peptide linkage diagrams are distilled cleanly — slide drawings UNVERIFIED.",
+      "<strong>2024+ NTA syllabus addition:</strong> Hormones (endocrine classification & functions) was added to Unit 19 — included concisely in the Core Notes below!"
+    ]
+  },
+  "priority": {
+    "rank": "#14 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.0,
+    "shiftsSeen": "57 / 58 (2024–2026 — practically every shift!)",
+    "trend": "2024: 0.9 → 2025: 1.2 → 2026: 1.2 Qs/paper",
+    "prerequisites": [
+      "Isomerism (C14b — D/L, anomers)"
+    ],
+    "bankPyqCount": 97,
+    "bankLink": {
+      "subj": "c",
+      "ch": 24
+    },
+    "studyLink": "C21"
+  },
+  "coreNotes": [
+    {
+      "id": "carbs",
+      "title": "Carbohydrates: Glucose, Mutarotation, Disaccharides & Linkages",
+      "ts": "0:06:28",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=388s",
+      "points": [
+        {
+          "text": "<strong>Reducing vs Non-reducing sugars</strong>: ALL monosaccharides + <strong>maltose, lactose</strong> are <strong>reducing</strong> (free hemiacetal/hemiketal; reduce Tollens' & Fehling's). <strong>Sucrose</strong> ($\\alpha$-D-glucose C1 $\\leftrightarrow \\beta$-D-fructose C2) is <strong>NON-reducing</strong>!",
+          "ts": "2:03:48",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=7428s"
+        },
+        {
+          "text": "<strong>Classic Disaccharide Linkages</strong>: <strong>Sucrose</strong> = $\\alpha(1\\to 2)\\beta$ (glucose+fructose; <em>invert sugar</em>, rotates +66.5° $\\to$ −ve after hydrolysis!). <strong>Maltose</strong> = $\\alpha(1\\to 4)$ (2 glucose). <strong>Lactose</strong> = $\\beta(1\\to 4)$ (galactose+glucose).",
+          "ts": "2:03:48",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=7428s"
+        },
+        {
+          "text": "<strong>Anomers vs Epimers</strong>: $\\alpha$-D-glucose and $\\beta$-D-glucose differ ONLY at <strong>C1</strong> (anomeric carbon) — show <strong>mutarotation</strong> ($\\alpha +112^\\circ \\rightleftharpoons +52.5^\\circ \\rightleftharpoons \\beta +19^\\circ$). Glucose vs Galactose = C4 epimers; Glucose vs Mannose = C2 epimers.",
+          "ts": "1:00:05",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=3605s"
+        },
+        {
+          "text": "<strong>Key Glucose Reactions</strong>: $\\text{HI}/\\Delta \\to n$-hexane (proves 6 straight C); $\\text{Br}_2/\\text{H}_2\\text{O} \\to$ gluconic acid (proves $-\\text{CHO}$); $\\text{HNO}_3 \\to$ saccharic acid (proves $1^\\circ$ $-\\text{OH}$); $\\text{Ac}_2\\text{O} \\to$ pentaacetate (5 $-\\text{OH}$). <em>Pentacetate fails oxime test!</em>",
+          "ts": "4:46:17",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=17177s"
+        }
+      ]
+    },
+    {
+      "id": "amino-prot",
+      "title": "Amino Acids, Zwitterions, Isoelectric Point & Proteins",
+      "ts": "4:01:28",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=14488s",
+      "points": [
+        {
+          "text": "<strong>All natural $\\alpha$-amino acids are chiral & L-configuration EXCEPT Glycine</strong> (achiral, R = H!). Exist as dipolar <strong>zwitterions</strong> ($\\text{H}_3\\text{N}^+-\\text{CHR}-\\text{COO}^-$) — high MP, water-soluble.",
+          "ts": "4:01:28",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=14488s"
+        },
+        {
+          "text": "<strong>Essential Amino Acids (10 — PVT TIM HALL)</strong>: Phe, Val, Thr, Trp, Ile, Met, His, Arg, Leu, Lys (must come from diet).",
+          "ts": "4:05:48",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=14748s"
+        },
+        {
+          "text": "<strong>Peptide Bond</strong> ($-\\text{CO}-\\text{NH}-$): amide link with partial double-bond character. $n$ amino acids linked contain <strong>$(n-1)$ peptide bonds</strong>. Fibrous proteins (keratin, myosin, insoluble) vs Globular proteins (insulin, albumin, soluble).",
+          "ts": "4:33:44",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=16424s"
+        },
+        {
+          "text": "<strong>Denaturation</strong>: heat or pH change destroys <strong>$2^\\circ, 3^\\circ, 4^\\circ$ structure ONLY</strong>; <strong>$1^\\circ$ (sequence/peptide bonds) remains completely intact!</strong>",
+          "ts": "4:33:44",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=16424s"
+        }
+      ]
+    },
+    {
+      "id": "dna-vit-hor",
+      "title": "Nucleic Acids (DNA/RNA), Vitamins & Hormones (2024+ Addition)",
+      "ts": "2:36:25",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=9385s",
+      "points": [
+        {
+          "text": "<strong>DNA vs RNA</strong>: DNA = <strong>2-deoxyribose</strong> + <strong>A, T, G, C</strong> (double helix, A=T via 2 H-bonds, G≡C via 3 H-bonds). RNA = <strong>ribose</strong> + <strong>A, U, G, C</strong> (usually single strand).",
+          "ts": "2:36:25",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=9385s"
+        },
+        {
+          "text": "<strong>Vitamins</strong>: <strong>Fat-soluble = A, D, E, K</strong> (stored in liver/adipose). <strong>Water-soluble = B-group & C</strong> (must supply regularly, <em>except B₁₂</em> stored in liver!). Deficiencies: A (night blindness), B₁ (beri-beri), C (scurvy), D (rickets), K (slow clotting).",
+          "ts": "3:11:55",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=11515s"
+        },
+        {
+          "text": "<strong>Hormones (2024+ Syllabus Addition)</strong>: Steroids (oestrogen, androgen, testosterone), Polypeptides (insulin lowers blood glucose; glucagon raises it), Amino acid derivatives (epinephrine/adrenaline, thyroxine — contains iodine!).",
+          "ts": "3:11:55",
+          "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=11515s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Peptide Bonds in n-mer",
+      "latex": "\\text{Peptide bonds} = n - 1",
+      "units": "$\\text{integer}$",
+      "condition": "Number of $\\text{H}_2\\text{O}$ molecules lost $= n - 1$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=16424s"
+    },
+    {
+      "name": "Isoelectric Point (Neutral AA)",
+      "latex": "\\text{pI} = \\frac{\\text{p}K_{a1} + \\text{p}K_{a2}}{2}",
+      "units": "$\\text{pH units}$",
+      "condition": "Net charge $= 0$ (no migration in electric field)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=14488s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "DNA Base Pairing & Vitamins Solubility Map",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"High-Yield Memorisation Box (DNA · RNA · Vitamins)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">High-Yield Memorisation Box (DNA · RNA · Vitamins)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">DNA (DOUBLE HELIX)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Sugar: 2-deoxyribose</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Bases: A, T, G, C</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">A=T (2 H-bonds)</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">G≡C (3 H-bonds)</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">RNA (SINGLE STRAND)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Sugar: Ribose</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Bases: A, U, G, C</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">(Uracil replaces Thymine)</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">VITAMINS (KEDA = FAT)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Fat-sol: A, D, E, K</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Water-sol: B-complex, C</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">(B₁₂ stored in liver!)</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Sucrose = NON-reducing (no free anomeric OH); Maltose & Lactose = REDUCING!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=9385s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "KEDA Fat-Soluble Vitamins",
+      "trick": "Remember <strong>KEDA</strong> (A, D, E, K) are fat-soluble. Everything else (B-complex, C) is water-soluble — and ONLY <strong>B₁₂</strong> among water-solubles is stored in the liver!",
+      "fails": "Fails nowhere — staple 1-second MCQ.",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=11515s"
+    },
+    {
+      "name": "SML Disaccharide Code",
+      "trick": "<strong>S</strong>ucrose = $\\alpha(1\\to 2)\\beta$ (Glu+Fru, <strong>non-reducing</strong>); <strong>M</strong>altose = $\\alpha(1\\to 4)$ (Glu+Glu); <strong>L</strong>actose = $\\beta(1\\to 4)$ (Gal+Glu).",
+      "fails": "Fails nowhere.",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=7428s"
+    },
+    {
+      "name": "Glycine = Only Achiral AA",
+      "trick": "Every proteinogenic $\\alpha$-amino acid is optically active EXCEPT <strong>glycine</strong> (two H atoms on $\\alpha$-C!).",
+      "fails": "Fails nowhere.",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=14488s"
+    },
+    {
+      "name": "Denaturation Spares Primary (1°)",
+      "trick": "Boiling an egg destroys $2^\\circ, 3^\\circ$ folding yet leaves the covalent <strong>$1^\\circ$ amino acid sequence</strong> untouched.",
+      "fails": "Fails only with extreme strong-acid hydrolysis (which breaks peptide bonds).",
+      "url": "https://www.youtube.com/watch?v=LcVNwEWJtyI&t=16424s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Biomolecules",
+    "mustKnow": [
+      "Non-reducing sugar: Sucrose (α1→2β, Glu+Fru). Reducing: Maltose (α1→4), Lactose (β1→4).",
+      "Anomers differ at C1 (mutarotation); Glucose/Galactose = C4 epimers; Glucose/Mannose = C2.",
+      "Glycine is the ONLY optically inactive natural α-amino acid.",
+      "Denaturation destroys 2°, 3°, 4° structure; leaves 1° peptide sequence intact.",
+      "DNA: 2-deoxyribose + A,T,G,C (A=T 2H, G≡C 3H). RNA: ribose + A,U,G,C.",
+      "Fat-sol vitamins: A,D,E,K. Water-sol: B,C (B₁₂ stored!). Hormones (2024+): insulin, thyroxine (I)."
+    ],
+    "formulas": [
+      "Peptide bonds = n − 1",
+      "pI = (pK_a1 + pK_a2)/2"
+    ],
+    "trapKillers": [
+      "Glucose pentaacetate does NOT react with hydroxylamine (no free −CHO!).",
+      "Amylose is water-soluble (α1→4 linear); amylopectin is insoluble (α1→4 + α1→6 branched).",
+      "Vitamin C deficiency = scurvy; B₁ = beri-beri; D = rickets; A = night blindness."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "Which disaccharide is a <strong>non-reducing sugar</strong>?",
+      "ans": "(C)",
+      "sol": "Both anomeric carbons (C1 of $\\alpha$-glucose and C2 of $\\beta$-fructose) are locked in the glycosidic bond.",
+      "opts": [
+        "(A) Maltose",
+        "(B) Lactose",
+        "(C) Sucrose",
+        "(D) Glucose"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "amino-prot",
+      "q": "Which naturally occurring $\\alpha$-amino acid is <strong>optically inactive</strong> (achiral)?",
+      "ans": "(B)",
+      "sol": "Glycine has $\\text{R}=\\text{H}$, giving two identical H's on the $\\alpha$-carbon.",
+      "opts": [
+        "(A) Alanine",
+        "(B) Glycine",
+        "(C) Valine",
+        "(D) Serine"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Which nitrogenous base is present in <strong>RNA</strong> but <strong>absent in DNA</strong>?",
+      "ans": "(D)",
+      "sol": "DNA uses Thymine; RNA uses Uracil.",
+      "opts": [
+        "(A) Adenine",
+        "(B) Guanine",
+        "(C) Cytosine",
+        "(D) Uracil"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Which group contains ONLY <strong>fat-soluble vitamins</strong>?",
+      "ans": "(C)",
+      "sol": "A, D, E, K are fat-soluble and stored in liver/adipose tissues.",
+      "opts": [
+        "(A) A, B, C, D",
+        "(B) B, C",
+        "(C) A, D, E, K",
+        "(D) B₁₂, C, D"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "amino-prot",
+      "q": "During <strong>denaturation</strong> of a protein (e.g., boiling an egg), which structure remains intact?",
+      "ans": "(A)",
+      "sol": "Weak H-bonds/hydrophobic interactions unfold; covalent peptide bonds ($1^\\circ$ sequence) stay unbroken.",
+      "opts": [
+        "(A) Primary ($1^\\circ$) structure",
+        "(B) Secondary ($2^\\circ$) structure",
+        "(C) Tertiary ($3^\\circ$) structure",
+        "(D) Quaternary ($4^\\circ$) structure"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "Which reagent oxidises glucose selectively to <strong>gluconic acid</strong> (proving the presence of $-\\text{CHO}$)?",
+      "ans": "(B)",
+      "sol": "Mild bromine water oxidises only $-\\text{CHO} \\to -\\text{COOH}$, leaving $1^\\circ$ $-\\text{OH}$ untouched.",
+      "opts": [
+        "(A) $\\text{HI}/\\Delta$",
+        "(B) $\\text{Br}_2$ water (mild oxidising agent)",
+        "(C) Conc. $\\text{HNO}_3$",
+        "(D) $\\text{Ac}_2\\text{O}$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "How many hydrogen bonds hold a Guanine–Cytosine ($\\text{G}\\equiv\\text{C}$) base pair together in DNA?",
+      "ans": "3",
+      "sol": "G–C has 3 H-bonds; A–T has 2 H-bonds."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "How many hydrogen bonds connect an Adenine–Thymine ($\\text{A=T}$) pair in DNA?",
+      "ans": "2",
+      "sol": "A–T uses 2 H-bonds."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "amino-prot",
+      "q": "How many <strong>peptide bonds</strong> are present in a pentapeptide made of 5 amino acids?",
+      "ans": "4",
+      "sol": "$n - 1 = 5 - 1 = 4$ peptide bonds."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "How many chiral carbon atoms exist in open-chain D-glucose?",
+      "ans": "4",
+      "sol": "Carbons C2, C3, C4, and C5 are chiral ($4$ centres $\\Rightarrow 16$ stereoisomers)."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "How many $-\\text{OH}$ groups are acetylated when D-glucose reacts with excess acetic anhydride?",
+      "ans": "5",
+      "sol": "Four secondary + one primary $-\\text{OH}$ give glucose pentaacetate."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "amino-prot",
+      "q": "If a neutral amino acid has $\\text{p}K_{a1} = 2.3$ and $\\text{p}K_{a2} = 9.7$, calculate its isoelectric point $\\text{pI}$.",
+      "ans": "6",
+      "sol": "$\\text{pI} = (2.3 + 9.7)/2 = 6.0$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "The glycosidic linkage present in <strong>lactose</strong> (milk sugar) is:",
+      "ans": "(C)",
+      "sol": "Lactose = $\\beta$-D-galactose linked $\\beta(1\\to 4)$ to D-glucose (reducing sugar!).",
+      "opts": [
+        "(A) $\\alpha(1\\to 2)\\beta$ glucose–fructose",
+        "(B) $\\alpha(1\\to 4)$ glucose–glucose",
+        "(C) $\\beta(1\\to 4)$ galactose–glucose",
+        "(D) $\\alpha(1\\to 6)$ glucose–glucose"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "D-Glucose and D-Galactose are best described as:",
+      "ans": "(B)",
+      "sol": "They differ in configuration at a single chiral carbon (C4).",
+      "opts": [
+        "(A) Anomers",
+        "(B) C4 epimers",
+        "(C) Enantiomers",
+        "(D) Functional isomers"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Deficiency of <strong>Vitamin B₁ (thiamine)</strong> causes:",
+      "ans": "(C)",
+      "sol": "NCERT table: A=night blindness, B₁=beri-beri, C=scurvy, D=rickets.",
+      "opts": [
+        "(A) Scurvy",
+        "(B) Rickets",
+        "(C) Beri-beri",
+        "(D) Night blindness"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Which water-soluble vitamin is uniquely <strong>stored in the liver</strong>?",
+      "ans": "(C)",
+      "sol": "Vitamin $\\text{B}_{12}$ is the exception among water-soluble vitamins.",
+      "opts": [
+        "(A) Vitamin C",
+        "(B) Vitamin B₁",
+        "(C) Vitamin B₁₂",
+        "(D) Vitamin B₂"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "Why does <strong>glucose pentaacetate</strong> fail to react with hydroxylamine ($\\text{NH}_2\\text{OH}$)?",
+      "ans": "(B)",
+      "sol": "Proves glucose exists predominantly in cyclic pyranose form!",
+      "opts": [
+        "(A) It is insoluble",
+        "(B) Absence of a free $-\\text{CHO}$ (cyclic hemiacetal locked)",
+        "(C) It is too acidic",
+        "(D) It is a disaccharide"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Which hormone contains <strong>iodine</strong> and regulates metabolic rate?",
+      "ans": "(C)",
+      "sol": "Thyroxine is an iodinated derivative of tyrosine (amino acid).",
+      "opts": [
+        "(A) Insulin",
+        "(B) Glucagon",
+        "(C) Thyroxine",
+        "(D) Testosterone"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "Which statement about starch components <strong>amylose</strong> and <strong>amylopectin</strong> is TRUE?",
+      "ans": "(B)",
+      "sol": "Amylose ~15–20% (water-soluble); amylopectin ~80–85% (water-insoluble).",
+      "opts": [
+        "(A) Amylose is branched and insoluble",
+        "(B) Amylose is water-soluble linear $\\alpha(1\\to 4)$; amylopectin is branched ($\\alpha 1\\to 4$ & $\\alpha 1\\to 6$) and insoluble",
+        "(C) Both are $\\beta(1\\to 4)$ polymers",
+        "(D) Cellulose contains $\\alpha(1\\to 4)$ linkages"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "How many chiral centres exist in the <strong>cyclic</strong> $\\alpha$-D-glucopyranose ring?",
+      "ans": "5",
+      "sol": "Ring closure converts C1 (aldehyde) into a new chiral anomeric carbon $\\implies 4+1=5$ chiral centres!"
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "amino-prot",
+      "q": "Which pair consists of <strong>fibrous proteins</strong> (water-insoluble)?",
+      "ans": "(B)",
+      "sol": "Keratin (hair/nails) and myosin (muscle) are linear fibrous structural proteins.",
+      "opts": [
+        "(A) Insulin and albumin",
+        "(B) Keratin and myosin",
+        "(C) Albumin and haemoglobin",
+        "(D) Insulin and myosin"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Which pair represents the difference between a <strong>nucleoside</strong> and a <strong>nucleotide</strong>?",
+      "ans": "(A)",
+      "sol": "Adding a phosphoric acid unit to a nucleoside produces a nucleotide.",
+      "opts": [
+        "(A) Nucleoside = Base + Sugar; Nucleotide = Base + Sugar + Phosphate",
+        "(B) Nucleoside contains phosphate",
+        "(C) They are identical",
+        "(D) Nucleotide lacks sugar"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "Hydrolysis of dextrorotatory sucrose ($+66.5^\\circ$) yields an equimolar mixture of D-glucose and D-fructose that is overall:",
+      "ans": "(B)",
+      "sol": "Fructose's rotation ($-92.4^\\circ$) outweighs glucose's ($+52.5^\\circ$), inverting the sign!",
+      "opts": [
+        "(A) Dextrorotatory",
+        "(B) Laevorotatory (invert sugar)",
+        "(C) Optically inactive",
+        "(D) Basic"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "Prolonged heating of D-glucose with $\\text{HI}$ produces $n$-hexane. How many carbons are in the unbranched chain of glucose?",
+      "ans": "6",
+      "sol": "Direct NCERT proof that all 6 carbons lie in a straight line."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "The sugar unit present in <strong>DNA</strong> is:",
+      "ans": "(B)",
+      "sol": "DNA = deoxyribonucleic acid.",
+      "opts": [
+        "(A) Ribose",
+        "(B) 2-Deoxyribose",
+        "(C) Glucose",
+        "(D) Fructose"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "amino-prot",
+      "q": "How many amino acid residues form a tripeptide?",
+      "ans": "3",
+      "sol": "A tripeptide has 3 amino acids joined by 2 peptide bonds."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Vitamin C (ascorbic acid) deficiency causes:",
+      "ans": "(B)",
+      "sol": "Standard NCERT vitamin deficiency.",
+      "opts": [
+        "(A) Rickets",
+        "(B) Scurvy (bleeding gums)",
+        "(C) Anaemia",
+        "(D) Night blindness"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "carbs",
+      "q": "How many chiral centres exist in open-chain fructose (a ketohexose)?",
+      "ans": "3",
+      "sol": "Only C3, C4, and C5 are chiral (C2 is carbonyl)."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "amino-prot",
+      "q": "At its isoelectric point ($\\text{pI}$), an amino acid exhibits:",
+      "ans": "(C)",
+      "sol": "Zwitterion carries equal $+$ and $-$ charges.",
+      "opts": [
+        "(A) Max migration to cathode",
+        "(B) Max migration to anode",
+        "(C) Zero net charge and minimum solubility",
+        "(D) Basic pH always"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "dna-vit-hor",
+      "q": "Which hormone <strong>lowers</strong> blood glucose levels?",
+      "ans": "(B)",
+      "sol": "Insulin promotes glucose uptake; glucagon raises blood sugar.",
+      "opts": [
+        "(A) Glucagon",
+        "(B) Insulin",
+        "(C) Adrenaline",
+        "(D) Cortisol"
+      ]
+    }
+  ]
+}

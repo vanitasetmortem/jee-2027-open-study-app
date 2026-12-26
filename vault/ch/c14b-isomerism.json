@@ -1,0 +1,645 @@
+{
+  "id": "c14b-isomerism",
+  "handbookId": "C14b",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 12 — Some Basic Principles of Organic Chemistry (Isomerism)",
+  "title": "Structural, Geometrical, Conformational & Optical Isomerism",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=UOzWO2-Z9So",
+  "videoTitle": "ISOMERISM in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "7:37:15",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (8,130 Hindi/English auto-caption segments + 26 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; Newman projections, chair flips, and wedge-dash R/S examples are summarised in text — confirm drawn 3D orientations against the video.",
+      "Check exact stereoisomer count formulas for symmetrical molecules with even vs odd chiral centres carefully."
+    ]
+  },
+  "priority": {
+    "rank": "#14–16 Organic (paired with GOC)",
+    "avgQs": 0.7,
+    "shiftsSeen": "38 / 58 (2024–2026)",
+    "trend": "Optical activity, tautomerism & GI heavily tested",
+    "prerequisites": [
+      "IUPAC Nomenclature (C14a)",
+      "Chemical Bonding (VSEPR)"
+    ],
+    "bankPyqCount": 46,
+    "bankLink": {
+      "subj": "c",
+      "ch": 16
+    },
+    "studyLink": "C14"
+  },
+  "coreNotes": [
+    {
+      "id": "struct-taut",
+      "title": "Structural Isomerism & Keto–Enol Tautomerism",
+      "ts": "0:18:15",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=1095s",
+      "points": [
+        {
+          "text": "<strong>Types</strong>: Chain (skeleton), Position (locant of FG/substituent), Functional (different FG, e.g., alcohol/ether, aldehyde/ketone), Metamerism (different alkyl chains flanking divalent/trivalent FG like $-\\text{O}-, -\\text{S}-, -\\text{CO}-$), Ring–Chain.",
+          "ts": "0:18:15",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=1095s"
+        },
+        {
+          "text": "<strong>Tautomerism</strong>: requires an <strong>$\\alpha$-H</strong> next to $>\\text{C=O}$ (on an $sp^3$ carbon, NOT bridgehead!). Enol content is boosted dramatically by <strong>intramolecular H-bonding + conjugation</strong> (1,3-diketones like acetylacetone ~76% enol) or <strong>aromaticity</strong> (phenol ~100% enol!).",
+          "ts": "0:36:00",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=2160s"
+        },
+        {
+          "text": "<strong>Deuterium exchange</strong>: $\\text{D}_2\\text{O}/\\text{OD}^-$ replaces every enolisable $\\alpha$-H with D.",
+          "ts": "1:04:36",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=3876s"
+        }
+      ]
+    },
+    {
+      "id": "gi-conf",
+      "title": "Geometrical Isomerism (cis/trans, E/Z) & Conformations",
+      "ts": "1:59:30",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=7170s",
+      "points": [
+        {
+          "text": "<strong>Condition for GI</strong>: restricted rotation ($\\text{C=C}$, ring, $\\text{C=N}$, $\\text{N=N}$) AND <strong>two different groups</strong> on each restricted atom. Allenes with <em>even</em> double bonds ($n=2$) show optical isomerism; <em>odd</em> double bonds ($n=3$) show GI!",
+          "ts": "1:59:30",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=7170s"
+        },
+        {
+          "text": "<strong>CIP (E/Z) Rules</strong>: rank by <em>atomic number $Z$</em> of attached atom directly; on tie, move outward atom-by-atom. Same side = <strong>Z</strong> (<em>zusammen</em>); opposite side = <strong>E</strong> (<em>entgegen</em>).",
+          "ts": "1:59:30",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=7170s"
+        },
+        {
+          "text": "<strong>Conformations</strong>: n-butane stability: <em>Anti > Gauche > Eclipsed > Fully Eclipsed</em>. <strong>Gauche Exception</strong>: intramolecular H-bonding (ethylene glycol, 2-fluoroethanol) makes <em>gauche MORE stable than anti!</em>",
+          "ts": "3:45:45",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=13545s"
+        },
+        {
+          "text": "<strong>Cyclohexane chair</strong>: bulky group (e.g., <em>tert</em>-butyl) overwhelmingly prefers the <strong>equatorial</strong> position (avoids 1,3-diaxial steric clash).",
+          "ts": "4:23:32",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=15812s"
+        }
+      ]
+    },
+    {
+      "id": "optical",
+      "title": "Optical Isomerism: Chirality, R/S, Meso & Counting",
+      "ts": "4:47:32",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=17252s",
+      "points": [
+        {
+          "text": "<strong>Optical activity test</strong>: molecule is chiral/optically active iff it lacks Plane of Symmetry (POS), Centre of Symmetry (COS), and Alternating Axis ($S_n$).",
+          "ts": "5:09:36",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=18576s"
+        },
+        {
+          "text": "<strong>R/S Assignment</strong>: rank 4 groups 1→4 by CIP. Put lowest priority (#4) away (dash): $1\\to 2\\to 3$ clockwise = <strong>R</strong>, anticlockwise = <strong>S</strong>. If #4 is on a <em>wedge</em> (or horizontal line in Fischer), simply <strong>flip R↔S</strong>!",
+          "ts": "6:11:14",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=22274s"
+        },
+        {
+          "text": "<strong>Relations</strong>: <strong>Enantiomers</strong> = non-superimposable mirror images (flip ALL chiral centres). <strong>Diastereomers</strong> = stereoisomers NOT mirror images (flip SOME chiral centres; different MP/BP/solubility!). <strong>Meso</strong> = has chiral centres YET optically <em>inactive</em> due to internal POS/COS.",
+          "ts": "6:23:25",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=23005s"
+        },
+        {
+          "text": "<strong>Stereoisomer Count</strong>: Unsymmetrical with $n$ stereocentres: $2^n$. Symmetrical: even $n \\implies$ active $= 2^{n-1}$, meso $= 2^{(n/2)-1}$; odd $n \\implies$ active $= 2^{n-1} - 2^{(n-1)/2}$, meso $= 2^{(n-1)/2}$.",
+          "ts": "6:51:00",
+          "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=24660s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Unsymmetrical Stereoisomers",
+      "latex": "N = 2^n",
+      "units": "$\\text{integer}$",
+      "condition": "$n$ = chiral centres + GI sites (if independent)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=24660s"
+    },
+    {
+      "name": "Symmetrical (Even n Chiral Centres)",
+      "latex": "a = 2^{n-1}, \\quad m = 2^{(n/2)-1}, \\quad N = a + m",
+      "units": "$\\text{integer}$",
+      "condition": "e.g., tartaric acid ($n=2$): $a=2, m=1, N=3$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=24660s"
+    },
+    {
+      "name": "Symmetrical (Odd n Chiral Centres)",
+      "latex": "a = 2^{n-1} - 2^{(n-1)/2}, \\quad m = 2^{(n-1)/2}",
+      "units": "$\\text{integer}$",
+      "condition": "Total $= 2^{n-1}$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=24660s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Optical Isomer Decision Tree (Chiral vs Meso vs Enantiomer)",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Stereoisomer Relationship & Optical Activity Check\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Stereoisomer Relationship & Optical Activity Check</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">OPTICAL ACTIVITY</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Check POS & COS</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">If NEITHER present:</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Chiral / Active!</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">If EITHER present: Inactive</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">ENANTIOMERS</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Flip ALL chiral centres</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Same MP, BP, density</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Opposite sign of α</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Equal 50:50 = Racemic</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">DIASTEREOMERS</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Flip SOME centres</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">NOT mirror images</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Different MP, BP, sol.</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Separable by distillation</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Meso compounds contain chiral centres yet are internally compensated (optically inactive, cannot resolve).</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=23005s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Fischer Horizontal-4 Flip Rule",
+      "trick": "In Fischer projection, assign R/S by tracing $1\\to 2\\to 3$. If group #4 is <strong>vertical</strong>, keep result; if <strong>horizontal</strong>, flip R↔S!",
+      "fails": "Fails if you perform an odd number of group swaps on the Fischer cross.",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=22274s"
+    },
+    {
+      "name": "Enantiomer vs Diastereomer Quickie",
+      "trick": "Convert both structures to R/S labels: $(R,R)$ vs $(S,S)$ = <strong>Enantiomers</strong>; $(R,R)$ vs $(R,S)$ = <strong>Diastereomers</strong>; $(R,S)$ vs $(S,R)$ (identical halves) = <strong>Meso (identical)</strong>.",
+      "fails": "Fails only if connectivity itself differs (constitutional isomers).",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=23005s"
+    },
+    {
+      "name": "Allene Even vs Odd Rule",
+      "trick": "For cumulated double bonds $\\text{C=C=C}\\cdots$: <strong>even</strong> # of $\\text{C=C}$ → orthogonal ends → <strong>optical isomerism</strong> (no chiral C needed!); <strong>odd</strong> # → coplanar ends → <strong>GI</strong>.",
+      "fails": "Fails if either terminal carbon holds two identical groups.",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=7170s"
+    },
+    {
+      "name": "Racemic vs Meso",
+      "trick": "Both have optical rotation $\\alpha = 0^\\circ$! <strong>Racemic</strong> = 50:50 mixture of enantiomers (<em>externally</em> compensated, separable/resolvable). <strong>Meso</strong> = single pure compound (<em>internally</em> compensated, NOT resolvable).",
+      "fails": "Fails nowhere — staple JEE Main trap.",
+      "url": "https://www.youtube.com/watch?v=UOzWO2-Z9So&t=24290s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Isomerism",
+    "mustKnow": [
+      "Tautomerism needs α-H; phenol (~100% enol) & 1,3-diketones (~76% enol) lead.",
+      "E/Z by CIP atomic number Z. Z = same side, E = opposite.",
+      "Gauche > Anti in ethylene glycol / 2-fluoroethanol (intramolecular H-bond).",
+      "Even-double-bond allenes show OPTICAL isomerism; odd show GI.",
+      "Tartaric acid (n=2, sym): 2 active (d, l) + 1 meso = 3 stereoisomers.",
+      "Fischer: #4 horizontal → flip R↔S. Diastereomers have DIFFERENT physical properties."
+    ],
+    "formulas": [
+      "Unsym: 2^n",
+      "Sym even n: a=2^(n−1), m=2^(n/2−1)",
+      "Sym odd n: total=2^(n−1)"
+    ],
+    "trapKillers": [
+      "Meso compounds CANNOT be resolved into enantiomers!",
+      "Chiral C is NOT mandatory for chirality (e.g., allenes, ortho-substituted biphenyls).",
+      "Bridgehead α-H does NOT tautomerise (Bredt's rule)."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "A <strong>meso</strong> compound is optically inactive because of:",
+      "ans": "(B)",
+      "sol": "Meso compounds possess chiral centres, yet internal symmetry cancels rotation intramolecularly.",
+      "opts": [
+        "(A) External compensation (50:50 mixture)",
+        "(B) Internal compensation (plane/centre of symmetry)",
+        "(C) Absence of chiral centres",
+        "(D) High boiling point"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "Which conformer of <strong>ethylene glycol</strong> ($\\text{HO}-\\text{CH}_2-\\text{CH}_2-\\text{OH}$) is the most stable?",
+      "ans": "(B)",
+      "sol": "Intramolecular H-bonding between the two $-\\text{OH}$ groups stabilises the gauche conformer over anti.",
+      "opts": [
+        "(A) Anti",
+        "(B) Gauche (due to intramolecular H-bonding)",
+        "(C) Eclipsed",
+        "(D) Fully eclipsed"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "Diastereomers differ from enantiomers because diastereomers:",
+      "ans": "(C)",
+      "sol": "Diastereomers are not mirror images, so their dipole moments and crystal packing differ.",
+      "opts": [
+        "(A) Are non-superimposable mirror images",
+        "(B) Have identical MP and BP",
+        "(C) Have different physical properties (MP, BP, solubility)",
+        "(D) Always rotate plane-polarised light equally and oppositely"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "Which compound has the <strong>highest</strong> enol content at room temperature?",
+      "ans": "(C)",
+      "sol": "Active methylene H + conjugated enol + 6-membered intramolecular H-bond give ~76% enol.",
+      "opts": [
+        "(A) Acetone",
+        "(B) Acetaldehyde",
+        "(C) Acetylacetone ($\\text{CH}_3\\text{COCH}_2\\text{COCH}_3$)",
+        "(D) Cyclohexanone"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "Which molecule exhibits <strong>geometrical isomerism</strong>?",
+      "ans": "(C)",
+      "sol": "But-2-ene has two distinct groups ($-\\text{H}, -\\text{CH}_3$) on both doubly bonded carbons.",
+      "opts": [
+        "(A) Propene",
+        "(B) 2-Methylpropene",
+        "(C) But-2-ene",
+        "(D) Ethene"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "Diethyl ether ($\\text{C}_2\\text{H}_5\\text{OC}_2\\text{H}_5$) and methyl propyl ether ($\\text{CH}_3\\text{OC}_3\\text{H}_7$) are:",
+      "ans": "(C)",
+      "sol": "Different alkyl groups on either side of the divalent $-\\text{O}-$ bridge = metamerism.",
+      "opts": [
+        "(A) Chain isomers",
+        "(B) Position isomers",
+        "(C) Metamers",
+        "(D) Functional isomers"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "How many total stereoisomers exist for 2,3-dichlorobutane (symmetrical, $n=2$)?",
+      "ans": "3",
+      "sol": "Active $= 2^{1} = 2$; meso $= 2^0 = 1$; total $= 3$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "How many total stereoisomers exist for $\\text{CH}_3-\\text{CH(OH)}-\\text{CH(Cl)}-\\text{CH}_2\\text{CH}_3$ (unsymmetrical, $n=2$)?",
+      "ans": "4",
+      "sol": "$2^2 = 4$ (two enantiomeric pairs)."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "How many <strong>optically active</strong> stereoisomers exist for tartaric acid ($\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$)?",
+      "ans": "2",
+      "sol": "Only $d$- and $l$-tartaric acid are active; the third isomer is meso (inactive)."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "How many total stereoisomers exist for an unsymmetrical molecule with $3$ independent chiral centres?",
+      "ans": "8",
+      "sol": "$2^3 = 8$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "In a Fischer projection, if priority group #4 lies on a <strong>horizontal</strong> bond and $1\\to 2\\to 3$ runs clockwise, the configuration is:",
+      "ans": "(B)",
+      "sol": "Clockwise with #4 horizontal must be reversed $\\Rightarrow$ <strong>S</strong>.",
+      "opts": [
+        "(A) R",
+        "(B) S",
+        "(C) Z",
+        "(D) E"
+      ]
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "For <em>trans</em>-but-2-ene, the dipole moment is:",
+      "ans": "(B)",
+      "sol": "Identical methyl dipoles cancel symmetrically across the inversion centre.",
+      "opts": [
+        "(A) Higher than <em>cis</em>-but-2-ene",
+        "(B) Zero",
+        "(C) Equal to <em>cis</em>-but-2-ene",
+        "(D) Negative"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "The relationship between $(2R, 3R)$-tartaric acid and $(2R, 3S)$-tartaric acid is:",
+      "ans": "(B)",
+      "sol": "One chiral centre matches ($2R$), the other flips ($3R\\to 3S$) $\\Rightarrow$ diastereomers.",
+      "opts": [
+        "(A) Enantiomers",
+        "(B) Diastereomers",
+        "(C) Identical",
+        "(D) Conformers"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "How many $\\alpha$-hydrogen atoms in cyclohexanone undergo exchange with $\\text{D}_2\\text{O}/\\text{OD}^-$?",
+      "ans": "4",
+      "sol": "Two $\\alpha$-$\\text{CH}_2$ carbons flank the carbonyl: $2+2 = 4$ exchangeable H atoms."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "An allene of type $ab\\text{C}=\\text{C}=\\text{C}ab$ ($a \\ne b$) shows:",
+      "ans": "(B)",
+      "sol": "Even cumulated double bonds place terminal groups in perpendicular planes, removing POS/COS.",
+      "opts": [
+        "(A) Geometrical isomerism only",
+        "(B) Optical isomerism (despite zero chiral carbons)",
+        "(C) Neither GI nor OI",
+        "(D) Tautomerism"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "In 1-tert-butyl-4-methylcyclohexane, the most stable chair conformation puts:",
+      "ans": "(B)",
+      "sol": "<em>tert</em>-Butyl has a massive A-value and locks almost 100% equatorial.",
+      "opts": [
+        "(A) Both groups axial",
+        "(B) <em>tert</em>-Butyl equatorial",
+        "(C) <em>tert</em>-Butyl axial",
+        "(D) Boat form preferred"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "How many total stereoisomers exist for $\\text{HOOC}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{CH(OH)}-\\text{COOH}$ (symmetrical, odd $n=3$)?",
+      "ans": "4",
+      "sol": "Total $= 2^{n-1} = 2^2 = 4$ (2 active + 2 meso)."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "In CIP priority ranking, which group has the <strong>highest</strong> priority?",
+      "ans": "(D)",
+      "sol": "C attached to $(O,O,O)$ beats $(O,O,H)$, $(O,H,H)$, and $(H,H,H)$.",
+      "opts": [
+        "(A) $-\\text{CH}_3$",
+        "(B) $-\\text{CH}_2\\text{OH}$",
+        "(C) $-\\text{CHO}$",
+        "(D) $-\\text{COOH}$"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "Which compound does <strong>NOT</strong> show keto–enol tautomerism?",
+      "ans": "(C)",
+      "sol": "Benzophenone has no $\\alpha$-hydrogen on an $sp^3$ carbon.",
+      "opts": [
+        "(A) Acetone",
+        "(B) Acetophenone",
+        "(C) Benzophenone ($\\text{Ph}_2\\text{CO}$)",
+        "(D) Butan-2-one"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "How many structural isomers are possible for $\\text{C}_4\\text{H}_{10}\\text{O}$ that are <strong>alcohols</strong>?",
+      "ans": "4",
+      "sol": "Butan-1-ol, butan-2-ol, 2-methylpropan-1-ol, and 2-methylpropan-2-ol."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "A racemic mixture differs from a meso compound because a racemic mixture:",
+      "ans": "(B)",
+      "sol": "Racemic mixtures are separable (e.g., via diastereomeric salt formation); meso is a single achiral molecule.",
+      "opts": [
+        "(A) Is optically active",
+        "(B) Can be resolved into optically active enantiomers",
+        "(C) Is a single pure substance",
+        "(D) Has internal plane of symmetry"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "How many total isomers (including stereoisomers) exist for $\\text{CH}_3-\\text{CH=CH}-\\text{CH(OH)}-\\text{CH}_3$ (1 GI + 1 chiral centre)?",
+      "ans": "4",
+      "sol": "$2^{1+1} = 4$ stereoisomers (<em>cis-R, cis-S, trans-R, trans-S</em>)."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "The energy barrier for rotation around the $\\text{C}-\\text{C}$ single bond in ethane at room temperature is approximately:",
+      "ans": "(A)",
+      "sol": "Ethane's torsional strain barrier is $\\approx 12.5\\text{ kJ/mol}$ ($\\approx 3\\text{ kcal/mol}$).",
+      "opts": [
+        "(A) $12\\text{ kJ/mol}$",
+        "(B) $250\\text{ kJ/mol}$",
+        "(C) $0\\text{ kJ/mol}$",
+        "(D) $100\\text{ kJ/mol}$"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "How many <strong>ether</strong> structural isomers exist for molecular formula $\\text{C}_4\\text{H}_{10}\\text{O}$?",
+      "ans": "3",
+      "sol": "Diethyl ether, methyl n-propyl ether, and methyl isopropyl ether."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "A carbon attached to four different atoms/groups is called a:",
+      "ans": "(B)",
+      "sol": "Four distinct substituents make a tetrahedral carbon stereogenic and asymmetric.",
+      "opts": [
+        "(A) Primary carbon",
+        "(B) Chiral (asymmetric) centre",
+        "(C) Meso carbon",
+        "(D) Bridgehead carbon"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "For a molecule with 2 distinct chiral centres and zero symmetry, how many enantiomeric pairs exist?",
+      "ans": "2",
+      "sol": "$4$ stereoisomers $= 2$ pairs of enantiomers."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "Alcohols and ethers of the same formula $\\text{C}_n\\text{H}_{2n+2}\\text{O}$ are:",
+      "ans": "(C)",
+      "sol": "They possess different functional groups ($-\\text{OH}$ vs $-\\text{O}-$).",
+      "opts": [
+        "(A) Chain isomers",
+        "(B) Position isomers",
+        "(C) Functional isomers",
+        "(D) Metamers"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "optical",
+      "q": "What is the net observed optical rotation (in degrees) of a 50:50 racemic mixture?",
+      "ans": "0",
+      "sol": "Equal and opposite rotations of $d$ and $l$ cancel exactly to $0^\\circ$."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "gi-conf",
+      "q": "In the CIP E/Z system, <em>Z</em> stands for:",
+      "ans": "(B)",
+      "sol": "<em>Zusammen</em> = together (same side).",
+      "opts": [
+        "(A) Opposite sides",
+        "(B) Same side (higher-priority groups)",
+        "(C) Zig-zag",
+        "(D) Zero dipole"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "struct-taut",
+      "q": "Which phenomenon is a rapid dynamic equilibrium involving transfer of a proton and shift of a $\\pi$ bond?",
+      "ans": "(B)",
+      "sol": "Tautomerism shifts real atoms ($\\text{H}^+$) between two distinct constitutional isomers.",
+      "opts": [
+        "(A) Resonance",
+        "(B) Tautomerism",
+        "(C) Hyperconjugation",
+        "(D) Inductive effect"
+      ]
+    }
+  ]
+}

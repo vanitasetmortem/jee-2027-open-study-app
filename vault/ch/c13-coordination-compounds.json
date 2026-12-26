@@ -1,0 +1,814 @@
+{
+  "id": "c13-coordination-compounds",
+  "handbookId": "C13",
+  "subject": "Chemistry",
+  "branch": "Inorganic",
+  "ntaUnit": "Unit 12: Coordination Compounds",
+  "title": "Coordination Compounds",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=5myJzBeN514",
+  "videoTitle": "COORDINATION COMPOUNDS in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "7:47:30",
+  "status": "pilot_done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (20,836 deduplicated Hindi auto-caption lines + 29 official chapter timestamps)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas cross-checked against NCERT Class XII Ch 9 & repo bank/c.json)",
+    "unverifiedItems": [
+      "Exact mnemonic sentence spoken by Om Pandey Sir for the Spectrochemical Series at 03:20:16 (auto-caption garbles Hindi phonetic cues; standard IUPAC/NCERT ordering used instead).",
+      "Exact visual board layout for his 'D-line' table at 03:53:16 and 'Anti-pair' sketch at 06:37:14 (chemical logic verified against NCERT/Bailar, exact slide graphic UNVERIFIED).",
+      "Exact worked question statements inside 07:28:32–07:40:52 (captions garble subscripts/charges; use the 133 verified PYQs in Practice → PYQ Bank for exact exam prompts)."
+    ]
+  },
+  "priority": {
+    "rank": "#1 Chemistry Chapter Overall (58-shift audit)",
+    "avgQs": 1.9,
+    "shiftsSeen": "57 / 58 (2024–2026)",
+    "trend": "2024: 1.7 → 2025: 2.1 → 2026: 1.8 Qs/paper",
+    "prerequisites": [
+      "Periodic Table & Periodicity (C9)",
+      "Chemical Bonding & VSEPR (C10)"
+    ],
+    "bankPyqCount": 133,
+    "bankLink": {
+      "subj": "c",
+      "ch": 14
+    },
+    "studyLink": "C13"
+  },
+  "coreNotes": [
+    {
+      "id": "ov-sec-basics",
+      "title": "Addition Compounds, Double Salts & Ligands",
+      "ts": "00:08:08",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=488s",
+      "points": [
+        {
+          "text": "Double salts (e.g., Mohr's salt $\\mathrm{FeSO_4\\cdot(NH_4)_2SO_4\\cdot6H_2O}$, potash alum, carnallite) dissociate completely into constituent ions in water, losing their solid-state identity; coordination complexes retain the complex ion entity.",
+          "ts": "00:08:08",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=488s"
+        },
+        {
+          "text": "Denticity counts donor atoms simultaneously coordinated to the same central metal: monodentate ($\\mathrm{NH_3, H_2O, Cl^-, CN^-}$), bidentate ($\\mathrm{en, ox^{2-}, dmg^-, gly^-}$), polydentate ($\\mathrm{EDTA^{4-}}$ hexadentate — 2 N + 4 O donors).",
+          "ts": "00:25:54",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=1554s"
+        },
+        {
+          "text": "Chelate effect: cyclic rings (especially 5- and 6-membered rings) formed by polydentate ligands dramatically raise thermodynamic stability via positive entropy change ($\\Delta S > 0$, releasing multiple monodentate ligands).",
+          "ts": "00:25:54",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=1554s"
+        },
+        {
+          "text": "Ambidentate ligands have two different donor sites but bind through only ONE at a time: $\\mathrm{NO_2^-/ONO^-}$, $\\mathrm{SCN^-/NCS^-}$, $\\mathrm{CN^-/NC^-}$. Flexidentate ligands can vary denticity (e.g., $\\mathrm{SO_4^{2-}}$, $\\mathrm{CO_3^{2-}}$, $\\mathrm{EDTA^{4-}}$).",
+          "ts": "00:53:40",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=3220s"
+        },
+        {
+          "text": "Oxy-acid anions & common charges (quick audit before computing OS): $\\mathrm{CO_3^{2-}, SO_4^{2-}, C_2O_4^{2-}, PO_4^{3-}, NO_3^-}$ — charge mistakes destroy OS, EAN, and magnetic-moment calculations.",
+          "ts": "00:34:40",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=2080s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-werner",
+      "title": "Werner's Theory, Conductivity & AgCl Tests",
+      "ts": "01:52:56",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=6776s",
+      "points": [
+        {
+          "text": "Primary valency = oxidation state (ionisable, satisfied by negative ions, non-directional). Secondary valency = coordination number (non-ionisable, satisfied by ligands, directional — defines geometry).",
+          "ts": "02:16:44",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=8204s"
+        },
+        {
+          "text": "Classic $\\mathrm{CoCl_3\\cdot xNH_3}$ test with excess $\\mathrm{AgNO_3}$: $x=6 \\to 3\\,\\mathrm{AgCl}$ (4 ions); $x=5 \\to 2\\,\\mathrm{AgCl}$ (3 ions); $x=4 \\to 1\\,\\mathrm{AgCl}$ (2 ions); $x=3 \\to 0\\,\\mathrm{AgCl}$ (non-electrolyte).",
+          "ts": "01:52:56",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=6776s"
+        },
+        {
+          "text": "Molar conductivity rises roughly with total number of dissociated ions per formula unit (1:3 or 3:1 > 1:2 or 2:1 > 1:1 > neutral). Check counter-ions inside vs outside brackets first.",
+          "ts": "01:52:56",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=6776s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-vbt-cft",
+      "title": "Valence Bond Theory (VBT) & Crystal Field Theory (CFT)",
+      "ts": "02:28:58",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=8938s",
+      "points": [
+        {
+          "text": "CN = 6 (octahedral): inner-orbital $d^2sp^3$ (low-spin, uses $(n-1)d_{x^2-y^2}, d_{z^2}$) vs outer-orbital $sp^3d^2$ (high-spin, uses $nd$). For $d^1, d^2, d^3$, two inner $(n-1)d$ orbitals are always empty ⇒ always $d^2sp^3$ regardless of ligand strength!",
+          "ts": "02:28:58",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=8938s"
+        },
+        {
+          "text": "CN = 4: tetrahedral ($sp^3$, $d^{10}$ or weak-field $d^0$–$d^9$) vs square planar ($dsp^2$, typical for $d^8$ with strong-field ligands like $\\mathrm{[Ni(CN)_4]^{2-}}$, and almost always for $4d^8/5d^8$ like $\\mathrm{Pd^{2+}, Pt^{2+}, Au^{3+}}$).",
+          "ts": "04:27:20",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=16040s"
+        },
+        {
+          "text": "Octahedral splitting puts $t_{2g}$ ($-0.4\\Delta_o$) below $e_g$ ($+0.6\\Delta_o$). Compare $\\Delta_o$ vs pairing energy $P$: $\\Delta_o > P$ ⇒ strong-field / low-spin; $\\Delta_o < P$ ⇒ weak-field / high-spin.",
+          "ts": "02:49:10",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=10150s"
+        },
+        {
+          "text": "Spectrochemical series (weak → strong, NCERT verified): $\\mathrm{I^- < Br^- < SCN^- < Cl^- < S^{2-} < F^- < OH^- < C_2O_4^{2-} < H_2O < NCS^- < EDTA^{4-} < NH_3 < en < CN^- < CO}$. (Exact spoken Hindi mnemonic UNVERIFIED from slide.)",
+          "ts": "03:20:16",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=12016s"
+        },
+        {
+          "text": "Factors increasing $\\Delta_o$: higher metal oxidation state ($\\mathrm{Co^{3+} > Co^{2+}}$), heavier series ($5d > 4d > 3d$ by ~30–50% per step), stronger ligand field, higher coordination number ($\\Delta_o > \\Delta_t$).",
+          "ts": "03:20:16",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=12016s"
+        },
+        {
+          "text": "Tetrahedral splitting is inverted ($e$ at $-0.6\\Delta_t$, $t_2$ at $+0.4\\Delta_t$) with $\\Delta_t = \\tfrac{4}{9}\\Delta_o$ (fewer ligands + non-axial approach) ⇒ almost never exceeds $P$, so tetrahedral complexes are high-spin.",
+          "ts": "04:07:48",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=14868s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-colour",
+      "title": "Colour, Charge-Transfer Spectra & Brown Ring Complex",
+      "ts": "05:03:00",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=18180s",
+      "points": [
+        {
+          "text": "Most transition-metal complex colours come from $d$–$d$ transitions ($t_{2g} \\to e_g$); the observed colour is COMPLEMENTARY to absorbed light. Stronger ligand ⇒ larger $\\Delta_o$ ⇒ shorter $\\lambda_{\\text{abs}}$ (higher $\\nu$).",
+          "ts": "05:03:00",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=18180s"
+        },
+        {
+          "text": "Charge-transfer spectra (LMCT) explain intense colours even for $d^0$ ions where $d$–$d$ is impossible: $\\mathrm{MnO_4^-}$ (purple, $\\mathrm{Mn^{+7}}$), $\\mathrm{CrO_4^{2-}}$ (yellow, $\\mathrm{Cr^{+6}}$), $\\mathrm{Cr_2O_7^{2-}}$ (orange, $\\mathrm{Cr^{+6}}$).",
+          "ts": "05:20:46",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=19246s"
+        },
+        {
+          "text": "Brown ring complex $\\mathrm{[Fe(H_2O)_5(NO)]SO_4}$: $\\mathrm{NO}$ coordinates as $\\mathrm{NO^+}$ (3-e⁻ donor), giving iron oxidation state **$+1$** ($3d^7$, 3 unpaired electrons, $\\mu = \\sqrt{15} \\approx 3.87\\,\\mathrm{BM}$, $sp^3d^2$, brown colour from LMCT).",
+          "ts": "05:27:07",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=19627s"
+        },
+        {
+          "text": "Sodium nitroprusside $\\mathrm{Na_2[Fe(CN)_5(NO)]}$: $\\mathrm{NO^+}$ ⇒ Fe is **$+2$** ($d^6$, low-spin, diamagnetic). With $\\mathrm{S^{2-}}$ it forms violet $\\mathrm{Na_4[Fe(CN)_5(NOS)]}$ (used in Lassaigne's test for sulphur).",
+          "ts": "05:38:58",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=20338s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-carbonyl",
+      "title": "Metal Carbonyls (Synergic Bonding) & EAN Rule",
+      "ts": "05:50:56",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=21056s",
+      "points": [
+        {
+          "text": "Synergic bonding combines $\\sigma$ donation ($\\mathrm{CO} \\to M$ lone pair) and $\\pi$ back-donation (filled metal $d \\to$ empty $\\pi^*$ antibonding MO of $\\mathrm{CO}$). More negative charge on $M$ ⇒ stronger $M$–$C$ bond, weaker & longer $C$–$O$ bond.",
+          "ts": "05:50:56",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=21056s"
+        },
+        {
+          "text": "CO bond-order comparison example: $\\mathrm{[V(CO)_6]^- < [Cr(CO)_6] < [Mn(CO)_6]^+}$ for C–O bond strength (reverse for C–O bond length).",
+          "ts": "05:56:48",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=21408s"
+        },
+        {
+          "text": "Structures of key homoleptic carbonyls: $\\mathrm{Ni(CO)_4}$ (tetrahedral), $\\mathrm{Fe(CO)_5}$ (trigonal bipyramidal), $\\mathrm{Cr(CO)_6}$ (octahedral), $\\mathrm{Mn_2(CO)_{10}}$ (1 M–M bond, no bridge), $\\mathrm{Co_2(CO)_8}$ (2 bridging CO + 1 M–M bond in solid state).",
+          "ts": "06:02:05",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=21725s"
+        },
+        {
+          "text": "EAN = $Z - \\text{OS} + 2\\times\\text{CN}$ (or count 2 e⁻ per coordinate bond; for bridged dimers add 1 e⁻ per M–M bond). Matches nearest noble gas (36, 54, 86) for many stable carbonyls, though NOT universally required (e.g., $\\mathrm{[Fe(CN)_6]^{3-}}$ has EAN 35).",
+          "ts": "06:07:18",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=22038s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-isomerism",
+      "title": "Isomerism: Structural, Geometrical (Anti-Pairs) & Optical",
+      "ts": "06:17:55",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=22675s",
+      "points": [
+        {
+          "text": "Structural types: Ionisation ($\\mathrm{[Co(NH_3)_5Br]SO_4}$ vs $\\mathrm{[Co(NH_3)_5SO_4]Br}$), Hydrate/Solvate ($\\mathrm{CrCl_3\\cdot6H_2O}$ has 3 isomers), Linkage (ambidentate ligands like $\\mathrm{NO_2^-/ONO^-}$, $\\mathrm{SCN^-/NCS^-}$), Coordination (both cation & anion are complexes).",
+          "ts": "06:28:46",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=23326s"
+        },
+        {
+          "text": "Anti-pair (trans-pair) counting for octahedral complexes: list all unique sets of 3 opposite (180°) ligand pairs. Two arrangements are distinct geometrical isomers iff their anti-pair multisets differ! (Exact board graphic UNVERIFIED; logic verified.)",
+          "ts": "06:37:14",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=23834s"
+        },
+        {
+          "text": "Key GI counts: Square planar $\\mathrm{MA_4, MA_3B}$ (0 GI), $\\mathrm{MA_2B_2}$ (2 GI), $\\mathrm{MA_2BC}$ (2 GI), $\\mathrm{MABCD}$ (3 GI). Octahedral $\\mathrm{MA_4B_2}$ (2 GI: cis/trans), $\\mathrm{MA_3B_3}$ (2 GI: fac/mer), $\\mathrm{M(AA)_2B_2}$ (2 GI: cis + trans; **3 stereoisomers** since cis is chiral!).",
+          "ts": "06:47:07",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=24427s"
+        },
+        {
+          "text": "Optical isomerism (chirality): absent in tetrahedral complexes with identical groups ($\\mathrm{MA_4, MA_3B, MA_2B_2, MA_2BC}$), generally absent in square planar complexes (molecular plane is a POS), present in $\\mathrm{[M(AA)_3]}$, cis-$\\mathrm{[M(AA)_2B_2]}$, cis-$\\mathrm{[M(AA)_2BC]}$, and $\\mathrm{[M(AB)_3]}$.",
+          "ts": "06:58:44",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=25124s"
+        },
+        {
+          "text": "Key biological/industrial complexes (NCERT): Chlorophyll (Mg), Haemoglobin (Fe), Vitamin B₁₂ (Co), Wilkinson's catalyst $\\mathrm{[(PPh_3)_3RhCl]}$ (alkene hydrogenation), Cisplatin cis-$\\mathrm{[Pt(NH_3)_2Cl_2]}$ (anticancer), $\\mathrm{EDTA}$ (water hardness / lead poisoning).",
+          "ts": "07:40:52",
+          "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=27652s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "CFSE (Octahedral)",
+      "latex": "\\mathrm{CFSE}_o = (-0.4\\,n_{t_{2g}} + 0.6\\,n_{e_g})\\Delta_o + n_p P",
+      "units": "kJ mol⁻¹ or Dq (Δo = 10 Dq)",
+      "condition": "n_p = extra electron pairs relative to free ion (convention varies — always check whether question asks with or without P).",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=10150s"
+    },
+    {
+      "name": "CFSE (Tetrahedral)",
+      "latex": "\\mathrm{CFSE}_t = (-0.6\\,n_e + 0.4\\,n_{t_2})\\Delta_t",
+      "units": "kJ mol⁻¹ or Dq",
+      "condition": "Δt ≈ (4/9)Δo; almost always high-spin so no extra pairing term.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=14868s"
+    },
+    {
+      "name": "Tetrahedral vs Octahedral Splitting",
+      "latex": "\\Delta_t = \\frac{4}{9}\\Delta_o",
+      "units": "dimensionless ratio",
+      "condition": "Same metal ion, oxidation state, ligand, and M–L distance.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=14868s"
+    },
+    {
+      "name": "Spin-Only Magnetic Moment",
+      "latex": "\\mu = \\sqrt{n(n+2)}\\;\\mathrm{BM}",
+      "units": "Bohr Magneton (BM)",
+      "condition": "n = unpaired electrons in the final complex (after pairing if strong-field). Fails when strong spin-orbit coupling adds orbital contribution (e.g., Co²⁺ high-spin ~4.8 BM vs 3.87 BM spin-only).",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=8938s"
+    },
+    {
+      "name": "Effective Atomic Number (EAN)",
+      "latex": "\\mathrm{EAN} = Z - \\mathrm{OS} + 2\\times\\mathrm{CN}",
+      "units": "electrons (dimensionless)",
+      "condition": "For monodentate 2e⁻ donors; add 1e⁻ per M–M bond in binuclear carbonyls.",
+      "status": "Standard ref verified",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=22038s"
+    },
+    {
+      "name": "Absorbed Photon Energy / Splitting",
+      "latex": "\\Delta_o = \\frac{N_A h c}{\\lambda_{\\mathrm{abs}}}",
+      "units": "J mol⁻¹ (λ in m)",
+      "condition": "Observed colour is complementary to λ_abs; assumes single dominant d–d transition.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=18180s"
+    },
+    {
+      "name": "AgCl Moles / Werner Ion Count",
+      "latex": "\\text{Ions} = (\\text{moles AgCl}) + 1",
+      "units": "ions per formula unit",
+      "condition": "Valid for [M(NH₃)_x Cl_(3-y)]Cl_y type cationic complexes with excess AgNO₃.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=6776s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Octahedral Crystal Field Splitting (t₂g vs e_g)",
+      "svg": "<svg viewBox=\"0 0 540 230\" class=\"ov-svg\" role=\"img\" aria-label=\"Octahedral crystal field splitting diagram\">\n  <rect x=\"0\" y=\"0\" width=\"540\" height=\"230\" fill=\"none\"/>\n  <text x=\"270\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\">Octahedral Crystal Field Splitting (Δo = 10 Dq)</text>\n  <!-- Free ion d orbitals -->\n  <text x=\"72\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" opacity=\"0.75\">Free ion (5 degenerate)</text>\n  <line x1=\"25\" y1=\"115\" x2=\"120\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <line x1=\"25\" y1=\"115\" x2=\"120\" y2=\"115\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/>\n  <!-- Barycentre -->\n  <line x1=\"120\" y1=\"115\" x2=\"430\" y2=\"115\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"5 5\" opacity=\"0.45\"/>\n  <text x=\"135\" y=\"108\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.7\">Barycentre (0)</text>\n  <!-- Splitting lines -->\n  <line x1=\"120\" y1=\"115\" x2=\"295\" y2=\"55\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.5\"/>\n  <line x1=\"120\" y1=\"115\" x2=\"295\" y2=\"155\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.5\"/>\n  <!-- eg upper level (+0.6 Δo) -->\n  <line x1=\"295\" y1=\"55\" x2=\"430\" y2=\"55\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/>\n  <text x=\"362\" y=\"45\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--accent)\">eg : dx²−y², dz²</text>\n  <text x=\"445\" y=\"59\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--accent)\">+0.6 Δo (+6 Dq)</text>\n  <!-- t2g lower level (-0.4 Δo) -->\n  <line x1=\"295\" y1=\"155\" x2=\"430\" y2=\"155\" stroke=\"var(--ok)\" stroke-width=\"2.6\"/>\n  <text x=\"362\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"var(--ok)\">t2g : dxy, dyz, dzx</text>\n  <text x=\"445\" y=\"159\" font-size=\"11.5\" font-weight=\"600\" fill=\"var(--ok)\">−0.4 Δo (−4 Dq)</text>\n  <!-- Vertical Δo bracket -->\n  <line x1=\"278\" y1=\"57\" x2=\"278\" y2=\"153\" stroke=\"currentColor\" stroke-width=\"1.4\"/>\n  <polygon points=\"278,55 274,63 282,63\" fill=\"currentColor\"/>\n  <polygon points=\"278,155 274,147 282,147\" fill=\"currentColor\"/>\n  <text x=\"270\" y=\"109\" text-anchor=\"end\" font-size=\"11.5\" font-weight=\"700\" fill=\"currentColor\">Δo</text>\n  <!-- Legend -->\n  <text x=\"270\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" opacity=\"0.78\">Strong field (Δo &gt; P): pair in t2g (low spin)  |  Weak field (Δo &lt; P): occupy eg before pairing (high spin)</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=10150s"
+    },
+    {
+      "title": "Tetrahedral vs Square Planar Crystal Field Splitting",
+      "svg": "<svg viewBox=\"0 0 540 225\" class=\"ov-svg\" role=\"img\" aria-label=\"Tetrahedral and Square Planar crystal field splitting diagrams\">\n  <text x=\"135\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Tetrahedral (Δt = 4/9 Δo)</text>\n  <line x1=\"30\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"4 4\" opacity=\"0.45\"/>\n  <line x1=\"65\" y1=\"74\" x2=\"175\" y2=\"74\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/>\n  <text x=\"120\" y=\"64\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">t2 : dxy, dyz, dzx</text>\n  <text x=\"182\" y=\"78\" font-size=\"10.5\" fill=\"var(--accent)\">+0.4 Δt</text>\n  <line x1=\"65\" y1=\"162\" x2=\"175\" y2=\"162\" stroke=\"var(--ok)\" stroke-width=\"2.5\"/>\n  <text x=\"120\" y=\"180\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ok)\">e : dx²−y², dz²</text>\n  <text x=\"182\" y=\"166\" font-size=\"10.5\" fill=\"var(--ok)\">−0.6 Δt</text>\n  <text x=\"135\" y=\"206\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.78\">Almost always HIGH SPIN (Δt &lt; P)</text>\n\n  <line x1=\"270\" y1=\"30\" x2=\"270\" y2=\"210\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/>\n\n  <text x=\"405\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Square Planar (Δsp ≈ 1.3 Δo)</text>\n  <line x1=\"320\" y1=\"48\" x2=\"430\" y2=\"48\" stroke=\"var(--accent)\" stroke-width=\"2.5\"/>\n  <text x=\"438\" y=\"52\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">dx²−y² (highest)</text>\n  <line x1=\"320\" y1=\"92\" x2=\"430\" y2=\"92\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"438\" y=\"96\" font-size=\"11\" fill=\"currentColor\">dxy</text>\n  <line x1=\"320\" y1=\"130\" x2=\"430\" y2=\"130\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"438\" y=\"134\" font-size=\"11\" fill=\"currentColor\">dz²</text>\n  <line x1=\"320\" y1=\"168\" x2=\"430\" y2=\"168\" stroke=\"var(--ok)\" stroke-width=\"2.5\"/>\n  <text x=\"438\" y=\"172\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ok)\">dxz, dyz (lowest)</text>\n  <text x=\"405\" y=\"206\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.78\">Common for d⁸ with SFL (or 4d⁸/5d⁸ always)</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=14868s"
+    },
+    {
+      "title": "Synergic Bonding in Metal Carbonyls (σ + π* Back-Donation)",
+      "svg": "<svg viewBox=\"0 0 540 165\" class=\"ov-svg\" role=\"img\" aria-label=\"Synergic bonding in metal carbonyls\">\n  <text x=\"270\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"currentColor\">Metal Carbonyl Synergic Bonding (σ + π Back-Donation)</text>\n  <!-- Metal circle -->\n  <circle cx=\"155\" cy=\"88\" r=\"32\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n  <text x=\"155\" y=\"93\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--accent)\">M</text>\n  <!-- CO -->\n  <circle cx=\"345\" cy=\"88\" r=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"345\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\">C</text>\n  <circle cx=\"425\" cy=\"88\" r=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <text x=\"425\" y=\"93\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"currentColor\">O</text>\n  <line x1=\"371\" y1=\"81\" x2=\"399\" y2=\"81\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <line x1=\"371\" y1=\"88\" x2=\"399\" y2=\"88\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <line x1=\"371\" y1=\"95\" x2=\"399\" y2=\"95\" stroke=\"currentColor\" stroke-width=\"2\"/>\n  <!-- Sigma arrow C -> M (bottom) -->\n  <path d=\"M 316 100 Q 250 132 190 100\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2.2\"/>\n  <polygon points=\"187,98 197,98 193,106\" fill=\"var(--ok)\"/>\n  <text x=\"252\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ok)\">σ donation: CO lone pair → empty M orbital</text>\n  <!-- Pi back-donation M -> CO* (top) -->\n  <path d=\"M 188 74 Q 250 40 315 74\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.2\"/>\n  <polygon points=\"319,76 309,76 313,68\" fill=\"var(--accent)\"/>\n  <text x=\"252\" y=\"48\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">π back-donation: filled M d-orbital → CO π*</text>\n  <text x=\"270\" y=\"154\" text-anchor=\"middle\" font-size=\"10.8\" fill=\"currentColor\" opacity=\"0.8\">Higher e⁻ density (negative charge) on M ⇒ stronger M–C bond, WEAKER / LONGER C–O bond</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=21056s"
+    },
+    {
+      "title": "Octahedral Geometrical Isomers: cis/trans & fac/mer",
+      "svg": "<svg viewBox=\"0 0 540 190\" class=\"ov-svg\" role=\"img\" aria-label=\"cis/trans MA4B2 and fac/mer MA3B3 octahedral isomers\">\n  <text x=\"135\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">cis vs trans — [MA₄B₂]</text>\n  <!-- cis -->\n  <g transform=\"translate(68,95)\">\n    <line x1=\"0\" y1=\"-46\" x2=\"0\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"1.3\" opacity=\"0.5\"/>\n    <line x1=\"-46\" y1=\"0\" x2=\"46\" y2=\"0\" stroke=\"currentColor\" stroke-width=\"1.3\" opacity=\"0.5\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"currentColor\">M</text>\n    <text x=\"0\" y=\"-52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">B</text>\n    <text x=\"53\" y=\"4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">B</text>\n    <text x=\"-53\" y=\"4\" text-anchor=\"end\" font-size=\"10.5\" fill=\"currentColor\">A</text>\n    <text x=\"0\" y=\"59\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\">A</text>\n    <text x=\"0\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"currentColor\">cis (90°)</text>\n  </g>\n  <!-- trans -->\n  <g transform=\"translate(198,95)\">\n    <line x1=\"0\" y1=\"-46\" x2=\"0\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"1.3\" opacity=\"0.5\"/>\n    <line x1=\"-46\" y1=\"0\" x2=\"46\" y2=\"0\" stroke=\"currentColor\" stroke-width=\"1.3\" opacity=\"0.5\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"currentColor\">M</text>\n    <text x=\"0\" y=\"-52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">B</text>\n    <text x=\"0\" y=\"59\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">B</text>\n    <text x=\"-53\" y=\"4\" text-anchor=\"end\" font-size=\"10.5\" fill=\"currentColor\">A</text>\n    <text x=\"53\" y=\"4\" text-anchor=\"start\" font-size=\"10.5\" fill=\"currentColor\">A</text>\n    <text x=\"0\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"currentColor\">trans (180°)</text>\n  </g>\n  <line x1=\"270\" y1=\"26\" x2=\"270\" y2=\"178\" stroke=\"currentColor\" stroke-width=\"1\" opacity=\"0.2\"/>\n  <text x=\"405\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"currentColor\">fac vs mer — [MA₃B₃]</text>\n  <!-- fac -->\n  <g transform=\"translate(342,95)\">\n    <polygon points=\"0,-44 -38,14 28,22\" fill=\"var(--accent)\" opacity=\"0.16\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/>\n    <line x1=\"0\" y1=\"-44\" x2=\"0\" y2=\"44\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.45\"/>\n    <line x1=\"-44\" y1=\"0\" x2=\"44\" y2=\"0\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.45\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"currentColor\">M</text>\n    <text x=\"0\" y=\"-50\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">B</text>\n    <text x=\"-48\" y=\"18\" text-anchor=\"end\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">B</text>\n    <text x=\"34\" y=\"26\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">B</text>\n    <text x=\"0\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"currentColor\">fac (all 90° — 1 face)</text>\n  </g>\n  <!-- mer -->\n  <g transform=\"translate(470,95)\">\n    <line x1=\"0\" y1=\"-46\" x2=\"0\" y2=\"46\" stroke=\"var(--ok)\" stroke-width=\"2.2\"/>\n    <line x1=\"-46\" y1=\"0\" x2=\"46\" y2=\"0\" stroke=\"currentColor\" stroke-width=\"1.2\" opacity=\"0.45\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"10\" fill=\"var(--bg-elevated)\" stroke=\"currentColor\" stroke-width=\"2\"/>\n    <text x=\"0\" y=\"4\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"700\" fill=\"currentColor\">M</text>\n    <text x=\"0\" y=\"-52\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ok)\">B</text>\n    <text x=\"0\" y=\"59\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ok)\">B</text>\n    <text x=\"53\" y=\"4\" text-anchor=\"start\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ok)\">B</text>\n    <text x=\"0\" y=\"76\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"600\" fill=\"currentColor\">mer (180° + 90° arc)</text>\n  </g>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=24427s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "D-Line Hybridisation Shortcut (Octahedral CN = 6)",
+      "trick": "d¹–d³ are ALWAYS d²sp³ (two inner d orbitals empty). d⁸–d¹⁰ are ALWAYS sp³d² (can't vacate two inner d orbitals). Only d⁴–d⁷ depend on SFL (d²sp³) vs WFL (sp³d²).",
+      "fails": "FAILS for Co³⁺ with O-donors like H₂O/C₂O₄²⁻ (actually LOW-SPIN d²sp³ despite O-donors usually being weak-field!), for Mn³⁺/Fe³⁺ borderlines with intermediate ligands, and for ALL 4d/5d metals (almost always low-spin even with WFL).",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=13996s"
+    },
+    {
+      "name": "Anti-Pair (Trans-Pair) Counting for Octahedral GI",
+      "trick": "Write every octahedral isomer as three opposite pairs {(x₁,y₁),(x₂,y₂),(x₃,y₃)}. Two structures are distinct geometrical isomers if and only if their sorted pair sets differ.",
+      "fails": "FAILS to detect optical isomers (enantiomers) by itself — e.g., cis-[Co(en)₂Cl₂]⁺ gives 1 anti-pair set {(N,Cl),(N,Cl),(N,N)} yet splits into 2 optical enantiomers! Also requires checking ring-chelation rules (bidentate AA CANNOT span trans 180°).",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=23834s"
+    },
+    {
+      "name": "CO Bond Strength / Length Shortcut",
+      "trick": "More negative charge on the central metal ⇒ more π back-donation into CO π* ⇒ stronger M–C bond, weaker & LONGER C–O bond, lower IR ν(CO).",
+      "fails": "FAILS for 'non-classical carbonyls' (e.g., [Ag(CO)₂]⁺ or high-OS d⁰/d¹⁰ cations where back-donation is minimal and CO bond actually strengthens slightly above free CO).",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=21408s"
+    },
+    {
+      "name": "Strong-Field vs Weak-Field Donor Atom Quick Rule",
+      "trick": "In general, donor strength follows C > N > O > X (halogens). Carbon (CO, CN⁻) and Nitrogen (en, NH₃, NCS⁻) usually act as SFL for 3d metals.",
+      "fails": "FAILS for 3d²⁺ low-OS metals with NH₃/en in borderline cases like [Ni(NH₃)₆]²⁺ (still high-spin? Wait: d⁸ is sp³d² regardless!) or [Fe(NH₃)₆]²⁺ (high-spin paramagnetic!) and [CoF₆]³⁻ vs [Co(H₂O)₆]³⁺ (O-donor H₂O makes Co³⁺ diamagnetic low-spin!).",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=12016s"
+    },
+    {
+      "name": "Trap: [Cu(NH₃)₄]²⁺ & [Fe(H₂O)₅(NO)]²⁺",
+      "trick": "In [Fe(H₂O)₅(NO)]SO₄ (brown ring), count NO as NO⁺ ⇒ Fe is +1 (3d⁷, μ = 3.87 BM). In [Cu(NH₃)₄]²⁺ (d⁹), geometry is square planar (dsp² — 1 unpaired e⁻ promoted to 4p, NOT sp³).",
+      "fails": "Don't extrapolate NO⁺ blindly to every nitrosyl — bent M–N–O nitrosyls behave like NO⁻ (e.g., some Co/Ir complexes), though NCERT/JEE Main classics (brown ring & nitroprusside) use linear NO⁺.",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=19627s"
+    },
+    {
+      "name": "Trap: d⁰ / d¹⁰ Coloured vs Colourless",
+      "trick": "d⁰ and d¹⁰ complexes lack d–d transitions, so [Sc(H₂O)₆]³⁺, [Ti(H₂O)₆]⁴⁺, [Zn(H₂O)₆]²⁺ are colourless.",
+      "fails": "FAILS for intense LMCT (ligand-to-metal charge transfer) species like MnO₄⁻ (d⁰, purple), CrO₄²⁻ (d⁰, yellow), Cr₂O₇²⁻ (d⁰, orange), and yellow CdS / AgI (not d–d!).",
+      "url": "https://www.youtube.com/watch?v=5myJzBeN514&t=19246s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Coordination Compounds",
+    "mustKnow": [
+      "Double salts lose identity in water; complexes retain [M(L)_n] entity.",
+      "EDTA⁴⁻ is hexadentate (2 N + 4 O donors). Chelate rings (5/6-membered) give huge stability (ΔS > 0).",
+      "d¹–d³ octahedral = always d²sp³. d⁸–d¹⁰ octahedral = always sp³d². Only d⁴–d⁷ switch with SFL/WFL.",
+      "Co³⁺ exception: [Co(H₂O)₆]³⁺ and [Co(C₂O₄)₃]³⁻ are LOW-SPIN (diamagnetic); [CoF₆]³⁻ is HIGH-SPIN (4 unpaired, μ ≈ 4.90 BM).",
+      "4d/5d metals (Pd²⁺, Pt²⁺, Rh⁺, Ir³⁺) are almost always low-spin; 4d⁸/5d⁸ CN=4 are ALWAYS square planar.",
+      "Δt = (4/9) Δo ⇒ tetrahedral complexes are high-spin. Δsp ≈ 1.3 Δo.",
+      "Brown ring [Fe(H₂O)₅(NO)]SO₄: NO⁺, Fe(+1), 3d⁷, 3 unpaired, μ = 3.87 BM, LMCT brown.",
+      "Nitroprusside Na₂[Fe(CN)₅(NO)]: NO⁺, Fe(+2), d⁶ LS, diamagnetic; + S²⁻ → violet [Fe(CN)₅NOS]⁴⁻.",
+      "Carbonyls: negative charge on M ↑ ⇒ π back-donation ↑ ⇒ M–C stronger, C–O weaker & longer.",
+      "Stereoisomer traps: [Co(en)₂Cl₂]⁺ = 3 (d-cis, l-cis, trans). [Pt(gly)₂] = 2 GI (0 OI). [M(ABCD)] sq.pl. = 3 GI (0 OI).",
+      "d⁰ intense colours (MnO₄⁻ purple, CrO₄²⁻ yellow, Cr₂O₇²⁻ orange) = LMCT, NOT d–d.",
+      "Quick μ lookup: n=1→1.73, 2→2.83, 3→3.87, 4→4.90, 5→5.92 BM."
+    ],
+    "formulas": [
+      "CFSE_o = (−0.4 n_t2g + 0.6 n_eg) Δo",
+      "CFSE_t = (−0.6 n_e + 0.4 n_t2) Δt",
+      "μ = √(n(n+2)) BM",
+      "EAN = Z − OS + 2·CN",
+      "Δt = (4/9) Δo",
+      "Ions in [M(NH₃)_x Cl_(3−y)]Cl_y = y + 1"
+    ],
+    "trapKillers": [
+      "Never assume O-donor always gives high-spin — check Co³⁺!",
+      "Never count trans-[M(AA)₂B₂] as optically active (it has POS + COS).",
+      "Never use [M(en)₂Cl₂]⁺ = 2 stereoisomers — answer is 3 (2 cis enantiomers + 1 trans).",
+      "Never confuse C–O bond length vs M–C bond length in metal carbonyls.",
+      "Never assume square planar MABCD is optically active — it has 3 GI, 0 OI."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-basics",
+      "q": "Which of the following gives a positive test for ALL constituent ions ($\\mathrm{Fe^{2+}, SO_4^{2-}, NH_4^+}$) in aqueous solution?",
+      "opts": [
+        "(A) K₄[Fe(CN)₆]",
+        "(B) FeSO₄·(NH₄)₂SO₄·6H₂O",
+        "(C) [Fe(H₂O)₅(NO)]SO₄",
+        "(D) Na₂[Fe(CN)₅(NO)]"
+      ],
+      "ans": "(B)",
+      "sol": "Mohr's salt $\\mathrm{FeSO_4\\cdot(NH_4)_2SO_4\\cdot6H_2O}$ is a double salt, so it dissociates completely into $\\mathrm{Fe^{2+}, SO_4^{2-}, NH_4^+}$. The others retain complex anions/cations in water."
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-basics",
+      "q": "What is the denticity of $\\mathrm{EDTA^{4-}}$ when acting as a full chelating ligand?",
+      "opts": [
+        "(A) 2",
+        "(B) 4",
+        "(C) 5",
+        "(D) 6"
+      ],
+      "ans": "(D)",
+      "sol": "Ethylenediaminetetraacetate ($\\mathrm{EDTA^{4-}}$) has 2 nitrogen donors and 4 carboxylate oxygen donors = 6 donor atoms (hexadentate)."
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-basics",
+      "q": "Which pair consists ONLY of ambidentate ligands?",
+      "opts": [
+        "(A) en, ox²⁻",
+        "(B) NO₂⁻, SCN⁻",
+        "(C) NH₃, H₂O",
+        "(D) CO, EDTA⁴⁻"
+      ],
+      "ans": "(B)",
+      "sol": "$\\mathrm{NO_2^-}$ binds via N or O; $\\mathrm{SCN^-}$ binds via S or N. Both have two different donor sites but coordinate through only one at a time."
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-werner",
+      "q": "How many moles of $\\mathrm{AgCl}$ precipitate immediately when 1 mol of $\\mathrm{[Co(NH_3)_5Cl]Cl_2}$ reacts with excess $\\mathrm{AgNO_3}$?",
+      "opts": [
+        "(A) 1",
+        "(B) 2",
+        "(C) 3",
+        "(D) 0"
+      ],
+      "ans": "(B)",
+      "sol": "Two $\\mathrm{Cl^-}$ ions sit outside the coordination sphere (ionisable primary valency); the third is coordinated inside. Hence 2 mol $\\mathrm{AgCl}$."
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "In octahedral crystal field splitting, which pair of $d$-orbitals rises to $+0.6\\Delta_o$ ($e_g$ set)?",
+      "opts": [
+        "(A) d_xy, d_yz",
+        "(B) d_yz, d_zx",
+        "(C) d_(x²−y²), d_z²",
+        "(D) d_xy, d_z²"
+      ],
+      "ans": "(C)",
+      "sol": "Ligands approach along the $x, y, z$ axes, repelling the axial $e_g$ orbitals ($d_{x^2-y^2}, d_{z^2}$) more strongly to $+0.6\\Delta_o$."
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-colour",
+      "q": "The intense purple colour of $\\mathrm{KMnO_4}$ ($\\mathrm{Mn^{+7}}, d^0$) originates from:",
+      "opts": [
+        "(A) t₂g → e_g d–d transition",
+        "(B) Ligand-to-Metal Charge Transfer (LMCT)",
+        "(C) Spin-forbidden f–f transition",
+        "(D) Fluorescence of K⁺"
+      ],
+      "ans": "(B)",
+      "sol": "$\\mathrm{Mn^{+7}}$ has $3d^0$ configuration so no $d$–$d$ transition is possible. Its deep purple colour arises from LMCT ($\\mathrm{O^{2-} \\to Mn^{+7}}$)."
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-werner",
+      "q": "What is the oxidation state of Co in $\\mathrm{[Co(en)_2(H_2O)(CN)]SO_4}$?",
+      "ans": "3",
+      "sol": "en = 0, H₂O = 0, CN⁻ = −1, SO₄²⁻ = −2. So $x + 0 + 0 - 1 - 2 = 0 \\Rightarrow x = +3$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-carbonyl",
+      "q": "Calculate the Effective Atomic Number (EAN) of Fe in $\\mathrm{K_4[Fe(CN)_6]}$ ($Z_{\\mathrm{Fe}}=26$).",
+      "ans": "36",
+      "sol": "OS of Fe = $+2$, CN = 6. $\\mathrm{EAN} = 26 - 2 + 2(6) = 36$ (Kr configuration)."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Calculate the magnitude of octahedral CFSE (in units of $Dq$, ignoring pairing energy $P$, $\\Delta_o = 10\\,Dq$) for $\\mathrm{[Cr(H_2O)_6]^{3+}}$ ($d^3$). Give the positive integer.",
+      "ans": "12",
+      "sol": "$d^3$ has $t_{2g}^3 e_g^0$ always. $\\mathrm{CFSE} = 3(-0.4\\Delta_o) = -1.2\\Delta_o = -12\\,Dq$. Magnitude = 12."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "The spin-only magnetic moment of $\\mathrm{[NiCl_4]^{2-}}$ ($Z_{\\mathrm{Ni}}=28$) is closest to:",
+      "opts": [
+        "(A) 0 BM",
+        "(B) 1.73 BM",
+        "(C) 2.83 BM",
+        "(D) 3.87 BM"
+      ],
+      "ans": "(C)",
+      "sol": "$\\mathrm{Ni^{2+}}$ is $3d^8$; $\\mathrm{Cl^-}$ is a weak-field ligand ⇒ tetrahedral ($sp^3$) with 2 unpaired e⁻. $\\mu = \\sqrt{2(4)} = \\sqrt{8} \\approx 2.83\\,\\mathrm{BM}$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-carbonyl",
+      "q": "What is the total number of unpaired electrons in $\\mathrm{[Fe(CN)_6]^{3-}}$ ($Z_{\\mathrm{Fe}}=26$)?",
+      "ans": "1",
+      "sol": "$\\mathrm{Fe^{3+}}$ is $3d^5$. $\\mathrm{CN^-}$ is a strong-field ligand ⇒ low-spin $t_{2g}^5 e_g^0$ ⇒ 1 unpaired electron."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-isomerism",
+      "q": "Which type of structural isomerism relates $\\mathrm{[Co(NH_3)_5Br]SO_4}$ and $\\mathrm{[Co(NH_3)_5SO_4]Br}$?",
+      "opts": [
+        "(A) Linkage",
+        "(B) Coordination",
+        "(C) Ionisation",
+        "(D) Hydrate"
+      ],
+      "ans": "(C)",
+      "sol": "They produce different ions in solution ($\\mathrm{SO_4^{2-}}$ vs $\\mathrm{Br^-}$), defining ionisation isomerism."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Select the correct hybridisation and magnetic behaviour of $\\mathrm{[CoF_6]^{3-}}$ and $\\mathrm{[Co(C_2O_4)_3]^{3-}}$, respectively:",
+      "opts": [
+        "(A) sp³d² paramagnetic, d²sp³ diamagnetic",
+        "(B) d²sp³ diamagnetic, sp³d² paramagnetic",
+        "(C) Both sp³d² paramagnetic",
+        "(D) Both d²sp³ diamagnetic"
+      ],
+      "ans": "(A)",
+      "sol": "In $\\mathrm{Co^{3+}}$ ($d^6$), $\\mathrm{F^-}$ is weak-field ($sp^3d^2$, $t_{2g}^4e_g^2$, 4 unpaired, paramagnetic), whereas $\\mathrm{C_2O_4^{2-}}$ acts as a STRONG-field ligand for $\\mathrm{Co^{3+}}$ ($d^2sp^3$, $t_{2g}^6e_g^0$, diamagnetic)."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-colour",
+      "q": "Find the number of unpaired electrons in the brown ring complex $\\mathrm{[Fe(H_2O)_5(NO)]SO_4}$.",
+      "ans": "3",
+      "sol": "NO coordinates as $\\mathrm{NO^+}$, so Fe has OS $+1$ ($3d^7$, high-spin with weak-field H₂O). Configuration is $t_{2g}^5 e_g^2$ ⇒ 3 unpaired electrons ($\\mu = 3.87\\,\\mathrm{BM}$)."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-carbonyl",
+      "q": "Which order correctly represents the **C–O bond length** in $\\mathrm{[V(CO)_6]^-}$, $\\mathrm{[Cr(CO)_6]}$, and $\\mathrm{[Mn(CO)_6]^+}$?",
+      "opts": [
+        "(A) [V(CO)₆]⁻ > [Cr(CO)₆] > [Mn(CO)₆]⁺",
+        "(B) [Mn(CO)₆]⁺ > [Cr(CO)₆] > [V(CO)₆]⁻",
+        "(C) [Cr(CO)₆] > [V(CO)₆]⁻ > [Mn(CO)₆]⁺",
+        "(D) All equal"
+      ],
+      "ans": "(A)",
+      "sol": "Negative charge on V maximizes $\\pi$ back-donation into CO $\\pi^*$, lowering C–O bond order and LENGTHENING the C–O bond most."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-isomerism",
+      "q": "How many TOTAL stereoisomers (geometrical + optical) exist for $\\mathrm{[Co(en)_2Cl_2]^+}$?",
+      "ans": "3",
+      "sol": "trans-$\\mathrm{[Co(en)_2Cl_2]^+}$ is optically inactive (1 isomer). cis-$\\mathrm{[Co(en)_2Cl_2]^+}$ lacks POS/COS and gives a chiral pair ($d, l$ = 2 isomers). Total = $1 + 2 = 3$."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "For a $d^8$ metal ion in a tetrahedral field (same metal & ligand as octahedral), the magnitude of CFSE (ignoring $P$) is:",
+      "opts": [
+        "(A) 0.4 Δt",
+        "(B) 0.8 Δt",
+        "(C) 1.2 Δt",
+        "(D) 2.4 Δt"
+      ],
+      "ans": "(B)",
+      "sol": "Tetrahedral $d^8$ configuration is $e^4 t_2^4$. $\\mathrm{CFSE}_t = 4(-0.6) + 4(+0.4) = -2.4 + 1.6 = -0.8\\Delta_t$."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Correct order of crystal field splitting $\\Delta_o$ for $\\mathrm{[Co(H_2O)_6]^{3+}}$, $\\mathrm{[Co(NH_3)_6]^{3+}}$, $\\mathrm{[Co(CN)_6]^{3-}}$, and $\\mathrm{[CoCl_6]^{3-}}$ is:",
+      "opts": [
+        "(A) Cl⁻ < H₂O < NH₃ < CN⁻",
+        "(B) H₂O < Cl⁻ < NH₃ < CN⁻",
+        "(C) Cl⁻ < NH₃ < H₂O < CN⁻",
+        "(D) CN⁻ < NH₃ < H₂O < Cl⁻"
+      ],
+      "ans": "(A)",
+      "sol": "By the spectrochemical series (same metal $\\mathrm{Co^{3+}}$): $\\mathrm{Cl^- < H_2O < NH_3 < CN^-}$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-isomerism",
+      "q": "How many geometrical isomers exist for square planar $\\mathrm{[Pt(NH_3)(Br)(Cl)(py)]}$ and $\\mathrm{[Pt(gly)_2]}$, respectively?",
+      "opts": [
+        "(A) 2, 2",
+        "(B) 3, 2",
+        "(C) 3, 3",
+        "(D) 2, 3"
+      ],
+      "ans": "(B)",
+      "sol": "MABCD square planar gives 3 GI (fix one group, 3 choices trans to it). Unsymmetrical bidentate $\\mathrm{[Pt(gly)_2]}$ ($\\mathrm{[M(AB)_2]}$) gives 2 GI (cis & trans, both optically inactive)."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Among $\\mathrm{[Ni(CN)_4]^{2-}, [Ni(CO)_4], [NiCl_4]^{2-}, [PtCl_4]^{2-}, [Co(NH_3)_6]^{3+}}$, how many are **diamagnetic**?",
+      "ans": "4",
+      "sol": "$\\mathrm{[Ni(CN)_4]^{2-}}$ ($dsp^2$, $n=0$), $\\mathrm{[Ni(CO)_4]}$ ($sp^3, d^{10}$, $n=0$), $\\mathrm{[PtCl_4]^{2-}}$ ($5d^8$ sq. planar, $n=0$), $\\mathrm{[Co(NH_3)_6]^{3+}}$ ($d^2sp^3, t_{2g}^6$, $n=0$) are diamagnetic (4). Only $\\mathrm{[NiCl_4]^{2-}}$ ($n=2$) is paramagnetic."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Statement I: $\\mathrm{[Fe(H_2O)_6]^{3+}}$ has a higher spin-only magnetic moment than $\\mathrm{[Fe(CN)_6]^{3-}}$.\\nStatement II: $\\mathrm{H_2O}$ is a stronger-field ligand than $\\mathrm{CN^-}$.",
+      "opts": [
+        "(A) Both I and II true",
+        "(B) Both I and II false",
+        "(C) I true, II false",
+        "(D) I false, II true"
+      ],
+      "ans": "(C)",
+      "sol": "Statement I is true: $\\mathrm{[Fe(H_2O)_6]^{3+}}$ has $n=5$ ($5.92\\,\\mathrm{BM}$) vs $\\mathrm{[Fe(CN)_6]^{3-}}$ with $n=1$ ($1.73\\,\\mathrm{BM}$). Statement II is false: $\\mathrm{CN^- > H_2O}$."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-werner",
+      "q": "Total number of ions produced per formula unit upon complete dissociation of $\\mathrm{[Pt(NH_3)_4][PtCl_4]}$ in water (if sparingly soluble, count formula ions) is:",
+      "ans": "2",
+      "sol": "It consists of one complex cation $\\mathrm{[Pt(NH_3)_4]^{2+}}$ and one complex anion $\\mathrm{[PtCl_4]^{2-}}$ ⇒ 2 ions total."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-colour",
+      "q": "In sodium nitroprusside $\\mathrm{Na_2[Fe(CN)_5(NO)]}$, the oxidation state of Fe and number of unpaired electrons are:",
+      "opts": [
+        "(A) +2, 0",
+        "(B) +3, 1",
+        "(C) +2, 4",
+        "(D) +1, 3"
+      ],
+      "ans": "(A)",
+      "sol": "With $\\mathrm{NO^+}$, $x + 5(-1) + 1 = -2 \\Rightarrow x = +2$ ($d^6$). With five strong-field $\\mathrm{CN^-}$ + $\\mathrm{NO^+}$, it is low-spin $t_{2g}^6$ ⇒ 0 unpaired electrons."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-carbonyl",
+      "q": "What is the EAN of Co in $\\mathrm{Co_2(CO)_8}$ (with 1 Co–Co bond and 2 bridging CO ligands, $Z_{\\mathrm{Co}}=27$)?",
+      "ans": "36",
+      "sol": "Each Co gets 27 (atom) + 6 (three terminal CO) + 2 (half-share of two bridging CO × 2e⁻ = 2e⁻ per Co) + 1 (Co–Co bond) = **36**."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-isomerism",
+      "q": "How many linkage isomers are theoretically possible for $\\mathrm{[Co(NH_3)_4(NO_2)_2]^+}$ (counting ONLY connectivity differences, ignoring cis/trans)?",
+      "ans": "3",
+      "sol": "The two ambidentate ligands can bind as: (1) $-\\mathrm{NO_2}, -\\mathrm{NO_2}$; (2) $-\\mathrm{NO_2}, -\\mathrm{ONO}$; (3) $-\\mathrm{ONO}, -\\mathrm{ONO}$ ⇒ 3 linkage forms."
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Which complex has the SHORTEST wavelength of light absorbed (highest $\\Delta_o$)?",
+      "opts": [
+        "(A) [CoF₆]³⁻",
+        "(B) [Co(H₂O)₆]³⁺",
+        "(C) [Co(NH₃)₆]³⁺",
+        "(D) [Co(CN)₆]³⁻"
+      ],
+      "ans": "(D)",
+      "sol": "Largest $\\Delta_o$ absorbs highest-energy (shortest-wavelength) light. $\\mathrm{CN^-}$ sits at the strong-field end among these four."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Calculate the spin-only magnetic moment (rounded to the nearest integer) of $\\mathrm{[MnF_6]^{3-}}$ ($Z_{\\mathrm{Mn}}=25$).",
+      "ans": "5",
+      "sol": "$\\mathrm{Mn^{3+}}$ is $3d^4$. $\\mathrm{F^-}$ is weak-field ⇒ high-spin $t_{2g}^3 e_g^1$ ($n=4$). $\\mu = \\sqrt{4(6)} = \\sqrt{24} \\approx 4.90\\,\\mathrm{BM} \\to$ nearest integer **5**."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-isomerism",
+      "q": "Match the biomolecule/catalyst to its central metal: Wilkinson's catalyst, Vitamin B₁₂, Chlorophyll.",
+      "opts": [
+        "(A) Rh, Co, Mg",
+        "(B) Pt, Fe, Mg",
+        "(C) Rh, Fe, Co",
+        "(D) Pd, Co, Ca"
+      ],
+      "ans": "(A)",
+      "sol": "Wilkinson's catalyst = $\\mathrm{[(PPh_3)_3RhCl]}$ (Rh); Vitamin B₁₂ = cyanocobalamin (Co); Chlorophyll contains Mg."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-isomerism",
+      "q": "How many stereoisomers (geometrical + optical) are possible for octahedral $\\mathrm{[Co(NH_3)_3Cl_3]}$?",
+      "ans": "2",
+      "sol": "$\\mathrm{MA_3B_3}$ gives **fac** and **mer** isomers (2 GI). Both contain planes of symmetry and are optically inactive ⇒ 2 total stereoisomers."
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-vbt-cft",
+      "q": "Which complex violates the rule 'O-donor = weak field ⇒ high spin for 3d metals'?",
+      "opts": [
+        "(A) [Fe(H₂O)₆]²⁺",
+        "(B) [Mn(H₂O)₆]²⁺",
+        "(C) [Co(H₂O)₆]³⁺",
+        "(D) [Cr(H₂O)₆]²⁺"
+      ],
+      "ans": "(C)",
+      "sol": "Due to high $+3$ charge on small $\\mathrm{Co^{3+}}$ ($d^6$), $\\Delta_o > P$ even with O-donor $\\mathrm{H_2O}$ / $\\mathrm{C_2O_4^{2-}}$, making $\\mathrm{[Co(H_2O)_6]^{3+}}$ low-spin diamagnetic ($d^2sp^3$)."
+    }
+  ]
+}

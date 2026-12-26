@@ -1,0 +1,672 @@
+{
+  "id": "c09-periodicity",
+  "handbookId": "C9",
+  "subject": "Chemistry",
+  "branch": "Inorganic",
+  "ntaUnit": "Unit 9: Classification of Elements and Periodicity in Properties",
+  "title": "Classification & Periodicity",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=nLE7_YBFQNQ",
+  "videoTitle": "Manzil 2026: PERIODIC TABLE in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "6:57:25",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (9,350 Hindi/English auto-caption segments + 45 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Exact Hindi mnemonic phrases spoken by Om Pandey Sir for IE/EA exceptions at 04:02:45 & 05:10:20 (standard NCERT values used).",
+      "Exact handwritten Slater's-rule board table at 02:36:58 (standard Slater rules verified)."
+    ]
+  },
+  "priority": {
+    "rank": "#7 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.2,
+    "shiftsSeen": "55 / 58 (2024–2026)",
+    "trend": "2024: 1.2 → 2025: 1.4 → 2026: 1.1 Qs/paper",
+    "prerequisites": [
+      "Structure of Atom (C2)"
+    ],
+    "bankPyqCount": 76,
+    "bankLink": {
+      "subj": "c",
+      "ch": 2
+    },
+    "studyLink": "C9"
+  },
+  "coreNotes": [
+    {
+      "id": "ov-sec-config",
+      "title": "Blocks, Aufbau & IUPAC Z > 100 Naming",
+      "ts": "00:18:40",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=1120s",
+      "points": [
+        {
+          "text": "IUPAC systematic names for $Z>100$: 0=nil, 1=un, 2=bi, 3=tri, 4=quad, 5=pent, 6=hex, 7=sept, 8=oct, 9=enn + `-ium` (e.g., $Z=118$ = ununoctium, Oganesson).",
+          "ts": "01:25:36",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=5136s"
+        },
+        {
+          "text": "Block is decided by the subshell receiving the LAST differentiating electron; Group for $s$-block = valence $e^-$, $p$-block = $10 + \\text{valence } e^-$, $d$-block = $(n-1)d + ns$.",
+          "ts": "01:42:10",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=6130s"
+        },
+        {
+          "text": "Lanthanoids ($Z=58\\text{-}71$) & Actinoids ($Z=90\\text{-}103$) belong to Group 3, Periods 6 & 7 respectively.",
+          "ts": "01:03:15",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=3795s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-radii",
+      "title": "Z_eff, Atomic/Ionic Radii & Lanthanoid Contraction",
+      "ts": "02:36:58",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=9418s",
+      "points": [
+        {
+          "text": "Effective nuclear charge $Z_{\\text{eff}} = Z - \\sigma$ rises across a period (same shell, poor shielding by same-shell $e^-$) and drives radius down, IE/EN up.",
+          "ts": "02:36:58",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=9418s"
+        },
+        {
+          "text": "Size order: van der Waals $>$ metallic $>$ covalent. For isoelectronic ions, radius falls sharply as nuclear charge $Z$ rises: $\\mathrm{N^{3-} > O^{2-} > F^- > Na^+ > Mg^{2+} > Al^{3+}}$.",
+          "ts": "03:12:40",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=11560s"
+        },
+        {
+          "text": "Group 13 anomaly: $\\mathrm{Ga \\approx Al}$ (actually $r_{\\text{Ga}} = 135 < r_{\\text{Al}} = 143$ pm) due to poor $3d^{10}$ shielding (transition contraction).",
+          "ts": "03:31:12",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=12672s"
+        },
+        {
+          "text": "Lanthanoid contraction (poor $4f$ shielding) makes $4d \\approx 5d$ radii nearly equal: $\\mathrm{Zr \\approx Hf}$, $\\mathrm{Nb \\approx Ta}$, $\\mathrm{Mo \\approx W}$.",
+          "ts": "03:38:20",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=13100s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-ie-ea",
+      "title": "Ionisation Enthalpy (IE) & Electron Gain Enthalpy (Δ_eg H)",
+      "ts": "04:02:45",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=14565s",
+      "points": [
+        {
+          "text": "Period 2 IE₁ order (half-filled/full subshell anomalies): $\\mathrm{Li < B < Be < C < O < N < F < Ne}$ ($\\mathrm{Be > B}$: $2s^2$ vs $2p^1$; $\\mathrm{N > O}$: $2p^3$ vs $2p^4$).",
+          "ts": "04:12:36",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=15156s"
+        },
+        {
+          "text": "Group 13 IE₁ anomaly: $\\mathrm{B > Tl > Ga > Al > In}$ (transition + lanthanoid contractions push Tl above Ga, Al, In!).",
+          "ts": "04:50:12",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=17412s"
+        },
+        {
+          "text": "Electron gain enthalpy ($\\Delta_{eg}H$, more negative = easier to gain $e^-$): Halogens $\\mathrm{Cl > F > Br > I}$ (F has high $2p$ inter-electronic repulsion). Chalcogens $\\mathrm{S > Se > Te > Po > O}$ (O is LEAST negative!).",
+          "ts": "05:10:20",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=18620s"
+        },
+        {
+          "text": "Second electron gain enthalpy ($\\Delta_{eg}H_2$, e.g., $\\mathrm{O^- + e^- \\to O^{2-}}$) is ALWAYS strongly endothermic ($>0$).",
+          "ts": "05:21:20",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=19280s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-en-ox",
+      "title": "Electronegativity & Acid–Base Nature of Oxides",
+      "ts": "05:30:22",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=19822s",
+      "points": [
+        {
+          "text": "Pauling EN: $\\mathrm{F(4.0) > O(3.5) > N(3.0) \\approx Cl(3.0) > Br(2.8) > C \\approx S \\approx I(2.5)}$. EN rises with oxidation state and % $s$-character ($sp > sp^2 > sp^3$).",
+          "ts": "05:30:22",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=19822s"
+        },
+        {
+          "text": "Oxides: Metals (low OS) = basic ($\\mathrm{Na_2O, MgO, CaO}$); Non-metals = acidic ($\\mathrm{CO_2, SO_3, Cl_2O_7}$); **Amphoteric** = $\\mathrm{Al_2O_3, ZnO, PbO, SnO, SnO_2, BeO, Ga_2O_3, Cr_2O_3, As_2O_3}$; **Neutral** = $\\mathrm{CO, NO, N_2O}$.",
+          "ts": "05:30:22",
+          "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=19822s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Effective Nuclear Charge",
+      "latex": "Z_{\\text{eff}} = Z - \\sigma",
+      "units": "dimensionless",
+      "condition": "Slater shielding σ: same-shell 0.35 (1s: 0.30), (n−1) 0.85, (n−2) or deeper 1.00.",
+      "status": "Standard ref verified",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=9418s"
+    },
+    {
+      "name": "Pauling–Mulliken EN Relation",
+      "latex": "\\chi_P \\approx \\frac{\\mathrm{IE}_1 + \\mathrm{EA}}{5.6}",
+      "units": "dimensionless (eV inputs)",
+      "condition": "Approximate conversion; IE and EA both in eV/atom (or divide by 540 if in kJ mol⁻¹).",
+      "status": "Standard ref verified",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=19822s"
+    },
+    {
+      "name": "Pauling Bond-Energy EN Diff",
+      "latex": "|\\chi_A - \\chi_B| = 0.208\\,\\sqrt{\\Delta E}",
+      "units": "ΔE in kcal mol⁻¹",
+      "condition": "Use 0.102√ΔE if ΔE is in kJ mol⁻¹; ΔE = E(A–B) − √[E(A–A)E(B–B)].",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=19822s"
+    },
+    {
+      "name": "Successive IE Jump Rule",
+      "latex": "\\text{Big jump between } \\mathrm{IE}_n \\text{ and } \\mathrm{IE}_{n+1} \\Rightarrow n \\text{ valence } e^-",
+      "units": "kJ mol⁻¹",
+      "condition": "Valid for main-group elements; transition metals show smoother rises.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=17032s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Periodic Trends Across Period & Down Group",
+      "svg": "<svg viewBox=\"0 0 540 190\" class=\"ov-svg\" role=\"img\" aria-label=\"Periodic Trends (General)\">\n  <text x=\"270\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Periodic Trends (General)</text>\n  <rect x=\"115\" y=\"42\" width=\"310\" height=\"105\" rx=\"8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/>\n  <line x1=\"145\" y1=\"68\" x2=\"395\" y2=\"68\" stroke=\"var(--accent)\" stroke-width=\"2.4\"/>\n  <polygon points=\"401,68 391,63 391,73\" fill=\"var(--accent)\"/>\n  <text x=\"270\" y=\"59\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--accent)\">Z_eff ↑ | Radius ↓ | IE ↑ | EN ↑</text>\n  <line x1=\"145\" y1=\"78\" x2=\"145\" y2=\"128\" stroke=\"var(--ok)\" stroke-width=\"2.4\"/>\n  <polygon points=\"145,134 140,124 150,124\" fill=\"var(--ok)\"/>\n  <text x=\"106\" y=\"106\" text-anchor=\"end\" font-size=\"10.5\" font-weight=\"600\" fill=\"var(--ok)\">Radius ↑ | IE ↓ | EN ↓</text>\n  <text x=\"434\" y=\"106\" text-anchor=\"start\" font-size=\"10.5\" font-weight=\"600\" fill=\"currentColor\">Down Group</text>\n  <text x=\"270\" y=\"128\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"var(--ok)\">Left → Right (Period)</text>\n  <text x=\"270\" y=\"172\" text-anchor=\"middle\" font-size=\"10.8\" fill=\"currentColor\" opacity=\"0.8\">Exceptions: Be>B, N>O (IE); Cl>F, S>O (Δ_eg H); Ga<Al (r); Tl>Ga>Al>In (IE)</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=10925s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "IE₁ Period-2 Swap: 2-3 & 5-6",
+      "trick": "Remember `Li < B < Be < C < O < N < F < Ne`: swap Group 2 with 13 (full $s^2$) and Group 15 with 16 (half-filled $p^3$).",
+      "fails": "FAILS for **IE₂**! For IE₂, compare the **cations** ($\\mathrm{Li^+, Be^+, B^+, C^+, N^+, O^+, F^+}$), giving $\\mathrm{B^+ (2s^2) > C^+}$, $\\mathrm{O^+ (2p^3) > F^+}$ and huge jump for $\\mathrm{Li^+ (1s^2)}$!",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=15156s"
+    },
+    {
+      "name": "Δ_eg H Period 3 > Period 2",
+      "trick": "For Groups 16 & 17, Period 3 has more negative $\\Delta_{eg}H$ than Period 2 ($\\mathrm{Cl > F}$, $\\mathrm{S > O}$).",
+      "fails": "FAILS for Group 14/15 comparisons and ignores that **O is LESS negative than S, Se, Te, Po** — not just below S!",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=18620s"
+    },
+    {
+      "name": "Oxide Acidity Quick Rule",
+      "trick": "Higher oxidation state of the SAME element ⇒ more acidic oxide ($\\mathrm{MnO < MnO_2 < Mn_2O_7}$; $\\mathrm{CrO < Cr_2O_3 < CrO_3}$).",
+      "fails": "FAILS if you label $\\mathrm{CO, NO, N_2O}$ acidic just because C and N are non-metals — all three are **neutral**!",
+      "url": "https://www.youtube.com/watch?v=nLE7_YBFQNQ&t=19822s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Periodicity",
+    "mustKnow": [
+      "Period 2 IE₁: Li < B < Be < C < O < N < F < Ne.",
+      "Group 13 IE₁: B > Tl > Ga > Al > In. Radii: Ga < Al.",
+      "Δ_eg H magnitude: Halogens Cl > F > Br > I; Chalcogens S > Se > Te > Po > O.",
+      "Second electron gain enthalpy (Δ_eg H₂) is ALWAYS endothermic (+ve).",
+      "Isoelectronic radius strictly decreases as Z increases: N³⁻ > O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺.",
+      "Lanthanoid contraction: 4d ≈ 5d radii (Zr ≈ Hf, Nb ≈ Ta, Mo ≈ W).",
+      "Neutral oxides: CO, NO, N₂O. Amphoteric: Al₂O₃, ZnO, PbO, SnO, SnO₂, BeO, Ga₂O₃, Cr₂O₃.",
+      "Z = 117 → Tennessine (Group 17, Ununseptium); Z = 118 → Oganesson (Group 18)."
+    ],
+    "formulas": [
+      "Z_eff = Z − σ",
+      "χ_P ≈ (IE₁ + EA)/5.6 (eV)",
+      "|χ_A − χ_B| = 0.208√ΔE (kcal/mol)"
+    ],
+    "trapKillers": [
+      "Don't apply Period-2 IE₁ order to IE₂ — always shift to +1 cations first!",
+      "O is the LEAST negative Δ_eg H among O, S, Se, Te, Po.",
+      "CO, NO, N₂O are NEUTRAL, not acidic!"
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "What is the IUPAC systematic symbol for element $Z = 119$?",
+      "ans": "(B)",
+      "sol": "1=un, 1=un, 9=enn ⇒ Ununennium = **Uue**.",
+      "opts": [
+        "(A) Uun",
+        "(B) Uue",
+        "(C) Ubo",
+        "(D) Une"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Which block contains element $Z = 64$ (Gd)?",
+      "ans": "(D)",
+      "sol": "Lanthanoids ($Z=58\\text{-}71$) are $4f$-block elements (Period 6, Group 3).",
+      "opts": [
+        "(A) s-block",
+        "(B) p-block",
+        "(C) d-block",
+        "(D) f-block"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-radii",
+      "q": "Which force defines the largest atomic radius among the following for the same element?",
+      "ans": "(C)",
+      "sol": "van der Waals > metallic > covalent (no bond overlap).",
+      "opts": [
+        "(A) Covalent",
+        "(B) Metallic",
+        "(C) van der Waals",
+        "(D) Ionic (cation)"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "Which element has the MOST negative electron gain enthalpy in the periodic table?",
+      "ans": "(B)",
+      "sol": "Cl (−349 kJ/mol) > F (−328 kJ/mol) due to compact $2p$ repulsion in F.",
+      "opts": [
+        "(A) F",
+        "(B) Cl",
+        "(C) O",
+        "(D) S"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-en-ox",
+      "q": "Which set contains ONLY neutral oxides?",
+      "ans": "(A)",
+      "sol": "CO, NO, and N₂O are the classic three neutral oxides.",
+      "opts": [
+        "(A) CO, NO, N₂O",
+        "(B) CO₂, NO₂, SO₂",
+        "(C) Al₂O₃, ZnO, BeO",
+        "(D) Na₂O, MgO, CaO"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "The process $\\mathrm{O^-(g) + e^- \\to O^{2-}(g)}$ is:",
+      "ans": "(B)",
+      "sol": "Adding an $e^-$ to a negatively charged ion faces strong electrostatic repulsion ⇒ endothermic.",
+      "opts": [
+        "(A) Exothermic",
+        "(B) Endothermic",
+        "(C) Thermoneutral",
+        "(D) Spontaneous in gas phase"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-radii",
+      "q": "Correct decreasing order of ionic radii is:",
+      "ans": "(A)",
+      "sol": "All have 10 $e^-$; increasing $Z$ (7 < 8 < 9 < 11) pulls electrons tighter.",
+      "opts": [
+        "(A) N³⁻ > O²⁻ > F⁻ > Na⁺",
+        "(B) Na⁺ > F⁻ > O²⁻ > N³⁻",
+        "(C) F⁻ > O²⁻ > N³⁻ > Na⁺",
+        "(D) O²⁻ > N³⁻ > F⁻ > Na⁺"
+      ]
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "How many valence electrons are in a neutral atom with $Z = 16$ (Sulphur)?",
+      "ans": "6",
+      "sol": "Config is $[\\mathrm{Ne}]\\,3s^2 3p^4 \\Rightarrow 2 + 4 = 6$ valence $e^-$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "What is the group number (1–18) of element $Z = 33$ (As)?",
+      "ans": "15",
+      "sol": "Config $[\\mathrm{Ar}]\\,3d^{10}4s^2 4p^3 \\Rightarrow$ Group $10 + 5 = 15$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "Correct order of first ionisation enthalpy ($\\mathrm{IE}_1$) among B, Be, N, O:",
+      "ans": "(A)",
+      "sol": "Be ($2s^2$) > B ($2p^1$), and N ($2p^3$) > O ($2p^4$).",
+      "opts": [
+        "(A) B < Be < O < N",
+        "(B) Be < B < O < N",
+        "(C) B < Be < N < O",
+        "(D) O < N < Be < B"
+      ]
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "An element shows successive IEs (kJ/mol): 578, 1817, 2745, 11577, 14842. How many valence electrons does it have?",
+      "ans": "3",
+      "sol": "Huge jump occurs between $\\mathrm{IE}_3$ and $\\mathrm{IE}_4$ (4× jump) ⇒ 3 valence $e^-$ (Al)."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-radii",
+      "q": "Which pair has nearly identical atomic radii due to lanthanoid contraction?",
+      "ans": "(B)",
+      "sol": "4d/5d pair Zr (160 pm) ≈ Hf (159 pm).",
+      "opts": [
+        "(A) Na & K",
+        "(B) Zr & Hf",
+        "(C) Mg & Ca",
+        "(D) Be & B"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "Correct order of **second** ionisation enthalpy ($\\mathrm{IE}_2$) among C, N, O, F is:",
+      "ans": "(A)",
+      "sol": "Compare cations: $\\mathrm{C^+(2p^1) < N^+(2p^2) < F^+(2p^4) < O^+(2p^3 \\text{ half-filled})}$.",
+      "opts": [
+        "(A) C < N < F < O",
+        "(B) C < N < O < F",
+        "(C) N < C < O < F",
+        "(D) O < F < N < C"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "Group 13 $\\mathrm{IE}_1$ decreasing order is:",
+      "ans": "(B)",
+      "sol": "Poor $3d$ shielding elevates Ga over Al; poor $4f$ shielding elevates Tl above Ga, Al, In.",
+      "opts": [
+        "(A) B > Al > Ga > In > Tl",
+        "(B) B > Tl > Ga > Al > In",
+        "(C) Tl > B > Ga > Al > In",
+        "(D) B > Ga > Al > Tl > In"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "Group 16 electron gain enthalpy (more negative → less negative) is:",
+      "ans": "(B)",
+      "sol": "O has the smallest magnitude (least negative) among all Group 16 elements.",
+      "opts": [
+        "(A) O > S > Se > Te",
+        "(B) S > Se > Te > O",
+        "(C) S > O > Se > Te",
+        "(D) Te > Se > S > O"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-en-ox",
+      "q": "Among $\\mathrm{CO, NO, Al_2O_3, ZnO, PbO, Na_2O, SO_3}$, how many are **amphoteric**?",
+      "ans": "3",
+      "sol": "Amphoteric: $\\mathrm{Al_2O_3, ZnO, PbO}$ (3). CO/NO neutral, Na₂O basic, SO₃ acidic."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "In the modern periodic table, how many elements belong to the **5th period**?",
+      "ans": "18",
+      "sol": "5th period fills $5s(2) + 4d(10) + 5p(6) = 18$ elements."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-en-ox",
+      "q": "Correct order of **acidic strength** of manganese oxides:",
+      "ans": "(A)",
+      "sol": "Higher OS (+2 < +4 < +7) increases covalent character & acidity.",
+      "opts": [
+        "(A) MnO < MnO₂ < Mn₂O₇",
+        "(B) Mn₂O₇ < MnO₂ < MnO",
+        "(C) MnO₂ < MnO < Mn₂O₇",
+        "(D) All equal"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "What is the atomic number of the element placed directly below **Silicon ($Z=14$)** in Group 14?",
+      "ans": "32",
+      "sol": "$14 + 18 = 32$ (Germanium, Ge)."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-radii",
+      "q": "Statement I: $\\mathrm{Ga}$ has a smaller atomic radius than $\\mathrm{Al}$. Statement II: Poor shielding by filled $3d^{10}$ electrons raises $Z_{\\text{eff}}$ on Ga's valence electrons.",
+      "ans": "(A)",
+      "sol": "$r_{\\text{Ga}} \\approx 135 < r_{\\text{Al}} \\approx 143$ pm due to $3d^{10}$ transition contraction.",
+      "opts": [
+        "(A) Both I and II true",
+        "(B) Both false",
+        "(C) I true, II false",
+        "(D) I false, II true"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-en-ox",
+      "q": "Among $\\mathrm{N_2O_5, P_4O_{10}, CO, N_2O, BeO, Cl_2O_7}$, how many are **acidic** oxides?",
+      "ans": "3",
+      "sol": "$\\mathrm{N_2O_5, P_4O_{10}, Cl_2O_7}$ (3). CO/N₂O neutral, BeO amphoteric."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "Which atom has the highest first ionisation enthalpy?",
+      "ans": "(D)",
+      "sol": "Period 3: $\\mathrm{Na < Al < Mg < Si}$. Si ($3s^23p^2$) is highest.",
+      "opts": [
+        "(A) Na",
+        "(B) Mg",
+        "(C) Al",
+        "(D) Si"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-radii",
+      "q": "Using Slater's rule on a valence $2p$ electron of Carbon ($Z=6$, $1s^2 2s^2 2p^2$), calculate $Z_{\\text{eff}}$ rounded to nearest integer.",
+      "ans": "3",
+      "sol": "$\\sigma = 3(0.35) + 2(0.85) = 1.05 + 1.70 = 2.75$. $Z_{\\text{eff}} = 6 - 2.75 = 3.25 \\to$ nearest integer **3**."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "Which of the following is the **strongest reducing agent** in aqueous solution?",
+      "ans": "(A)",
+      "sol": "Despite higher IE₁, Li⁺'s huge hydration enthalpy makes $E^\\circ(\\mathrm{Li^+/Li}) = -3.04$ V (most negative).",
+      "opts": [
+        "(A) Li",
+        "(B) Na",
+        "(C) K",
+        "(D) Cs"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-en-ox",
+      "q": "Highest Pauling electronegativity belongs to:",
+      "ans": "(D)",
+      "sol": "F = 4.0.",
+      "opts": [
+        "(A) O",
+        "(B) N",
+        "(C) Cl",
+        "(D) F"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-en-ox",
+      "q": "How many of $\\mathrm{BeO, Al_2O_3, SnO_2, ZnO, SiO_2}$ are amphoteric?",
+      "ans": "4",
+      "sol": "BeO, Al₂O₃, SnO₂, ZnO (4). SiO₂ is weakly acidic."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Element with $Z = 104$ (Rutherfordium) belongs to Group:",
+      "ans": "(B)",
+      "sol": "$Z=103$ finishes actinoids (Group 3); $Z=104$ enters $6d^2$ (Group 4).",
+      "opts": [
+        "(A) 3",
+        "(B) 4",
+        "(C) 5",
+        "(D) 6"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-ie-ea",
+      "q": "In Period 3 ($\\mathrm{Na, Mg, Al, Si, P, S, Cl, Ar}$), how many elements have $\\mathrm{IE}_1$ LOWER than $\\mathrm{P}$?",
+      "ans": "5",
+      "sol": "Period 3 IE₁: $\\mathrm{Na < Al < Mg < Si < S < P < Cl < Ar}$. Five elements (Na, Al, Mg, Si, S) lie below P."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-radii",
+      "q": "Which pair is NOT isoelectronic?",
+      "ans": "(D)",
+      "sol": "$\\mathrm{Fe^{3+}}$ has 23 $e^-$ whereas $\\mathrm{Co^{3+}}$ has 24 $e^-$; the other three pairs are isoelectronic (10, 10, 18 $e^-$).",
+      "opts": [
+        "(A) O²⁻, F⁻",
+        "(B) Na⁺, Mg²⁺",
+        "(C) Cl⁻, Ar",
+        "(D) Fe³⁺, Co³⁺"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-en-ox",
+      "q": "Correct order of basic nature of hydroxides:",
+      "ans": "(B)",
+      "sol": "Down Group 2, cation size increases ⇒ M–OH bond weakens ⇒ basicity increases.",
+      "opts": [
+        "(A) LiOH > NaOH > KOH",
+        "(B) Be(OH)₂ < Mg(OH)₂ < Ca(OH)₂",
+        "(C) Mg(OH)₂ > Ca(OH)₂ > Ba(OH)₂",
+        "(D) Al(OH)₃ > Mg(OH)₂ > NaOH"
+      ]
+    }
+  ]
+}

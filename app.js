@@ -388,6 +388,68 @@ const ovState = {
   timerId: null,
 };
 
+const MAR_CARD_KEY = "jee2027.marCards";
+const MAR_CH_KEY = "jee2027.marChapters";
+const MAR_PYQ_KEY = "jee2027.marPyq";
+const MARATHON_CORE = [
+  // Physics (12 highest-ROI chapters = ~16.4 Qs/paper ≈ 66 marks)
+  { s: "p", subj: "Physics", studyId: "P16", ncertIds: ["phy-12-03-current-electricity"], bankCh: [15], avgQs: 1.6, shifts: "50/58", tier: "A", title: "Current Electricity" },
+  { s: "p", subj: "Physics", studyId: "P21", ncertIds: ["phy-12-09-ray-optics"], bankCh: [20], avgQs: 1.6, shifts: "55/58", tier: "A", title: "Ray Optics" },
+  { s: "p", subj: "Physics", studyId: "P14", ncertIds: ["phy-12-01-electric-charges", "phy-12-02-potential-capacitance"], bankCh: [13, 14], avgQs: 1.5, shifts: "53/58", tier: "A", title: "Electrostatics & Capacitance" },
+  { s: "p", subj: "Physics", studyId: "P25", ncertIds: ["phy-12-11-dual-nature", "phy-12-12-atoms", "phy-12-13-nuclei"], bankCh: [22], avgQs: 2.3, shifts: "58/58", tier: "A", title: "Modern Physics (Dual+Atoms+Nuclei)" },
+  { s: "p", subj: "Physics", studyId: "P11", ncertIds: ["phy-11-11-thermodynamics", "phy-11-12-kinetic-theory"], bankCh: [10], avgQs: 1.7, shifts: "44/58", tier: "A", title: "Thermodynamics & KTG" },
+  { s: "p", subj: "Physics", studyId: "P6",  ncertIds: ["phy-11-06-rotational-motion"], bankCh: [5], avgQs: 1.3, shifts: "51/58", tier: "B", title: "Rotational Motion" },
+  { s: "p", subj: "Physics", studyId: "P1",  ncertIds: ["phy-11-01-units"], bankCh: [0], avgQs: 1.2, shifts: "49/58", tier: "A", title: "Units, Dimensions & Errors" },
+  { s: "p", subj: "Physics", studyId: "P17", ncertIds: ["phy-12-04-moving-charges"], bankCh: [16], avgQs: 1.2, shifts: "49/58", tier: "A", title: "Magnetic Effects of Current" },
+  { s: "p", subj: "Physics", studyId: "P9",  ncertIds: ["phy-11-09-fluids"], bankCh: [8], avgQs: 1.1, shifts: "46/58", tier: "B", title: "Fluid Mechanics" },
+  { s: "p", subj: "Physics", studyId: "P22", ncertIds: ["phy-12-10-wave-optics"], bankCh: [21], avgQs: 1.1, shifts: "49/58", tier: "A", title: "Wave Optics" },
+  { s: "p", subj: "Physics", studyId: "P26", ncertIds: ["phy-12-14-semiconductors"], bankCh: [23], avgQs: 1.0, shifts: "56/58", tier: "A", title: "Semiconductors & Logic Gates" },
+  { s: "p", subj: "Physics", studyId: "P20", ncertIds: ["phy-12-08-em-waves"], bankCh: [19], avgQs: 0.8, shifts: "44/58", tier: "A", title: "EM Waves" },
+  // Chemistry (12 highest-ROI chapters = ~15.8 Qs/paper ≈ 63 marks)
+  { s: "c", subj: "Chemistry", studyId: "C13", vaultId: "c13-coordination-compounds", ncertIds: ["chem-12-05-coordination-compounds"], bankCh: [14], avgQs: 1.9, shifts: "57/58", tier: "A", title: "Coordination Compounds" },
+  { s: "c", subj: "Chemistry", studyId: "C15", vaultId: "c15-goc", ncertIds: ["chem-11-08-goc"], bankCh: [15], avgQs: 1.7, shifts: "53/58", tier: "A", title: "General Organic Chemistry" },
+  { s: "c", subj: "Chemistry", studyId: "C10", vaultId: "c10-chemical-bonding", ncertIds: ["chem-11-04-chemical-bonding"], bankCh: [3], avgQs: 1.5, shifts: "54/58", tier: "A", title: "Chemical Bonding" },
+  { s: "c", subj: "Chemistry", studyId: "C12", vaultId: "c12-d-f-block", ncertIds: ["chem-12-04-d-and-f-block"], bankCh: [13], avgQs: 1.5, shifts: "51/58", tier: "A", title: "d- and f-Block Elements" },
+  { s: "c", subj: "Chemistry", studyId: "C16", vaultId: "c16-hydrocarbons", ncertIds: ["chem-11-09-hydrocarbons"], bankCh: [18], avgQs: 1.3, shifts: "48/58", tier: "A", title: "Hydrocarbons" },
+  { s: "c", subj: "Chemistry", studyId: "C3",  vaultId: "c03-thermodynamics", ncertIds: ["chem-11-05-thermodynamics"], bankCh: [4], avgQs: 1.2, shifts: "57/58", tier: "A", title: "Thermodynamics (Chem)" },
+  { s: "c", subj: "Chemistry", studyId: "C9",  vaultId: "c09-periodicity", ncertIds: ["chem-11-03-periodicity"], bankCh: [2], avgQs: 1.2, shifts: "55/58", tier: "A", title: "Periodic Table & Trends" },
+  { s: "c", subj: "Chemistry", studyId: "C7",  vaultId: "c07-electrochemistry", ncertIds: ["chem-12-02-electrochemistry"], bankCh: [9], avgQs: 1.2, shifts: "54/58", tier: "A", title: "Electrochemistry" },
+  { s: "c", subj: "Chemistry", studyId: "C6",  vaultId: "c06-solutions", ncertIds: ["chem-12-01-solutions"], bankCh: [8], avgQs: 1.1, shifts: "54/58", tier: "A", title: "Solutions & Colligative" },
+  { s: "c", subj: "Chemistry", studyId: "C8",  vaultId: "c08-chemical-kinetics", ncertIds: ["chem-12-03-chemical-kinetics"], bankCh: [10], avgQs: 1.1, shifts: "57/58", tier: "A", title: "Chemical Kinetics" },
+  { s: "c", subj: "Chemistry", studyId: "C20", vaultId: "c20-amines", ncertIds: ["chem-12-09-amines"], bankCh: [23], avgQs: 1.1, shifts: "46/58", tier: "A", title: "Amines & Diazonium" },
+  { s: "c", subj: "Chemistry", studyId: "C21", vaultId: "c21-biomolecules", ncertIds: ["chem-12-10-biomolecules"], bankCh: [24], avgQs: 1.0, shifts: "57/58", tier: "A", title: "Biomolecules & Hormones" },
+  // Mathematics (10 highest-ROI chapters = ~13.4 Qs/paper ≈ 54 marks)
+  { s: "m", subj: "Mathematics", studyId: "M21", ncertIds: ["math-12-11-3d-geometry"], bankCh: [25], avgQs: 1.8, shifts: "58/58", tier: "A", title: "3D Geometry" },
+  { s: "m", subj: "Mathematics", studyId: "M8",  ncertIds: ["math-12-03-matrices", "math-12-04-determinants"], bankCh: [15, 16], avgQs: 1.7, shifts: "58/58", tier: "A", title: "Matrices & Determinants" },
+  { s: "m", subj: "Mathematics", studyId: "M5",  ncertIds: ["math-11-08-sequences-series"], bankCh: [6], avgQs: 1.7, shifts: "57/58", tier: "A", title: "Sequences & Series" },
+  { s: "m", subj: "Mathematics", studyId: "M14", ncertIds: ["math-12-07-integrals"], bankCh: [21], avgQs: 1.4, shifts: "55/58", tier: "A", title: "Definite Integration" },
+  { s: "m", subj: "Mathematics", studyId: "M16", ncertIds: ["math-12-09-diff-eq"], bankCh: [23], avgQs: 1.3, shifts: "55/58", tier: "A", title: "Differential Equations" },
+  { s: "m", subj: "Mathematics", studyId: "M20", ncertIds: ["math-12-10-vector-algebra"], bankCh: [24], avgQs: 1.3, shifts: "56/58", tier: "A", title: "Vector Algebra" },
+  { s: "m", subj: "Mathematics", studyId: "M6",  ncertIds: ["math-11-07-binomial"], bankCh: [7], avgQs: 1.1, shifts: "55/58", tier: "A", title: "Binomial Theorem" },
+  { s: "m", subj: "Mathematics", studyId: "M9",  ncertIds: ["math-12-13-probability-12"], bankCh: [27], avgQs: 1.1, shifts: "54/58", tier: "A", title: "Probability" },
+  { s: "m", subj: "Mathematics", studyId: "M4",  ncertIds: ["math-11-04-complex-quadratic"], bankCh: [3], avgQs: 1.0, shifts: "50/58", tier: "B", title: "Quadratic Equations" },
+  { s: "m", subj: "Mathematics", studyId: "M15", ncertIds: ["math-12-08-area"], bankCh: [22], avgQs: 1.0, shifts: "55/58", tier: "B", title: "Area Under Curves" },
+];
+
+const marState = {
+  tab: "blitz",        // "blitz" | "pyq" | "roadmap"
+  blitzMode: "deck",   // "deck" | "wall"
+  subj: "all",         // "all" | "p" | "c" | "m"
+  tier: "all",         // "all" | "A"
+  kind: "all",         // "all" | "formula" | "trap"
+  deck: [],
+  deckIdx: 0,
+  revealed: false,
+  pyqSize: 15,         // 15 (5P+5C+5M) | 30 (10P+10C+10M) | 45 (15P+15C+15M)
+  pyqList: [],
+  pyqIdx: 0,
+  pyqLoading: false,
+  pyqErr: "",
+  pyqShowSol: false,
+  timerSec: 0,
+  timerId: null,
+};
+
 function switchView(name) {
   if (name === "weightage") { planState.tab = "weightage"; name = "plan"; }
   else if (name === "syllabus") { planState.tab = "syllabus"; name = "plan"; }
@@ -422,6 +484,7 @@ function switchView(name) {
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
   if (name === "practice") renderPractice();
+  if (name === "marathon") renderMarathon();
   if (name === "saved") renderSaved();
   if (name === "vault") renderVault();
   if (name === "reader") {
@@ -5695,7 +5758,7 @@ function applyHashRoute() {
   else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
   else if (h === "guides" || h === "notes") { openStudyGuidesMode(); }
   else if (h === "study" || h === "reader") { switchView("reader"); }
-  else if (["ncert77", "chem-pyq", "library", "plan", "saved", "vault"].includes(h)) switchView(h);
+  else if (["ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon"].includes(h)) switchView(h);
   else if (h === "hub") switchView("hub");
   else renderHub();
 }
@@ -7060,3 +7123,631 @@ async function renderVault() {
   });
 }
 
+// ==================== CROSS-SUBJECT HIGH-WEIGHTAGE MARATHON (120+ ENGINE) ====================
+
+function marShuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function marInterleavePCM(items, subjectKey = "s") {
+  const buckets = {
+    p: marShuffle(items.filter((x) => x[subjectKey] === "p")),
+    c: marShuffle(items.filter((x) => x[subjectKey] === "c")),
+    m: marShuffle(items.filter((x) => x[subjectKey] === "m")),
+  };
+  const out = [];
+  let more = true;
+  while (more) {
+    more = false;
+    for (const s of ["p", "c", "m"]) {
+      if (buckets[s].length) {
+        out.push(buckets[s].pop());
+        more = true;
+      }
+    }
+  }
+  return out;
+}
+
+function marBuildKnowledgeCards() {
+  const n77List = window.NCERT_77?.chapters || [];
+  const n77Map = new Map(n77List.map((c) => [c.id, c]));
+  const cards = [];
+  for (const meta of MARATHON_CORE) {
+    for (const nid of meta.ncertIds) {
+      const ch = n77Map.get(nid);
+      if (!ch) continue;
+      (ch.formulas || []).forEach((f, idx) => {
+        cards.push({
+          id: `f:${nid}:${idx}`,
+          kind: "formula",
+          s: meta.s,
+          subj: meta.subj,
+          studyId: meta.studyId,
+          vaultId: meta.vaultId || null,
+          bankCh: meta.bankCh[0],
+          chapterTitle: meta.title,
+          avgQs: meta.avgQs,
+          shifts: meta.shifts,
+          tier: meta.tier,
+          name: f.name || "Core Formula",
+          latex: f.latex || "",
+          symbols: f.symbols || "",
+          conditions: f.conditions || f.when || "",
+        });
+      });
+      (ch.traps || []).forEach((t, idx) => {
+        cards.push({
+          id: `t:${nid}:${idx}`,
+          kind: "trap",
+          s: meta.s,
+          subj: meta.subj,
+          studyId: meta.studyId,
+          vaultId: meta.vaultId || null,
+          bankCh: meta.bankCh[0],
+          chapterTitle: meta.title,
+          avgQs: meta.avgQs,
+          shifts: meta.shifts,
+          tier: meta.tier,
+          name: t.title || "Exam Trap",
+          detail: t.detail || "",
+        });
+      });
+    }
+  }
+  return cards;
+}
+
+function marEnsureDeck(forceShuffle = false) {
+  const allCards = marBuildKnowledgeCards();
+  const filtered = allCards.filter((c) => {
+    if (marState.subj !== "all" && c.s !== marState.subj) return false;
+    if (marState.tier === "A" && c.tier !== "A") return false;
+    if (marState.kind !== "all" && c.kind !== marState.kind) return false;
+    return true;
+  });
+  if (forceShuffle || !marState.deck.length || marState._deckSig !== `${marState.subj}|${marState.tier}|${marState.kind}`) {
+    marState._deckSig = `${marState.subj}|${marState.tier}|${marState.kind}`;
+    marState.deck = marInterleavePCM(filtered);
+    marState.deckIdx = 0;
+    marState.revealed = false;
+  }
+  return { allCards, filtered };
+}
+
+function marFmtClock(sec) {
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+async function marBuildMixedPyqSet(forceNew = false) {
+  if (!forceNew && marState.pyqList.length) return;
+  marState.pyqLoading = true;
+  marState.pyqErr = "";
+  renderMarathon();
+  try {
+    await Promise.all(["p", "c", "m"].map((s) => qbLoadBank(s)));
+    const perSubj = Math.floor(marState.pyqSize / 3);
+    const chosen = [];
+    for (const s of ["p", "c", "m"]) {
+      const bank = qbBanks[s];
+      if (!bank) continue;
+      const coreMetas = MARATHON_CORE.filter((m) => m.s === s && (marState.tier !== "A" || m.tier === "A"));
+      // Shuffle chapters & pull round-robin from distinct high-weightage chapters (prefer 2024-2026 official PYQs!)
+      const chQueues = marShuffle(coreMetas).map((m) => {
+        const pool = [];
+        for (const chIdx of m.bankCh) {
+          for (const q of (bank.byCh[chIdx] || [])) {
+            pool.push({ ...q, _chTitle: m.title, _studyId: m.studyId, _vaultId: m.vaultId || null, _avgQs: m.avgQs });
+          }
+        }
+        const recent = marShuffle(pool.filter((q) => (q.y || 0) >= 2024));
+        const older = marShuffle(pool.filter((q) => (q.y || 0) < 2024));
+        return recent.concat(older);
+      });
+      const picked = [];
+      let round = 0;
+      while (picked.length < perSubj && round < 8) {
+        let added = false;
+        for (const queue of chQueues) {
+          if (picked.length >= perSubj) break;
+          if (queue[round]) { picked.push(queue[round]); added = true; }
+        }
+        if (!added) break;
+        round++;
+      }
+      chosen.push(...picked);
+    }
+    marState.pyqList = marInterleavePCM(chosen, "s");
+    marState.pyqIdx = 0;
+    marState.pyqShowSol = false;
+    // Clear previous session answers only when building a fresh drill
+    if (forceNew) ovSaveJsonStore(MAR_PYQ_KEY, {});
+  } catch (err) {
+    marState.pyqErr = err?.message || "Could not load PYQ banks.";
+  } finally {
+    marState.pyqLoading = false;
+    renderMarathon();
+  }
+}
+
+function renderMarathon() {
+  const view = document.getElementById("view-marathon");
+  if (!view) return;
+
+  const masteredCards = ovLoadJsonStore(MAR_CARD_KEY, {});
+  const masteredChs = ovLoadJsonStore(MAR_CH_KEY, {});
+  const pyqAns = ovLoadJsonStore(MAR_PYQ_KEY, {});
+
+  const { allCards, filtered } = marEnsureDeck(false);
+  const masteredCardCount = allCards.filter((c) => masteredCards[c.id]).length;
+  const totalCoveredQs = MARATHON_CORE.reduce((acc, m) => acc + m.avgQs, 0);
+  const totalCoveredMarks = Math.round(totalCoveredQs * 4);
+  const masteredMarks = Math.round(
+    MARATHON_CORE.filter((m) => masteredChs[m.studyId]).reduce((acc, m) => acc + m.avgQs, 0) * 4
+  );
+
+  // PYQ Drill stats
+  let pRight = 0, pWrong = 0;
+  for (const q of marState.pyqList) {
+    const a = pyqAns[q.id];
+    if (a !== undefined && a !== "") {
+      if (qbCheckAnswer(q, a)) pRight++; else pWrong++;
+    }
+  }
+  const pScore = pRight * 4 - pWrong;
+  const pMax = marState.pyqList.length * 4;
+  const curCard = marState.deck[marState.deckIdx] || null;
+  const curPyq = marState.pyqList[marState.pyqIdx] || null;
+  const curPyqAns = curPyq ? (pyqAns[curPyq.id] ?? "") : "";
+  const curPyqAnswered = curPyqAns !== "";
+  const curPyqOk = curPyqAnswered && curPyq ? qbCheckAnswer(curPyq, curPyqAns) : false;
+
+  const sortedRoadmap = MARATHON_CORE.slice().sort((a, b) => b.avgQs - a.avgQs);
+  const goalPct = Math.min(100, Math.round((120 / totalCoveredMarks) * 100));
+  const donePct = Math.min(100, Math.round((masteredMarks / totalCoveredMarks) * 100));
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="mar-shell">
+        <div class="mar-hero">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div style="flex:1;min-width:230px">
+              <div class="hero-eyebrow">HIGH-WEIGHTAGE MARATHON · 34 CORE CHAPTERS · ~${totalCoveredMarks} MARKS IN EVERY PAPER</div>
+              <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin:2px 0 4px">120+ Bare Minimum Engine (Mixed P · C · M)</h1>
+              <div class="section-sub">Interleaved high-ROI formulas, exam traps &amp; real 2024–2026 official NTA PYQs — rotate Physics → Chemistry → Maths every card to lock <strong>30+ net correct (120+/300)</strong> on any day.</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="tag-pill tabular">Mastered: ${masteredCardCount}/${allCards.length}</span>
+              <span class="tag-pill tabular" id="marClockLbl">Drill: ${marFmtClock(marState.timerSec)}</span>
+              <button class="btn-xs" id="marClockBtn">${marState.timerId ? "Pause" : "Start Timer"}</button>
+            </div>
+          </div>
+
+          <div class="mar-floor-bar">
+            <div class="mar-floor-pill" style="border-left:3px solid #16A34A">
+              <span style="color:var(--ink-muted);font-size:11px">CHEMISTRY · ~40 MIN</span>
+              <strong>Target 13–15 ✓ (+52–60)</strong>
+              <span style="color:var(--ink-soft)">12 core chapters · ~15.8 Qs/paper</span>
+            </div>
+            <div class="mar-floor-pill" style="border-left:3px solid #2563EB">
+              <span style="color:var(--ink-muted);font-size:11px">PHYSICS · ~70 MIN</span>
+              <strong>Target 12–14 ✓ (+48–56)</strong>
+              <span style="color:var(--ink-soft)">12 core chapters · ~16.4 Qs/paper</span>
+            </div>
+            <div class="mar-floor-pill" style="border-left:3px solid #D97706">
+              <span style="color:var(--ink-muted);font-size:11px">MATHS · SUB-55M FIRST PASS</span>
+              <strong>Target 6–8 ✓ (+24–32)</strong>
+              <span style="color:var(--ink-soft)">10 core chapters · ~13.4 Qs/paper</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div style="display:flex;justify-content:space-between;font-size:11.8px;color:var(--ink-soft);margin-bottom:4px;gap:8px;flex-wrap:wrap">
+              <span><strong>120+ Floor Readiness:</strong> ~${masteredMarks} / ${totalCoveredMarks} covered marks checked off (${Object.values(masteredChs).filter(Boolean).length}/34 chapters)</span>
+              <span>Vertical line = <strong>120 marks</strong> bare minimum</span>
+            </div>
+            <div class="mar-prog-track">
+              <div class="mar-prog-fill" style="width:${donePct}%"></div>
+              <div class="mar-goal-mark" style="left:${goalPct}%" title="120 marks target"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px">
+            <div class="plan-subtabs" style="margin:0">
+              <button class="plan-subtab ${marState.tab === "blitz" ? "active" : ""}" data-mar-tab="blitz">Formula &amp; Trap Blitz (${filtered.length})</button>
+              <button class="plan-subtab ${marState.tab === "pyq" ? "active" : ""}" data-mar-tab="pyq">Mixed PYQ Drill (${marState.pyqList.length || marState.pyqSize})</button>
+              <button class="plan-subtab ${marState.tab === "roadmap" ? "active" : ""}" data-mar-tab="roadmap">120+ Roadmap (34)</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              ${[["all", "Mixed P+C+M"], ["p", "Phy"], ["c", "Chem"], ["m", "Math"]].map(([k, lbl]) =>
+                `<button class="chip ${marState.subj === k ? "active" : ""}" data-mar-subj="${k}">${lbl}</button>`
+              ).join("")}
+              <button class="chip ${marState.tier === "A" ? "active" : ""}" id="marTierToggle">${marState.tier === "A" ? "Tier A Only ✓" : "Tier A Core"}</button>
+            </div>
+          </div>
+        </div>
+
+        ${marState.tab === "blitz" ? `
+          <section class="mar-sec">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <div class="filter-group" style="flex-wrap:wrap">
+                <button class="chip ${marState.blitzMode === "deck" ? "active" : ""}" data-mar-bmode="deck">Sprint Deck</button>
+                <button class="chip ${marState.blitzMode === "wall" ? "active" : ""}" data-mar-bmode="wall">Formula Wall (Scan All)</button>
+                <span style="width:1px;height:18px;background:var(--border);margin:0 4px"></span>
+                ${[["all", "All"], ["formula", "Formulas"], ["trap", "Exam Traps"]].map(([k, lbl]) =>
+                  `<button class="chip ${marState.kind === k ? "active" : ""}" data-mar-kind="${k}">${lbl}</button>`
+                ).join("")}
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn-xs" id="marShuffleBtn">Shuffle New Mix</button>
+                ${masteredCardCount ? `<button class="btn-xs" id="marResetCardsBtn">Reset Mastery</button>` : ""}
+              </div>
+            </div>
+
+            ${marState.blitzMode === "deck" ? (curCard ? `
+              <div class="mar-deck-card is-${curCard.s}">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                    <span class="mar-subj-tag is-${curCard.s}">${esc(curCard.subj)}</span>
+                    <span class="tag-pill">${esc(curCard.kind === "formula" ? "Formula" : "Exam Trap")}</span>
+                    <span class="tag-pill tabular">${curCard.avgQs} Qs/paper · ${esc(curCard.shifts)}</span>
+                    ${masteredCards[curCard.id] ? `<span class="ts-pill" style="background:rgba(30,122,90,0.14);color:var(--ok)">Mastered ✓</span>` : ""}
+                  </div>
+                  <span class="tabular" style="font-size:12px;color:var(--ink-muted)">Card ${marState.deckIdx + 1} / ${marState.deck.length}</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--ink-muted);font-weight:600">${esc(curCard.chapterTitle)} (${esc(curCard.studyId)})</div>
+                <h3 style="margin:0;font-size:18px;font-family:var(--font-serif);color:var(--ink)">${esc(curCard.name)}</h3>
+                ${marState.revealed ? (curCard.kind === "formula" ? `
+                  <div class="mar-eq-box">${ovDisplayTex(curCard.latex)}</div>
+                  ${curCard.symbols ? `<div style="font-size:13px;color:var(--ink-soft)"><strong>Symbols / Units:</strong> ${ovRich(curCard.symbols)}</div>` : ""}
+                  ${curCard.conditions ? `<div style="font-size:12.6px;color:var(--ink-soft)"><strong>When valid:</strong> ${ovRich(curCard.conditions)}</div>` : ""}
+                ` : `
+                  <div class="mar-trap-box"><strong>Watch out:</strong> ${ovRich(curCard.detail)}</div>
+                `) : `
+                  <div style="padding:18px 14px;border:1px dashed var(--border);border-radius:10px;text-align:center;color:var(--ink-muted);font-size:13px">
+                    Recall it in your head first, then reveal to lock it in!
+                  </div>
+                `}
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:4px">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button class="btn-xs" id="marPrevCardBtn" ${marState.deckIdx <= 0 ? "disabled" : ""}>‹ Prev</button>
+                    <button class="btn-primary" id="marRevealBtn" style="padding:7px 16px;font-size:12.8px">${marState.revealed ? "Hide Answer" : "Reveal Formula / Trap"}</button>
+                    <button class="btn-xs" id="marNextCardBtn" ${marState.deckIdx >= marState.deck.length - 1 ? "disabled" : ""}>Next ›</button>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button class="btn-subtle" id="marGotItBtn" style="font-size:12px;padding:6px 11px;border-color:var(--ok);color:var(--ok)">${masteredCards[curCard.id] ? "Mastered ✓" : "Got It ✓"}</button>
+                    <button class="btn-xs" id="marOpenStudyCardBtn">Study ${esc(curCard.studyId)} →</button>
+                    ${curCard.vaultId ? `<button class="btn-xs" id="marOpenVaultCardBtn">Vault →</button>` : ""}
+                  </div>
+                </div>
+              </div>
+            ` : `<div class="empty-state">No cards match this filter.</div>`) : `
+              <div class="mar-wall-grid">
+                ${marState.deck.map((c) => `
+                  <article class="mar-wall-card is-${c.s} ${masteredCards[c.id] ? "is-mastered" : ""}">
+                    <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">
+                      <span class="mar-subj-tag is-${c.s}">${esc(c.subj.slice(0, 3))} · ${esc(c.studyId)}</span>
+                      <span class="tabular" style="font-size:11px;color:var(--ink-muted)">${c.avgQs} Qs</span>
+                    </div>
+                    <strong style="font-size:13.2px;color:var(--ink)">${esc(c.name)}</strong>
+                    ${c.kind === "formula" ? `
+                      <div class="ov-f-eq" style="font-size:12.8px">${ovDisplayTex(c.latex)}</div>
+                      ${c.symbols ? `<div style="font-size:11.6px;color:var(--ink-soft)">${ovRich(c.symbols)}</div>` : ""}
+                    ` : `<div class="mar-trap-box" style="font-size:12px">${ovRich(c.detail)}</div>`}
+                    <div style="display:flex;justify-content:space-between;gap:6px;margin-top:auto;padding-top:4px">
+                      <span style="font-size:11px;color:var(--ink-muted)">${esc(c.chapterTitle)}</span>
+                      <button class="btn-xs" data-mar-master="${esc(c.id)}">${masteredCards[c.id] ? "✓ Done" : "Mark ✓"}</button>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            `}
+          </section>
+        ` : marState.tab === "pyq" ? `
+          <section class="mar-sec">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+              <div class="filter-group" style="flex-wrap:wrap">
+                ${[15, 30, 45].map((sz) => `<button class="chip ${marState.pyqSize === sz ? "active" : ""}" data-mar-size="${sz}">${sz}Q (${sz/3}P+${sz/3}C+${sz/3}M)</button>`).join("")}
+                <button class="btn-primary" id="marNewDrillBtn" style="padding:6px 13px;font-size:12.2px">${marState.pyqList.length ? "Fresh Random Mix" : "Generate Drill"}</button>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
+                <span class="tag-pill tabular">Score: <strong>${pScore}</strong> / ${pMax}</span>
+                <span class="tag-pill tabular">${pRight}✓ · ${pWrong}✕</span>
+              </div>
+            </div>
+
+            ${marState.pyqLoading ? `<div class="empty-state">Loading official 2024–2026 Physics, Chemistry &amp; Maths PYQ banks…</div>`
+              : marState.pyqErr ? `<div class="empty-state" style="color:var(--warn)">${esc(marState.pyqErr)}</div>`
+              : !marState.pyqList.length ? `<div class="empty-state">Loading mixed high-weightage PYQ drill…</div>`
+              : `
+                <div class="mar-qstrip" style="margin-bottom:10px">
+                  ${marState.pyqList.map((q, i) => {
+                    const a = pyqAns[q.id];
+                    const cls = a !== undefined && a !== "" ? (qbCheckAnswer(q, a) ? "is-ok" : "is-bad") : "";
+                    return `<button class="mar-qdot ${i === marState.pyqIdx ? "is-cur" : ""} ${cls}" data-mar-qidx="${i}" title="Q${i+1} · ${esc(q._chTitle)}">${i + 1}</button>`;
+                  }).join("")}
+                </div>
+                ${curPyq ? `
+                  <article class="mar-pyq-card is-${curPyq.s}">
+                    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                        <span class="mar-subj-tag is-${curPyq.s}">${esc(QB_META[curPyq.s].full)}</span>
+                        <span class="tag-pill">Q${marState.pyqIdx + 1}/${marState.pyqList.length}</span>
+                        <span class="tag-pill">${esc(curPyq._chTitle)} (${curPyq._avgQs} Qs)</span>
+                        <span class="tag-pill">${esc(curPyq.t === "mcq" ? "MCQ" : "Numerical")}</span>
+                        ${curPyq.src ? `<span class="ts-pill date">${esc(curPyq.src)}</span>` : ""}
+                      </div>
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <button class="btn-xs" id="marPyqLogMkBtn">+ Mistake Log</button>
+                        <button class="btn-xs" id="marPyqStudyBtn">Study ${esc(curPyq._studyId)} →</button>
+                      </div>
+                    </div>
+
+                    <div id="marPyqImgWrap" style="min-height:90px">
+                      <div class="empty-state" style="padding:18px">Decoding official PYQ image…</div>
+                    </div>
+
+                    ${curPyq.t === "mcq" ? `
+                      <div class="mar-opts-row">
+                        ${["A", "B", "C", "D"].map((letOpt) => {
+                          const picked = curPyqAnswered && qbNormMcq(curPyqAns) === letOpt;
+                          const isKey = curPyqAnswered && qbNormMcq(curPyq.a) === letOpt;
+                          const oCls = picked ? (curPyqOk ? "is-ok" : "is-bad") : (isKey ? "is-ok" : "");
+                          return `<button class="mar-opt-btn ${oCls}" data-mar-ans="${letOpt}">(${letOpt})</button>`;
+                        }).join("")}
+                      </div>
+                    ` : `
+                      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                        <input type="text" class="search-input" id="marPyqNumIn" style="max-width:150px;padding:7px 10px" placeholder="Numeric answer…" value="${esc(curPyqAns)}" />
+                        <button class="btn-primary" id="marPyqNumSub" style="padding:7px 14px;font-size:12.5px">Check (+4/−1)</button>
+                      </div>
+                    `}
+
+                    ${curPyqAnswered ? `
+                      <div style="font-size:13px;font-weight:700;color:${curPyqOk ? "var(--ok)" : "var(--warn)"}">
+                        ${curPyqOk ? "✓ Correct (+4)" : `✕ Wrong (−1) · Official Answer: ${esc(curPyq.a)}`}
+                      </div>
+                    ` : ""}
+
+                    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;padding-top:4px;border-top:1px solid var(--border)">
+                      <div style="display:flex;gap:6px">
+                        <button class="btn-xs" id="marPyqPrevBtn" ${marState.pyqIdx <= 0 ? "disabled" : ""}>‹ Prev</button>
+                        <button class="btn-xs" id="marPyqNextBtn" ${marState.pyqIdx >= marState.pyqList.length - 1 ? "disabled" : ""}>Next ›</button>
+                      </div>
+                      <button class="btn-xs" id="marPyqSolBtn">${marState.pyqShowSol ? "Hide Solution" : `Show Solution (Key: ${curPyqAnswered || marState.pyqShowSol ? esc(curPyq.a) : "••"})`}</button>
+                    </div>
+
+                    ${marState.pyqShowSol ? `
+                      <div style="padding:10px 12px;border-radius:9px;background:var(--bg-subtle);border:1px solid var(--border);font-size:12.8px">
+                        <div><strong>Official Answer Key:</strong> <code>${esc(curPyq.a)}</code> ${curPyq.src ? `· ${esc(curPyq.src)}` : ""}</div>
+                        <div id="marPyqSolImgWrap" style="margin-top:8px"></div>
+                      </div>
+                    ` : ""}
+                  </article>
+                ` : ""}
+              `}
+          </section>
+        ` : `
+          <section class="mar-sec">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <div>
+                <h2 class="ov-sec-title" style="margin:0">34 High-ROI Chapters → ~${totalCoveredMarks} Marks Ceiling (Goal: 120+)</h2>
+                <div class="section-sub">Check off each chapter once you can solve 70%+ of its routine PYQs. Locking ~26 of these guarantees 120+ even with negative marking buffer.</div>
+              </div>
+              <button class="btn-xs" id="marResetChBtn">Reset Checks</button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" style="font-size:12.6px">
+                <thead><tr><th>Done</th><th>Subject</th><th>Chapter</th><th>Avg Qs</th><th>Shifts</th><th>Tier</th><th>Open</th></tr></thead>
+                <tbody>
+                  ${sortedRoadmap.filter((m) => marState.subj === "all" || m.s === marState.subj).map((m) => `
+                    <tr>
+                      <td><input type="checkbox" data-mar-chchk="${esc(m.studyId)}" ${masteredChs[m.studyId] ? "checked" : ""} aria-label="Mark ${esc(m.title)} mastered" /></td>
+                      <td><span class="mar-subj-tag is-${m.s}">${esc(m.subj.slice(0, 4))}</span></td>
+                      <td><strong>${esc(m.title)}</strong> <span style="color:var(--ink-muted);font-size:11.5px">(${esc(m.studyId)})</span></td>
+                      <td class="tabular"><strong>${m.avgQs}</strong></td>
+                      <td class="tabular">${esc(m.shifts)}</td>
+                      <td><span class="tag-pill">${esc(m.tier)}</span></td>
+                      <td style="white-space:nowrap;display:flex;gap:4px">
+                        <button class="btn-xs" data-mar-openstudy="${esc(m.studyId)}">Study</button>
+                        <button class="btn-xs" data-mar-openpyq="${esc(m.s)}:${m.bankCh[0]}">PYQs</button>
+                        ${m.vaultId ? `<button class="btn-xs" data-mar-openvault="${esc(m.vaultId)}">Vault</button>` : ""}
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `}
+      </div>
+    </div>
+  `;
+
+  // Wire Marathon events
+  view.querySelectorAll("[data-mar-tab]").forEach((b) => b.addEventListener("click", () => {
+    marState.tab = b.dataset.marTab;
+    if (marState.tab === "pyq" && !marState.pyqList.length && !marState.pyqLoading) marBuildMixedPyqSet(false);
+    else renderMarathon();
+  }));
+  view.querySelectorAll("[data-mar-subj]").forEach((b) => b.addEventListener("click", () => {
+    marState.subj = b.dataset.marSubj;
+    renderMarathon();
+  }));
+  document.getElementById("marTierToggle")?.addEventListener("click", () => {
+    marState.tier = marState.tier === "A" ? "all" : "A";
+    renderMarathon();
+  });
+  view.querySelectorAll("[data-mar-bmode]").forEach((b) => b.addEventListener("click", () => {
+    marState.blitzMode = b.dataset.marBmode;
+    renderMarathon();
+  }));
+  view.querySelectorAll("[data-mar-kind]").forEach((b) => b.addEventListener("click", () => {
+    marState.kind = b.dataset.marKind;
+    renderMarathon();
+  }));
+  document.getElementById("marShuffleBtn")?.addEventListener("click", () => {
+    marEnsureDeck(true);
+    renderMarathon();
+  });
+  document.getElementById("marResetCardsBtn")?.addEventListener("click", () => {
+    ovSaveJsonStore(MAR_CARD_KEY, {});
+    renderMarathon();
+  });
+  document.getElementById("marPrevCardBtn")?.addEventListener("click", () => {
+    if (marState.deckIdx > 0) { marState.deckIdx--; marState.revealed = false; renderMarathon(); }
+  });
+  document.getElementById("marNextCardBtn")?.addEventListener("click", () => {
+    if (marState.deckIdx < marState.deck.length - 1) { marState.deckIdx++; marState.revealed = false; renderMarathon(); }
+  });
+  document.getElementById("marRevealBtn")?.addEventListener("click", () => {
+    marState.revealed = !marState.revealed;
+    renderMarathon();
+  });
+  document.getElementById("marGotItBtn")?.addEventListener("click", () => {
+    if (!curCard) return;
+    if (masteredCards[curCard.id]) delete masteredCards[curCard.id];
+    else { masteredCards[curCard.id] = true; if (marState.deckIdx < marState.deck.length - 1) { marState.deckIdx++; marState.revealed = false; } }
+    ovSaveJsonStore(MAR_CARD_KEY, masteredCards);
+    renderMarathon();
+  });
+  view.querySelectorAll("[data-mar-master]").forEach((b) => b.addEventListener("click", () => {
+    const id = b.dataset.marMaster;
+    if (masteredCards[id]) delete masteredCards[id]; else masteredCards[id] = true;
+    ovSaveJsonStore(MAR_CARD_KEY, masteredCards);
+    renderMarathon();
+  }));
+  document.getElementById("marOpenStudyCardBtn")?.addEventListener("click", () => {
+    if (!curCard) return;
+    const tCh = chapterById.get(curCard.studyId);
+    if (tCh) { currentChapterId = tCh.id; readerMode = "chapter"; switchView("reader"); }
+  });
+  document.getElementById("marOpenVaultCardBtn")?.addEventListener("click", () => {
+    if (!curCard?.vaultId) return;
+    ovState.activeId = curCard.vaultId;
+    ovState.branchFilter = "All";
+    switchView("vault");
+  });
+
+  // Stopwatch
+  document.getElementById("marClockBtn")?.addEventListener("click", () => {
+    if (marState.timerId) {
+      clearInterval(marState.timerId);
+      marState.timerId = null;
+    } else {
+      marState.timerId = setInterval(() => {
+        marState.timerSec++;
+        const lbl = document.getElementById("marClockLbl");
+        if (lbl) lbl.textContent = `Drill: ${marFmtClock(marState.timerSec)}`;
+      }, 1000);
+    }
+    renderMarathon();
+  });
+
+  // PYQ Drill events
+  view.querySelectorAll("[data-mar-size]").forEach((b) => b.addEventListener("click", () => {
+    marState.pyqSize = Number(b.dataset.marSize);
+    marBuildMixedPyqSet(true);
+  }));
+  document.getElementById("marNewDrillBtn")?.addEventListener("click", () => {
+    marState.timerSec = 0;
+    marBuildMixedPyqSet(true);
+  });
+  view.querySelectorAll("[data-mar-qidx]").forEach((b) => b.addEventListener("click", () => {
+    marState.pyqIdx = Number(b.dataset.marQidx);
+    marState.pyqShowSol = false;
+    renderMarathon();
+  }));
+  const submitMarPyq = (val) => {
+    if (!curPyq) return;
+    pyqAns[curPyq.id] = String(val).trim();
+    ovSaveJsonStore(MAR_PYQ_KEY, pyqAns);
+    renderMarathon();
+  };
+  view.querySelectorAll("[data-mar-ans]").forEach((b) => b.addEventListener("click", () => submitMarPyq(b.dataset.marAns)));
+  document.getElementById("marPyqNumSub")?.addEventListener("click", () => {
+    const v = document.getElementById("marPyqNumIn")?.value.trim();
+    if (v) submitMarPyq(v);
+  });
+  document.getElementById("marPyqPrevBtn")?.addEventListener("click", () => {
+    if (marState.pyqIdx > 0) { marState.pyqIdx--; marState.pyqShowSol = false; renderMarathon(); }
+  });
+  document.getElementById("marPyqNextBtn")?.addEventListener("click", () => {
+    if (marState.pyqIdx < marState.pyqList.length - 1) { marState.pyqIdx++; marState.pyqShowSol = false; renderMarathon(); }
+  });
+  document.getElementById("marPyqSolBtn")?.addEventListener("click", () => {
+    marState.pyqShowSol = !marState.pyqShowSol;
+    renderMarathon();
+  });
+  document.getElementById("marPyqStudyBtn")?.addEventListener("click", () => {
+    if (!curPyq) return;
+    const tCh = chapterById.get(curPyq._studyId);
+    if (tCh) { currentChapterId = tCh.id; readerMode = "chapter"; switchView("reader"); }
+  });
+  document.getElementById("marPyqLogMkBtn")?.addEventListener("click", () => {
+    if (!curPyq) return;
+    if (!Array.isArray(state.mistakes)) state.mistakes = [];
+    state.mistakes.unshift({
+      id: "mk-" + Date.now(),
+      date: new Date().toISOString().slice(0, 10),
+      subject: QB_META[curPyq.s].full,
+      chapterId: curPyq._studyId || "",
+      category: "Concept Gap",
+      qRef: `${curPyq.id}${curPyq.src ? " · " + curPyq.src : ""}`,
+      note: `Marathon (${curPyq._chTitle}) — Key: ${curPyq.a}`,
+      resolved: false,
+    });
+    saveState();
+    toast("Added to Mistake Notebook!");
+  });
+
+  // Decode active PYQ image & optional Chem solution image
+  if (marState.tab === "pyq" && curPyq) {
+    const imgWrap = document.getElementById("marPyqImgWrap");
+    qbLoadImgUrl(curPyq.s, curPyq.img).then((url) => {
+      if (!imgWrap || marState.pyqList[marState.pyqIdx]?.id !== curPyq.id) return;
+      imgWrap.innerHTML = `<img src="${url}" alt="JEE Main PYQ ${esc(curPyq.id)}" class="mar-pyq-img" />`;
+    }).catch(() => {
+      if (imgWrap) imgWrap.innerHTML = `<div class="empty-state" style="color:var(--warn)">Could not decode PYQ image.</div>`;
+    });
+    if (marState.pyqShowSol && curPyq.sol) {
+      const sWrap = document.getElementById("marPyqSolImgWrap");
+      qbLoadImgUrl(curPyq.s, curPyq.sol).then((url) => {
+        if (!sWrap || marState.pyqList[marState.pyqIdx]?.id !== curPyq.id) return;
+        sWrap.innerHTML = `<img src="${url}" alt="Solution for ${esc(curPyq.id)}" class="mar-pyq-img" />`;
+      }).catch(() => {});
+    }
+  }
+
+  // Roadmap events
+  view.querySelectorAll("[data-mar-chchk]").forEach((cb) => cb.addEventListener("change", () => {
+    const sid = cb.dataset.marChchk;
+    if (cb.checked) masteredChs[sid] = true; else delete masteredChs[sid];
+    ovSaveJsonStore(MAR_CH_KEY, masteredChs);
+    renderMarathon();
+  }));
+  document.getElementById("marResetChBtn")?.addEventListener("click", () => {
+    ovSaveJsonStore(MAR_CH_KEY, {});
+    renderMarathon();
+  });
+  view.querySelectorAll("[data-mar-openstudy]").forEach((b) => b.addEventListener("click", () => {
+    const tCh = chapterById.get(b.dataset.marOpenstudy);
+    if (tCh) { currentChapterId = tCh.id; readerMode = "chapter"; switchView("reader"); }
+  }));
+  view.querySelectorAll("[data-mar-openpyq]").forEach((b) => b.addEventListener("click", () => {
+    const [s, chIdx] = b.dataset.marOpenpyq.split(":");
+    qbState.subj = s; qbState.ch = Number(chIdx); qbState.idx = 0; pracState.tab = "pyqbank";
+    switchView("practice");
+  }));
+  view.querySelectorAll("[data-mar-openvault]").forEach((b) => b.addEventListener("click", () => {
+    ovState.activeId = b.dataset.marOpenvault;
+    ovState.branchFilter = "All";
+    switchView("vault");
+  }));
+}

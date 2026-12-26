@@ -1,0 +1,656 @@
+{
+  "id": "c10-chemical-bonding",
+  "handbookId": "C10",
+  "subject": "Chemistry",
+  "branch": "Inorganic",
+  "ntaUnit": "Unit 3: Chemical Bonding and Molecular Structure",
+  "title": "Chemical Bonding & Molecular Structure",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=kS8s_WX0IlY",
+  "videoTitle": "CHEMICAL BONDING in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "9:29:33",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (13,191 Hindi/English auto-caption segments + 32 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Exact board diagram for 'Karishma of % s Character' at 05:45:14 (Bent's rule algebra verified against IUPAC/standard texts).",
+      "Exact list of molecules on the teacher's Drago rule slide at 04:20:43 (standard NH₃ vs PH₃/AsH₃/SbH₃ & H₂O vs H₂S verified)."
+    ]
+  },
+  "priority": {
+    "rank": "#3 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.5,
+    "shiftsSeen": "54 / 58 (2024–2026)",
+    "trend": "2024: 2.0 → 2025: 1.1 → 2026: 1.3 Qs/paper",
+    "prerequisites": [
+      "Periodic Table (C9)"
+    ],
+    "bankPyqCount": 111,
+    "bankLink": {
+      "subj": "c",
+      "ch": 3
+    },
+    "studyLink": "C10"
+  },
+  "coreNotes": [
+    {
+      "id": "ov-sec-lewis",
+      "title": "Octet Rule, Formal Charge & Resonance",
+      "ts": "00:19:52",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=1192s",
+      "points": [
+        {
+          "text": "Octet exceptions: electron-deficient ($\\mathrm{BF_3, BeCl_2, AlCl_3}$), odd-electron ($\\mathrm{NO, NO_2, ClO_2}$), expanded octet ($\\mathrm{PCl_5, SF_6, IF_7}$).",
+          "ts": "00:19:52",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=1192s"
+        },
+        {
+          "text": "Formal charge $\\mathrm{FC} = V - L - \\tfrac{1}{2}B$. Preferred Lewis structure minimizes $|FC|$ and puts negative FC on the more electronegative atom.",
+          "ts": "01:19:02",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=4742s"
+        },
+        {
+          "text": "Average bond order in resonance = (total bonds between atom pair across canonical forms) ÷ (number of equivalent sites), e.g. $\\mathrm{CO_3^{2-}} = 4/3 = 1.33$, $\\mathrm{SO_4^{2-}} = 6/4 = 1.5$, $\\mathrm{O_3} = 1.5$.",
+          "ts": "01:31:02",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=5462s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-vsepr",
+      "title": "VSEPR, Steric Number, Bent's & Drago's Rules",
+      "ts": "02:45:08",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=9908s",
+      "points": [
+        {
+          "text": "Steric number $\\mathrm{SN} = \\tfrac{1}{2}(V + M - C + A)$ gives hybridisation & parent geometry (2=$sp$, 3=$sp^2$, 4=$sp^3$, 5=$sp^3d$, 6=$sp^3d^2$, 7=$sp^3d^3$). Repulsion order: LP–LP $>$ LP–BP $>$ BP–BP.",
+          "ts": "04:27:38",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=16058s"
+        },
+        {
+          "text": "Bent's Rule: lone pairs & electropositive substituents prefer orbitals with HIGHER % $s$-character; electronegative substituents (F, O) prefer orbitals with higher % $p$-character (so in $\\mathrm{PCl_3F_2}$, both F occupy axial positions!).",
+          "ts": "05:11:00",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=18660s"
+        },
+        {
+          "text": "Drago's Rule (3rd+ period central atom bonded to H/weak EN, e.g., $\\mathrm{PH_3, AsH_3, H_2S, H_2Se}$): almost no hybridisation — bond angles stay near $90^\\circ$ (pure $p$-orbitals).",
+          "ts": "04:20:43",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=15643s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-mot",
+      "title": "Molecular Orbital Theory (MOT) & Bond Order",
+      "ts": "06:58:44",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=25124s",
+      "points": [
+        {
+          "text": "For $\\le 14\\,e^-$ ($\\mathrm{B_2, C_2, N_2}$): $s$–$p$ mixing places $\\pi_{2p} < \\sigma_{2p_z}$. For $>14\\,e^-$ ($\\mathrm{O_2, F_2}$): $\\sigma_{2p_z} < \\pi_{2p}$.",
+          "ts": "07:08:42",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=25722s"
+        },
+        {
+          "text": "Bond order $\\mathrm{BO} = \\tfrac{1}{2}(N_b - N_a)$. Magic ladder: $14e^- \\to 3.0$, $15/13 \\to 2.5$, $16/12 \\to 2.0$, $17/11 \\to 1.5$, $18/10 \\to 1.0$. Unpaired $\\pi^*$/$\\pi$: $\\mathrm{B_2}$ (2), $\\mathrm{O_2}$ (2) — both **paramagnetic**!",
+          "ts": "07:08:42",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=25722s"
+        },
+        {
+          "text": "$\\mathrm{C_2}$ ($12e^-$) has BO = 2 made of **two $\\pi$ bonds** (no $\\sigma$ bond!). $\\mathrm{CO^+}$ has BO = 3.5? Wait — NO: $\\mathrm{CO}$ ($14e^-$) = 3.0; $\\mathrm{CO^+}$ ($13e^-$) removes weakly antibonding/nonbonding HOMO ⇒ **BO ≈ 3.5** (shorter than CO — famous JEE trap!).",
+          "ts": "07:08:42",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=25722s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-dipole",
+      "title": "Dipole Moment, Fajan's Rule & H-Bonding",
+      "ts": "06:24:40",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=23080s",
+      "points": [
+        {
+          "text": "Dipole moment $\\mu = q \\times d$ (vector sum!). Symmetrical linear/planar/tetrahedral/octahedral with identical terminal atoms give $\\mu = 0$ ($\\mathrm{CO_2, BF_3, CCl_4, SF_6, XeF_4}$). $\\mathrm{NH_3}$ (1.47 D) $>$ $\\mathrm{NF_3}$ (0.24 D) because N–F dipoles oppose the lone-pair dipole!",
+          "ts": "06:24:40",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=23080s"
+        },
+        {
+          "text": "Fajan's Rule (more covalent character): small cation + large polarisable anion + high charge + pseudo-noble-gas cation ($18e^-$, e.g., $\\mathrm{Cu^+, Ag^+}$).",
+          "ts": "08:32:18",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=30738s"
+        },
+        {
+          "text": "Hydrogen bonding (F, O, N attached to H): intramolecular H-bond (o-nitrophenol) lowers boiling point & increases volatility vs intermolecular (p-nitrophenol). Ice floats because open cage H-bond network lowers density.",
+          "ts": "09:05:50",
+          "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=32750s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Formal Charge",
+      "latex": "\\mathrm{FC} = V - L - \\tfrac{1}{2}B",
+      "units": "electronic charge",
+      "condition": "V = valence e⁻, L = lone-pair e⁻, B = shared bonding e⁻.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=4742s"
+    },
+    {
+      "name": "Steric Number (SN)",
+      "latex": "\\mathrm{SN} = \\tfrac{1}{2}(V + M - C + A)",
+      "units": "hybrid orbitals",
+      "condition": "M = monovalent atoms (H, X); omit divalent O/S from M! C = +ve charge, A = −ve charge.",
+      "status": "Standard ref verified",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=16058s"
+    },
+    {
+      "name": "MOT Bond Order",
+      "latex": "\\mathrm{BO} = \\tfrac{1}{2}(N_b - N_a)",
+      "units": "dimensionless",
+      "condition": "BO > 0 ⇒ molecule exists; higher BO ⇒ stronger, shorter bond.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=25722s"
+    },
+    {
+      "name": "Dipole Moment & % Ionic",
+      "latex": "\\mu = q\\cdot d,\\quad \\%\\text{ionic} = \\frac{\\mu_{\\text{obs}}}{\\mu_{\\text{calc}}}\\times 100",
+      "units": "Debye (1 D = 3.336×10⁻³⁰ C·m)",
+      "condition": "Vector sum over all bonds & lone pairs.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=23080s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "MOT Diatomic Filling: s–p Mixing (≤14e⁻ vs >14e⁻)",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"MOT Ordering (p-block diatomics)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">MOT Ordering (p-block diatomics)</text>\n  <rect x=\"34\" y=\"42\" width=\"232\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"150\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">≤ 14 e⁻ (B₂, C₂, N₂)</text><text x=\"150\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">σ*2p</text><text x=\"150\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">π*2p</text><text x=\"150\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">σ2p (ABOVE π)</text><text x=\"150\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">π2p (BELOW σ)</text><rect x=\"274\" y=\"42\" width=\"232\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"390\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">> 14 e⁻ (O₂, F₂, Ne₂)</text><text x=\"390\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">σ*2p</text><text x=\"390\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">π*2p</text><text x=\"390\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">π2p (ABOVE σ)</text><text x=\"390\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">σ2p (BELOW π)</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">B₂ (10e⁻) and O₂ (16e⁻) are both paramagnetic (2 unpaired e⁻)</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=25722s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "14-Electron Peak BO Ladder",
+      "trick": "Total $e^-$ = 14 gives BO = 3.0 ($\\mathrm{N_2, CO, CN^-, NO^+}$). Every $\\pm 1\\,e^-$ drops BO by **0.5**!",
+      "fails": "FAILS for **CO → CO⁺** (where removing a weakly antibonding $5\\sigma$ electron actually *increases* BO to ~3.5 and shortens bond length!).",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=25722s"
+    },
+    {
+      "name": "Steric Number Formula",
+      "trick": "$\\mathrm{SN} = \\tfrac{1}{2}(V + M - C + A)$ works in 3 seconds for all p-block molecules/ions.",
+      "fails": "FAILS for odd-electron species like $\\mathrm{NO_2}$ / $\\mathrm{ClO_3}$, transition-metal complexes (use VBT/CFT), and if you accidentally count divalent O/S in $M$!",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=16058s"
+    },
+    {
+      "name": "Fajan's Rule Covalent Check",
+      "trick": "High charge + small cation + large anion ⇒ more covalent ⇒ lower melting point & lower solubility in water.",
+      "fails": "FAILS to compare lattice-dominated salts without checking cation configuration ($18e^-$ pseudo-inert $\\mathrm{Ag^+, Cu^+}$ polarise much harder than $8e^-$ $\\mathrm{Na^+, K^+}$ of similar radius!).",
+      "url": "https://www.youtube.com/watch?v=kS8s_WX0IlY&t=30738s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Chemical Bonding",
+    "mustKnow": [
+      "SN = ½(V + M − C + A): skip O/S in M. 2=sp, 3=sp², 4=sp³, 5=sp³d, 6=sp³d², 7=sp³d³.",
+      "Shapes: SF₄ (see-saw), ClF₃ (T-shape), XeF₂ (linear), XeF₄ (sq. planar), XeF₆ (distorted oct), BrF₅ (sq. pyramidal).",
+      "Bent's rule: more EN atoms take axial (more p) positions in sp³d (PCl₃F₂: both F axial, μ=0).",
+      "Drago's rule: PH₃ (~93.5°), H₂S (~92°), AsH₃, SbH₃ stay near 90° (negligible hybridisation).",
+      "MOT paramagnetic classics: B₂ (10e⁻), O₂ (16e⁻), O₂⁺ (15e⁻), O₂⁻ (17e⁻), NO (15e⁻).",
+      "C₂ (12e⁻) has 2 π bonds and 0 σ bonds (BO = 2, diamagnetic).",
+      "Dipole: NH₃ (1.47 D) > NF₃ (0.24 D). cis > trans usually. Symmetrical shapes = 0 D.",
+      "o-nitrophenol: intramolecular H-bond (steam volatile); p-nitrophenol: intermolecular (higher BP)."
+    ],
+    "formulas": [
+      "FC = V − L − ½B",
+      "SN = ½(V + M − C + A)",
+      "BO = ½(Nb − Na)",
+      "%ionic = (μ_obs / μ_calc) × 100"
+    ],
+    "trapKillers": [
+      "Never put O in M in SN formula!",
+      "C₂ bond order 2 is BOTH π bonds (no σ bond).",
+      "CO⁺ has a SHORTER, stronger bond than CO."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "What is the shape of $\\mathrm{XeF_4}$?",
+      "ans": "(C)",
+      "sol": "SN = $\\frac{1}{2}(8+4)=6$ (4 BP + 2 LP trans) ⇒ square planar.",
+      "opts": [
+        "(A) Tetrahedral",
+        "(B) See-saw",
+        "(C) Square planar",
+        "(D) Octahedral"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Which molecule has zero dipole moment?",
+      "ans": "(C)",
+      "sol": "BF₃ is symmetrical trigonal planar ⇒ bond dipoles cancel.",
+      "opts": [
+        "(A) NH₃",
+        "(B) NF₃",
+        "(C) BF₃",
+        "(D) H₂O"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-mot",
+      "q": "Which species is **paramagnetic**?",
+      "ans": "(B)",
+      "sol": "B₂ ($10e^-$) has $(\\pi_{2p_x})^1(\\pi_{2p_y})^1$ ⇒ 2 unpaired electrons.",
+      "opts": [
+        "(A) N₂",
+        "(B) B₂",
+        "(C) C₂",
+        "(D) CO"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-dipole",
+      "q": "Which compound shows **intramolecular** hydrogen bonding?",
+      "ans": "(B)",
+      "sol": "Ortho −OH and −NO₂ form an internal 6-membered H-bond ring.",
+      "opts": [
+        "(A) p-nitrophenol",
+        "(B) o-nitrophenol",
+        "(C) H₂O",
+        "(D) NH₃"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "In $\\mathrm{PCl_5}$, axial bonds are longer than equatorial bonds because:",
+      "ans": "(B)",
+      "sol": "Each axial bond faces three 90° repulsions vs two for equatorial bonds.",
+      "opts": [
+        "(A) Axial bonds have higher % s-character",
+        "(B) Greater 90° bp–bp repulsion on axial positions",
+        "(C) P uses d_xy orbital",
+        "(D) Cl is smaller axially"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-mot",
+      "q": "How many $\\pi$ bonds exist in the $\\mathrm{C_2}$ molecule?",
+      "ans": "(C)",
+      "sol": "C₂ ($12e^-$) fills $\\pi_{2p_x}^2 \\pi_{2p_y}^2$ ⇒ BO = 2 from TWO π bonds.",
+      "opts": [
+        "(A) 0",
+        "(B) 1",
+        "(C) 2",
+        "(D) 3"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Find the number of lone pairs on the central atom in $\\mathrm{ClF_3}$.",
+      "ans": "2",
+      "sol": "SN = $(7+3)/2 = 5$; 3 BP ⇒ 2 LP (T-shaped)."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-lewis",
+      "q": "What is the formal charge on the central oxygen atom in ozone ($\\mathrm{O_3}$)?",
+      "ans": "1",
+      "sol": "$\\mathrm{FC} = 6 - 2 - \\frac{1}{2}(6) = +1$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-mot",
+      "q": "What is the bond order of $\\mathrm{O_2^+}$?",
+      "ans": "(C)",
+      "sol": "O₂⁺ has $15e^-$ ⇒ BO = 2.5.",
+      "opts": [
+        "(A) 1.5",
+        "(B) 2.0",
+        "(C) 2.5",
+        "(D) 3.0"
+      ]
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "How many bond pairs + lone pairs (steric number) surround I in $\\mathrm{I_3^-}$?",
+      "ans": "5",
+      "sol": "$\\mathrm{SN} = (7 + 2 + 1)/2 = 5$ (2 BP + 3 LP ⇒ linear)."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-lewis",
+      "q": "Calculate the C–O bond order in $\\mathrm{CO_3^{2-}}$ (multiply by 3 to give an integer).",
+      "ans": "4",
+      "sol": "4 total bonds shared over 3 C–O links ⇒ BO = $4/3$. Times 3 = **4**."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-dipole",
+      "q": "According to Fajan's rule, which is MOST covalent?",
+      "ans": "(D)",
+      "sol": "Largest anion ($\\mathrm{I^-}$) is most polarisable ⇒ highest covalent character.",
+      "opts": [
+        "(A) NaF",
+        "(B) NaCl",
+        "(C) NaBr",
+        "(D) NaI"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "In $\\mathrm{PCl_3F_2}$, which statement is correct?",
+      "ans": "(B)",
+      "sol": "By Bent's rule, more EN F occupies axial positions (higher $p$-character); symmetry gives $\\mu = 0$.",
+      "opts": [
+        "(A) Both F equatorial, μ ≠ 0",
+        "(B) Both F axial, μ = 0",
+        "(C) 1 F axial, 1 F equatorial",
+        "(D) Square pyramidal"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Why is $\\mu(\\mathrm{NH_3}) > \\mu(\\mathrm{NF_3})$?",
+      "ans": "(B)",
+      "sol": "N is more EN than H (additive dipoles) but less EN than F (opposing dipoles).",
+      "opts": [
+        "(A) NF₃ is planar",
+        "(B) In NF₃, bond dipoles oppose the lone-pair dipole",
+        "(C) N–F is nonpolar",
+        "(D) NH₃ has d-orbitals"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-mot",
+      "q": "Correct order of O–O bond length is:",
+      "ans": "(A)",
+      "sol": "BO: 2.5 > 2.0 > 1.5 > 1.0 ⇒ bond length reverses.",
+      "opts": [
+        "(A) O₂⁺ < O₂ < O₂⁻ < O₂²⁻",
+        "(B) O₂²⁻ < O₂⁻ < O₂ < O₂⁺",
+        "(C) O₂ < O₂⁺ < O₂⁻ < O₂²⁻",
+        "(D) Equal"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Among $\\mathrm{XeF_2, I_3^-, CO_2, SO_2, BeCl_2, NO_2^-}$, how many are **linear**?",
+      "ans": "4",
+      "sol": "Linear: $\\mathrm{XeF_2, I_3^-, CO_2, BeCl_2}$ (4). SO₂ & NO₂⁻ are bent."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Total number of lone pairs on ALL atoms in $\\mathrm{CO_2}$ is:",
+      "ans": "4",
+      "sol": "2 lone pairs on each oxygen ($2+2=4$); 0 on C."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Which has the SMALLEST bond angle?",
+      "ans": "(B)",
+      "sol": "PH₃ obeys Drago's rule (~93.5°); H₂O = 104.5°, NH₃ = 107°, CH₄ = 109.5°.",
+      "opts": [
+        "(A) NH₃",
+        "(B) PH₃",
+        "(C) H₂O",
+        "(D) CH₄"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-mot",
+      "q": "Among $\\mathrm{N_2, CO, CN^-, NO^+, O_2, F_2}$, how many have bond order **3**?",
+      "ans": "4",
+      "sol": "All 14e⁻ species: $\\mathrm{N_2, CO, CN^-, NO^+}$ (4)."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-mot",
+      "q": "Statement I: $\\mathrm{CO^+}$ has a shorter bond length than $\\mathrm{CO}$. Statement II: Removing an electron from CO removes an electron from a slightly antibonding orbital.",
+      "ans": "(A)",
+      "sol": "Classic MOT exception: HOMO of CO has slight antibonding character ⇒ BO rises slightly in CO⁺.",
+      "opts": [
+        "(A) Both true",
+        "(B) Both false",
+        "(C) I true, II false",
+        "(D) I false, II true"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Sum of lone pairs on the central atom in $\\mathrm{SF_4 + XeF_2 + XeOF_4}$ is:",
+      "ans": "5",
+      "sol": "SF₄ (1 LP) + XeF₂ (3 LP) + XeOF₄ (1 LP) = **5**."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-dipole",
+      "q": "Arrange in increasing covalent character: $\\mathrm{LiCl, NaCl, KCl, CsCl}$.",
+      "ans": "(A)",
+      "sol": "Smallest cation ($\\mathrm{Li^+}$) has highest polarising power ⇒ most covalent.",
+      "opts": [
+        "(A) CsCl < KCl < NaCl < LiCl",
+        "(B) LiCl < NaCl < KCl < CsCl",
+        "(C) NaCl < LiCl < KCl < CsCl",
+        "(D) Equal"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-lewis",
+      "q": "How many $90^\\circ$ F–S–F bond angles exist in $\\mathrm{SF_6}$?",
+      "ans": "12",
+      "sol": "An octahedron has 12 edges = **12** adjacent $90^\\circ$ angles (and 3 linear $180^\\circ$ pairs)."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-dipole",
+      "q": "Which molecule shows **highest boiling point**?",
+      "ans": "(A)",
+      "sol": "Strong intermolecular H-bonding pushes H₂O (100 °C) far above all others.",
+      "opts": [
+        "(A) H₂O",
+        "(B) H₂S",
+        "(C) H₂Se",
+        "(D) H₂Te"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Hybridisation of Xe in $\\mathrm{XeF_6}$ is:",
+      "ans": "(C)",
+      "sol": "SN = $(8+6)/2 = 7 \\Rightarrow sp^3d^3$ (distorted octahedral, 1 LP).",
+      "opts": [
+        "(A) sp³d",
+        "(B) sp³d²",
+        "(C) sp³d³",
+        "(D) dsp²"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-mot",
+      "q": "Number of unpaired electrons in $\\mathrm{O_2^{2-}}$ (peroxide ion) is:",
+      "ans": "0",
+      "sol": "$18e^-$ fills both $\\pi^*_{2p}$ orbitals completely ⇒ 0 unpaired (diamagnetic)."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-dipole",
+      "q": "Among $\\mathrm{BF_3, NH_3, CCl_4, XeF_4, SF_6, PCl_5}$, how many are **polar** ($\\mu \\neq 0$)?",
+      "ans": "1",
+      "sol": "Only $\\mathrm{NH_3}$ is polar (1); all five others are symmetric ($\\mu = 0$)."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-vsepr",
+      "q": "Correct order of bond angle among $\\mathrm{NO_2^+, NO_2, NO_2^-}$:",
+      "ans": "(A)",
+      "sol": "NO₂⁻ (115°, 1 LP) < NO₂ (134°, 1 odd e⁻) < NO₂⁺ (180°, linear).",
+      "opts": [
+        "(A) NO₂⁻ < NO₂ < NO₂⁺",
+        "(B) NO₂⁺ < NO₂ < NO₂⁻",
+        "(C) NO₂ < NO₂⁻ < NO₂⁺",
+        "(D) Equal"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-lewis",
+      "q": "How many $\\pi$ bonds exist in $\\mathrm{SO_4^{2-}}$ (canonical structure obeying minimal formal charge)?",
+      "ans": "2",
+      "sol": "Two S=O double bonds + two S–O⁻ single bonds ⇒ **2** $\\pi$ bonds."
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-dipole",
+      "q": "Which pair has **identical** bond order AND **identical** magnetic behaviour?",
+      "ans": "(B)",
+      "sol": "Both $\\mathrm{N_2}$ and $\\mathrm{CO}$ are $14e^-$ isoelectronic species with **BO = 3.0** and **diamagnetic**.",
+      "opts": [
+        "(A) N₂ & O₂",
+        "(B) N₂ & CO",
+        "(C) CN⁻ & O₂",
+        "(D) B₂ & C₂"
+      ]
+    }
+  ]
+}

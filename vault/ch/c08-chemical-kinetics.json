@@ -1,0 +1,631 @@
+{
+  "id": "c08-chemical-kinetics",
+  "handbookId": "C8",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 8 — Chemical Kinetics",
+  "title": "Chemical Kinetics: Rate Law, Order, Half-Life & Arrhenius",
+  "teacher": "Faisal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=T0LFfBuifjk",
+  "videoTitle": "Manzil 2025: CHEMICAL KINETICS in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "7:28:50",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (9,047 Hindi/English auto-caption segments + 18 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; integrated-rate linear plots and Arrhenius energy profiles are redrawn as clean SVG/notes — slide layouts UNVERIFIED.",
+      "Note on radioactivity: first-order nuclear decay equations match chemical first-order kinetics identically ($N = N_0 e^{-\\lambda t}$)."
+    ]
+  },
+  "priority": {
+    "rank": "#10 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.1,
+    "shiftsSeen": "57 / 58 (2024–2026)",
+    "trend": "2024: 0.8 → 2025: 1.3 → 2026: 1.4 Qs/paper",
+    "prerequisites": [
+      "Logarithms & Calculus basics"
+    ],
+    "bankPyqCount": 116,
+    "bankLink": {
+      "subj": "c",
+      "ch": 10
+    },
+    "studyLink": "C8"
+  },
+  "coreNotes": [
+    {
+      "id": "rate-order",
+      "title": "Rate of Reaction, Order vs Molecularity & k Units",
+      "ts": "0:05:39",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=339s",
+      "points": [
+        {
+          "text": "<strong>Unique reaction rate</strong> for $aA + bB \\to cC$: $-\\frac{1}{a}\\frac{d[A]}{dt} = -\\frac{1}{b}\\frac{d[B]}{dt} = +\\frac{1}{c}\\frac{d[C]}{dt}$.",
+          "ts": "0:28:43",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=1723s"
+        },
+        {
+          "text": "<strong>Order vs Molecularity</strong>: Order is <em>experimental</em> (can be 0, fractional, negative; applies to complex reactions). Molecularity is <em>theoretical</em> (number of colliding molecules in an <em>elementary</em> step; strictly positive integer 1, 2, or rarely 3).",
+          "ts": "1:48:54",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=6534s"
+        },
+        {
+          "text": "<strong>Instant Unit of $k$</strong>: $(\\text{mol L}^{-1})^{1-n}\\,\\text{s}^{-1}$. So $n=0$: $\\text{M s}^{-1}$; $n=1$: $\\text{s}^{-1}$; $n=2$: $\\text{M}^{-1}\\text{s}^{-1}$. (Matches order instantly!)",
+          "ts": "2:23:48",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=8628s"
+        }
+      ]
+    },
+    {
+      "id": "integrated",
+      "title": "Zero, First & n-th Order Integrated Rate Laws",
+      "ts": "3:29:57",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=12597s",
+      "points": [
+        {
+          "text": "<strong>Zero Order ($n=0$)</strong>: $[A]_t = [A]_0 - kt$; $t_{1/2} = \\dfrac{[A]_0}{2k} \\propto [A]_0$; finishes in finite time $t_{100\\%} = \\dfrac{[A]_0}{k} = 2t_{1/2}$.",
+          "ts": "3:29:57",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=12597s"
+        },
+        {
+          "text": "<strong>First Order ($n=1$)</strong>: $k = \\dfrac{2.303}{t}\\log_{10}\\!\\dfrac{[A]_0}{[A]_t}$; $t_{1/2} = \\dfrac{0.693}{k}$ (<strong>independent of $[A]_0$!</strong>). Gas-phase pressure: $k = \\dfrac{2.303}{t}\\log_{10}\\!\\dfrac{P_0}{2P_0 - P_t}$ (for $A \\to B + C$).",
+          "ts": "4:30:25",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=16225s"
+        },
+        {
+          "text": "<strong>First-Order Magic Ratios</strong>: $t_{75\\%} = 2\\,t_{1/2}$; $t_{87.5\\%} = 3\\,t_{1/2}$; $t_{99.9\\%} \\approx 10\\,t_{1/2}$; $t_{90\\%} = 3.32\\,t_{1/2}$; $t_{99\\%} = 2\\,t_{90\\%}$.",
+          "ts": "4:30:25",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=16225s"
+        },
+        {
+          "text": "<strong>General Half-Life Scaling</strong>: $t_{1/2} \\propto [A]_0^{1-n}$ (for $n=0 \\propto [A]_0$; $n=1$ constant; $n=2 \\propto [A]_0^{-1}$).",
+          "ts": "6:19:44",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=22784s"
+        }
+      ]
+    },
+    {
+      "id": "arrhenius",
+      "title": "Arrhenius Equation, Collision Theory & Parallel Reactions",
+      "ts": "6:30:07",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=23407s",
+      "points": [
+        {
+          "text": "<strong>Arrhenius</strong>: $k = A\\,e^{-E_a/RT}$. Two-temperature form: $\\log_{10}\\!\\dfrac{k_2}{k_1} = \\dfrac{E_a}{2.303\\,R}\\!\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)$. Plot of $\\ln k$ vs $1/T$ has slope $-E_a/R$ and intercept $\\ln A$.",
+          "ts": "6:30:07",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=23407s"
+        },
+        {
+          "text": "<strong>Catalyst</strong>: provides an alternative pathway with lower $E_a$ (both forward & reverse decrease equally $\\implies \\Delta H$ and $K$ unchanged!).",
+          "ts": "6:30:07",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=23407s"
+        },
+        {
+          "text": "<strong>Collision Theory</strong>: $k = P\\,Z_{AB}\\,e^{-E_a/RT}$ ($P$ = steric/orientation factor; $Z_{AB}$ = collision frequency).",
+          "ts": "6:40:25",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=24025s"
+        },
+        {
+          "text": "<strong>Parallel 1st-Order Reactions</strong> ($A \\xrightarrow{k_1} B$ and $A \\xrightarrow{k_2} C$): $k_{\\text{eff}} = k_1 + k_2$; fraction of $B = \\dfrac{k_1}{k_1+k_2}$; $E_{a,\\text{eff}} = \\dfrac{k_1 E_{a1} + k_2 E_{a2}}{k_1 + k_2}$.",
+          "ts": "7:10:24",
+          "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=25824s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Unit of Rate Constant k",
+      "latex": "[k] = (\\text{mol L}^{-1})^{1-n}\\,\\text{s}^{-1}",
+      "units": "$\\text{M}^{1-n}\\text{s}^{-1}$",
+      "condition": "Read $n$ directly from unit exponent!",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=8628s"
+    },
+    {
+      "name": "First-Order Rate & t₁/₂",
+      "latex": "k = \\frac{2.303}{t}\\log_{10}\\!\\frac{[A]_0}{[A]_t}, \\quad t_{1/2} = \\frac{0.693}{k}",
+      "units": "$\\text{s}^{-1}, \\text{s}$",
+      "condition": "Independent of $[A]_0$; $t_{99.9\\%} \\approx 10 t_{1/2}$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=16225s"
+    },
+    {
+      "name": "Arrhenius Equation",
+      "latex": "\\log_{10}\\!\\frac{k_2}{k_1} = \\frac{E_a}{2.303\\,R}\\!\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)",
+      "units": "$\\text{dimensionless}$",
+      "condition": "$E_a$ in J/mol, $R=8.314$, $T$ in Kelvin!",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=23407s"
+    },
+    {
+      "name": "General Half-Life Scaling",
+      "latex": "t_{1/2} \\propto [A]_0^{\\,1-n}",
+      "units": "$\\text{s}$",
+      "condition": "Valid for all $n \\ge 0$ (and $n \\ne 1$ in integrated form)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=22784s"
+    },
+    {
+      "name": "Parallel 1st-Order",
+      "latex": "k_{\\text{eff}} = k_1 + k_2, \\quad E_{a,\\text{eff}} = \\frac{k_1 E_{a1} + k_2 E_{a2}}{k_1 + k_2}",
+      "units": "$\\text{s}^{-1}, \\text{kJ/mol}$",
+      "condition": "Branching yield: $\\%B = 100 k_1 / (k_1+k_2)$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=25824s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Catalysed vs Uncatalysed Reaction Energy Profile",
+      "svg": "<svg viewBox=\"0 0 540 195\" class=\"ov-svg\" role=\"img\" aria-label=\"Effect of Positive Catalyst on Activation Energy (ΔH Unchanged)\">\n  <text x=\"270\" y=\"20\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Effect of Positive Catalyst on Activation Energy (ΔH Unchanged)</text>\n  <line x1=\"70\" y1=\"152\" x2=\"480\" y2=\"152\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <line x1=\"70\" y1=\"152\" x2=\"70\" y2=\"38\" stroke=\"currentColor\" stroke-width=\"1.6\"/>\n  <text x=\"476\" y=\"168\" text-anchor=\"end\" font-size=\"10.5\" fill=\"currentColor\">Reaction Coordinate</text>\n  <text x=\"62\" y=\"45\" text-anchor=\"end\" font-size=\"10.5\" fill=\"currentColor\">Energy</text>\n  <path d=\"M 90 112 C 160 112, 195 52, 260 52 C 325 52, 360 132, 455 132\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/>\n  <circle cx=\"115\" cy=\"112\" r=\"4\" fill=\"var(--ok)\"/>\n  <circle cx=\"260\" cy=\"52\" r=\"4\" fill=\"var(--accent)\"/>\n  <circle cx=\"430\" cy=\"132\" r=\"4\" fill=\"var(--ok)\"/>\n  <text x=\"115\" y=\"102\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--ok)\">Reactants</text>\n  <text x=\"260\" y=\"42\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--accent)\">Transition State (E_a)</text>\n  <text x=\"430\" y=\"122\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"700\" fill=\"var(--ok)\">Products (ΔH < 0)</text>\n  <text x=\"270\" y=\"184\" text-anchor=\"middle\" font-size=\"10.6\" fill=\"currentColor\" opacity=\"0.8\">Catalyst lowers E_a(fwd) and E_a(rev) by the exact same ΔE — ΔH and K_eq never change!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=23407s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "First-Order Mental Stopwatch",
+      "trick": "Memorise: $t_{75\\%} = 2t_{1/2}$, $t_{87.5\\%} = 3t_{1/2}$, $t_{90\\%} = 3.32 t_{1/2}$, $t_{99\\%} = 2 t_{90\\%}$, $t_{99.9\\%} = 10 t_{1/2}$. Solves 60% of JEE Kinetics MCQs in 5 seconds!",
+      "fails": "Fails for zero-order and second-order reactions (only $n=1$ has constant $t_{1/2}$).",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=16225s"
+    },
+    {
+      "name": "Unit-to-Order Decoder",
+      "trick": "Never guess order from stoichiometry! Look at the unit of $k$: $\\text{s}^{-1} \\implies n=1$; $\\text{M s}^{-1} \\implies n=0$; $\\text{M}^{-1}\\text{s}^{-1} \\implies n=2$.",
+      "fails": "Fails only if pressure units are used without knowing $\\text{atm}^{1-n}\\text{s}^{-1}$ (same rule: $1-n$!).",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=8628s"
+    },
+    {
+      "name": "Gas Pressure 1st-Order Formula",
+      "trick": "For $A(g) \\to B(g) + C(g)$, total pressure is $P_t = P_0 + x \\Rightarrow P_A = P_0 - x = 2P_0 - P_t$. Plug $P_0/(2P_0-P_t)$ directly into $k$.",
+      "fails": "Fails if stoichiometry produces 3 moles of gas ($A \\to 3B \\implies P_A = (3P_0-P_t)/2$).",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=19184s"
+    },
+    {
+      "name": "Parallel Reaction Half-Life",
+      "trick": "$1/t_{1/2,\\text{eff}} = 1/t_1 + 1/t_2$ (same algebra as parallel resistors!).",
+      "fails": "Fails for consecutive ($A \\to B \\to C$) reactions.",
+      "url": "https://www.youtube.com/watch?v=T0LFfBuifjk&t=25824s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Chemical Kinetics",
+    "mustKnow": [
+      "Unit of k = M^(1−n)·s⁻¹. Zero: M/s; 1st: s⁻¹; 2nd: M⁻¹s⁻¹.",
+      "Order: experimental (can be 0, frac, −ve). Molecularity: elementary step only (1, 2, 3).",
+      "1st order: t₁/₂ = 0.693/k (indep of [A]₀); t₇₅%=2t₁/₂, t₉₉%=2t₉₀%, t₉₉.₉%≈10t₁/₂.",
+      "Zero order: [A]=[A]₀−kt; t₁/₂ = [A]₀/(2k); t₁₀₀% = 2t₁/₂.",
+      "General: t₁/₂ ∝ [A]₀^(1−n).",
+      "Arrhenius: log(k₂/k₁) = (E_a/2.303R)(1/T₁ − 1/T₂); catalyst lowers E_a only (ΔH, K unchanged)."
+    ],
+    "formulas": [
+      "k = (2.303/t)log([A]₀/[A])",
+      "t₁/₂ ∝ [A]₀^(1−n)",
+      "k = A·exp(−E_a/RT)",
+      "k_eff = k₁ + k₂"
+    ],
+    "trapKillers": [
+      "Never assume order = stoichiometric coefficient (only true for elementary steps).",
+      "Convert E_a (kJ) → J before dividing by R = 8.314!",
+      "Parallel t₁/₂ combines as 1/t = 1/t₁ + 1/t₂, NOT t₁ + t₂."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "rate-order",
+      "q": "A reaction has rate constant $k = 2.5\\times 10^{-3}\\text{ L mol}^{-1}\\text{ s}^{-1}$. Its overall order is:",
+      "ans": "(C)",
+      "sol": "$\\text{M}^{1-n}\\text{s}^{-1} = \\text{M}^{-1}\\text{s}^{-1} \\Rightarrow 1 - n = -1 \\Rightarrow n = 2$.",
+      "opts": [
+        "(A) Zero",
+        "(B) First",
+        "(C) Second",
+        "(D) Third"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "rate-order",
+      "q": "Which statement correctly distinguishes molecularity from order?",
+      "ans": "(B)",
+      "sol": "Order is determined experimentally and can be 0, fractional, or negative; molecularity is strictly a positive integer for elementary steps.",
+      "opts": [
+        "(A) Molecularity can be zero",
+        "(B) Order can be fractional or negative",
+        "(C) Molecularity applies to multi-step overall reactions",
+        "(D) Order is always an integer"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a <strong>first-order</strong> reaction, doubling the initial concentration $[A]_0$ causes the half-life $t_{1/2}$ to:",
+      "ans": "(C)",
+      "sol": "$t_{1/2} = 0.693/k$ has no $[A]_0$ term.",
+      "opts": [
+        "(A) Double",
+        "(B) Halve",
+        "(C) Remain unchanged",
+        "(D) Quadruple"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "Adding a positive catalyst to a reaction changes:",
+      "ans": "(C)",
+      "sol": "A catalyst opens a lower-$E_a$ pathway without affecting thermodynamic state functions.",
+      "opts": [
+        "(A) $\\Delta H$ of reaction",
+        "(B) Equilibrium constant $K$",
+        "(C) Activation energy $E_a$ of both forward & reverse steps",
+        "(D) Standard Gibbs energy $\\Delta G^\\circ$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "A plot of $[A]_t$ versus $t$ is a straight line with slope $-k$. The order of the reaction is:",
+      "ans": "(A)",
+      "sol": "Zero-order integrated law is $[A]_t = [A]_0 - kt$.",
+      "opts": [
+        "(A) Zero",
+        "(B) First",
+        "(C) Second",
+        "(D) Half"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "In the Arrhenius plot of $\\ln k$ versus $1/T$, the $y$-intercept equals:",
+      "ans": "(C)",
+      "sol": "$\\ln k = \\ln A - (E_a/R)(1/T)$.",
+      "opts": [
+        "(A) $-E_a/R$",
+        "(B) $E_a/R$",
+        "(C) $\\ln A$",
+        "(D) $A$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "A first-order reaction has $t_{1/2} = 69.3\\text{ s}$. Find its rate constant $k$ (in $\\text{s}^{-1}$).",
+      "ans": "0.01",
+      "sol": "$k = 0.693 / 69.3 = 0.01\\text{ s}^{-1}$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a first-order reaction with $k = 0.01\\text{ s}^{-1}$, find the time (in s, to 1 decimal place) for $90\\%$ completion.",
+      "ans": "230.3",
+      "sol": "$t_{90\\%} = \\dfrac{2.303}{0.01}\\log_{10}(10) = 230.3\\text{ s}$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "A first-order reaction has $t_{1/2} = 20\\text{ min}$. How many minutes does it take for $87.5\\%$ completion?",
+      "ans": "60",
+      "sol": "$87.5\\%$ complete means $12.5\\% = (1/2)^3$ remains $\\Rightarrow 3 t_{1/2} = 60\\text{ min}$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a zero-order reaction, $t_{1/2} = 50\\text{ s}$. What is the time (in s) for $100\\%$ completion?",
+      "ans": "100",
+      "sol": "$t_{100\\%} = [A]_0/k = 2 t_{1/2} = 100\\text{ s}$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a first-order reaction, $t_{99\\%} / t_{90\\%}$ equals:",
+      "ans": "2",
+      "sol": "$\\log_{10}(100) / \\log_{10}(10) = 2/1 = 2$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "For parallel 1st-order decay $A \\to B$ ($k_1 = 0.2\\text{ s}^{-1}$) and $A \\to C$ ($k_2 = 0.3\\text{ s}^{-1}$), what percentage of $A$ converts to $B$?",
+      "ans": "40",
+      "sol": "$\\%B = 100 \\times 0.2 / (0.2 + 0.3) = 40\\%$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a reaction, doubling $[A]_0$ cuts $t_{1/2}$ in half. What is the order $n$ of the reaction?",
+      "ans": "2",
+      "sol": "$t_{1/2} \\propto [A]_0^{1-n} \\Rightarrow 2^{1-n} = 2^{-1} \\Rightarrow 1 - n = -1 \\Rightarrow n = 2$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "A zero-order reaction has $[A]_0 = 2\\text{ M}$ and $k = 0.02\\text{ M s}^{-1}$. Find $t_{1/2}$ (in s) if $[A]_0$ is reduced to $1\\text{ M}$.",
+      "ans": "25",
+      "sol": "$t_{1/2} = 1 / (2 \\times 0.02) = 25\\text{ s}$."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "rate-order",
+      "q": "For $2\\text{N}_2\\text{O}_5 \\to 4\\text{NO}_2 + \\text{O}_2$, if $-\\dfrac{d[\\text{N}_2\\text{O}_5]}{dt} = k[\\text{N}_2\\text{O}_5]$, the rate of formation of $\\text{O}_2$ is:",
+      "ans": "(B)",
+      "sol": "$\\dfrac{d[\\text{O}_2]}{dt} = -\\dfrac{1}{2}\\dfrac{d[\\text{N}_2\\text{O}_5]}{dt} = \\dfrac{1}{2}k[\\text{N}_2\\text{O}_5]$.",
+      "opts": [
+        "(A) $k[\\text{N}_2\\text{O}_5]$",
+        "(B) $\\frac{1}{2}k[\\text{N}_2\\text{O}_5]$",
+        "(C) $2k[\\text{N}_2\\text{O}_5]$",
+        "(D) $4k[\\text{N}_2\\text{O}_5]$"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "Two parallel first-order paths have half-lives $t_1 = 20\\text{ min}$ and $t_2 = 60\\text{ min}$. Find the effective half-life $t_{1/2,\\text{eff}}$ (in min).",
+      "ans": "15",
+      "sol": "$1/t = 1/20 + 1/60 = 4/60 = 1/15 \\Rightarrow t = 15\\text{ min}$."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a 1st-order gas decomposition $A(g) \\to B(g) + C(g)$, with initial pressure $P_0$ and total pressure $P_t$, the remaining pressure of $A$ is:",
+      "ans": "(B)",
+      "sol": "$P_t = P_0 + x \\Rightarrow P_A = P_0 - x = 2P_0 - P_t$.",
+      "opts": [
+        "(A) $P_0 - P_t$",
+        "(B) $2P_0 - P_t$",
+        "(C) $3P_0 - P_t$",
+        "(D) $P_t - P_0$"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "rate-order",
+      "q": "For $r = k[A]^2[B]$, doubling $[A]$ and halving $[B]$ multiplies the reaction rate by:",
+      "ans": "2",
+      "sol": "$(2)^2(1/2)^1 = 4 \\times 0.5 = 2$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "If a reaction rate doubles ($k_2/k_1 = 2$) when $T$ rises from $300\\text{ K}$ to $310\\text{ K}$, find $E_a$ (in kJ/mol, to 1 decimal place; $R=8.314$, $\\log_{10}2 = 0.301$).",
+      "ans": "53.6",
+      "sol": "$E_a = \\dfrac{2.303(8.314)(0.301)(300)(310)}{10 \\times 1000} = 53.6\\text{ kJ/mol}$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "In parallel decay $A \\to B$ ($k_1 = 1, E_{a1}=40\\text{ kJ}$) and $A \\to C$ ($k_2 = 3, E_{a2}=80\\text{ kJ}$), find the effective activation energy $E_{a,\\text{eff}}$ (in kJ/mol).",
+      "ans": "70",
+      "sol": "$E_{a,\\text{eff}} = \\dfrac{1(40) + 3(80)}{1 + 3} = \\dfrac{280}{4} = 70\\text{ kJ/mol}$."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a first-order reaction, $t_{99.9\\%}$ is approximately how many times $t_{1/2}$?",
+      "ans": "(C)",
+      "sol": "$\\log_{10}(1000) / \\log_{10}(2) = 3 / 0.301 \\approx 9.97 \\approx 10$.",
+      "opts": [
+        "(A) $3.3$",
+        "(B) $5$",
+        "(C) $10$",
+        "(D) $100$"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "A first-order reaction is $75\\%$ complete in $40\\text{ min}$. Find its half-life (in min).",
+      "ans": "20",
+      "sol": "$t_{75\\%} = 2 t_{1/2} = 40 \\Rightarrow t_{1/2} = 20\\text{ min}$."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "The pre-exponential factor $A$ in $k = A e^{-E_a/RT}$ has the same units as:",
+      "ans": "(C)",
+      "sol": "The exponential factor $e^{-E_a/RT}$ is dimensionless, so $[A] = [k]$.",
+      "opts": [
+        "(A) $E_a$",
+        "(B) $R$",
+        "(C) $k$ (rate constant)",
+        "(D) $T$"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "If a catalyst lowers $E_a$ by $11.49\\text{ kJ/mol}$ at $300\\text{ K}$ ($R=8.314$), by what factor does $k$ increase?",
+      "ans": "100",
+      "sol": "$\\log_{10}(k_c/k_u) = \\dfrac{11490}{2.303(8.314)(300)} = 2.00 \\Rightarrow k_c/k_u = 100$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "rate-order",
+      "q": "The unit of $k$ for a first-order reaction is:",
+      "ans": "(B)",
+      "sol": "For $n=1$: $\\text{M}^{1-1}\\text{s}^{-1} = \\text{s}^{-1}$.",
+      "opts": [
+        "(A) $\\text{M s}^{-1}$",
+        "(B) $\\text{s}^{-1}$",
+        "(C) $\\text{M}^{-1}\\text{s}^{-1}$",
+        "(D) Unitless"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "A pseudo-first-order reaction (e.g., ester hydrolysis in excess water) has overall effective order equal to:",
+      "ans": "1",
+      "sol": "Water concentration stays virtually constant, leaving first-order kinetics in ester."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "rate-order",
+      "q": "In a multi-step reaction mechanism, the rate-determining step (RDS) is the:",
+      "ans": "(B)",
+      "sol": "The slowest step bottlenecks the entire sequence and determines the rate law.",
+      "opts": [
+        "(A) Fastest step",
+        "(B) Slowest step",
+        "(C) Last step",
+        "(D) Step with most products"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "What fraction (as a decimal) of a first-order reactant remains after $3$ half-lives?",
+      "ans": "0.125",
+      "sol": "$(1/2)^3 = 1/8 = 0.125$."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "arrhenius",
+      "q": "When $T \\to \\infty$ in the Arrhenius equation $k = A e^{-E_a/RT}$, the rate constant $k$ approaches:",
+      "ans": "(B)",
+      "sol": "$e^0 = 1 \\implies k \\to A$.",
+      "opts": [
+        "(A) $0$",
+        "(B) $A$",
+        "(C) $\\infty$",
+        "(D) $E_a$"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "integrated",
+      "q": "For a first-order reaction, plotting $\\log_{10}[A]$ versus $t$ yields a straight line with slope:",
+      "ans": "(B)",
+      "sol": "$\\log_{10}[A] = \\log_{10}[A]_0 - \\dfrac{k}{2.303}t$.",
+      "opts": [
+        "(A) $-k$",
+        "(B) $-k/2.303$",
+        "(C) $+k/2.303$",
+        "(D) $-2.303k$"
+      ]
+    }
+  ]
+}

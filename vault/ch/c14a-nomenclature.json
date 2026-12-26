@@ -1,0 +1,615 @@
+{
+  "id": "c14a-nomenclature",
+  "handbookId": "C14a",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 12 — Some Basic Principles of Organic Chemistry (IUPAC)",
+  "title": "IUPAC Nomenclature & Degree of Unsaturation",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=A2QTsYu3fWo",
+  "videoTitle": "Manzil 2026: IUPAC Nomenclature in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "5:39:17",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (6,473 Hindi/English auto-caption segments + 23 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; drawn bond-line examples and priority chart cards are recreated cleanly in text/SVG — original slide drawings UNVERIFIED.",
+      "Always check the latest 2013 IUPAC PIN rules where relevant (e.g., propan-2-ol vs 2-propanol; both accepted in JEE Main MCQs)."
+    ]
+  },
+  "priority": {
+    "rank": "Foundation (feeds GOC & all Organic chapters)",
+    "avgQs": 0.4,
+    "shiftsSeen": "22 / 58 (2024–2026)",
+    "trend": "Tested directly & indirectly inside GOC / Isomerism",
+    "prerequisites": [
+      "Chemical Bonding (hybridisation)"
+    ],
+    "bankPyqCount": 40,
+    "bankLink": {
+      "subj": "c",
+      "ch": 15
+    },
+    "studyLink": "C14"
+  },
+  "coreNotes": [
+    {
+      "id": "du-deg",
+      "title": "Degree of Carbon/H & Degree of Unsaturation (DU / IHD)",
+      "ts": "1:17:30",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=4650s",
+      "points": [
+        {
+          "text": "<strong>Degree of carbon</strong>: number of other <em>carbon</em> atoms directly bonded to it ($1^\\circ, 2^\\circ, 3^\\circ, 4^\\circ$). Methyl C is $1^\\circ$ (or $0^\\circ$ in methane). Degree of H/OH/X equals the degree of the attached C (for $-\\text{NH}_2$, degree = number of C attached directly to N!).",
+          "ts": "1:17:30",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=4650s"
+        },
+        {
+          "text": "<strong>DU Formula</strong>: $\\text{DU} = C + 1 - \\dfrac{H + X - N}{2}$ (ignore divalent O, S!). Each $\\pi$-bond = 1 DU; each ring = 1 DU; triple bond = 2 DU; benzene ring = 4 DU (1 ring + 3 $\\pi$).",
+          "ts": "1:36:25",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=5785s"
+        }
+      ]
+    },
+    {
+      "id": "fg-priority",
+      "title": "Principal Functional Group Priority & Suffix Rules",
+      "ts": "2:13:30",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=8010s",
+      "points": [
+        {
+          "text": "<strong>Gold Priority Order</strong>: $-\\text{COOH} > -\\text{SO}_3\\text{H} > \\text{Anhydride} > -\\text{COOR} > -\\text{COCl} > -\\text{CONH}_2 > -\\text{CN} > -\\text{CHO} > >\\text{C=O} > -\\text{OH} > -\\text{SH} > -\\text{NH}_2 > \\text{alkene} \\approx \\text{alkyne} > \\text{ether/halo/nitro/alkyl}$.",
+          "ts": "2:13:30",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=8010s"
+        },
+        {
+          "text": "<strong>Carbon-containing special suffixes</strong> (used when FG carbon is <em>outside</em> the ring): $-\\text{COOH}$ (<em>-carboxylic acid</em>), $-\\text{CHO}$ (<em>-carbaldehyde</em>), $-\\text{CN}$ (<em>-carbonitrile</em>), $-\\text{CONH}_2$ (<em>-carboxamide</em>), $-\\text{COCl}$ (<em>-carbonyl chloride</em>).",
+          "ts": "4:54:50",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=17690s"
+        },
+        {
+          "text": "<strong>Prefix names when secondary</strong>: $-\\text{COOH}$ (carboxy), $-\\text{CHO}$ (formyl/oxo), $>\\text{C=O}$ (oxo/keto), $-\\text{CN}$ (cyano), $-\\text{OH}$ (hydroxy), $-\\text{NH}_2$ (amino), $-\\text{OR}$ (alkoxy), $-\\text{COOR}$ (alkoxycarbonyl).",
+          "ts": "4:54:50",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=17690s"
+        }
+      ]
+    },
+    {
+      "id": "numbering",
+      "title": "Chain Selection, Numbering & Ester Naming",
+      "ts": "2:52:02",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=10322s",
+      "points": [
+        {
+          "text": "<strong>Longest Chain Selection Order</strong>: max principal FG $\\to$ max multiple bonds (double+triple) $\\to$ max length $\\to$ max substituents $\\to$ lowest locant set.",
+          "ts": "2:52:02",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=10322s"
+        },
+        {
+          "text": "<strong>Numbering Tie-breakers</strong>: lowest locant for principal FG $\\to$ multiple bonds (if double & triple tie at ends, <strong>double bond</strong> gets lower number: <em>-en-yne</em>!) $\\to$ lowest locant set (first point of difference) $\\to$ alphabetical order of substituent names (ignore <em>di-, tri-, tert-, sec-</em>; count <em>iso-, neo-, cyclo-</em>!).",
+          "ts": "2:52:02",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=10322s"
+        },
+        {
+          "text": "<strong>Ester Naming</strong>: $\\text{R}-\\text{COO}-\\text{R}'$ is always named <strong>alkyl alkanoate</strong> — the $\\text{R}'$ on oxygen comes first!",
+          "ts": "5:18:18",
+          "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=19098s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Degree of Unsaturation (DU)",
+      "latex": "\\text{DU} = C + 1 - \\frac{H + X - N}{2}",
+      "units": "$\\text{dimensionless}$",
+      "condition": "O and S are ignored; $X$ = halogens",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=5785s"
+    },
+    {
+      "name": "Sum Rule for Structure",
+      "latex": "\\text{DU} = (\\text{rings}) + (\\pi\\text{-bonds})",
+      "units": "$\\text{integer} \\ge 0$",
+      "condition": "One triple bond counts as $2\\,\\pi$ bonds; benzene = 4",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=5785s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "IUPAC Functional Group Priority Ladder",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Must-Memorise Principal Functional Group Order\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Must-Memorise Principal Functional Group Order</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--bad)\">TIER 1 (ACID FAMILY)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">−COOH > −SO₃H</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">> Anhydride > −COOR</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">> −COCl > −CONH₂</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">TIER 2 (CARBONYL / N)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">−CN > −CHO</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">> C=O (ketone)</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">> −OH > −SH > −NH₂</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">TIER 3 (ALWAYS PREFIX)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">−OR (alkoxy), −X (halo)</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">−NO₂ (nitro), −R (alkyl)</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Alkene = Alkyne*</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">*If double & triple bonds get identical locant sets, double bond (−en) receives the lower number!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=8010s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Ignore di-/tri-, Count iso-/neo-!",
+      "trick": "When alphabetising substituents: compare <em>ethyl</em> vs <em>methyl</em> (ignore <em>di-</em> in dimethyl), and DO include <em>i</em> in <em>isopropyl</em> and <em>n</em> in <em>neopentyl</em>.",
+      "fails": "Fails for <em>sec-butyl</em> and <em>tert-butyl</em> (ignore <em>sec-</em>/<em>tert-</em>, compare <em>b</em>).",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=10322s"
+    },
+    {
+      "name": "Symmetrical Alkene vs Alkyne",
+      "trick": "For $\\text{CH}_2=\\text{CH}-\\text{CH}_2-\\text{C}\\equiv\\text{CH}$ (tie at C1 vs C1), double bond wins → <strong>pent-1-en-4-yne</strong>. If NO tie ($\\text{CH}\\equiv\\text{C}-\\text{CH}_2-\\text{CH}=\\text{CH}-\\text{CH}_3$), lowest locant wins → <strong>hex-4-en-1-yne</strong>!",
+      "fails": "Fails if you blindly give alkene priority over lowest locant rule.",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=10322s"
+    },
+    {
+      "name": "O-Attached Alkyl First (Esters)",
+      "trick": "In $\\text{CH}_3\\text{COOCH}_2\\text{CH}_3$, circle the group bonded to single-bonded O ($\\text{ethyl}$) and write it FIRST → <strong>ethyl ethanoate</strong>.",
+      "fails": "Fails for cyclic esters (lactones) or anhydrides.",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=19098s"
+    },
+    {
+      "name": "Drop Final 'e' Before Vowel",
+      "trick": "Drop the 'e' of <em>-ane/-ene/-yne</em> before suffixes starting with a vowel (<em>-ol, -al, -one, -oic acid</em>); keep it before consonants (<em>-nitrile, -diol</em>).",
+      "fails": "Fails nowhere — exact IUPAC spelling rule.",
+      "url": "https://www.youtube.com/watch?v=A2QTsYu3fWo&t=17690s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — IUPAC Nomenclature",
+    "mustKnow": [
+      "DU = C + 1 − (H + X − N)/2 (ignore O, S). Benzene = 4 DU.",
+      "Priority: −COOH > −SO₃H > −COOR > −COCl > −CONH₂ > −CN > −CHO > >C=O > −OH > −NH₂.",
+      "Alphabetising: ignore di/tri/sec/tert; INCLUDE iso/neo/cyclo.",
+      "Esters: R-COO-R' = alkyl(R') alkanoate(R-COO).",
+      "Double vs triple bond: lowest locant first; double wins ONLY on exact tie!",
+      "Ring-attached −COOH/−CHO/−CN uses -carboxylic acid / -carbaldehyde / -carbonitrile."
+    ],
+    "formulas": [
+      "DU = C + 1 − (H + X − N)/2",
+      "Benzene DU = 4",
+      "Naphthalene DU = 7"
+    ],
+    "trapKillers": [
+      "Degree of amine N counts carbons attached to N, NOT degree of attached C!",
+      "Alkene & alkyne drop to lowest locant FIRST before en-over-yne tiebreak.",
+      "Formyl/oxo prefix for −CHO; carboxy for −COOH."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "Which functional group has the <strong>highest</strong> IUPAC priority among the following?",
+      "ans": "(C)",
+      "sol": "Priority order: $-\\text{CONH}_2 > -\\text{CN} > -\\text{CHO} > -\\text{OH}$.",
+      "opts": [
+        "(A) $-\\text{CHO}$",
+        "(B) $-\\text{CN}$",
+        "(C) $-\\text{CONH}_2$",
+        "(D) $-\\text{OH}$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "When $-\\text{OH}$ is present together with $-\\text{COOH}$, the $-\\text{OH}$ group is written as:",
+      "ans": "(B)",
+      "sol": "$-\\text{COOH}$ outranks $-\\text{OH}$, so $-\\text{OH}$ becomes prefix <em>hydroxy-</em>.",
+      "opts": [
+        "(A) Suffix <em>-ol</em>",
+        "(B) Prefix <em>hydroxy-</em>",
+        "(C) Prefix <em>oxo-</em>",
+        "(D) Suffix <em>-oate</em>"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "numbering",
+      "q": "Which prefix is <strong>included</strong> when determining alphabetical order of substituents?",
+      "ans": "(D)",
+      "sol": "<em>iso-</em>, <em>neo-</em>, and <em>cyclo-</em> are part of the substituent name and counted alphabetically.",
+      "opts": [
+        "(A) <em>di-</em>",
+        "(B) <em>tert-</em>",
+        "(C) <em>sec-</em>",
+        "(D) <em>iso-</em>"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "Which functional group is <strong>always</strong> treated as a substituent prefix in IUPAC nomenclature?",
+      "ans": "(B)",
+      "sol": "$-\\text{NO}_2$, $-\\text{OR}$, and $-\\text{X}$ are always prefixes.",
+      "opts": [
+        "(A) $-\\text{CHO}$",
+        "(B) $-\\text{NO}_2$",
+        "(C) $-\\text{NH}_2$",
+        "(D) $-\\text{CN}$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "The degree of the amine group in $(\\text{CH}_3)_3\\text{C}-\\text{NH}_2$ is:",
+      "ans": "(A)",
+      "sol": "Amine degree equals the number of carbon atoms bonded directly to <strong>nitrogen</strong> (only 1 here: primary amine!).",
+      "opts": [
+        "(A) $1^\\circ$",
+        "(B) $2^\\circ$",
+        "(C) $3^\\circ$",
+        "(D) $4^\\circ$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "numbering",
+      "q": "The IUPAC name of $\\text{CH}_3\\text{COOCH}_2\\text{CH}_3$ is:",
+      "ans": "(B)",
+      "sol": "The group attached to single-bonded oxygen is <em>ethyl</em>; the acyl chain has 2 carbons (<em>ethanoate</em>).",
+      "opts": [
+        "(A) Methyl propanoate",
+        "(B) Ethyl ethanoate",
+        "(C) Ethyl methanoate",
+        "(D) Propyl methanoate"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "Calculate the Degree of Unsaturation (DU) of benzene ($\\text{C}_6\\text{H}_6$).",
+      "ans": "4",
+      "sol": "$\\text{DU} = 6 + 1 - 6/2 = 4$ (1 ring + 3 $\\pi$ bonds)."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "Find the DU of pyridine ($\\text{C}_5\\text{H}_5\\text{N}$).",
+      "ans": "4",
+      "sol": "$\\text{DU} = 5 + 1 - (5 - 1)/2 = 6 - 2 = 4$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "Find the DU of $\\text{C}_3\\text{H}_5\\text{Cl}$.",
+      "ans": "1",
+      "sol": "$\\text{DU} = 3 + 1 - (5 + 1)/2 = 4 - 3 = 1$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "Calculate the DU of naphthalene ($\\text{C}_{10}\\text{H}_8$).",
+      "ans": "7",
+      "sol": "$\\text{DU} = 10 + 1 - 8/2 = 7$ (2 rings + 5 $\\pi$ bonds)."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "How many $3^\\circ$ carbon atoms are present in isobutane ($(\\text{CH}_3)_3\\text{CH}$)?",
+      "ans": "1",
+      "sol": "Only the central CH carbon is bonded to three other carbons."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "numbering",
+      "q": "The correct IUPAC name of $\\text{CH}_2=\\text{CH}-\\text{CH}_2-\\text{C}\\equiv\\text{CH}$ is:",
+      "ans": "(B)",
+      "sol": "Locant sets tie at $(1,4)$; double bond receives lower locant $\\Rightarrow$ pent-1-en-4-yne.",
+      "opts": [
+        "(A) Pent-4-en-1-yne",
+        "(B) Pent-1-en-4-yne",
+        "(C) Pent-1-yn-4-ene",
+        "(D) Pentene-4-yne"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "numbering",
+      "q": "The correct IUPAC name of $\\text{CH}\\equiv\\text{C}-\\text{CH}_2-\\text{CH}=\\text{CH}-\\text{CH}_3$ is:",
+      "ans": "(B)",
+      "sol": "Locant set $(1,4)$ beats $(2,5)$ by first point of difference $\\Rightarrow$ hex-4-en-1-yne.",
+      "opts": [
+        "(A) Hex-2-en-5-yne",
+        "(B) Hex-4-en-1-yne",
+        "(C) Hex-1-yn-4-ene",
+        "(D) Hex-5-yn-2-ene"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "What is the IUPAC name of cyclohexane bonded directly to a $-\\text{CHO}$ group?",
+      "ans": "(B)",
+      "sol": "When $-\\text{CHO}$ is attached to a ring, its carbon is excluded and suffix <em>-carbaldehyde</em> is used.",
+      "opts": [
+        "(A) Cyclohexanal",
+        "(B) Cyclohexanecarbaldehyde",
+        "(C) Formylcyclohexane",
+        "(D) 1-Oxocyclohexane"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "Find the DU of $\\text{C}_8\\text{H}_9\\text{NO}_2$ (e.g., paracetamol).",
+      "ans": "5",
+      "sol": "Ignore O: $\\text{DU} = 8 + 1 - (9 - 1)/2 = 9 - 4 = 5$ (benzene ring + 1 C=O)."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "The correct IUPAC name of $\\text{HOOC}-\\text{CH}_2-\\text{CH(OH)}-\\text{CHO}$ is:",
+      "ans": "(B)",
+      "sol": "Number from $-\\text{COOH}$ (C1): C3 has $-\\text{OH}$ (hydroxy), C4 is $-\\text{CHO}$ (oxo/formyl) $\\Rightarrow$ 3-hydroxy-4-oxobutanoic acid.",
+      "opts": [
+        "(A) 2-Hydroxy-3-oxobutanoic acid",
+        "(B) 3-Hydroxy-4-oxobutanoic acid",
+        "(C) 2,4-Dioxo-3-hydroxybutanoic acid",
+        "(D) 3-Formyl-2-hydroxypropanoic acid"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "How many primary ($1^\\circ$) hydrogen atoms exist in neopentane ($\\text{C(CH}_3)_4$)?",
+      "ans": "12",
+      "sol": "Four $-\\text{CH}_3$ groups, each bonded to a single carbon $\\Rightarrow 4 \\times 3 = 12$ primary H's."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "numbering",
+      "q": "The correct IUPAC name of $(\\text{CH}_3)_2\\text{CH}-\\text{CH}_2-\\text{CH}_2-\\text{OH}$ is:",
+      "ans": "(B)",
+      "sol": "Give $-\\text{OH}$ lowest locant (C1); methyl sits on C3.",
+      "opts": [
+        "(A) 2-Methylbutan-4-ol",
+        "(B) 3-Methylbutan-1-ol",
+        "(C) Isopentan-1-ol",
+        "(D) Pentan-2-ol"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "What is the total number of $\\pi$-bonds in anthracene ($\\text{C}_{14}\\text{H}_{10}$, 3 fused benzene rings)?",
+      "ans": "7",
+      "sol": "$\\text{DU} = 14 + 1 - 10/2 = 10$. Subtract 3 rings $\\Rightarrow 7$ $\\pi$-bonds."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "The IUPAC name of $\\text{CH}_3-\\text{CO}-\\text{CH}_2-\\text{COOEt}$ is:",
+      "ans": "(A)",
+      "sol": "Ester outranks ketone: C1 = ester carbonyl, C3 = keto (oxo) $\\Rightarrow$ ethyl 3-oxobutanoate.",
+      "opts": [
+        "(A) Ethyl 3-oxobutanoate",
+        "(B) Ethyl 2-oxobutanoate",
+        "(C) 3-Oxobutoxyethane",
+        "(D) 2-Ethoxybutan-3-one"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "numbering",
+      "q": "The correct IUPAC name of $\\text{CH}_2=\\text{CH}-\\text{CH}_2-\\text{OH}$ is:",
+      "ans": "(B)",
+      "sol": "$-\\text{OH}$ gets priority (C1), placing double bond at C2–C3.",
+      "opts": [
+        "(A) Prop-1-en-3-ol",
+        "(B) Prop-2-en-1-ol",
+        "(C) Allyl alcohol",
+        "(D) 1-Hydroxypropene"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "Find the DU of $\\text{C}_6\\text{H}_5\\text{CN}$ (benzonitrile).",
+      "ans": "6",
+      "sol": "Count all carbons: $C=7, H=5, N=1 \\implies \\text{DU} = 7 + 1 - (5-1)/2 = 8 - 2 = 6$ (benzene ring $4$ + $-\\text{CN}$ $2$)."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "What is the IUPAC name of $\\text{OHC}-\\text{CHO}$?",
+      "ans": "(B)",
+      "sol": "Two $-\\text{CHO}$ groups on 2 carbons $\\Rightarrow$ ethanedial (keep 'e' before consonant 'd'!).",
+      "opts": [
+        "(A) Ethanedione",
+        "(B) Ethanedial",
+        "(C) Glyoxal",
+        "(D) 2-Oxoethanal"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "How many $2^\\circ$ carbon atoms are present in cyclohexane?",
+      "ans": "6",
+      "sol": "Each of the 6 ring carbons is bonded to two other carbons."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "Which element is <strong>ignored</strong> when computing DU?",
+      "ans": "(B)",
+      "sol": "Divalent O and S do not alter the hydrogen count.",
+      "opts": [
+        "(A) Nitrogen",
+        "(B) Oxygen",
+        "(C) Chlorine",
+        "(D) Carbon"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "What is the DU of an acyclic alkane $\\text{C}_5\\text{H}_{12}$?",
+      "ans": "0",
+      "sol": "Saturated acyclic alkanes always have DU $= 0$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "IUPAC suffix for $-\\text{CONH}_2$ when principal functional group is:",
+      "ans": "(B)",
+      "sol": "Suffix is <em>-amide</em> (or <em>-carboxamide</em> on a ring).",
+      "opts": [
+        "(A) <em>-amine</em>",
+        "(B) <em>-amide</em>",
+        "(C) <em>-nitrile</em>",
+        "(D) <em>-oate</em>"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "du-deg",
+      "q": "How many $\\pi$ bonds does one $-\\text{C}\\equiv\\text{N}$ group contribute to DU?",
+      "ans": "2",
+      "sol": "A triple bond has 1 $\\sigma$ + 2 $\\pi$ bonds."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "numbering",
+      "q": "Common name of $\\text{CH}_3\\text{COCH}_3$ is:",
+      "ans": "(B)",
+      "sol": "Acetone = propan-2-one.",
+      "opts": [
+        "(A) Acetaldehyde",
+        "(B) Acetone",
+        "(C) Acetic acid",
+        "(D) Formaldehyde"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "fg-priority",
+      "q": "Which functional group is highest in priority among $-\\text{COOR}, -\\text{COCl}, -\\text{CONH}_2, -\\text{CN}$?",
+      "ans": "(A)",
+      "sol": "Ester ($-\\text{COOR}$) outranks acid chloride, amide, and nitrile.",
+      "opts": [
+        "(A) $-\\text{COOR}$",
+        "(B) $-\\text{COCl}$",
+        "(C) $-\\text{CONH}_2$",
+        "(D) $-\\text{CN}$"
+      ]
+    }
+  ]
+}

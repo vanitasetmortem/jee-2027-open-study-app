@@ -1,0 +1,614 @@
+{
+  "id": "c07-electrochemistry",
+  "handbookId": "C7",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 7 — Redox Reactions and Electrochemistry (Electrochem part)",
+  "title": "Electrochemistry: Nernst, Faraday, Kohlrausch & Cells",
+  "teacher": "Faisal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=GplPceRaMi0",
+  "videoTitle": "ELECTROCHEMISTRY in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "7:52:05",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (10,591 Hindi/English auto-caption segments + 34 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; galvanic cell schematic, conductometric titration graphs, and lead-storage battery equations are summarised cleanly — slide visuals UNVERIFIED.",
+      "Always check whether the electrode potential given is <strong>reduction</strong> potential (SRP, IUPAC standard) or oxidation potential (SOP)!"
+    ]
+  },
+  "priority": {
+    "rank": "#8 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.2,
+    "shiftsSeen": "54 / 58 (2024–2026)",
+    "trend": "2024: 1.2 → 2025: 1.3 → 2026: 1.1 Qs/paper",
+    "prerequisites": [
+      "Redox Reactions (C1b)",
+      "Thermodynamics (C3)"
+    ],
+    "bankPyqCount": 126,
+    "bankLink": {
+      "subj": "c",
+      "ch": 9
+    },
+    "studyLink": "C7"
+  },
+  "coreNotes": [
+    {
+      "id": "nernst-gibbs",
+      "title": "Galvanic Cells, Nernst Equation & ΔG°",
+      "ts": "2:17:22",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=8242s",
+      "points": [
+        {
+          "text": "<strong>LOAN rule</strong>: <strong>L</strong>eft = <strong>O</strong>xidation = <strong>A</strong>node = <strong>N</strong>egative (in galvanic cell!). $E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}$ (both SRP!).",
+          "ts": "0:18:45",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=1125s"
+        },
+        {
+          "text": "<strong>Nernst Equation (298 K)</strong>: $E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\dfrac{0.0591}{n}\\log_{10} Q$. At equilibrium ($E_{\\text{cell}}=0$): $E^\\circ_{\\text{cell}} = \\dfrac{0.0591}{n}\\log_{10} K$.",
+          "ts": "2:54:15",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=10455s"
+        },
+        {
+          "text": "<strong>Gibbs Energy</strong>: $\\Delta G = -nFE_{\\text{cell}}$ and $\\Delta G^\\circ = -nFE^\\circ_{\\text{cell}}$ ($F = 96500\\text{ C/mol}$). Remember: $E^\\circ$ is <strong>intensive</strong> (cannot add half-cell $E^\\circ$ directly — ALWAYS add $\\Delta G^\\circ$!).",
+          "ts": "4:54:42",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=17682s"
+        }
+      ]
+    },
+    {
+      "id": "faraday",
+      "title": "Electrolysis & Faraday's Laws",
+      "ts": "5:04:46",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=18286s",
+      "points": [
+        {
+          "text": "<strong>Faraday's 1st Law</strong>: $w = Z\\,I\\,t = \\dfrac{E}{F}\\cdot I\\,t = \\dfrac{M}{n_f \\cdot 96500}\\cdot I\\,t$. Equivalently: <strong>moles of $e^-$ $= \\dfrac{I\\,t}{96500}$</strong>; moles deposited $= \\dfrac{\\text{moles of }e^-}{n_f}$.",
+          "ts": "5:40:55",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=20455s"
+        },
+        {
+          "text": "<strong>Faraday's 2nd Law</strong>: for cells in series (same charge $Q$), $\\dfrac{w_1}{E_1} = \\dfrac{w_2}{E_2}$ (equal equivalents deposited).",
+          "ts": "5:40:55",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=20455s"
+        },
+        {
+          "text": "<strong>Electrolysis discharge order</strong>: aqueous $\\text{NaCl}$ gives $\\text{H}_2$ (cathode) and $\\text{Cl}_2$ (anode, overpotential suppresses $\\text{O}_2$); leaves $\\text{NaOH}$ in solution.",
+          "ts": "5:04:46",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=18286s"
+        }
+      ]
+    },
+    {
+      "id": "cond-cells",
+      "title": "Conductance, Kohlrausch's Law & Batteries",
+      "ts": "6:11:44",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=22304s",
+      "points": [
+        {
+          "text": "<strong>Conductivity ($\\kappa$) vs Molar Conductivity ($\\Lambda_m$)</strong>: $\\kappa = G \\cdot (l/A) = G \\cdot G^*$ ($\\text{S cm}^{-1}$). $\\Lambda_m = \\dfrac{1000\\,\\kappa}{M}$ ($\\text{S cm}^2\\text{ mol}^{-1}$). On dilution: $\\kappa$ <strong>decreases</strong> (fewer ions/cm³), while $\\Lambda_m$ <strong>increases</strong>.",
+          "ts": "6:11:44",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=22304s"
+        },
+        {
+          "text": "<strong>Debye–Hückel (strong) vs Kohlrausch (weak)</strong>: $\\Lambda_m = \\Lambda_m^\\circ - A\\sqrt{C}$. $\\Lambda_m^\\circ = \\nu_+ \\lambda_+^\\circ + \\nu_- \\lambda_-^\\circ$. Degree of dissociation: $\\alpha = \\Lambda_m / \\Lambda_m^\\circ$.",
+          "ts": "6:11:44",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=22304s"
+        },
+        {
+          "text": "<strong>Lead Storage Battery (discharging)</strong>: Anode $\\text{Pb} + \\text{SO}_4^{2-} \\to \\text{PbSO}_4 + 2e^-$; Cathode $\\text{PbO}_2 + \\text{SO}_4^{2-} + 4\\text{H}^+ + 2e^- \\to \\text{PbSO}_4 + 2\\text{H}_2\\text{O}$. $\\text{H}_2\\text{SO}_4$ density drops on discharge. <strong>$\\text{H}_2\\text{-O}_2$ Fuel Cell</strong>: efficiency ~70%, water byproduct.",
+          "ts": "7:26:40",
+          "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=26800s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Nernst Equation (298 K)",
+      "latex": "E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.0591}{n}\\log_{10} Q",
+      "units": "$\\text{V}$",
+      "condition": "At $298\\text{ K}$ ($2.303RT/F = 0.0591\\text{ V}$)",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=10455s"
+    },
+    {
+      "name": "Cell Gibbs Energy",
+      "latex": "\\Delta G^\\circ = -nFE^\\circ_{\\text{cell}}",
+      "units": "$\\text{J}$",
+      "condition": "$F = 96500\\text{ C/mol}$; use $\\Delta G^\\circ$ to combine half-cells!",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=17682s"
+    },
+    {
+      "name": "Faraday's First Law",
+      "latex": "w = \\frac{M \\cdot I \\cdot t}{n_f \\cdot 96500}",
+      "units": "$\\text{g}$",
+      "condition": "$I$ in A, $t$ in seconds",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=20455s"
+    },
+    {
+      "name": "Molar Conductivity & Kohlrausch",
+      "latex": "\\Lambda_m = \\frac{1000\\,\\kappa}{M}, \\quad \\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ}",
+      "units": "$\\text{S cm}^2\\text{mol}^{-1}$",
+      "condition": "$\\kappa$ in $\\text{S cm}^{-1}$, $M$ in mol/L",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=22304s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Dilution Effect: Conductivity (κ) vs Molar Conductivity (Λ_m)",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"What Happens on Adding Water (Dilution)?\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">What Happens on Adding Water (Dilution)?</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--bad)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--bad)\">CONDUCTIVITY κ</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">DECREASES ↓</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Number of ions per</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">unit volume (1 cm³)</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">drops sharply</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">MOLAR COND. Λ_m</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">INCREASES ↑</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Total volume V rises</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Strong: mobility↑</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Weak: α↑ steeply</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">KOHLRAUSCH TRICK</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Λ°(CH₃COOH) =</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Λ°(HCl)+Λ°(NaAc)</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">− Λ°(NaCl)</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Strong electrolytes curve linearly with √C; weak electrolytes shoot up near C → 0 (cannot extrapolate!).</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=22304s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Never Add E° Directly!",
+      "trick": "When combining two half-reactions to make a <em>third</em> half-reaction (e.g., $\\text{Fe}^{3+} \\to \\text{Fe}$ from $\\text{Fe}^{3+}\\to\\text{Fe}^{2+}$ and $\\text{Fe}^{2+}\\to\\text{Fe}$), ALWAYS compute $E_3^\\circ = \\dfrac{n_1 E_1^\\circ + n_2 E_2^\\circ}{n_3}$ (weighted by $n$ via $\\Delta G^\\circ$!).",
+      "fails": "Fails nowhere — classic JEE trick tested every year.",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=17682s"
+    },
+    {
+      "name": "H₂ Electrode Instant pH",
+      "trick": "At $298\\text{ K}, P_{\\text{H}_2} = 1\\text{ atm}$: $E_{\\text{H}^+/\\text{H}_2} = -0.0591\\,\\text{pH}$ (reduction potential). Thus pH $= 2 \\implies E = -0.118\\text{ V}$.",
+      "fails": "Fails if $P_{\\text{H}_2} \\ne 1\\text{ atm}$ or $T \\ne 298\\text{ K}$.",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=12295s"
+    },
+    {
+      "name": "Molten vs Aqueous NaCl Product",
+      "trick": "Molten $\\text{NaCl} \\to \\text{Na} + \\text{Cl}_2$. Aqueous $\\text{NaCl} \\to \\text{H}_2 + \\text{Cl}_2 + \\text{NaOH}$ (Na never deposits from water!).",
+      "fails": "Fails only with a mercury cathode (forms Na–Hg amalgam).",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=18286s"
+    },
+    {
+      "name": "96500 = 1 Faraday Rule",
+      "trick": "Think directly in moles of $e^-$: $1\\text{ F} = 1\\text{ mol }e^-$. So $1\\text{ F}$ deposits $1\\text{ mol Ag}$, $0.5\\text{ mol Cu}$, $0.33\\text{ mol Al}$!",
+      "fails": "Fails only if current efficiency $<100\\%$ (multiply $Q$ by efficiency first).",
+      "url": "https://www.youtube.com/watch?v=GplPceRaMi0&t=20455s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Electrochemistry",
+    "mustKnow": [
+      "Galvanic: LOAN (Left, Oxidation, Anode, Negative). E°_cell = E°_cathode − E°_anode (SRP).",
+      "Nernst (298 K): E = E° − (0.0591/n) log Q. At eq: E° = (0.0591/n) log K.",
+      "Combining half-cells: E₃° = (n₁E₁° + n₂E₂°)/n₃ (NEVER simply E₁° + E₂°!).",
+      "Faraday: 1 F = 96500 C = 1 mol e⁻ → w = MIt/(n_f·96500).",
+      "Dilution: κ DECREASES, Λ_m INCREASES! Λ_m = 1000κ/M.",
+      "Kohlrausch: Λ°(AcOH) = Λ°(HCl)+Λ°(NaAc)−Λ°(NaCl); α = Λ_m/Λ_m°."
+    ],
+    "formulas": [
+      "E = E° − (0.0591/n)log Q",
+      "ΔG° = −nFE°",
+      "E_H+/H₂ = −0.0591 pH",
+      "Λ_m = 1000κ/M"
+    ],
+    "trapKillers": [
+      "Stronger oxidising agent = HIGHER (more +ve) SRP (F₂ strongest).",
+      "In electrolytic cell, anode is POSITIVE (still oxidation!).",
+      "During discharge of lead storage battery, H₂SO₄ is consumed (density falls)."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "When an electrolytic solution is diluted with water at constant $T$:",
+      "ans": "(C)",
+      "sol": "Ions per unit volume drop ($\\kappa\\downarrow$), while total volume and dissociation/mobility rise ($\\Lambda_m\\uparrow$).",
+      "opts": [
+        "(A) Both $\\kappa$ and $\\Lambda_m$ increase",
+        "(B) Both $\\kappa$ and $\\Lambda_m$ decrease",
+        "(C) $\\kappa$ decreases and $\\Lambda_m$ increases",
+        "(D) $\\kappa$ increases and $\\Lambda_m$ decreases"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "Which standard electrode potential property is <strong>intensive</strong> (cannot be added directly across half-reactions)?",
+      "ans": "(B)",
+      "sol": "$E^\\circ$ is intensive; always convert to extensive $\\Delta G^\\circ = -nFE^\\circ$ before adding.",
+      "opts": [
+        "(A) $\\Delta G^\\circ$",
+        "(B) $E^\\circ$",
+        "(C) $n$",
+        "(D) Charge $Q$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "faraday",
+      "q": "Electrolysis of aqueous concentrated $\\text{NaCl}$ solution using inert electrodes produces:",
+      "ans": "(C)",
+      "sol": "$\\text{H}_2\\text{O}$ reduces easier than $\\text{Na}^+$ ($\\to \\text{H}_2$); $\\text{Cl}^-$ oxidises due to $\\text{O}_2$ overpotential ($\\to \\text{Cl}_2$).",
+      "opts": [
+        "(A) $\\text{Na}$ and $\\text{Cl}_2$",
+        "(B) $\\text{H}_2$ and $\\text{O}_2$",
+        "(C) $\\text{H}_2$ and $\\text{Cl}_2$ (leaving $\\text{NaOH}$)",
+        "(D) $\\text{Na}$ and $\\text{O}_2$"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "In a galvanic cell, electrons flow externally from:",
+      "ans": "(B)",
+      "sol": "Oxidation releases electrons at the negative anode, which travel through the wire to the positive cathode.",
+      "opts": [
+        "(A) Cathode to anode",
+        "(B) Anode to cathode",
+        "(C) Salt bridge to anode",
+        "(D) Positive to negative electrode"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "During discharge of a lead storage battery, the concentration of $\\text{H}_2\\text{SO}_4$:",
+      "ans": "(B)",
+      "sol": "Both anode and cathode consume $\\text{H}_2\\text{SO}_4$ to form insoluble $\\text{PbSO}_4$.",
+      "opts": [
+        "(A) Increases",
+        "(B) Decreases",
+        "(C) Remains constant",
+        "(D) Becomes zero immediately"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "The function of a salt bridge in a galvanic cell is to:",
+      "ans": "(B)",
+      "sol": "Inert ions ($\\text{K}^+, \\text{Cl}^-/\\text{NO}_3^-$) complete the circuit and balance charge without reacting.",
+      "opts": [
+        "(A) Generate electrons",
+        "(B) Maintain electrical neutrality & minimise liquid junction potential",
+        "(C) Increase $E^\\circ_{\\text{cell}}$",
+        "(D) Oxidise the cathode"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "For a Daniell cell ($E^\\circ = 1.10\\text{ V}$, $n=2$) at $298\\text{ K}$, find $E_{\\text{cell}}$ (in V, to 3 decimal places) when $[\\text{Zn}^{2+}] = 1\\text{ M}$ and $[\\text{Cu}^{2+}] = 0.1\\text{ M}$.",
+      "ans": "1.07",
+      "sol": "$E = 1.10 - \\frac{0.0591}{2}\\log_{10}(10) = 1.10 - 0.02955 = 1.070\\text{ V}$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "Calculate $\\Delta G^\\circ$ (in kJ, to 1 decimal place) for the Daniell cell ($E^\\circ = 1.10\\text{ V}, n=2, F=96500$).",
+      "ans": "-212.3",
+      "sol": "$\\Delta G^\\circ = -2(96500)(1.10)/1000 = -212.3\\text{ kJ}$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "faraday",
+      "q": "What mass of $\\text{Cu}$ ($M=63.5$, $n_f=2$) in grams is deposited by passing $19300\\text{ C}$ through $\\text{CuSO}_4(aq)$ ($F=96500$)?",
+      "ans": "6.35",
+      "sol": "$Q = 0.2\\text{ F} \\Rightarrow n_{\\text{Cu}} = 0.2/2 = 0.1\\text{ mol} \\Rightarrow w = 6.35\\text{ g}$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "Given $\\Lambda^\\circ(\\text{HCl}) = 426$, $\\Lambda^\\circ(\\text{CH}_3\\text{COONa}) = 91$, and $\\Lambda^\\circ(\\text{NaCl}) = 126\\text{ S cm}^2\\text{mol}^{-1}$, find $\\Lambda^\\circ(\\text{CH}_3\\text{COOH})$.",
+      "ans": "391",
+      "sol": "$426 + 91 - 126 = 391\\text{ S cm}^2\\text{mol}^{-1}$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "What is the reduction potential (in V, to 3 decimal places) of a hydrogen electrode at $298\\text{ K}$, $P_{\\text{H}_2}=1\\text{ atm}$, and $\\text{pH}=2$?",
+      "ans": "-0.118",
+      "sol": "$E = -0.0591 \\times 2 = -0.118\\text{ V}$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "faraday",
+      "q": "How many Faradays of electricity are required to reduce $1\\text{ mol}$ of $\\text{MnO}_4^-$ to $\\text{Mn}^{2+}$ in acidic medium?",
+      "ans": "5",
+      "sol": "Change in OS is $+7 \\to +2$, so $5\\text{ mol }e^- = 5\\text{ F}$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "Given $E^\\circ(\\text{Fe}^{3+}/\\text{Fe}^{2+}) = +0.77\\text{ V}$ and $E^\\circ(\\text{Fe}^{2+}/\\text{Fe}) = -0.44\\text{ V}$, calculate $E^\\circ(\\text{Fe}^{3+}/\\text{Fe})$ (in V, to 3 decimal places).",
+      "ans": "-0.037",
+      "sol": "$E_3^\\circ = \\dfrac{1(0.77) + 2(-0.44)}{3} = \\dfrac{-0.11}{3} = -0.037\\text{ V}$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "A $0.01\\text{ M}$ weak acid has $\\kappa = 1.95\\times 10^{-4}\\text{ S cm}^{-1}$ and $\\Lambda_m^\\circ = 390\\text{ S cm}^2\\text{mol}^{-1}$. Find its degree of dissociation $\\alpha$ (to 2 decimal places).",
+      "ans": "0.05",
+      "sol": "$\\Lambda_m = 1000(1.95\\times 10^{-4})/0.01 = 19.5 \\Rightarrow \\alpha = 19.5/390 = 0.05$."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "faraday",
+      "q": "The same charge passes through molten $\\text{AgNO}_3$, $\\text{CuSO}_4$, and $\\text{AlCl}_3$ in series. The mole ratio of $\\text{Ag}:\\text{Cu}:\\text{Al}$ deposited is:",
+      "ans": "(B)",
+      "sol": "Moles $\\propto 1/n_f = 1 : \\frac{1}{2} : \\frac{1}{3} = 6:3:2$.",
+      "opts": [
+        "(A) $1:1:1$",
+        "(B) $6:3:2$",
+        "(C) $1:2:3$",
+        "(D) $2:3:6$"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "Find $\\log_{10} K$ for a reaction with $E^\\circ_{\\text{cell}} = 0.591\\text{ V}$ and $n = 2$ at $298\\text{ K}$.",
+      "ans": "20",
+      "sol": "$\\log_{10} K = \\dfrac{2 \\times 0.591}{0.0591} = 20$."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "Which metal can displace $\\text{Cu}^{2+}$ ($E^\\circ=+0.34\\text{ V}$) from solution spontaneously?",
+      "ans": "(C)",
+      "sol": "Lower SRP means stronger reducing agent ($\\text{Zn}$ reduces $\\text{Cu}^{2+}$).",
+      "opts": [
+        "(A) $\\text{Ag}$ ($+0.80\\text{ V}$)",
+        "(B) $\\text{Au}$ ($+1.50\\text{ V}$)",
+        "(C) $\\text{Zn}$ ($-0.76\\text{ V}$)",
+        "(D) $\\text{Pt}$ ($+1.20\\text{ V}$)"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "A conductivity cell has resistance $200\\;\\Omega$ with a solution of $\\kappa = 0.01\\text{ S cm}^{-1}$. Find the cell constant $G^*$ (in $\\text{cm}^{-1}$).",
+      "ans": "2",
+      "sol": "$G^* = \\kappa R = 0.01 \\times 200 = 2\\text{ cm}^{-1}$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "faraday",
+      "q": "How long (in seconds) must a $9.65\\text{ A}$ current flow to deposit $1.08\\text{ g}$ of $\\text{Ag}$ ($M=108, n_f=1, F=96500$)?",
+      "ans": "100",
+      "sol": "$n = 0.01\\text{ mol} \\Rightarrow Q = 0.01 \\times 96500 = 965\\text{ C} \\Rightarrow t = 965/9.65 = 100\\text{ s}$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "For a concentration cell $\\text{Zn}|\\text{Zn}^{2+}(C_1)||\\text{Zn}^{2+}(C_2)|\\text{Zn}$, the cell works spontaneously when:",
+      "ans": "(B)",
+      "sol": "$E = \\frac{0.0591}{2}\\log_{10}(C_2/C_1) > 0 \\iff C_2 > C_1$.",
+      "opts": [
+        "(A) $C_1 > C_2$",
+        "(B) $C_2 > C_1$",
+        "(C) $C_1 = C_2$",
+        "(D) Never"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "For a $0.05\\text{ M}$ weak acid with $\\alpha = 0.05$ (from Kohlrausch data above), calculate $K_a$ in units of $10^{-4}\\text{ M}$ (to 2 decimal places).",
+      "ans": "1.25",
+      "sol": "$K_a \\approx C\\alpha^2 = 0.05 \\times 0.0025 = 1.25\\times 10^{-4}\\text{ M}$."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "The SI unit of molar conductivity $\\Lambda_m$ is:",
+      "ans": "(B)",
+      "sol": "$\\Lambda_m = \\kappa/C$ has SI unit $\\text{S m}^2\\text{ mol}^{-1}$.",
+      "opts": [
+        "(A) $\\text{S m}^{-1}$",
+        "(B) $\\text{S m}^2\\text{ mol}^{-1}$",
+        "(C) $\\Omega\\text{ m}$",
+        "(D) $\\text{S cm}^{-1}$"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "faraday",
+      "q": "How many moles of $\\text{O}_2$ gas are liberated at the anode by passing $4\\text{ F}$ of charge through dilute $\\text{H}_2\\text{SO}_4$?",
+      "ans": "1",
+      "sol": "$2\\text{H}_2\\text{O} \\to \\text{O}_2 + 4\\text{H}^+ + 4e^- \\implies 4\\text{ F} = 1\\text{ mol O}_2$."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "Which plot gives a straight line with negative slope for a strong electrolyte ($\\text{KCl}$)?",
+      "ans": "(B)",
+      "sol": "Debye–Hückel–Onsager: $\\Lambda_m = \\Lambda_m^\\circ - A\\sqrt{C}$.",
+      "opts": [
+        "(A) $\\Lambda_m$ vs $C$",
+        "(B) $\\Lambda_m$ vs $\\sqrt{C}$",
+        "(C) $\\kappa$ vs $1/C$",
+        "(D) $\\Lambda_m$ vs $C^2$"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "The standard potential of the Standard Hydrogen Electrode (SHE) at all temperatures is defined as:",
+      "ans": "(C)",
+      "sol": "By IUPAC convention, $E^\\circ(\\text{H}^+/\\text{H}_2) = 0.00\\text{ V}$.",
+      "opts": [
+        "(A) $+1.00\\text{ V}$",
+        "(B) $-1.00\\text{ V}$",
+        "(C) $0.00\\text{ V}$",
+        "(D) $+0.59\\text{ V}$"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "faraday",
+      "q": "What charge (in Faradays) is needed to reduce $1\\text{ mol}$ of $\\text{Al}^{3+}$ to $\\text{Al}(s)$?",
+      "ans": "3",
+      "sol": "$\\text{Al}^{3+} + 3e^- \\to \\text{Al} \\implies 3\\text{ F}$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "Rusting of iron is thermodynamically equivalent to a miniature:",
+      "ans": "(B)",
+      "sol": "Iron acts as anode ($\\text{Fe}\\to\\text{Fe}^{2+}$) and $\\text{O}_2$ reduces at cathode.",
+      "opts": [
+        "(A) Electrolytic cell",
+        "(B) Electrochemical (galvanic) cell",
+        "(C) Fuel cell",
+        "(D) Dry cell"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "nernst-gibbs",
+      "q": "If $E^\\circ_{\\text{cell}}$ is $+0.5\\text{ V}$, what is the sign of $\\Delta G^\\circ$? Enter $-1$ for negative, $+1$ for positive.",
+      "ans": "-1",
+      "sol": "$\\Delta G^\\circ = -nFE^\\circ < 0$ (spontaneous)."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "Which fuel is used in the classic Apollo $\\text{H}_2\\text{-O}_2$ fuel cell?",
+      "ans": "(A)",
+      "sol": "Direct conversion of $\\text{H}_2 + \\frac{1}{2}\\text{O}_2 \\to \\text{H}_2\\text{O}$ at ~70% efficiency.",
+      "opts": [
+        "(A) Hydrogen + Oxygen",
+        "(B) Methane + Air",
+        "(C) Zinc + $\\text{MnO}_2$",
+        "(D) Lead + $\\text{H}_2\\text{SO}_4$"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "cond-cells",
+      "q": "Find $\\Lambda_m$ (in $\\text{S cm}^2\\text{mol}^{-1}$) when $\\kappa = 0.02\\text{ S cm}^{-1}$ and $M = 0.2\\text{ mol/L}$.",
+      "ans": "100",
+      "sol": "$\\Lambda_m = 1000(0.02)/0.2 = 100\\text{ S cm}^2\\text{mol}^{-1}$."
+    }
+  ]
+}

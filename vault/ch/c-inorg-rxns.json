@@ -1,0 +1,579 @@
+{
+  "id": "c-inorg-rxns",
+  "handbookId": "C11",
+  "subject": "Chemistry",
+  "branch": "Inorganic",
+  "ntaUnit": "Cross-Unit Bonus (mislabeled p-Block Adv in source PDF)",
+  "title": "Complete Inorganic Reactions (Bonus)",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=Vh1HPlytT8g",
+  "videoTitle": "COMPLETE INORGANIC CHEMISTRY Reactions in 1 Shot - All Concepts, Tricks | JEE Main & Advanced",
+  "duration": "4:42:20",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (5,483 Hindi/English auto-caption segments + 0 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "No YouTube chapter markers exist for Vh1HPlytT8g; timestamps below are estimated proportionally across the 4:42:20 runtime (UNVERIFIED exact second).",
+      "Video includes pre-2024 Hydrogen/s-Block/Metallurgy reactions — skip those for JEE Main 2027."
+    ]
+  },
+  "priority": {
+    "rank": "Cross-Unit Inorganic Revision (Corrected Title)",
+    "avgQs": 1.0,
+    "shiftsSeen": "Cross-unit (U9–U12 & U20)",
+    "trend": "Source PDF mislabeled this 'p-Block Adv'; actual title is Complete Inorganic Rxns",
+    "prerequisites": [
+      "Periodicity (C9)",
+      "Bonding (C10)",
+      "d- & f-Block (C12)"
+    ],
+    "bankPyqCount": 75,
+    "bankLink": {
+      "subj": "c",
+      "ch": 13
+    },
+    "studyLink": "C12"
+  },
+  "coreNotes": [
+    {
+      "id": "ov-sec-disprop",
+      "title": "Disproportionation & Hydrolysis Classics",
+      "ts": "00:25:00",
+      "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=1500s",
+      "points": [
+        {
+          "text": "Cold dil. NaOH + $\\mathrm{Cl_2 \\to NaCl + NaOCl + H_2O}$ (bleach); hot conc. NaOH + $\\mathrm{Cl_2 \\to 5NaCl + NaClO_3 + 3H_2O}$ (chlorate).",
+          "ts": "00:25:00",
+          "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=1500s"
+        },
+        {
+          "text": "$\\mathrm{P_4 + 3NaOH + 3H_2O \\to PH_3 + 3NaH_2PO_2}$ (phosphine + hypophosphite).",
+          "ts": "01:10:00",
+          "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=4200s"
+        },
+        {
+          "text": "Non-metal halide hydrolysis usually keeps the central atom OS unchanged (e.g., $\\mathrm{PCl_3 \\to H_3PO_3}$, $\\mathrm{PCl_5 \\to H_3PO_4}$, $\\mathrm{SiCl_4 \\to Si(OH)_4}$); **$\\mathrm{CCl_4}$** does NOT hydrolyse (no vacant $d$-orbitals!).",
+          "ts": "01:55:00",
+          "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=6900s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-thermal",
+      "title": "Thermal Decomposition & Heating Rules",
+      "ts": "02:45:00",
+      "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=9900s",
+      "points": [
+        {
+          "text": "Ammonium salts: $\\mathrm{NH_4NO_2 \\xrightarrow{\\Delta} N_2 + 2H_2O}$; $\\mathrm{NH_4NO_3 \\xrightarrow{\\Delta} N_2O + 2H_2O}$; $\\mathrm{(NH_4)_2Cr_2O_7 \\xrightarrow{\\Delta} N_2 + Cr_2O_3}$ (green volcano!).",
+          "ts": "02:45:00",
+          "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=9900s"
+        },
+        {
+          "text": "Metal nitrates: Group 1 (except Li) give $\\mathrm{MNO_2 + \\frac{1}{2}O_2}$; Li & Group 2 / heavy metals give $\\mathrm{MO + NO_2 + O_2}$.",
+          "ts": "03:30:00",
+          "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=12600s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Cl₂ + Cold Dil. NaOH",
+      "latex": "\\mathrm{Cl_2 + 2NaOH \\to NaCl + NaOCl + H_2O}",
+      "units": "1:1 disproportionation",
+      "condition": "Cold, dilute NaOH (0→−1,+1).",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=1500s"
+    },
+    {
+      "name": "Cl₂ + Hot Conc. NaOH",
+      "latex": "\\mathrm{3Cl_2 + 6NaOH \\to 5NaCl + NaClO_3 + 3H_2O}",
+      "units": "5:1 disproportionation",
+      "condition": "Hot, concentrated NaOH (0→−1,+5).",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=1500s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Cold vs Hot NaOH Disproportionation of Halogens",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Cl₂ + NaOH Products\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Cl₂ + NaOH Products</text>\n  <rect x=\"34\" y=\"42\" width=\"232\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"150\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">Cold & Dilute</text><text x=\"150\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">NaCl + NaOCl</text><text x=\"150\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">OS: −1 & +1</text><text x=\"150\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Bleaching</text><rect x=\"274\" y=\"42\" width=\"232\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"390\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">Hot & Concentrated</text><text x=\"390\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">5 NaCl + NaClO₃</text><text x=\"390\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">OS: −1 & +5</text><text x=\"390\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Chlorate</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Exact ratio 5:1 in hot conc. NaOH is a repeated JEE numerical trap</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=1500s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Redox Heating Shortcut for NH₄⁺ Salts",
+      "trick": "Pair $\\mathrm{NH_4^+}$ with oxidising anion: count O atoms to remove H₂O first — $\\mathrm{NH_4NO_2 - 2H_2O = N_2}$; $\\mathrm{NH_4NO_3 - 2H_2O = N_2O}$!",
+      "fails": "FAILS for $\\mathrm{NH_4Cl}$ (non-oxidising Cl⁻ simply sublimates/dissociates into $\\mathrm{NH_3 + HCl}$!).",
+      "url": "https://www.youtube.com/watch?v=Vh1HPlytT8g&t=9900s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Inorganic Reactions",
+    "mustKnow": [
+      "Cold dil. NaOH + Cl₂ → NaCl + NaOCl. Hot conc. NaOH + Cl₂ → 5NaCl + NaClO₃.",
+      "P₄ + NaOH + H₂O → PH₃ + 3NaH₂PO₂.",
+      "NH₄NO₂ → N₂ | NH₄NO₃ → N₂O | (NH₄)₂Cr₂O₇ → N₂ + Cr₂O₃ (green).",
+      "CCl₄ does NOT hydrolyse (no vacant d-orbitals); SiCl₄ fumes in moist air.",
+      "Skip Hydrogen/s-Block/Metallurgy segments in this video for JEE Main 2027."
+    ],
+    "formulas": [
+      "3Cl₂ + 6NaOH(hot) → 5NaCl + NaClO₃ + 3H₂O",
+      "PCl₃ + 3H₂O → H₃PO₃ + 3HCl"
+    ],
+    "trapKillers": [
+      "Check cold vs hot NaOH!",
+      "NH₄NO₃ gives N₂O (laughing gas), NOT N₂."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "$\\mathrm{Cl_2}$ + **hot conc.** NaOH gives:",
+      "ans": "(B)",
+      "sol": "5:1 ratio of $\\mathrm{NaCl : NaClO_3}$.",
+      "opts": [
+        "(A) NaCl + NaOCl",
+        "(B) NaCl + NaClO₃",
+        "(C) NaCl + NaClO₄",
+        "(D) Only NaCl"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Heating $\\mathrm{NH_4NO_2}$ produces:",
+      "ans": "(A)",
+      "sol": "$\\mathrm{NH_4NO_2 \\to N_2 + 2H_2O}$.",
+      "opts": [
+        "(A) N₂",
+        "(B) N₂O",
+        "(C) NO",
+        "(D) NO₂"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Heating $\\mathrm{NH_4NO_3}$ produces:",
+      "ans": "(B)",
+      "sol": "Laughing gas $\\mathrm{N_2O}$.",
+      "opts": [
+        "(A) N₂",
+        "(B) N₂O",
+        "(C) NH₃",
+        "(D) N₂O₅"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Which tetrachloride does NOT hydrolyse in water?",
+      "ans": "(B)",
+      "sol": "C has no vacant $d$-orbitals.",
+      "opts": [
+        "(A) SiCl₄",
+        "(B) CCl₄",
+        "(C) GeCl₄",
+        "(D) SnCl₄"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Hydrolysis of $\\mathrm{PCl_3}$ gives:",
+      "ans": "(B)",
+      "sol": "OS +3 preserved ⇒ $\\mathrm{H_3PO_3}$.",
+      "opts": [
+        "(A) H₃PO₄",
+        "(B) H₃PO₃",
+        "(C) H₃PO₂",
+        "(D) PH₃"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Green residue from heating $\\mathrm{(NH_4)_2Cr_2O_7}$ is:",
+      "ans": "(B)",
+      "sol": "Chromium(III) oxide (green).",
+      "opts": [
+        "(A) CrO₃",
+        "(B) Cr₂O₃",
+        "(C) CrCl₃",
+        "(D) Cr(OH)₃"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "In $3\\mathrm{Cl_2 + 6NaOH(hot) \\to 5NaCl + NaClO_3 + 3H_2O}$, oxidation state of Cl in $\\mathrm{NaClO_3}$ is:",
+      "ans": "5",
+      "sol": "$+1 + x - 6 = 0 \\Rightarrow x = +5$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Ratio of $\\mathrm{Cl^- : ClO_3^-}$ formed in hot conc. NaOH + $\\mathrm{Cl_2}$ is:",
+      "ans": "5",
+      "sol": "$5:1 \\Rightarrow 5$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "$\\mathrm{P_4 + NaOH + H_2O}$ yields $\\mathrm{PH_3}$ and:",
+      "ans": "(B)",
+      "sol": "Sodium hypophosphite.",
+      "opts": [
+        "(A) Na₃PO₄",
+        "(B) NaH₂PO₂",
+        "(C) Na₂HPO₃",
+        "(D) H₃PO₄"
+      ]
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Oxidation state of N in $\\mathrm{N_2O}$ is:",
+      "ans": "1",
+      "sol": "$2x - 2 = 0 \\Rightarrow x = +1$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Heating $\\mathrm{KNO_3}$ strongly gives $\\mathrm{O_2}$ and:",
+      "ans": "(B)",
+      "sol": "Heavy alkali nitrates stop at nitrite.",
+      "opts": [
+        "(A) K₂O",
+        "(B) KNO₂",
+        "(C) NO₂",
+        "(D) KO₂"
+      ]
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Sum of moles of $\\mathrm{HCl}$ produced per mole of $\\mathrm{SiCl_4}$ completely hydrolysed:",
+      "ans": "4",
+      "sol": "$\\mathrm{SiCl_4 + 4H_2O \\to Si(OH)_4 + 4HCl}$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "$\\mathrm{F_2}$ does NOT disproportionate in cold NaOH; instead it produces $\\mathrm{NaF}$, $\\mathrm{H_2O}$, and:",
+      "ans": "(A)",
+      "sol": "F cannot show positive OS (+1/+5). With cold dil. NaOH → $\\mathrm{OF_2}$ (with hot conc. → $\\mathrm{O_2}$).",
+      "opts": [
+        "(A) OF₂",
+        "(B) NaOF",
+        "(C) O₃",
+        "(D) NaFO₃"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "How many moles of $\\mathrm{NaOH}$ are consumed per mole of $\\mathrm{Cl_2}$ in hot conc. reaction?",
+      "ans": "2",
+      "sol": "$6/3 = 2$ mol NaOH per mol Cl₂."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Which nitrate gives $\\mathrm{NO_2}$ + $\\mathrm{O_2}$ + oxide on heating?",
+      "ans": "(C)",
+      "sol": "All heavy-metal & Group-2 nitrates (and LiNO₃) give oxide + NO₂ + O₂.",
+      "opts": [
+        "(A) NaNO₃",
+        "(B) KNO₃",
+        "(C) Pb(NO₃)₂",
+        "(D) RbNO₃"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Complete hydrolysis of $\\mathrm{PCl_5}$ yields:",
+      "ans": "(B)",
+      "sol": "OS +5 preserved.",
+      "opts": [
+        "(A) H₃PO₃",
+        "(B) H₃PO₄",
+        "(C) H₃PO₂",
+        "(D) HPO₃"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Number of moles of $\\mathrm{N_2}$ released when 2 mol $\\mathrm{(NH_4)_2Cr_2O_7}$ decomposes:",
+      "ans": "2",
+      "sol": "1:1 molar ratio."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Which element is **both** oxidised and reduced in $\\mathrm{P_4 + NaOH + H_2O}$?",
+      "ans": "(C)",
+      "sol": "P goes $0 \\to -3$ ($\\mathrm{PH_3}$) and $0 \\to +1$ ($\\mathrm{NaH_2PO_2}$).",
+      "opts": [
+        "(A) O",
+        "(B) H",
+        "(C) P",
+        "(D) Na"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Sum of OS of P in $\\mathrm{PH_3}$ and $\\mathrm{NaH_2PO_2}$ (signed algebraic sum):",
+      "ans": "-2",
+      "sol": "$-3 + (+1) = \\mathbf{-2}$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Sum of moles of gases ($\\mathrm{NO_2 + O_2}$) from heating **2 mol** $\\mathrm{Pb(NO_3)_2}$:",
+      "ans": "5",
+      "sol": "$2\\mathrm{Pb(NO_3)_2 \\to 2PbO + 4NO_2 + O_2}$ ⇒ $4 + 1 = \\mathbf{5}$ mol gas."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Which compound gives **white fumes** in moist air?",
+      "ans": "(B)",
+      "sol": "Rapid hydrolysis releases HCl fumes.",
+      "opts": [
+        "(A) CCl₄",
+        "(B) SiCl₄",
+        "(C) CHCl₃",
+        "(D) CF₄"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Heating $\\mathrm{AgNO_3}$ strongly gives NO₂, O₂, and:",
+      "ans": "(B)",
+      "sol": "Noble metal oxides decompose further to metal (Ag / Hg).",
+      "opts": [
+        "(A) Ag₂O",
+        "(B) Ag metal",
+        "(C) AgNO₂",
+        "(D) AgN₃"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "In $\\mathrm{Cl_2}$ + cold dil. NaOH, what is the $n$-factor of $\\mathrm{Cl_2}$?",
+      "ans": "1",
+      "sol": "$0 \\to -1$ and $0 \\to +1$: 1 $e^-$ transferred per $\\mathrm{Cl_2}$."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Which is **active** bleaching component in bleaching powder?",
+      "ans": "(B)",
+      "sol": "Hypochlorite releases nascent [O].",
+      "opts": [
+        "(A) CaCl₂",
+        "(B) OCl⁻ (hypochlorite)",
+        "(C) Ca(OH)₂",
+        "(D) ClO₄⁻"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Which undergoes disproportionation in alkali?",
+      "ans": "(B)",
+      "sol": "Cl₂ disproportionates; F₂ cannot show +ve OS.",
+      "opts": [
+        "(A) F₂",
+        "(B) Cl₂",
+        "(C) Ne",
+        "(D) Ar"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Number of HCl moles from complete hydrolysis of 1 mol $\\mathrm{PCl_3}$:",
+      "ans": "3",
+      "sol": "$\\mathrm{PCl_3 + 3H_2O \\to H_3PO_3 + 3HCl}$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Moles of $\\mathrm{H_2O}$ formed when 1 mol $\\mathrm{NH_4NO_3}$ decomposes:",
+      "ans": "2",
+      "sol": "$\\mathrm{NH_4NO_3 \\to N_2O + 2H_2O}$."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-thermal",
+      "q": "Which gas is called **laughing gas**?",
+      "ans": "(B)",
+      "sol": "Nitrous oxide $\\mathrm{N_2O}$.",
+      "opts": [
+        "(A) NO",
+        "(B) N₂O",
+        "(C) NO₂",
+        "(D) N₂O₃"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "$\\mathrm{P_4O_6}$ + cold $\\mathrm{H_2O}$ gives:",
+      "ans": "(A)",
+      "sol": "OS +3 preserved ⇒ phosphorous acid.",
+      "opts": [
+        "(A) H₃PO₃",
+        "(B) H₃PO₄",
+        "(C) PH₃",
+        "(D) H₃PO₂"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-disprop",
+      "q": "Which reacts with $\\mathrm{H_2O}$ to give **H₂O₂**?",
+      "ans": "(B)",
+      "sol": "Peroxide gives $\\mathrm{H_2O_2}$; superoxide ($\\mathrm{KO_2}$) gives $\\mathrm{H_2O_2 + O_2}$ (both produce $\\mathrm{H_2O_2}$, Na₂O₂ is the pure textbook peroxide).",
+      "opts": [
+        "(A) Na₂O",
+        "(B) Na₂O₂",
+        "(C) KO₂",
+        "(D) CaO"
+      ]
+    }
+  ]
+}

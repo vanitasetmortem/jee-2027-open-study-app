@@ -1,0 +1,670 @@
+{
+  "id": "c01a-mole-concept",
+  "handbookId": "C1",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 1 — Some Basic Concepts in Chemistry",
+  "title": "Mole Concept & Concentration Terms",
+  "teacher": "Rahul Dudi Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=5PdbKTtfIY8",
+  "videoTitle": "Mole Concept FULL CHAPTER | Class 11th Physical Chemistry | Chapter 1 | Arjuna JEE",
+  "duration": "3:32:20",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (4,504 Hindi/English auto-caption segments + 16 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; slide-specific stoichiometry flowcharts and homework problems at 3:22:52 are UNVERIFIED.",
+      "Numerical gas-volume STP convention: modern IUPAC uses 22.7 L/mol at 1 bar, 273.15 K; legacy NTA/NCERT questions often use 22.4 L/mol at 1 atm, 273.15 K — always check which value the question states.",
+      "Exact Hindi shortcut phrases from auto-captions are rewritten in verified English prose; confirm phrasing against the timestamped clip."
+    ]
+  },
+  "priority": {
+    "rank": "#11 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.1,
+    "shiftsSeen": "49 / 58 (2024–2026)",
+    "trend": "2024: 1.1 → 2025: 1.4 → 2026: 0.8 Qs/paper",
+    "prerequisites": [
+      "None — foundational Physical Chemistry chapter"
+    ],
+    "bankPyqCount": 122,
+    "bankLink": {
+      "subj": "c",
+      "ch": 0
+    },
+    "studyLink": "C1"
+  },
+  "coreNotes": [
+    {
+      "id": "laws-mass",
+      "title": "Laws of Chemical Combination & Atomic Mass",
+      "ts": "0:05:54",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=354s",
+      "points": [
+        {
+          "text": "<strong>Law of Conservation of Mass</strong> (Lavoisier): total mass of reactants equals total mass of products in a closed system (ignoring nuclear mass defect $E=mc^2$).",
+          "ts": "0:07:15",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=435s"
+        },
+        {
+          "text": "<strong>Gay-Lussac's Law of Gaseous Volumes</strong>: at constant $T,P$, reacting and product gases combine in simple whole-number volume ratios equal to their stoichiometric coefficients.",
+          "ts": "0:25:30",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=1530s"
+        },
+        {
+          "text": "<strong>Avogadro's Law</strong>: equal volumes of all ideal gases at the same $T,P$ contain equal numbers of molecules ($V \\propto n$).",
+          "ts": "0:32:46",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=1966s"
+        },
+        {
+          "text": "<strong>Average Atomic Mass</strong>: $M_{\\text{avg}} = \\dfrac{\\sum x_i A_i}{\\sum x_i}$, where $x_i$ is fractional/percentage abundance of isotope $i$. Always lies strictly between the lightest and heaviest isotope masses.",
+          "ts": "0:52:23",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=3143s"
+        },
+        {
+          "text": "<strong>1 amu (u)</strong> $= \\dfrac{1}{12}$ of mass of one $^{12}\\text{C}$ atom $= 1.6605 \\times 10^{-24}\\text{ g} = \\dfrac{1}{N_A}\\text{ g}$. Gram atomic mass (g/mol) equals atomic mass in amu numerically.",
+          "ts": "0:59:42",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=3582s"
+        }
+      ]
+    },
+    {
+      "id": "mole-ef",
+      "title": "Mole Relations, % Composition & Empirical Formula",
+      "ts": "1:06:00",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=3960s",
+      "points": [
+        {
+          "text": "Three golden mole bridges: $n = \\dfrac{w}{M} = \\dfrac{N}{N_A} = \\dfrac{V_{\\text{STP, 1 atm}}}{22.4\\text{ L}} = \\dfrac{V_{\\text{STP, 1 bar}}}{22.7\\text{ L}}$ (gas volume bridge applies <strong>only to gases</strong>, never liquids/solids).",
+          "ts": "1:06:00",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=3960s"
+        },
+        {
+          "text": "<strong>Percentage Composition</strong>: $\\%\\text{element} = \\dfrac{k \\cdot A}{M_{\\text{compound}}} \\times 100$. For minimum molecular weight of a biomolecule containing 1 atom of element X, set $k=1 \\Rightarrow M_{\\min} = \\dfrac{100\\,A}{\\%X}$.",
+          "ts": "1:29:49",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=5389s"
+        },
+        {
+          "text": "<strong>Empirical → Molecular Formula</strong>: divide each element's % by its atomic mass to get mole ratio; divide all by the smallest ratio; scale to smallest integers. Then $n = \\dfrac{M_{\\text{molecular}}}{M_{\\text{empirical}}}$ and $\\text{MF} = n \\times \\text{EF}$.",
+          "ts": "1:43:17",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=6197s"
+        }
+      ]
+    },
+    {
+      "id": "stoich-lr",
+      "title": "Stoichiometry, Limiting Reagent & POAC",
+      "ts": "2:00:22",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=7222s",
+      "points": [
+        {
+          "text": "Always <strong>balance the equation first</strong>. Stoichiometric coefficients express <em>mole ratios</em> (and volume ratios for ideal gases at same $T,P$), never mass ratios directly.",
+          "ts": "2:00:22",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=7222s"
+        },
+        {
+          "text": "<strong>Limiting Reagent (LR)</strong>: compute $n_i / \\nu_i$ for every reactant; the <strong>smallest ratio</strong> identifies LR. All products and leftover reactants are calculated strictly from LR.",
+          "ts": "2:30:01",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=9001s"
+        },
+        {
+          "text": "<strong>Percentage Yield</strong> $= \\dfrac{\\text{actual product}}{\\text{theoretical product from LR}} \\times 100$. In consecutive reactions, multiply fractional yields: $y_{\\text{net}} = y_1 y_2 \\cdots$.",
+          "ts": "2:30:01",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=9001s"
+        },
+        {
+          "text": "<strong>POAC (Principle of Atom Conservation)</strong>: if an atom X is conserved in a reaction sequence without needing full balancing, $(\\text{moles of X in reactant}) = (\\text{moles of X in product})$.",
+          "ts": "2:00:22",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=7222s"
+        }
+      ]
+    },
+    {
+      "id": "conc-terms",
+      "title": "Concentration Terms & Interconversions",
+      "ts": "2:47:16",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s",
+      "points": [
+        {
+          "text": "<strong>Temperature-dependent</strong> (contain volume $V$): Molarity $M = \\dfrac{n}{V_{\\text{L}}}$, Normality $N = n_f M$, % w/V, % V/V, strength (g/L).",
+          "ts": "2:47:16",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+        },
+        {
+          "text": "<strong>Temperature-independent</strong> (mass/mole ratios only): Molality $m = \\dfrac{n_{\\text{solute}}}{W_{\\text{solvent (kg)}}}$, Mole fraction $\\chi_i = \\dfrac{n_i}{\\sum n}$, % w/w, ppm (by mass).",
+          "ts": "2:47:16",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+        },
+        {
+          "text": "<strong>Dilution & Mixing</strong>: $M_1 V_1 = M_2 V_2$; when mixing non-reacting solutions of the same solute, $M_{\\text{mix}} = \\dfrac{M_1 V_1 + M_2 V_2}{V_1 + V_2}$ (assuming additive volumes).",
+          "ts": "2:47:16",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+        },
+        {
+          "text": "<strong>Key interconversion</strong>: $M = \\dfrac{10 \\cdot d \\cdot (\\%\\text{w/w})}{M_{\\text{solute}}}$ ($d$ in g/mL), and $m = \\dfrac{1000\\,M}{1000\\,d - M \\cdot M_{\\text{solute}}}$.",
+          "ts": "2:47:16",
+          "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Average Atomic Mass",
+      "latex": "M_{\\text{avg}} = \\frac{\\sum x_i A_i}{100}",
+      "units": "$\\text{g/mol or u}$",
+      "condition": "Isotopic % abundances $x_i$ sum to 100",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=3143s"
+    },
+    {
+      "name": "Mole Equivalence Bridges",
+      "latex": "n = \\frac{w}{M} = \\frac{N}{N_A} = \\frac{V_{\\text{gas}}}{22.4\\text{ L}}",
+      "units": "$\\text{mol}$",
+      "condition": "22.4 L at 1 atm, 273 K (22.7 L at 1 bar, 273.15 K); gases only",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=3960s"
+    },
+    {
+      "name": "Molarity from % w/w & Density",
+      "latex": "M = \\frac{10\\,d\\,(\\%\\text{w/w})}{M_{\\text{solute}}}",
+      "units": "$\\text{mol/L}$",
+      "condition": "Density $d$ in g/mL; $M_{\\text{solute}}$ in g/mol",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+    },
+    {
+      "name": "Molality from Molarity",
+      "latex": "m = \\frac{1000\\,M}{1000\\,d - M\\,M_{\\text{solute}}}",
+      "units": "$\\text{mol/kg}$",
+      "condition": "Density $d$ in g/mL; valid for single solute",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+    },
+    {
+      "name": "Mole Fraction & Molality",
+      "latex": "m = \\frac{1000\\,\\chi_B}{\\chi_A\\,M_A}",
+      "units": "$\\text{mol/kg}$",
+      "condition": "Solvent $A$ with molar mass $M_A$ in g/mol",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "The Mole Conversion Hub (Avoid Liquid/Solid 22.4 L Trap)",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Mole Concept — Central Conversion Map\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Mole Concept — Central Conversion Map</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">MASS (g)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Divide by M</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">to get moles</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Multiply by M</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">for mass (w)</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">MOLES (n)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Central Bridge</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">w/M = N/N_A</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">= V/22.4 L (gas)</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">= M × V_L (soln)</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">PARTICLES / GAS</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">× N_A for atoms</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">or molecules</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">× 22.4 L ONLY</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">for ideal gas STP</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Never apply 22.4 L/mol to liquid H₂O or solid NaCl — only ideal gases at 1 atm, 0 °C.</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=3960s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Instant LR Ratio Test",
+      "trick": "Compute $r_i = \\dfrac{\\text{given moles}}{\\text{coefficient}}$ for every reactant; smallest $r_i$ is LR, and moles of any product $= \\nu_{\\text{prod}} \\times r_{\\text{LR}}$.",
+      "fails": "Fails if the chemical equation is unbalanced or if you plug in grams instead of moles.",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=9001s"
+    },
+    {
+      "name": "POAC Shortcut (Skip Balancing)",
+      "trick": "Equate moles of a conserved atom between one reactant and one product (e.g., for $\\text{KClO}_3 \\to \\text{KCl} + \\text{O}_2$, $3\\,n_{\\text{KClO}_3} = 2\\,n_{\\text{O}_2}$).",
+      "fails": "Fails if the tracked atom splits into two products and you only write one product term.",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=7222s"
+    },
+    {
+      "name": "10·d·%/M Molarity Formula",
+      "trick": "For concentrated acids/bases (e.g., 98% w/w $\\text{H}_2\\text{SO}_4$, $d=1.84$), compute $M = 10 \\times 1.84 \\times 98 / 98 = 18.4\\text{ M}$ in 3 seconds.",
+      "fails": "Fails if density is given in kg/L or kg/m³ (convert to g/mL first) or if % is w/V instead of w/w.",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+    },
+    {
+      "name": "Minimum Molar Mass Trick",
+      "trick": "For minimum MW from mass % of a single element X, assume 1 atom of X: $M_{\\min} = 100 A_X / (\\%X)$.",
+      "fails": "Fails if the molecule actually contains 2 or more atoms of X — gives only a lower bound (actual MW is an integer multiple).",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=5389s"
+    },
+    {
+      "name": "Temperature-Proof Filter",
+      "trick": "When asked which concentration term is independent of temperature, immediately eliminate anything whose symbol/definition involves volume ($M, N$, % w/V, g/L).",
+      "fails": "Fails only when comparing non-standard definitions using mass-based volume conversions.",
+      "url": "https://www.youtube.com/watch?v=5PdbKTtfIY8&t=10036s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Mole Concept",
+    "mustKnow": [
+      "1 amu = 1.66 × 10⁻²⁴ g = 1/N_A g; N_A = 6.022 × 10²³ mol⁻¹.",
+      "22.4 L/mol (1 atm, 273 K) vs 22.7 L/mol (1 bar, 273.15 K) — gases ONLY.",
+      "Limiting reagent has the smallest ratio (moles / stoichiometric coefficient).",
+      "M, N, %w/V, %V/V depend on T; m, χ, %w/w, ppm(mass) are independent of T.",
+      "Dilution: M₁V₁ = M₂V₂ (valid for single non-reacting solute).",
+      "Vapour density VD = M/2 (relative to H₂)."
+    ],
+    "formulas": [
+      "M = 10·d·(%w/w) / M_solute",
+      "m = 1000M / (1000d − M·M_solute)",
+      "m = 1000·χ_B / (χ_A·M_A)"
+    ],
+    "trapKillers": [
+      "Don't compute molarity of pure water as 1 M — it is 55.55 M (1000/18).",
+      "Never plug liquid water volume into V/22.4 L.",
+      "Percent yield multiplies across consecutive steps (0.8 × 0.5 = 0.4, not average)."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "Which of the following concentration terms changes when the temperature of an aqueous solution increases from $25^\\circ\\text{C}$ to $50^\\circ\\text{C}$?",
+      "ans": "(C)",
+      "sol": "Molarity depends on solution volume $V$, which expands with temperature; $m$, $\\chi$, and % w/w involve only masses/moles.",
+      "opts": [
+        "(A) Molality ($m$)",
+        "(B) Mole fraction ($\\chi$)",
+        "(C) Molarity ($M$)",
+        "(D) Mass percentage (% w/w)"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "laws-mass",
+      "q": "Equal volumes of $\\text{N}_2$ and $\\text{CO}$ at the same $T$ and $P$ contain equal numbers of:",
+      "ans": "(B)",
+      "sol": "By Avogadro's law, equal volumes of ideal gases at the same $T,P$ contain equal numbers of molecules.",
+      "opts": [
+        "(A) Atoms of different kinds only",
+        "(B) Molecules",
+        "(C) Neutrons only",
+        "(D) Protons always differs"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "mole-ef",
+      "q": "The molar volume $22.4\\text{ L/mol}$ at $273\\text{ K}$ and $1\\text{ atm}$ applies strictly to:",
+      "ans": "(C)",
+      "sol": "The $22.4\\text{ L/mol}$ relation is derived from $PV=nRT$ and holds only for ideal gases.",
+      "opts": [
+        "(A) Any liquid",
+        "(B) Any solid",
+        "(C) Ideal gases",
+        "(D) Aqueous solutions"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "In the reaction $A + 2B \\to C$, $3\\text{ mol}$ of $A$ reacts with $4\\text{ mol}$ of $B$. The limiting reagent is:",
+      "ans": "(B)",
+      "sol": "$r_A = 3/1 = 3$; $r_B = 4/2 = 2$. Smaller ratio is $B$, so $B$ limits product formation to $2\\text{ mol}$ of $C$.",
+      "opts": [
+        "(A) $A$",
+        "(B) $B$",
+        "(C) $C$",
+        "(D) Neither"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "laws-mass",
+      "q": "One unified atomic mass unit ($1\\text{ u}$) is numerically equal to:",
+      "ans": "(B)",
+      "sol": "$1\\text{ u} = \\dfrac{1}{12} \\times \\dfrac{12\\text{ g}}{N_A} = \\dfrac{1}{N_A}\\text{ g} \\approx 1.66\\times 10^{-24}\\text{ g}$.",
+      "opts": [
+        "(A) $N_A\\text{ g}$",
+        "(B) $1/N_A\\text{ g}$",
+        "(C) $12/N_A\\text{ g}$",
+        "(D) $6.022\\times 10^{-23}\\text{ g}$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "The molarity of pure liquid water at $4^\\circ\\text{C}$ ($d = 1\\text{ g/mL}$) is closest to:",
+      "ans": "(C)",
+      "sol": "$1\\text{ L}$ water $= 1000\\text{ g}$; $n = 1000/18 = 55.55\\text{ mol}$.",
+      "opts": [
+        "(A) $1.0\\text{ M}$",
+        "(B) $18.0\\text{ M}$",
+        "(C) $55.55\\text{ M}$",
+        "(D) $100\\text{ M}$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "laws-mass",
+      "q": "Boron has two isotopes $^{10}\\text{B}$ (20% abundance) and $^{11}\\text{B}$ (80% abundance). What is the average atomic mass of boron (in u, to 1 decimal place)?",
+      "ans": "10.8",
+      "sol": "$M_{\\text{avg}} = 10(0.20) + 11(0.80) = 2.0 + 8.8 = 10.8\\text{ u}$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "Calculate the molarity (in mol/L) of a $98\\%$ w/w aqueous $\\text{H}_2\\text{SO}_4$ solution having density $1.84\\text{ g/mL}$ (to 1 decimal place).",
+      "ans": "18.4",
+      "sol": "$M = \\dfrac{10 \\times d \\times \\%\\text{w/w}}{M_{\\text{solute}}} = \\dfrac{10 \\times 1.84 \\times 98}{98} = 18.4\\text{ M}$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "mole-ef",
+      "q": "How many moles of oxygen atoms are present in $0.5\\text{ mol}$ of $\\text{H}_2\\text{SO}_4$?",
+      "ans": "2",
+      "sol": "Each formula unit has $4$ O atoms: $0.5 \\times 4 = 2\\text{ mol}$ of O atoms."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "When $4\\text{ mol}$ of $\\text{H}_2$ and $3\\text{ mol}$ of $\\text{O}_2$ react completely ($2\\text{H}_2 + \\text{O}_2 \\to 2\\text{H}_2\\text{O}$), what mass (in g) of $\\text{H}_2\\text{O}$ forms?",
+      "ans": "72",
+      "sol": "$r_{\\text{H}_2}=4/2=2 < r_{\\text{O}_2}=3/1=3$. So $\\text{H}_2$ is LR $\\Rightarrow 4\\text{ mol H}_2\\text{O} = 4\\times 18 = 72\\text{ g}$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "What is the molality (in mol/kg, to 2 decimal places) of an $18\\%$ w/w aqueous glucose ($\\text{C}_6\\text{H}_{12}\\text{O}_6$, $M=180$) solution?",
+      "ans": "1.22",
+      "sol": "In $100\\text{ g}$ solution: $n = 18/180 = 0.1\\text{ mol}$; solvent mass $= 82\\text{ g} = 0.082\\text{ kg}$; $m = 0.1/0.082 = 1.22\\text{ mol/kg}$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "mole-ef",
+      "q": "An organic compound contains $40\\%$ C, $6.67\\%$ H, and $53.33\\%$ O by mass. If its molar mass is $180\\text{ g/mol}$, its molecular formula is:",
+      "ans": "(D)",
+      "sol": "Mole ratio C:H:O $= 3.33:6.67:3.33 = 1:2:1 \\Rightarrow \\text{EF}=\\text{CH}_2\\text{O}$ ($30\\text{ g/mol}$). $n = 180/30 = 6 \\Rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6$.",
+      "opts": [
+        "(A) $\\text{CH}_2\\text{O}$",
+        "(B) $\\text{C}_2\\text{H}_4\\text{O}_2$",
+        "(C) $\\text{C}_3\\text{H}_6\\text{O}_3$",
+        "(D) $\\text{C}_6\\text{H}_{12}\\text{O}_6$"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "A $3.0\\text{ M}$ aqueous $\\text{NaCl}$ ($M=58.5\\text{ g/mol}$) solution has density $1.25\\text{ g/mL}$. Find its molality (in mol/kg, to 2 decimal places).",
+      "ans": "2.79",
+      "sol": "$m = \\dfrac{1000(3)}{1000(1.25) - 3(58.5)} = \\dfrac{3000}{1250 - 175.5} = \\dfrac{3000}{1074.5} \\approx 2.79\\text{ mol/kg}$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "If $2\\text{ mol}$ of $\\text{N}_2$ reacts with $6\\text{ mol}$ of $\\text{H}_2$ to give $\\text{NH}_3$ at $75\\%$ yield, what mass (in g) of $\\text{NH}_3$ is actually obtained?",
+      "ans": "51",
+      "sol": "Theoretical $\\text{NH}_3 = 4\\text{ mol}$. Actual $= 0.75 \\times 4 = 3\\text{ mol} = 3 \\times 17 = 51\\text{ g}$."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "Using POAC, calculate the volume (in L) of $\\text{O}_2$ gas at $1\\text{ atm}, 273\\text{ K}$ ($22.4\\text{ L/mol}$) released by complete decomposition of $2\\text{ mol}$ of $\\text{KClO}_3$ to $\\text{KCl}$ and $\\text{O}_2$.",
+      "ans": "67.2",
+      "sol": "$3\\,n_{\\text{KClO}_3} = 2\\,n_{\\text{O}_2} \\Rightarrow n_{\\text{O}_2} = 3\\text{ mol} \\Rightarrow V = 3 \\times 22.4 = 67.2\\text{ L}$."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "mole-ef",
+      "q": "A protein contains $0.32\\%$ sulphur by mass ($A_{\\text{S}} = 32$). The minimum possible molar mass of the protein is:",
+      "ans": "(C)",
+      "sol": "$M_{\\min} = \\dfrac{100 \\times 32}{0.32} = 10000\\text{ g/mol}$.",
+      "opts": [
+        "(A) $1000\\text{ g/mol}$",
+        "(B) $3200\\text{ g/mol}$",
+        "(C) $10000\\text{ g/mol}$",
+        "(D) $32000\\text{ g/mol}$"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "When $200\\text{ mL}$ of $0.5\\text{ M HCl}$ is mixed with $300\\text{ mL}$ of $1.0\\text{ M HCl}$ (additive volumes), what is the resulting molarity (in M)?",
+      "ans": "0.8",
+      "sol": "$M_{\\text{mix}} = \\dfrac{200(0.5)+300(1.0)}{500} = \\dfrac{400}{500} = 0.8\\text{ M}$."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "laws-mass",
+      "q": "Which sample contains the greatest number of atoms?",
+      "ans": "(A)",
+      "sol": "Atoms $= \\dfrac{1}{M} \\times 2 N_A$. Smallest molar mass ($M=2$) gives the maximum atoms ($\\text{H}_2$: $N_A$ atoms).",
+      "opts": [
+        "(A) $1\\text{ g H}_2$",
+        "(B) $1\\text{ g O}_2$",
+        "(C) $1\\text{ g N}_2$",
+        "(D) $1\\text{ g Cl}_2$"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "What volume (in mL) of $18\\text{ M H}_2\\text{SO}_4$ must be diluted with water to prepare $600\\text{ mL}$ of $3\\text{ M H}_2\\text{SO}_4$?",
+      "ans": "100",
+      "sol": "$M_1 V_1 = M_2 V_2 \\Rightarrow 18 V_1 = 3 \\times 600 \\Rightarrow V_1 = 100\\text{ mL}$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "A $10\\text{ g}$ sample of impure $\\text{CaCO}_3$ ($M=100$) yields $2.2\\text{ g}$ of $\\text{CO}_2$ ($M=44$) on heating. What is the percentage purity of $\\text{CaCO}_3$?",
+      "ans": "50",
+      "sol": "$n_{\\text{CO}_2} = 2.2/44 = 0.05\\text{ mol} = n_{\\text{CaCO}_3}$. Pure mass $= 0.05 \\times 100 = 5\\text{ g} \\Rightarrow 50\\%$."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "If the mole fraction of a solute in an aqueous solution is $0.1$, its molality (in mol/kg) is closest to:",
+      "ans": "(B)",
+      "sol": "$m = \\dfrac{1000 \\times 0.1}{0.9 \\times 18} = \\dfrac{100}{16.2} = 6.17\\text{ mol/kg}$.",
+      "opts": [
+        "(A) $5.56$",
+        "(B) $6.17$",
+        "(C) $10.0$",
+        "(D) $11.1$"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "In a two-step synthesis $A \\xrightarrow{80\\%} B \\xrightarrow{50\\%} C$ (1:1:1 stoichiometry), how many moles of $C$ are obtained from $5\\text{ mol}$ of $A$?",
+      "ans": "2",
+      "sol": "Net fractional yield $= 0.8 \\times 0.5 = 0.4$. Moles of $C = 5 \\times 0.4 = 2\\text{ mol}$."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "mole-ef",
+      "q": "A gas has a vapour density of $22$ relative to $\\text{H}_2$. Which gas could it be?",
+      "ans": "(B)",
+      "sol": "$M = 2 \\times \\text{VD} = 44\\text{ g/mol}$, which matches $\\text{CO}_2$ ($12 + 32 = 44$).",
+      "opts": [
+        "(A) $\\text{SO}_2$",
+        "(B) $\\text{CO}_2$",
+        "(C) $\\text{NO}_2$",
+        "(D) $\\text{NH}_3$"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "How many grams of $\\text{NaOH}$ ($M=40$) are needed to prepare $250\\text{ mL}$ of a $0.4\\text{ M}$ solution?",
+      "ans": "4",
+      "sol": "$w = M \\times V_{\\text{L}} \\times M_w = 0.4 \\times 0.25 \\times 40 = 4\\text{ g}$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "mole-ef",
+      "q": "How many moles of electrons are present in $1\\text{ mol}$ of $\\text{CH}_4$?",
+      "ans": "10",
+      "sol": "One $\\text{CH}_4$ molecule has $6 + 4(1) = 10$ electrons $\\Rightarrow 10\\text{ mol}$ electrons per mol."
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "What is the ppm (by mass) of $0.005\\text{ g}$ solute dissolved in $500\\text{ g}$ of solution?",
+      "ans": "(C)",
+      "sol": "$\\text{ppm} = \\dfrac{0.005}{500} \\times 10^6 = 10\\text{ ppm}$.",
+      "opts": [
+        "(A) $1\\text{ ppm}$",
+        "(B) $5\\text{ ppm}$",
+        "(C) $10\\text{ ppm}$",
+        "(D) $100\\text{ ppm}$"
+      ]
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "How many moles of $\\text{O}_2$ are needed for complete combustion of $2\\text{ mol}$ of $\\text{C}_2\\text{H}_6$?",
+      "ans": "7",
+      "sol": "$2\\text{C}_2\\text{H}_6 + 7\\text{O}_2 \\to 4\\text{CO}_2 + 6\\text{H}_2\\text{O} \\Rightarrow 7\\text{ mol O}_2$."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "conc-terms",
+      "q": "Diluting $100\\text{ mL}$ of $2\\text{ M NaOH}$ to $500\\text{ mL}$ yields a final molarity of:",
+      "ans": "(B)",
+      "sol": "$M_2 = 2 \\times 100 / 500 = 0.4\\text{ M}$.",
+      "opts": [
+        "(A) $0.2\\text{ M}$",
+        "(B) $0.4\\text{ M}$",
+        "(C) $0.5\\text{ M}$",
+        "(D) $1.0\\text{ M}$"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "laws-mass",
+      "q": "A gaseous mixture contains $0.2\\text{ mol H}_2$ and $0.8\\text{ mol He}$. What is the average molar mass of the mixture (in g/mol)?",
+      "ans": "3.6",
+      "sol": "$M_{\\text{avg}} = 0.2(2) + 0.8(4) = 0.4 + 3.2 = 3.6\\text{ g/mol}$."
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "stoich-lr",
+      "q": "If $n_{\\text{leftover}}$ of excess reactant is asked, which value must you subtract from its initial moles?",
+      "ans": "(B)",
+      "sol": "Always compute reacted moles of excess reagent from LR using the balanced stoichiometric ratio: $n_{\\text{left}} = n_0 - (\\nu_{\\text{ex}}/\\nu_{\\text{LR}}) n_{\\text{LR}}$.",
+      "opts": [
+        "(A) Total moles of product",
+        "(B) Stoichiometrically reacted moles based on LR",
+        "(C) Initial moles of LR directly",
+        "(D) Molar mass ratio"
+      ]
+    }
+  ]
+}

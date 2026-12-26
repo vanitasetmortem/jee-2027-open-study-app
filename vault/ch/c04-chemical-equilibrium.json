@@ -1,0 +1,636 @@
+{
+  "id": "c04-chemical-equilibrium",
+  "handbookId": "C4",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 6 — Equilibrium (Chemical Equilibrium part)",
+  "title": "Chemical Equilibrium & Le Chatelier's Principle",
+  "teacher": "Faisal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=GnVXzXHiCdY",
+  "videoTitle": "Chemical Equilibrium in ONE SHOT | All Concepts & PYQs Covered | Basic to Advanced | Class 11 JEE",
+  "duration": "6:40:48",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (9,702 Hindi/English auto-caption segments + 18 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; Haber/Contact process P-T optimisation tables and simultaneous equilibrium algebra sheets are UNVERIFIED.",
+      "Always check whether a question puts pure solids/liquids in the $K_p/K_c$ expression — remember their active mass is taken as 1."
+    ]
+  },
+  "priority": {
+    "rank": "#19 Chemistry Overall (58-shift audit)",
+    "avgQs": 0.6,
+    "shiftsSeen": "34 / 58 (2024–2026)",
+    "trend": "2024: 0.4 → 2025: 0.6 → 2026: 0.8 Qs/paper",
+    "prerequisites": [
+      "Thermodynamics (C3)",
+      "Mole Concept (C1)"
+    ],
+    "bankPyqCount": 67,
+    "bankLink": {
+      "subj": "c",
+      "ch": 5
+    },
+    "studyLink": "C4"
+  },
+  "coreNotes": [
+    {
+      "id": "kp-kc",
+      "title": "Law of Mass Action, Kp–Kc & Reaction Quotient Q",
+      "ts": "0:18:40",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=1120s",
+      "points": [
+        {
+          "text": "<strong>At dynamic equilibrium</strong>: $r_f = r_b$, macroscopic properties remain constant (concentrations need NOT be equal!).",
+          "ts": "0:05:46",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=346s"
+        },
+        {
+          "text": "<strong>$K_p = K_c(RT)^{\\Delta n_g}$</strong>, using $R = 0.0821\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$ when $P$ is in atm (or $0.08314$ in bar). $\\Delta n_g$ counts <strong>ONLY gaseous</strong> products minus reactants.",
+          "ts": "1:44:14",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=6254s"
+        },
+        {
+          "text": "<strong>Reaction Quotient ($Q$)</strong>: $Q < K \\implies$ shifts <strong>forward</strong>; $Q > K \\implies$ shifts <strong>backward</strong>; $Q = K \\implies$ equilibrium.",
+          "ts": "2:26:04",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=8764s"
+        },
+        {
+          "text": "<strong>Pure solids & liquids</strong> have constant density/activity ($=1$), so omit them from $K_c$ and $K_p$ (e.g., $\\text{CaCO}_3(s)\\rightleftharpoons \\text{CaO}(s)+\\text{CO}_2(g) \\implies K_p = P_{\\text{CO}_2}$).",
+          "ts": "4:40:23",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=16823s"
+        }
+      ]
+    },
+    {
+      "id": "manip-k",
+      "title": "Manipulating K, Van't Hoff Equation & Degree of Dissociation α",
+      "ts": "5:09:31",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=18571s",
+      "points": [
+        {
+          "text": "<strong>Multiple equilibria rules</strong>: reverse reaction $\\to 1/K$; multiply equation by $m \\to K^m$; add two equations $\\to K_1 K_2$; subtract $\\to K_1/K_2$.",
+          "ts": "5:09:31",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=18571s"
+        },
+        {
+          "text": "<strong>Temperature dependence (ONLY factor changing $K$)</strong>: $\\log_{10}\\!\\dfrac{K_2}{K_1} = \\dfrac{\\Delta H^\\circ}{2.303\\,R}\\!\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)$. Catalyst, pressure, concentration, and inert gas do <em>NOT</em> alter $K$.",
+          "ts": "1:53:48",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=6828s"
+        },
+        {
+          "text": "<strong>Vapour Density & $\\alpha$</strong>: for $A(g) \\rightleftharpoons nB(g)$, $\\alpha = \\dfrac{D - d}{(n-1)d} = \\dfrac{M_{\\text{theo}} - M_{\\text{avg}}}{(n-1)M_{\\text{avg}}}$, where $D = M_{\\text{theo}}/2$ and $d = M_{\\text{avg}}/2$.",
+          "ts": "6:23:25",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=23005s"
+        }
+      ]
+    },
+    {
+      "id": "le-chat",
+      "title": "Le Chatelier's Principle & Inert Gas Effect",
+      "ts": "5:41:20",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=20480s",
+      "points": [
+        {
+          "text": "<strong>Pressure ↑ (or Volume ↓)</strong>: shifts toward <em>fewer moles of gas</em>. No effect if $\\Delta n_g = 0$.",
+          "ts": "5:41:20",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=20480s"
+        },
+        {
+          "text": "<strong>Temperature ↑</strong>: shifts toward the <em>endothermic</em> direction ($\\Delta H > 0$). Exothermic forward ($\\text{Haber}: \\Delta H < 0$) favours low $T$ for higher $K$, though moderately high $T$ is used industrially for faster rate.",
+          "ts": "5:41:20",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=20480s"
+        },
+        {
+          "text": "<strong>Inert gas addition</strong>: at <strong>constant $V$</strong> $\\to$ <em>NO shift</em> (all partial pressures/concentrations unchanged). At <strong>constant $P$</strong> $\\to$ volume increases $\\to$ shifts toward <em>more moles of gas</em>!",
+          "ts": "5:41:20",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=20480s"
+        },
+        {
+          "text": "<strong>Catalyst</strong>: speeds up both $r_f$ and $r_b$ equally $\\to$ equilibrium reached faster, zero change in $K$ or equilibrium composition.",
+          "ts": "5:41:20",
+          "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=20480s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Kp–Kc Relation",
+      "latex": "K_p = K_c\\,(RT)^{\\Delta n_g}",
+      "units": "$\\text{atm}^{\\Delta n_g}$",
+      "condition": "$R = 0.0821\\text{ L}\\cdot\\text{atm/mol}\\cdot\\text{K}$; gases ONLY",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=6254s"
+    },
+    {
+      "name": "Van't Hoff Equation",
+      "latex": "\\log_{10}\\!\\left(\\frac{K_2}{K_1}\\right) = \\frac{\\Delta H^\\circ}{2.303\\,R}\\!\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)",
+      "units": "$\\text{dimensionless}$",
+      "condition": "Assumes $\\Delta H^\\circ$ constant over $[T_1, T_2]$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=6828s"
+    },
+    {
+      "name": "Equilibrium & ΔG°",
+      "latex": "\\Delta G^\\circ = -2.303\\,RT\\log_{10} K, \\quad \\Delta G = \\Delta G^\\circ + RT\\ln Q",
+      "units": "$\\text{kJ/mol}$",
+      "condition": "At equilibrium $\\Delta G = 0, Q = K$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=8764s"
+    },
+    {
+      "name": "α from Vapour Density",
+      "latex": "\\alpha = \\frac{D - d}{(n - 1)d}",
+      "units": "$\\text{dimensionless}$",
+      "condition": "For $A(g) \\rightleftharpoons nB(g)$; $D=M_{\\text{theo}}/2$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=23005s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Inert Gas & Disturbance Quick-Response Map",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Le Chatelier Shift Rules (Zero Guesswork)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Le Chatelier Shift Rules (Zero Guesswork)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">INERT GAS (CONST V)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">P_i unchanged</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Q = K unchanged</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">NO SHIFT</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">regardless of Δn_g</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">INERT GAS (CONST P)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Volume increases</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">P_i drops</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Shifts to MORE</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">moles of gas</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">TEMP ↑ (ONLY CHANGES K)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Endothermic (ΔH>0):</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">K↑, shifts FWD</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Exothermic (ΔH<0):</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">K↓, shifts BWD</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Pressure, concentration, catalyst & inert gas NEVER change the numerical value of K — only T does!</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=20480s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "Unit-Free K Check",
+      "trick": "Remember: $K_p$ and $K_c$ only depend on temperature and stoichiometry. If a question asks 'what happens to $K_p$ on doubling pressure / adding catalyst / adding solid?', answer is immediately '<strong>no change</strong>'.",
+      "fails": "Fails only when $\\Delta G$ or equilibrium <em>composition</em> (moles/$\\alpha$) is asked instead of $K$ itself.",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=6828s"
+    },
+    {
+      "name": "Solid Addition Trap",
+      "trick": "Adding more $\\text{CaCO}_3(s)$ to $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s)+\\text{CO}_2(g)$ causes <strong>NO shift</strong> in $P_{\\text{CO}_2}$ because solids have unit activity.",
+      "fails": "Fails if the added solid dissolves completely to form an aqueous ion or changes temperature.",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=16823s"
+    },
+    {
+      "name": "PCl₅ α–Kp Formula",
+      "trick": "For $1 \\rightleftharpoons 1+1$ dissociation, $K_p = \\dfrac{\\alpha^2 P}{1 - \\alpha^2}$. Notice $\\alpha \\propto 1/\\sqrt{P}$ at small $\\alpha$!",
+      "fails": "Fails if extra product gas ($\\text{Cl}_2$ or $\\text{PCl}_3$) is already present initially.",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=14685s"
+    },
+    {
+      "name": "Constant-V Inert Gas = Zero Shift",
+      "trick": "Always check 'constant volume' vs 'constant pressure' in the very first line of an inert-gas MCQ before picking an arrow.",
+      "fails": "Fails if the container is flexible (piston at constant $P$) — volume grows and favours larger $n_g$.",
+      "url": "https://www.youtube.com/watch?v=GnVXzXHiCdY&t=20480s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Chemical Equilibrium",
+    "mustKnow": [
+      "At equilibrium r_f = r_b, NOT [reactants] = [products].",
+      "K_p = K_c(RT)^Δn_g (gases ONLY). Pure solids & pure liquids omitted.",
+      "ONLY temperature changes K! Catalyst, pressure, inert gas do NOT change K.",
+      "Q < K → forward; Q > K → backward; Q = K → equilibrium.",
+      "Inert gas: const V → NO shift; const P → shifts toward more gas moles.",
+      "α = (D − d) / ((n − 1)d) for A(g) ⇌ nB(g)."
+    ],
+    "formulas": [
+      "K_p = K_c(RT)^Δn_g",
+      "log(K₂/K₁) = (ΔH°/2.303R)(1/T₁ − 1/T₂)",
+      "K_p(PCl₅) = α²P/(1−α²)",
+      "α = (D−d)/((n−1)d)"
+    ],
+    "trapKillers": [
+      "Adding more CaCO₃(s) does NOT shift CaCO₃(s) ⇌ CaO(s) + CO₂(g).",
+      "For Δn_g = 0, pressure changes and inert gas at const P cause NO shift.",
+      "Don't confuse R = 0.0821 (atm·L) with R = 8.314 (J)!"
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "Which factor can change the numerical value of the equilibrium constant $K_p$ for a gaseous reaction?",
+      "ans": "(C)",
+      "sol": "$K_p$ depends exclusively on temperature (and stoichiometric representation).",
+      "opts": [
+        "(A) Adding a catalyst",
+        "(B) Doubling total pressure",
+        "(C) Changing temperature",
+        "(D) Adding inert gas at constant $V$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "le-chat",
+      "q": "Adding helium gas at <strong>constant volume</strong> to $\\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g)$ will:",
+      "ans": "(C)",
+      "sol": "At constant $V$, molar concentrations and partial pressures of reacting species remain completely unchanged.",
+      "opts": [
+        "(A) Shift forward",
+        "(B) Shift backward",
+        "(C) Cause NO shift",
+        "(D) Double $K_p$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "For $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)$, the correct expression for $K_p$ is:",
+      "ans": "(B)",
+      "sol": "Pure solids have unit activity and are omitted from $K_p$.",
+      "opts": [
+        "(A) $P_{\\text{CaO}} P_{\\text{CO}_2} / P_{\\text{CaCO}_3}$",
+        "(B) $P_{\\text{CO}_2}$",
+        "(C) $1/P_{\\text{CO}_2}$",
+        "(D) $P_{\\text{CaO}} P_{\\text{CO}_2}$"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "If $Q_c > K_c$ at a given instant, the reaction proceeds:",
+      "ans": "(B)",
+      "sol": "Excess products relative to equilibrium push the system backward until $Q_c = K_c$.",
+      "opts": [
+        "(A) In the forward direction",
+        "(B) In the backward direction",
+        "(C) Remains at equilibrium",
+        "(D) Stops completely"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "le-chat",
+      "q": "Adding more solid $\\text{CaCO}_3$ to the equilibrium $\\text{CaCO}_3(s) \\rightleftharpoons \\text{CaO}(s) + \\text{CO}_2(g)$ at constant $T$:",
+      "ans": "(C)",
+      "sol": "Pure solid active mass is constant (=1); equilibrium pressure stays fixed.",
+      "opts": [
+        "(A) Increases $P_{\\text{CO}_2}$",
+        "(B) Decreases $P_{\\text{CO}_2}$",
+        "(C) Does not change $P_{\\text{CO}_2}$",
+        "(D) Increases $K_p$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "For which reaction is $K_p = K_c$?",
+      "ans": "(B)",
+      "sol": "Only $\\text{H}_2 + \\text{I}_2 \\rightleftharpoons 2\\text{HI}$ has $\\Delta n_g = 2 - 2 = 0$.",
+      "opts": [
+        "(A) $\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$",
+        "(B) $\\text{H}_2(g) + \\text{I}_2(g) \\rightleftharpoons 2\\text{HI}(g)$",
+        "(C) $\\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g)$",
+        "(D) $2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g)$"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "If $K_c = 0.5$ at $300\\text{ K}$ for a reaction with $\\Delta n_g = +2$, find $K_p$ (in $\\text{atm}^2$, to 1 decimal place; $R = 0.0821$).",
+      "ans": "303.3",
+      "sol": "$K_p = 0.5 \\times (0.0821 \\times 300)^2 = 0.5 \\times (24.63)^2 = 303.3$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "For $A \\rightleftharpoons B$ ($K_1 = 4$) and $B \\rightleftharpoons C$ ($K_2 = 9$), find $K$ for $2C \\rightleftharpoons 2A$ (as a decimal to 4 places, or write 0.0008).",
+      "ans": "0.0008",
+      "sol": "$A \\rightleftharpoons C$ has $K=36$. Reverse and double: $K' = (1/36)^2 = 1/1296 \\approx 0.000772 \\approx 0.0008$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "For $\\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g)$, $1\\text{ mol}$ $\\text{PCl}_5$ in a $1\\text{ L}$ vessel dissociates $50\\%$ ($\\alpha = 0.5$). Find $K_c$ (in mol/L).",
+      "ans": "0.5",
+      "sol": "$K_c = \\dfrac{0.5 \\times 0.5}{0.5} = 0.5\\text{ M}$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "At equilibrium, a $\\text{PCl}_5$ ($M=208.5$, $D=104.25$) sample has observed vapour density $d=69.5$. Calculate degree of dissociation $\\alpha$.",
+      "ans": "0.5",
+      "sol": "$\\alpha = \\dfrac{104.25 - 69.5}{(2-1)(69.5)} = \\dfrac{34.75}{69.5} = 0.5$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "For $\\text{PCl}_5(g) \\rightleftharpoons \\text{PCl}_3(g) + \\text{Cl}_2(g)$, if $\\alpha = 0.5$ at total pressure $3\\text{ atm}$, find $K_p$ (in atm).",
+      "ans": "1",
+      "sol": "$K_p = \\dfrac{\\alpha^2 P}{1 - \\alpha^2} = \\dfrac{0.25 \\times 3}{0.75} = 1\\text{ atm}$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "le-chat",
+      "q": "For an exothermic reaction ($\\Delta H < 0$), increasing temperature causes $K_p$ to:",
+      "ans": "(B)",
+      "sol": "By Van't Hoff equation, higher $T$ shifts exothermic reactions backward, lowering $K_p$.",
+      "opts": [
+        "(A) Increase",
+        "(B) Decrease",
+        "(C) Stay constant",
+        "(D) Become zero"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "If $\\Delta H^\\circ = 19.147\\text{ kJ/mol}$ for a reaction, find $\\log_{10}(K_{600}/K_{300})$ (to 2 decimal places; $R=8.314$).",
+      "ans": "1.67",
+      "sol": "$\\log_{10}(K_2/K_1) = \\dfrac{19147}{2.303(8.314)}\\left(\\dfrac{1}{300}-\\dfrac{1}{600}\\right) = 1000 \\times \\dfrac{1}{600} = 1.67$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "le-chat",
+      "q": "Adding argon at <strong>constant pressure</strong> to $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)$ shifts the equilibrium:",
+      "ans": "(B)",
+      "sol": "Constant $P$ inert gas increases volume, shifting toward more gas moles ($4$ vs $2$, i.e. backward).",
+      "opts": [
+        "(A) Forward",
+        "(B) Backward",
+        "(C) No shift",
+        "(D) Depends on $K_p$"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "For $\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$, at equilibrium $[\\text{N}_2]=1\\text{ M}, [\\text{H}_2]=2\\text{ M}, [\\text{NH}_3]=4\\text{ M}$. Calculate $K_c$ (in $\\text{M}^{-2}$).",
+      "ans": "2",
+      "sol": "$K_c = \\dfrac{4^2}{1 \\times 2^3} = \\dfrac{16}{8} = 2\\text{ M}^{-2}$."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "The degree of dissociation of $\\text{NH}_4\\text{HS}(s) \\rightleftharpoons \\text{NH}_3(g) + \\text{H}_2\\text{S}(g)$ yields total equilibrium pressure $P$. Then $K_p$ is:",
+      "ans": "(C)",
+      "sol": "Each gas has partial pressure $P/2 \\Rightarrow K_p = (P/2)(P/2) = P^2/4$.",
+      "opts": [
+        "(A) $P^2$",
+        "(B) $P^2/2$",
+        "(C) $P^2/4$",
+        "(D) $P$"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "If $\\text{NH}_4\\text{COONH}_2(s) \\rightleftharpoons 2\\text{NH}_3(g) + \\text{CO}_2(g)$ gives total pressure $3\\text{ atm}$, find $K_p$ (in $\\text{atm}^3$).",
+      "ans": "4",
+      "sol": "$P_{\\text{NH}_3}=2\\text{ atm}$, $P_{\\text{CO}_2}=1\\text{ atm} \\Rightarrow K_p = 2^2 \\times 1 = 4\\text{ atm}^3$."
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "The unit of $K_p$ for $2\\text{SO}_2(g) + \\text{O}_2(g) \\rightleftharpoons 2\\text{SO}_3(g)$ (pressures in atm) is:",
+      "ans": "(B)",
+      "sol": "$\\Delta n_g = 2 - 3 = -1 \\Rightarrow \\text{atm}^{-1}$.",
+      "opts": [
+        "(A) $\\text{atm}$",
+        "(B) $\\text{atm}^{-1}$",
+        "(C) $\\text{atm}^{-2}$",
+        "(D) Unitless"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "For $2\\text{NO}_2(g) \\rightleftharpoons \\text{N}_2\\text{O}_4(g)$, if $K_p$ is $4\\text{ atm}^{-1}$ at $300\\text{ K}$, what is $K_p$ (in atm) for $\\text{N}_2\\text{O}_4(g) \\rightleftharpoons 2\\text{NO}_2(g)$?",
+      "ans": "0.25",
+      "sol": "Reversing the reaction inverts $K_p$: $1/4 = 0.25\\text{ atm}$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "A mixture has $Q = 10$ when $K = 100$ at $300\\text{ K}$. Find $\\Delta G$ (in kJ/mol, to 2 decimal places; $R=8.314$).",
+      "ans": "-5.74",
+      "sol": "$\\Delta G = RT\\ln(Q/K) = 2.303(8.314)(300)\\log_{10}(0.1) = -5744\\text{ J} = -5.74\\text{ kJ/mol}$."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "le-chat",
+      "q": "For Haber's synthesis $\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$ ($\\Delta H = -92\\text{ kJ}$), the thermodynamic condition giving highest equilibrium yield is:",
+      "ans": "(B)",
+      "sol": "Exothermic favours low $T$; fewer gas moles ($4\\to 2$) favours high $P$.",
+      "opts": [
+        "(A) High $T$, low $P$",
+        "(B) Low $T$, high $P$",
+        "(C) High $T$, high $P$",
+        "(D) Low $T$, low $P$"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "If $K_c$ for $A_2 + B_2 \\rightleftharpoons 2AB$ is $16$, find $K_c$ for $AB \\rightleftharpoons \\frac{1}{2}A_2 + \\frac{1}{2}B_2$.",
+      "ans": "0.25",
+      "sol": "Reverse & halve: $K' = (1/16)^{1/2} = 1/4 = 0.25$."
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "For $X(g) \\rightleftharpoons Y(g) + Z(g)$, at low $\\alpha$ ($\\alpha \\ll 1$), $\\alpha$ varies with total pressure $P$ as:",
+      "ans": "(C)",
+      "sol": "$K_p \\approx \\alpha^2 P \\Rightarrow \\alpha \\propto P^{-1/2}$.",
+      "opts": [
+        "(A) $\\alpha \\propto P$",
+        "(B) $\\alpha \\propto P^{1/2}$",
+        "(C) $\\alpha \\propto P^{-1/2}$",
+        "(D) $\\alpha \\propto P^{-1}$"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "In a $2\\text{ L}$ flask, $2\\text{ mol A}$ dissociates $50\\%$ as $2A(g) \\rightleftharpoons B(g) + C(g)$. Find $K_c$.",
+      "ans": "0.25",
+      "sol": "At eq: $n_A=1, n_B=0.5, n_C=0.5$. Since $\\Delta n_g=0$, $V$ cancels: $K_c = (0.5)(0.5)/1^2 = 0.25$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "le-chat",
+      "q": "A positive catalyst added to a reversible reaction:",
+      "ans": "(C)",
+      "sol": "Lowers $E_a$ of both forward and reverse steps equally.",
+      "opts": [
+        "(A) Increases $K_p$",
+        "(B) Decreases $K_p$",
+        "(C) Reduces time to reach equilibrium",
+        "(D) Shifts equilibrium forward"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "What is $\\Delta n_g$ for $\\text{C}(s) + \\text{CO}_2(g) \\rightleftharpoons 2\\text{CO}(g)$?",
+      "ans": "1",
+      "sol": "Gas moles: $2 - 1 = 1$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "If $K_c = 10^8$, at equilibrium the mixture consists mainly of:",
+      "ans": "(B)",
+      "sol": "Very large $K$ means nearly complete conversion to products.",
+      "opts": [
+        "(A) Reactants",
+        "(B) Products",
+        "(C) Equal amounts",
+        "(D) Catalyst"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "kp-kc",
+      "q": "If $K_p = 4$ and $K_c = 4$ at $500\\text{ K}$, what must $\\Delta n_g$ be?",
+      "ans": "0",
+      "sol": "$(RT)^{\\Delta n_g} = 1 \\Rightarrow \\Delta n_g = 0$."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "le-chat",
+      "q": "Adding inert gas at constant $P$ to $\\text{H}_2(g) + \\text{I}_2(g) \\rightleftharpoons 2\\text{HI}(g)$ causes:",
+      "ans": "(C)",
+      "sol": "$\\Delta n_g = 0$, so volume expansion dilutes both sides equally.",
+      "opts": [
+        "(A) Forward shift",
+        "(B) Backward shift",
+        "(C) No shift",
+        "(D) Higher $K_p$"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "manip-k",
+      "q": "For a reaction with $\\log_{10} K$ plotted vs $1/T$, the slope equals:",
+      "ans": "(B)",
+      "sol": "$\\log_{10} K = -\\dfrac{\\Delta H^\\circ}{2.303 R}\\cdot\\dfrac{1}{T} + \\dfrac{\\Delta S^\\circ}{2.303 R}$.",
+      "opts": [
+        "(A) $-\\Delta H^\\circ / R$",
+        "(B) $-\\Delta H^\\circ / (2.303 R)$",
+        "(C) $+\\Delta H^\\circ / (2.303 R)$",
+        "(D) $\\Delta S^\\circ / R$"
+      ]
+    }
+  ]
+}

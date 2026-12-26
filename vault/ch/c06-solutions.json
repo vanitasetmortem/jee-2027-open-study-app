@@ -1,0 +1,613 @@
+{
+  "id": "c06-solutions",
+  "handbookId": "C6",
+  "subject": "Chemistry",
+  "branch": "Physical",
+  "ntaUnit": "Unit 5 — Solutions",
+  "title": "Solutions, Raoult's Law & Colligative Properties",
+  "teacher": "Faisal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=f6ENSghG7T4",
+  "videoTitle": "SOLUTIONS in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "7:27:21",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (10,185 Hindi/English auto-caption segments + 29 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; vapour pressure deviation curves and boiling-point azeotrope diagrams are redrawn concisely — slide graphs UNVERIFIED.",
+      "Always check whether a solute is given as electrolyte (include van't Hoff factor $i$) or non-electrolyte ($i=1$)."
+    ]
+  },
+  "priority": {
+    "rank": "#9 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.1,
+    "shiftsSeen": "54 / 58 (2024–2026)",
+    "trend": "2024: 1.0 → 2025: 1.2 → 2026: 1.3 Qs/paper",
+    "prerequisites": [
+      "Mole Concept (C1)"
+    ],
+    "bankPyqCount": 93,
+    "bankLink": {
+      "subj": "c",
+      "ch": 8
+    },
+    "studyLink": "C6"
+  },
+  "coreNotes": [
+    {
+      "id": "henry-raoult",
+      "title": "Henry's Law, Raoult's Law & Vapour Composition",
+      "ts": "3:44:10",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=13450s",
+      "points": [
+        {
+          "text": "<strong>Henry's Law</strong>: $p = K_H \\chi_{\\text{gas}}$. Higher $K_H$ at a given $T$ means <em>LOWER</em> gas solubility. Solubility decreases as temperature increases.",
+          "ts": "7:01:48",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=25308s"
+        },
+        {
+          "text": "<strong>Raoult's Law (volatile liquids A & B)</strong>: $P_T = P_A^\\circ \\chi_A + P_B^\\circ \\chi_B$. Vapour-phase mole fraction (Dalton): $y_A = \\dfrac{P_A}{P_T} = \\dfrac{P_A^\\circ \\chi_A}{P_T}$.",
+          "ts": "3:44:10",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=13450s"
+        },
+        {
+          "text": "<strong>Shortcut link ($\\chi$ vs $y$)</strong>: $\\dfrac{1}{P_T} = \\dfrac{y_A}{P_A^\\circ} + \\dfrac{y_B}{P_B^\\circ}$ — saves huge algebra when vapour mole fractions are given!",
+          "ts": "4:19:12",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=15552s"
+        }
+      ]
+    },
+    {
+      "id": "ideal-az",
+      "title": "Ideal vs Non-Ideal Solutions & Azeotropes",
+      "ts": "4:44:01",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=17041s",
+      "points": [
+        {
+          "text": "<strong>Ideal</strong>: $\\Delta H_{\\text{mix}} = 0$, $\\Delta V_{\\text{mix}} = 0$, $A\\text{-}B \\approx A\\text{-}A, B\\text{-}B$ (e.g., benzene+toluene, $n$-hexane+$n$-heptane, chlorobenzene+bromobenzene).",
+          "ts": "4:44:01",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=17041s"
+        },
+        {
+          "text": "<strong>Positive deviation</strong> ($A\\text{-}B$ weaker): $P_{\\text{obs}} > P_{\\text{Raoult}}$, $\\Delta H_{\\text{mix}} > 0$, $\\Delta V_{\\text{mix}} > 0$. Forms <strong>minimum-boiling azeotrope</strong> (e.g., ethanol+water, acetone+ethanol, $\\text{CS}_2$+acetone).",
+          "ts": "4:57:12",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=17832s"
+        },
+        {
+          "text": "<strong>Negative deviation</strong> ($A\\text{-}B$ stronger, e.g., H-bonding): $P_{\\text{obs}} < P_{\\text{Raoult}}$, $\\Delta H_{\\text{mix}} < 0$, $\\Delta V_{\\text{mix}} < 0$. Forms <strong>maximum-boiling azeotrope</strong> (e.g., $\\text{CHCl}_3$+acetone, $\\text{HNO}_3$+water, $\\text{HCl}$+water).",
+          "ts": "5:11:14",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=18674s"
+        }
+      ]
+    },
+    {
+      "id": "colligative",
+      "title": "Colligative Properties & van't Hoff Factor i",
+      "ts": "5:36:52",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=20212s",
+      "points": [
+        {
+          "text": "<strong>Four colligative properties</strong> (depend on <em>number</em> of solute particles): RLVP $\\dfrac{P^\\circ - P_s}{P^\\circ} = i\\chi_B$ (exact form: $\\dfrac{P^\\circ - P_s}{P_s} = \\dfrac{i n_B}{n_A}$), $\\Delta T_b = i K_b m$, $\\Delta T_f = i K_f m$, and $\\pi = i C R T$.",
+          "ts": "5:36:52",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=20212s"
+        },
+        {
+          "text": "<strong>van't Hoff Factor ($i$)</strong>: Dissociation ($A \\to n$ ions): $i = 1 + (n-1)\\alpha$. Association ($nA \\to A_n$): $i = 1 - \\left(1 - \\frac{1}{n}\\right)\\alpha$. Note $i = M_{\\text{theo}} / M_{\\text{obs}}$!",
+          "ts": "6:38:32",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=23912s"
+        },
+        {
+          "text": "<strong>Isotonic solutions</strong>: same osmotic pressure $\\pi_1 = \\pi_2 \\implies i_1 C_1 = i_2 C_2$ at the same $T$. Used to determine molar mass of polymers/proteins cleanly (since $\\pi$ is measurable even at dilute concentrations).",
+          "ts": "6:33:15",
+          "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=23595s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Henry's Law",
+      "latex": "p = K_H\\,\\chi_{\\text{gas}}",
+      "units": "$\\text{atm or bar}$",
+      "condition": "Higher $K_H \\implies$ LOWER solubility",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=25308s"
+    },
+    {
+      "name": "Raoult + Vapour Reciprocal",
+      "latex": "P_T = P_A^\\circ\\chi_A + P_B^\\circ\\chi_B, \\quad \\frac{1}{P_T} = \\frac{y_A}{P_A^\\circ} + \\frac{y_B}{P_B^\\circ}",
+      "units": "$\\text{mmHg or atm}$",
+      "condition": "Ideal volatile binary mixture",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=15552s"
+    },
+    {
+      "name": "Colligative Trio + RLVP",
+      "latex": "\\Delta T_b = iK_b m, \\quad \\Delta T_f = iK_f m, \\quad \\pi = iCRT",
+      "units": "$\\text{K, atm}$",
+      "condition": "Use $\\frac{P^\\circ - P_s}{P_s} = i\\frac{n_B}{n_A}$ for concentrated RLVP",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=20212s"
+    },
+    {
+      "name": "van't Hoff Factor (Dissoc / Assoc)",
+      "latex": "i_{\\text{diss}} = 1 + \\alpha(n-1), \\quad i_{\\text{assoc}} = 1 - \\alpha\\!\\left(1 - \\frac{1}{n}\\right)",
+      "units": "$\\text{dimensionless}$",
+      "condition": "$i = M_{\\text{normal}} / M_{\\text{abnormal}}$",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=23912s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Ideal vs Positive vs Negative Deviation Cheat-Card",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Raoult's Law Deviations & Azeotropes\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Raoult's Law Deviations & Azeotropes</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">IDEAL</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">ΔH=0, ΔV=0</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">A–B = A–A, B–B</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">No Azeotrope</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Benzene + Toluene</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">+VE DEVIATION</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">ΔH>0, ΔV>0, P>P_id</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Weaker A–B force</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MIN-boiling azeotrope</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Ethanol + Water</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">−VE DEVIATION</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">ΔH<0, ΔV<0, P<P_id</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Stronger A–B (H-bond)</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MAX-boiling azeotrope</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">CHCl₃ + Acetone</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Note: ΔS_mix > 0 and ΔG_mix < 0 for ALL three types (spontaneous mixing!).</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=17832s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "ΔS_mix & ΔG_mix Always Same Sign",
+      "trick": "Even for ideal solutions ($\\Delta H_{\\text{mix}}=0$), $\\Delta S_{\\text{mix}} > 0$ and $\\Delta G_{\\text{mix}} < 0$ always hold for ideal, +ve, and −ve deviations!",
+      "fails": "Fails only if two liquids are completely immiscible.",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=17041s"
+    },
+    {
+      "name": "Exact RLVP Denominator P_s",
+      "trick": "When the solute is not ultra-dilute, use $(P^\\circ - P_s)/P_s = i n_B / n_A$ instead of dividing by $P^\\circ$ — eliminates rounding errors on numericals!",
+      "fails": "Fails nowhere (it is algebraically exact whenever $P_s = \\chi_A P^\\circ$).",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=20212s"
+    },
+    {
+      "name": "CHCl₃ + Acetone = H-Bonding Classic",
+      "trick": "The #1 most-asked negative-deviation example is chloroform + acetone (forms intermolecular C–H···O=C hydrogen bond).",
+      "fails": "Fails if confused with ethanol + acetone (+ve deviation, breaks ethanol H-bonds).",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=18674s"
+    },
+    {
+      "name": "Higher i·m ⇒ Lower FP, Higher BP",
+      "trick": "To rank freezing point depression, compute $i \\times m$: highest $i m$ gives <strong>HIGHEST</strong> boiling point, <strong>HIGHEST</strong> $\\pi$, and <strong>LOWEST</strong> freezing point & vapour pressure!",
+      "fails": "Fails if two solutions have very different solvents ($K_f, K_b$ differ).",
+      "url": "https://www.youtube.com/watch?v=f6ENSghG7T4&t=20212s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Solutions",
+    "mustKnow": [
+      "Henry's law: p = K_H χ (higher K_H → lower solubility).",
+      "Raoult: P_T = P_A°χ_A + P_B°χ_B; 1/P_T = y_A/P_A° + y_B/P_B°.",
+      "+ve dev: ΔH>0, ΔV>0, min-boiling azeotrope (EtOH+H₂O, acetone+EtOH).",
+      "−ve dev: ΔH<0, ΔV<0, max-boiling azeotrope (CHCl₃+acetone, HNO₃+H₂O).",
+      "ΔS_mix > 0, ΔG_mix < 0 for ALL ideal & non-ideal solutions!",
+      "i = 1+α(n−1) (dissoc) or 1−α(1−1/n) (assoc); dimerised acetic acid in benzene: i ≈ 0.5."
+    ],
+    "formulas": [
+      "1/P_T = y_A/P_A° + y_B/P_B°",
+      "ΔT_b = iK_b m",
+      "ΔT_f = iK_f m",
+      "π = iCRT"
+    ],
+    "trapKillers": [
+      "Lowest freezing point = MOST negative T_f = LARGEST i·m!",
+      "Azeotropes boil at constant T and CANNOT be separated by fractional distillation.",
+      "Osmotic pressure π is preferred for determining polymer/protein molar masses."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ideal-az",
+      "q": "Which quantity is TRUE for a non-ideal solution showing <strong>negative</strong> deviation from Raoult's law?",
+      "ans": "(C)",
+      "sol": "Stronger $A\\text{-}B$ interactions lower vapour pressure, giving $\\Delta H<0, \\Delta V<0$, and a max-boiling azeotrope.",
+      "opts": [
+        "(A) $\\Delta H_{\\text{mix}} > 0$",
+        "(B) $\\Delta V_{\\text{mix}} > 0$",
+        "(C) Forms a maximum-boiling azeotrope",
+        "(D) $\\Delta S_{\\text{mix}} < 0$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ideal-az",
+      "q": "For an <strong>ideal</strong> solution, which set of values is exact?",
+      "ans": "(B)",
+      "sol": "Mixing increases entropy ($\\Delta S_{\\text{mix}}>0$) so $\\Delta G_{\\text{mix}}<0$ even when $\\Delta H_{\\text{mix}}=0$.",
+      "opts": [
+        "(A) $\\Delta H_{\\text{mix}} = 0, \\Delta S_{\\text{mix}} = 0$",
+        "(B) $\\Delta H_{\\text{mix}} = 0, \\Delta V_{\\text{mix}} = 0, \\Delta S_{\\text{mix}} > 0$",
+        "(C) $\\Delta G_{\\text{mix}} = 0, \\Delta V_{\\text{mix}} = 0$",
+        "(D) $\\Delta H_{\\text{mix}} < 0, \\Delta V_{\\text{mix}} = 0$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "henry-raoult",
+      "q": "At a fixed temperature, a gas with a <strong>higher</strong> Henry's law constant $K_H$ has:",
+      "ans": "(B)",
+      "sol": "$\\chi = p / K_H$, so solubility is inversely proportional to $K_H$.",
+      "opts": [
+        "(A) Higher solubility in water",
+        "(B) Lower solubility in water",
+        "(C) Same solubility as every gas",
+        "(D) Negative vapour pressure"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Which $0.1\\text{ m}$ aqueous solution has the <strong>lowest</strong> freezing point (assuming complete dissociation)?",
+      "ans": "(D)",
+      "sol": "$i$: glucose $1$, $\\text{NaCl}$ $2$, $\\text{BaCl}_2$ $3$, $\\text{K}_4[\\text{Fe(CN)}_6]$ $5$. Highest $i\\cdot m$ gives the lowest freezing point.",
+      "opts": [
+        "(A) Glucose",
+        "(B) $\\text{NaCl}$",
+        "(C) $\\text{BaCl}_2$",
+        "(D) $\\text{K}_4[\\text{Fe(CN)}_6]$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ideal-az",
+      "q": "The classic pair $\\text{CHCl}_3 + \\text{acetone}$ deviates negatively from Raoult's law because of:",
+      "ans": "(B)",
+      "sol": "The acidic H of $\\text{CHCl}_3$ forms a hydrogen bond with the carbonyl oxygen of acetone.",
+      "opts": [
+        "(A) Dipole repulsion",
+        "(B) New intermolecular H-bonding between $\\text{CHCl}_3$ and acetone",
+        "(C) Polymerisation",
+        "(D) Ionic dissociation"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Which colligative property is best suited for finding the molar mass of high-molecular-weight proteins?",
+      "ans": "(D)",
+      "sol": "$\\pi$ is measured at room temperature and yields appreciable, accurate readings even for tiny molarities.",
+      "opts": [
+        "(A) $\\Delta T_b$",
+        "(B) $\\Delta T_f$",
+        "(C) RLVP",
+        "(D) Osmotic pressure ($\\pi$)"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Calculate $\\Delta T_b$ (in K, to 2 decimal places) of a $1.0\\text{ m}$ aqueous $\\text{NaCl}$ solution ($i=2$, $K_b = 0.52\\text{ K}\\cdot\\text{kg/mol}$).",
+      "ans": "1.04",
+      "sol": "$\\Delta T_b = 2 \\times 0.52 \\times 1.0 = 1.04\\text{ K}$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Find the osmotic pressure (in atm, to 2 decimal places) of a $0.1\\text{ M}$ glucose solution at $300\\text{ K}$ ($R = 0.0821$).",
+      "ans": "2.46",
+      "sol": "$\\pi = 1 \\times 0.1 \\times 0.0821 \\times 300 = 2.46\\text{ atm}$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Calculate the van't Hoff factor $i$ of $\\text{CaCl}_2$ if it is $80\\%$ dissociated ($\\alpha = 0.8$) in water.",
+      "ans": "2.6",
+      "sol": "$i = 1 + 0.8(3 - 1) = 2.6$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "henry-raoult",
+      "q": "Two volatile liquids A ($P_A^\\circ = 80\\text{ mmHg}$) and B ($P_B^\\circ = 100\\text{ mmHg}$) form an ideal equimolar mixture ($\\chi_A = \\chi_B = 0.5$). Find $P_T$ (in mmHg).",
+      "ans": "90",
+      "sol": "$P_T = 0.5(80) + 0.5(100) = 90\\text{ mmHg}$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "henry-raoult",
+      "q": "In the mixture above, calculate the mole fraction $y_A$ of A in the vapour phase (to 2 decimal places).",
+      "ans": "0.44",
+      "sol": "$y_A = P_A / P_T = 40 / 90 = 0.44$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "If benzoic acid completely dimerises ($n=2, \\alpha=1$) in benzene, what is its van't Hoff factor $i$?",
+      "ans": "0.5",
+      "sol": "$i = 1 - 1(1 - 1/2) = 0.5$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "A $0.2\\text{ M}$ aqueous urea solution is isotonic with a $0.1\\text{ M}$ solution of a binary electrolyte $AB$ at the same $T$. Find the degree of dissociation $\\alpha$ of $AB$.",
+      "ans": "1",
+      "sol": "$1(0.2) = i(0.1) \\Rightarrow i = 2 \\Rightarrow 1 + \\alpha(2-1) = 2 \\Rightarrow \\alpha = 1.0$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "How many grams of ethylene glycol ($M=62$) must be added to $1\\text{ kg}$ of water ($K_f = 1.86\\text{ K}\\cdot\\text{kg/mol}$) to lower its freezing point by $3.72\\text{ K}$?",
+      "ans": "124",
+      "sol": "$m = 3.72 / 1.86 = 2\\text{ mol/kg} \\Rightarrow w = 2 \\times 62 = 124\\text{ g}$."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "henry-raoult",
+      "q": "If $y_A = 0.5$ in the vapour phase above an ideal mixture with $P_A^\\circ = 100\\text{ mmHg}$ and $P_B^\\circ = 300\\text{ mmHg}$, the total pressure $P_T$ is:",
+      "ans": "(B)",
+      "sol": "$\\dfrac{1}{P_T} = \\dfrac{0.5}{100} + \\dfrac{0.5}{300} = \\dfrac{2}{300} \\Rightarrow P_T = 150\\text{ mmHg}$.",
+      "opts": [
+        "(A) $200\\text{ mmHg}$",
+        "(B) $150\\text{ mmHg}$",
+        "(C) $120\\text{ mmHg}$",
+        "(D) $180\\text{ mmHg}$"
+      ]
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Acetic acid ($M_{\\text{theo}} = 60$) shows an observed molar mass of $100\\text{ g/mol}$ in benzene due to dimerisation. Calculate its % association.",
+      "ans": "80",
+      "sol": "$i = 60/100 = 0.6$. $0.6 = 1 - \\alpha/2 \\Rightarrow \\alpha = 0.8 = 80\\%$."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ideal-az",
+      "q": "Which mixture forms a <strong>minimum-boiling</strong> azeotrope?",
+      "ans": "(C)",
+      "sol": "Ethanol + water shows positive deviation from Raoult's law $\\Rightarrow$ minimum-boiling azeotrope (~95% EtOH).",
+      "opts": [
+        "(A) $\\text{HNO}_3 + \\text{H}_2\\text{O}$",
+        "(B) $\\text{HCl} + \\text{H}_2\\text{O}$",
+        "(C) $\\text{C}_2\\text{H}_5\\text{OH} + \\text{H}_2\\text{O}$",
+        "(D) $\\text{CHCl}_3 + \\text{acetone}$"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "For a non-volatile solute in $10\\text{ mol}$ water ($P^\\circ = 100\\text{ mmHg}$), $P_s$ drops to $90\\text{ mmHg}$. Using exact RLVP, find moles of solute (to 2 decimal places).",
+      "ans": "1.11",
+      "sol": "$(100 - 90)/90 = n_B / 10 \\Rightarrow n_B = 100/90 = 1.11\\text{ mol}$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "A $0.01\\text{ m}$ aqueous solution of $\\text{K}_3[\\text{Fe(CN)}_6]$ freezes at $-0.062^\\circ\\text{C}$ ($K_f = 1.86\\text{ K}\\cdot\\text{kg/mol}$). Find its percentage dissociation (to 1 decimal place).",
+      "ans": "77.8",
+      "sol": "$i = 0.062 / (1.86 \\times 0.01) = 3.333$. Since $n=4$: $3.333 = 1 + 3\\alpha \\Rightarrow \\alpha = 2.333/3 = 77.8\\%$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ideal-az",
+      "q": "Equimolar aqueous solutions of urea, $\\text{NaCl}$, and $\\text{AlCl}_3$ have boiling points $T_1, T_2, T_3$ (complete dissociation). The correct order is:",
+      "ans": "(B)",
+      "sol": "Higher $i$ gives higher $\\Delta T_b$: $\\text{AlCl}_3 (4) > \\text{NaCl} (2) > \\text{urea} (1)$.",
+      "opts": [
+        "(A) $T_1 > T_2 > T_3$",
+        "(B) $T_3 > T_2 > T_1$",
+        "(C) $T_2 > T_3 > T_1$",
+        "(D) $T_1 = T_2 = T_3$"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "henry-raoult",
+      "q": "The vapour pressure of pure water at $298\\text{ K}$ is $24\\text{ mmHg}$. What is $P_s$ (in mmHg) after dissolving $1\\text{ mol}$ urea in $9\\text{ mol}$ water?",
+      "ans": "21.6",
+      "sol": "$P_s = \\chi_{\\text{water}} P^\\circ = (9/10) \\times 24 = 21.6\\text{ mmHg}$."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Two solutions separated by a semipermeable membrane have equal osmotic pressure; they are called:",
+      "ans": "(C)",
+      "sol": "Isotonic solutions share equal $\\pi = iCRT$ (e.g., $0.9\\%$ w/V saline matches blood plasma).",
+      "opts": [
+        "(A) Hypertonic",
+        "(B) Hypotonic",
+        "(C) Isotonic",
+        "(D) Azeotropic"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "What is the freezing point (in °C, to 2 decimal places) of a $0.5\\text{ m}$ aqueous glucose solution ($K_f = 1.86$)?",
+      "ans": "-0.93",
+      "sol": "$\\Delta T_f = 1.86 \\times 0.5 = 0.93 \\Rightarrow T_f = -0.93^\\circ\\text{C}$."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ideal-az",
+      "q": "An azeotropic mixture of two liquids boils at a constant temperature and:",
+      "ans": "(B)",
+      "sol": "At the azeotropic point $x_A = y_A$, so distillation yields zero enrichment.",
+      "opts": [
+        "(A) Can be separated easily by simple distillation",
+        "(B) Has identical composition in liquid & vapour phases",
+        "(C) Always obeys Raoult's law",
+        "(D) Has $\\Delta H_{\\text{mix}} = 0$"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Which of the following is NOT a colligative property?",
+      "ans": "(C)",
+      "sol": "Surface tension depends on chemical nature/IMF, not purely particle count.",
+      "opts": [
+        "(A) Relative lowering of vapour pressure",
+        "(B) Elevation in boiling point",
+        "(C) Surface tension",
+        "(D) Osmotic pressure"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Assuming $100\\%$ ionisation, what is $i$ for $\\text{K}_2\\text{SO}_4$ in water?",
+      "ans": "3",
+      "sol": "$2\\text{K}^+ + \\text{SO}_4^{2-} \\implies 3$ ions."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "henry-raoult",
+      "q": "Aquatic species are more comfortable in cold water than warm water because:",
+      "ans": "(A)",
+      "sol": "Dissolution of gases is exothermic, so lower $T$ boosts $\\text{O}_2$ solubility.",
+      "opts": [
+        "(A) $K_H$ decreases as $T$ drops, increasing $\\text{O}_2$ solubility",
+        "(B) Water freezes at $0^\\circ\\text{C}$",
+        "(C) Warm water has lower pressure",
+        "(D) Oxygen reacts with cold water"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Find the boiling point (in °C, to 2 decimal places) of a $1\\text{ m}$ urea solution in water ($K_b = 0.52$).",
+      "ans": "100.52",
+      "sol": "$T_b = 100 + 0.52 = 100.52^\\circ\\text{C}$."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "ideal-az",
+      "q": "Benzene + toluene is a classic example of:",
+      "ans": "(A)",
+      "sol": "Structurally similar non-polar aromatics have near-identical intermolecular forces.",
+      "opts": [
+        "(A) Ideal solution",
+        "(B) Positive deviation",
+        "(C) Negative deviation",
+        "(D) Azeotrope"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "colligative",
+      "q": "Normal saline is $0.9\\%$ w/V $\\text{NaCl}$ ($M=58.5$). Approx molarity is $0.154\\text{ M}$. Using $i=2$, find $\\pi$ at $300\\text{ K}$ (in atm, to 1 decimal place; $R=0.0821$).",
+      "ans": "7.6",
+      "sol": "$\\pi = 2 \\times 0.154 \\times 0.0821 \\times 300 = 7.59 \\approx 7.6\\text{ atm}$."
+    }
+  ]
+}

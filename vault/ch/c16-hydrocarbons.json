@@ -1,0 +1,638 @@
+{
+  "id": "c16-hydrocarbons",
+  "handbookId": "C16",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 14 — Hydrocarbons",
+  "title": "Hydrocarbons: Alkanes, Alkenes, Alkynes & Benzene",
+  "teacher": "Rohit Aggarwal Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=02CBTEOMMsA",
+  "videoTitle": "HYDROCARBON in 1 Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "6:41:00",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (6,910 Hindi/English auto-caption segments + 21 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Board frames returned HTTP 403 from cloud VM; stereochemistry charts (syn/anti addition tables) and EAS directing lists are summarised cleanly — slide drawings UNVERIFIED.",
+      "Watch out for carbocation rearrangements (1,2-H / 1,2-CH₃ shift & ring expansion) during acid-catalysed hydration & HX addition!"
+    ]
+  },
+  "priority": {
+    "rank": "#5 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.3,
+    "shiftsSeen": "48 / 58 (2024–2026)",
+    "trend": "2024: 1.3 → 2025: 1.1 → 2026: 1.5 Qs/paper (rising!)",
+    "prerequisites": [
+      "GOC (C15)",
+      "Isomerism (C14b)"
+    ],
+    "bankPyqCount": 112,
+    "bankLink": {
+      "subj": "c",
+      "ch": 18
+    },
+    "studyLink": "C16"
+  },
+  "coreNotes": [
+    {
+      "id": "alkanes",
+      "title": "Alkanes: Free Radical Halogenation, Wurtz & Kolbe",
+      "ts": "0:06:10",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=370s",
+      "points": [
+        {
+          "text": "<strong>Free Radical Halogenation</strong>: reactivity $\\text{F}_2 > \\text{Cl}_2 > \\text{Br}_2 > \\text{I}_2$ ($\\text{I}_2$ reversible, needs $\\text{HIO}_3/\\text{HNO}_3$). <strong>Selectivity</strong>: $\\text{Br}_2$ is strongly selective for $3^\\circ$ H ($3^\\circ:2^\\circ:1^\\circ \\approx 1600:82:1$); $\\text{Cl}_2$ is faster & less selective ($5:3.8:1$).",
+          "ts": "0:06:10",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=370s"
+        },
+        {
+          "text": "<strong>Wurtz Reaction</strong> ($2\\text{RX} + 2\\text{Na} \\xrightarrow{\\text{dry ether}} \\text{R-R}$): best for <em>symmetrical</em> even-carbon alkanes; fails for methane and tert-alkyl halides (give elimination!).",
+          "ts": "0:17:26",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=1046s"
+        },
+        {
+          "text": "<strong>Kolbe's Electrolysis</strong>: $\\text{RCOOK}(aq) \\to \\text{R-R} + 2\\text{CO}_2$ (at <strong>anode</strong>), $\\text{H}_2 + 2\\text{KOH}$ (at <strong>cathode</strong>). pH of solution <em>increases</em> during electrolysis!",
+          "ts": "1:02:08",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=3728s"
+        }
+      ]
+    },
+    {
+      "id": "alkenes",
+      "title": "Alkenes: Additions, Stereochemistry, Hydration & Ozonolysis",
+      "ts": "4:19:00",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=15540s",
+      "points": [
+        {
+          "text": "<strong>Three Hydration Methods (golden trio!)</strong>: (1) $\\text{H}^+/\\text{H}_2\\text{O}$: Markovnikov, <strong>YES rearrangement</strong>. (2) Oxymercuration–Demercuration (OMDM: $\\text{Hg(OAc)}_2/\\text{H}_2\\text{O}$, then $\\text{NaBH}_4$): Markovnikov, <strong>NO rearrangement</strong>. (3) Hydroboration–Oxidation (HBO: $\\text{BH}_3\\cdot\\text{THF}$, then $\\text{H}_2\\text{O}_2/\\text{OH}^-$): <strong>Anti-Markovnikov, SYN, NO rearrangement!</strong>",
+          "ts": "4:19:00",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=15540s"
+        },
+        {
+          "text": "<strong>Anti vs Syn Additions</strong>: <strong>ANTI</strong>: $\\text{Br}_2/\\text{CCl}_4$ (cyclic bromonium), $\\text{HOX}$. <strong>SYN</strong>: $\\text{H}_2/\\text{Pd-C}$ (cis-alkene from alkyne w/ Lindlar!), cold dil. $\\text{KMnO}_4$ (Baeyer's reagent → <em>cis</em>-1,2-diol), $\\text{OsO}_4$, HBO. Note <strong>Peroxide (Kharasch) effect</strong> gives anti-Markovnikov ONLY with <strong>$\\text{HBr}$</strong> (never HCl or HI!).",
+          "ts": "1:45:50",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=6350s"
+        },
+        {
+          "text": "<strong>Reductive Ozonolysis</strong> ($\\text{O}_3$, then $\\text{Zn}/\\text{H}_2\\text{O}$ or $\\text{Me}_2\\text{S}$): slice $\\text{C=C}$ and stick <strong>=O</strong> on both ends! Oxidative ($\\text{O}_3/\\text{H}_2\\text{O}_2$) converts aldehydes further into carboxylic acids.",
+          "ts": "5:15:00",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=18900s"
+        }
+      ]
+    },
+    {
+      "id": "alkynes-arom",
+      "title": "Alkynes & Aromatic EAS (Benzene)",
+      "ts": "5:52:45",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=21165s",
+      "points": [
+        {
+          "text": "<strong>Terminal alkynes</strong> ($\\text{R-C}\\equiv\\text{CH}$): acidic H ($sp$ C, $\\text{p}K_a\\approx 25$); react with $\\text{Na}/\\text{NaNH}_2$ ($\\text{H}_2\\uparrow$) and give white ppt with <strong>Tollens'</strong> ($\\text{AgNO}_3/\\text{NH}_4\\text{OH}$) and red ppt with <strong>Cu₂Cl₂/NH₄OH</strong> (distinguishes terminal from internal alkynes!).",
+          "ts": "5:52:45",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=21165s"
+        },
+        {
+          "text": "<strong>Partial reduction of internal alkyne</strong>: $\\text{H}_2$/Lindlar catalyst ($\\text{Pd/CaCO}_3$ + quinoline) $\\to$ <strong><em>cis</em>-alkene</strong>; $\\text{Na}/\\text{liq. NH}_3$ (Birch) $\\to$ <strong><em>trans</em>-alkene</strong>!",
+          "ts": "5:52:45",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=21165s"
+        },
+        {
+          "text": "<strong>Alkyne Hydration</strong> ($\\text{HgSO}_4/\\text{H}_2\\text{SO}_4$): $\\text{C}_2\\text{H}_2 \\to \\text{CH}_3\\text{CHO}$ (only aldehyde!); higher terminal alkynes $\\to$ methyl ketones.",
+          "ts": "4:19:00",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=15540s"
+        },
+        {
+          "text": "<strong>Benzene EAS</strong>: Nitration ($\\text{NO}_2^+$), Halogenation ($\\text{X}^+/\\text{FeCl}_3$), Friedel–Crafts alkylation (<em>YES rearrangement; fails on strongly deactivated rings like nitrobenzene & aniline!</em>), FC acylation (<em>NO rearrangement!</em>).",
+          "ts": "6:14:30",
+          "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=22470s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Hydration Reagent Trio",
+      "latex": "\\text{H}^+/\\text{H}_2\\text{O (M, rearr.)} \\quad|\\quad \\text{OMDM (M, no rearr.)} \\quad|\\quad \\text{HBO (AM, syn, no rearr.)}",
+      "units": "$\\text{product rule}$",
+      "condition": "M = Markovnikov, AM = Anti-Markovnikov",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=15540s"
+    },
+    {
+      "name": "Reductive Ozonolysis Cut",
+      "latex": "\\text{R}_1\\text{R}_2\\text{C=CR}_3\\text{R}_4 \\xrightarrow{\\text{O}_3,\\;\\text{Zn/H}_2\\text{O}} \\text{R}_1\\text{R}_2\\text{C=O} + \\text{O=CR}_3\\text{R}_4",
+      "units": "$\\text{cleavage}$",
+      "condition": "Reverse rule: delete two O's and weld C=C!",
+      "status": "verified",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=18900s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "CIS vs TRANS + CAR-TAC Stereochemistry Matrix",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Addition Stereochemistry (CIS/TRANS Alkene → Product)\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Addition Stereochemistry (CIS/TRANS Alkene → Product)</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">CIS + SYN = MESO</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">cis-but-2-ene + OsO₄</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">or cold KMnO₄</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">→ meso-2,3-butanediol</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">CIS + ANTI = (±)</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">cis-but-2-ene + Br₂/CCl₄</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">→ racemic (±) mixture</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">TRANS + ANTI = MESO!</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">LINDLAR vs BIRCH</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Alkyne + Lindlar → CIS</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Alkyne + Na/liq NH₃</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">→ TRANS alkene</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">CAR–TAC rule: Cis+Anti = Racemic, Trans+Anti = Meso! (Flip syn↔anti flips the outcome.)</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=6350s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "CAR–TAC Stereochemistry Code",
+      "trick": "<strong>C</strong>is + <strong>A</strong>nti = <strong>R</strong>acemic; <strong>T</strong>rans + <strong>A</strong>nti = <strong>M</strong>eso (for symmetrical alkenes). Also Cis + Syn = Meso; Trans + Syn = Racemic!",
+      "fails": "Fails for unsymmetrical alkenes (gives two distinct pairs of enantiomers rather than meso).",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=6350s"
+    },
+    {
+      "name": "Peroxide Effect = HBr ONLY!",
+      "trick": "$\\text{H}_2\\text{O}_2$ flips HBr addition to anti-Markovnikov (free radical). For <strong>HCl</strong> and <strong>HI</strong>, peroxide has <em>ZERO</em> effect — still Markovnikov!",
+      "fails": "Fails nowhere — thermodynamics kills HCl (endothermic propagation) and HI (I· dimerises to $\\text{I}_2$).",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=6350s"
+    },
+    {
+      "name": "Reverse Ozonolysis Weld Trick",
+      "trick": "Given carbonyl products, place their $\\text{C=O}$ oxygens nose-to-nose, erase both O's, and draw a $\\text{C=C}$ between the carbons to recover the exact starting alkene!",
+      "fails": "Fails only if oxidative ozonolysis ($\\text{H}_2\\text{O}_2$) produced carboxylic acids without noting original H's.",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=18900s"
+    },
+    {
+      "name": "Aniline + AlCl₃ Fails Friedel–Crafts",
+      "trick": "Aniline forms an insoluble Lewis acid–base complex with $\\text{AlCl}_3$ ($\\text{PhNH}_2^+\\text{-AlCl}_3^-$), becoming strongly deactivating — NO FC alkylation/acylation!",
+      "fails": "Fails nowhere (nitrobenzene and other strongly deactivated rings also fail FC).",
+      "url": "https://www.youtube.com/watch?v=02CBTEOMMsA&t=22470s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Hydrocarbons",
+    "mustKnow": [
+      "Hydration: H⁺/H₂O (M, rearr); OMDM (M, no rearr); HBO (AM, syn, no rearr).",
+      "Peroxide effect (anti-Markovnikov) works ONLY with HBr, never HCl or HI!",
+      "Stereochem: CAR-TAC (Cis+Anti=Racemic, Trans+Anti=Meso). Syn flips it.",
+      "Alkyne → alkene: H₂/Lindlar = CIS; Na/liq NH₃ = TRANS.",
+      "Terminal alkyne test: Tollens' (white ppt), Cu₂Cl₂/NH₄OH (red ppt).",
+      "Friedel–Crafts FAILS on nitrobenzene & aniline; FC acylation has NO rearrangement."
+    ],
+    "formulas": [
+      "O₃ + Zn/H₂O: cut C=C, paste =O",
+      "Br₂ selectivity: 3° > 2° > 1° (1600:82:1)",
+      "Kolbe anode: R–R + CO₂ (pH↑)"
+    ],
+    "trapKillers": [
+      "OMDM avoids carbocation rearrangement (3,3-dimethylbut-1-ene → 3,3-dimethylbutan-2-ol!).",
+      "Reductive ozonolysis of benzene gives 3 moles of glyoxal (OHC–CHO).",
+      "Only ethyne gives an aldehyde on HgSO₄/H₂SO₄ hydration — others give ketones!"
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "The Kharasch (peroxide) effect giving anti-Markovnikov addition occurs <strong>only</strong> with:",
+      "ans": "(B)",
+      "sol": "Only HBr has both propagation steps exothermic in the free-radical chain.",
+      "opts": [
+        "(A) $\\text{HCl}$",
+        "(B) $\\text{HBr}$",
+        "(C) $\\text{HI}$",
+        "(D) $\\text{HF}$"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Which hydration method converts 3,3-dimethylbut-1-ene into 3,3-dimethylbutan-2-ol (Markovnikov, <strong>no rearrangement</strong>)?",
+      "ans": "(B)",
+      "sol": "OMDM forms a bridged mercurinium ion, preventing 1,2-methyl shift.",
+      "opts": [
+        "(A) $\\text{H}_3\\text{O}^+$",
+        "(B) Oxymercuration–demercuration (OMDM)",
+        "(C) Hydroboration–oxidation (HBO)",
+        "(D) Cold conc. $\\text{H}_2\\text{SO}_4$"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "Partial reduction of but-2-yne with $\\text{Na}/\\text{liq. NH}_3$ yields:",
+      "ans": "(B)",
+      "sol": "Birch-type dissolving-metal reduction proceeds via <em>anti</em> addition $\\Rightarrow$ <em>trans</em>-alkene.",
+      "opts": [
+        "(A) <em>cis</em>-but-2-ene",
+        "(B) <em>trans</em>-but-2-ene",
+        "(C) Butane",
+        "(D) But-1-ene"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "Which reagent distinguishes but-1-yne from but-2-yne?",
+      "ans": "(C)",
+      "sol": "Terminal alkynes (but-1-yne) form a white silver alkynide precipitate; internal alkynes do not.",
+      "opts": [
+        "(A) $\\text{Br}_2/\\text{CCl}_4$",
+        "(B) Cold dil. $\\text{KMnO}_4$",
+        "(C) Ammoniacal $\\text{AgNO}_3$ (Tollens' reagent)",
+        "(D) $\\text{H}_2/\\text{Ni}$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "Friedel–Crafts alkylation FAILS on:",
+      "ans": "(C)",
+      "sol": "Strongly electron-withdrawing $-\\text{NO}_2$ deactivates the ring below the Friedel–Crafts threshold.",
+      "opts": [
+        "(A) Toluene",
+        "(B) Anisole",
+        "(C) Nitrobenzene",
+        "(D) Benzene"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkanes",
+      "q": "During Kolbe's electrolysis of aqueous $\\text{CH}_3\\text{COOK}$, the pH of the solution:",
+      "ans": "(B)",
+      "sol": "$\\text{H}_2$ evolves at the cathode leaving $\\text{OH}^-$ ions ($\\text{KOH}$) in solution.",
+      "opts": [
+        "(A) Decreases",
+        "(B) Increases (forms $\\text{KOH}$)",
+        "(C) Stays constant",
+        "(D) Drops to 1"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "How many moles of glyoxal ($\\text{OHC}-\\text{CHO}$) are obtained by complete reductive ozonolysis of $1\\text{ mol}$ of benzene?",
+      "ans": "3",
+      "sol": "Cleaving the 3 $\\text{C=C}$ bonds of Kekulé benzene produces 3 equivalents of glyoxal."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "How many moles of $\\text{H}_2$ are required for complete catalytic hydrogenation of $1\\text{ mol}$ of propyne to propane?",
+      "ans": "2",
+      "sol": "One triple bond contains 2 $\\pi$ bonds $\\Rightarrow 2\\text{ mol H}_2$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkanes",
+      "q": "How many moles of $\\text{CO}_2$ gas are liberated at the anode during Kolbe's electrolysis of $2\\text{ mol}$ of $\\text{CH}_3\\text{COONa}$?",
+      "ans": "2",
+      "sol": "$2\\text{CH}_3\\text{COO}^- \\to \\text{C}_2\\text{H}_6 + 2\\text{CO}_2 + 2e^- \\implies 2\\text{ mol CO}_2$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Hydroboration–oxidation (HBO) of propene gives:",
+      "ans": "(B)",
+      "sol": "Anti-Markovnikov hydration puts $-\\text{OH}$ on the less-substituted terminal carbon.",
+      "opts": [
+        "(A) Propan-2-ol",
+        "(B) Propan-1-ol",
+        "(C) Propane",
+        "(D) Propanal"
+      ]
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Adding $\\text{Br}_2/\\text{CCl}_4$ (<em>anti</em>) to <em>trans</em>-but-2-ene produces:",
+      "ans": "(B)",
+      "sol": "By the TAM rule: <em>Trans</em> + <em>Anti</em> = <em>Meso</em>!",
+      "opts": [
+        "(A) Racemic (±)-2,3-dibromobutane",
+        "(B) <em>meso</em>-2,3-Dibromobutane",
+        "(C) 1,2-Dibromobutane",
+        "(D) But-1-ene"
+      ]
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkanes",
+      "q": "How many monochloro structural isomers are formed on chlorination of neopentane ($\\text{C(CH}_3)_4$)?",
+      "ans": "1",
+      "sol": "All 12 hydrogens in neopentane are chemically equivalent."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Reductive ozonolysis of an alkene gives ONLY one product: acetone ($\\text{CH}_3\\text{COCH}_3$). The alkene is:",
+      "ans": "(C)",
+      "sol": "Weld two acetone carbonyls nose-to-nose: $(\\text{CH}_3)_2\\text{C}=\\text{C}(\\text{CH}_3)_2$.",
+      "opts": [
+        "(A) But-2-ene",
+        "(B) 2-Methylpropene",
+        "(C) 2,3-Dimethylbut-2-ene",
+        "(D) 3-Methylbut-1-ene"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "Hydration of propyne ($\\text{CH}_3\\text{C}\\equiv\\text{CH}$) with $\\text{HgSO}_4/\\text{H}_2\\text{SO}_4$ gives:",
+      "ans": "(B)",
+      "sol": "Markovnikov hydration gives enol $\\text{CH}_3\\text{C(OH)=CH}_2$, which tautomerises to acetone.",
+      "opts": [
+        "(A) Propanal",
+        "(B) Acetone (propan-2-one)",
+        "(C) Propan-1-ol",
+        "(D) Acetic acid"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkanes",
+      "q": "How many monochloro structural isomers (ignoring stereoisomers) result from free-radical chlorination of 2-methylbutane?",
+      "ans": "4",
+      "sol": "There are 4 distinct sets of H: $1^\\circ$ (at C1/Me), $3^\\circ$ (C2), $2^\\circ$ (C3), $1^\\circ$ (C4)."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Reaction of <em>cis</em>-but-2-ene with cold dilute alkaline $\\text{KMnO}_4$ (Baeyer's reagent, <em>syn</em>) produces:",
+      "ans": "(B)",
+      "sol": "<em>Cis</em> + <em>Syn</em> = <em>Meso</em>!",
+      "opts": [
+        "(A) Racemic (±)-butane-2,3-diol",
+        "(B) <em>meso</em>-Butane-2,3-diol",
+        "(C) Butan-2-one",
+        "(D) Acetic acid"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "Reaction of benzene with $n$-propyl chloride and anhydrous $\\text{AlCl}_3$ gives predominantly:",
+      "ans": "(B)",
+      "sol": "$1^\\circ$ propyl carbocation undergoes 1,2-H shift to more stable $2^\\circ$ isopropyl carbocation!",
+      "opts": [
+        "(A) $n$-Propylbenzene",
+        "(B) Isopropylbenzene (cumene)",
+        "(C) 1,3-Dipropylbenzene",
+        "(D) No reaction"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "How many moles of $\\text{H}_2$ react with $1\\text{ mol}$ of benzene under harsh conditions ($\\text{Ni}, 200^\\circ\\text{C}$) to form cyclohexane?",
+      "ans": "3",
+      "sol": "Three double bonds hydrogenated $\\Rightarrow 3\\text{ mol H}_2$."
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "alkanes",
+      "q": "Which alkane CANNOT be prepared in good yield by Wurtz reaction?",
+      "ans": "(C)",
+      "sol": "Wurtz couples two alkyl radicals ($\\text{R-R}$), giving at least 2 carbons (cannot make $\\text{CH}_4$).",
+      "opts": [
+        "(A) Ethane",
+        "(B) $n$-Butane",
+        "(C) Methane",
+        "(D) $n$-Hexane"
+      ]
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "In acid-catalysed hydration ($\\text{H}_3\\text{O}^+$) of 3-methylbut-1-ene, the major product is:",
+      "ans": "(B)",
+      "sol": "Secondary carbocation undergoes 1,2-H shift to tertiary carbocation, yielding 2-methylbutan-2-ol.",
+      "opts": [
+        "(A) 3-Methylbutan-2-ol",
+        "(B) 2-Methylbutan-2-ol",
+        "(C) 3-Methylbutan-1-ol",
+        "(D) 2-Methylbutan-1-ol"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "How many moles of $\\text{Br}_2$ in $\\text{CCl}_4$ are decolorised by $1\\text{ mol}$ of cyclohexa-1,3-diene?",
+      "ans": "2",
+      "sol": "Two $\\pi$ bonds consume $2\\text{ mol Br}_2$."
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "Which catalyst selectively reduces an internal alkyne to a <strong><em>cis</em>-alkene</strong>?",
+      "ans": "(B)",
+      "sol": "Surface-adsorbed $\\text{H}_2$ adds <em>syn</em> across the triple bond.",
+      "opts": [
+        "(A) $\\text{Na}/\\text{liq. NH}_3$",
+        "(B) Lindlar's catalyst ($\\text{Pd/CaCO}_3$ poisoned)",
+        "(C) $\\text{Zn/HCl}$",
+        "(D) $\\text{LiAlH}_4$"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkanes",
+      "q": "Photobromination ($\\text{Br}_2, h\\nu$) of 2-methylpropane gives predominantly:",
+      "ans": "(B)",
+      "sol": "$\\text{Br}\\cdot$ is highly selective for the $3^\\circ$ hydrogen ($1600:1$ ratio!).",
+      "opts": [
+        "(A) 1-Bromo-2-methylpropane",
+        "(B) 2-Bromo-2-methylpropane",
+        "(C) 1,2-Dibromopropane",
+        "(D) Methane"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "How many $\\sigma$-bonds are present in a single molecule of acetylene ($\\text{H-C}\\equiv\\text{C-H}$)?",
+      "ans": "3",
+      "sol": "Two $\\text{C-H}$ $\\sigma$ + one $\\text{C-C}$ $\\sigma = 3$. (Plus 2 $\\pi$ bonds.)"
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Dehydrohalogenation of alkyl halides using alcoholic $\\text{KOH}$ follows mainly:",
+      "ans": "(B)",
+      "sol": "Forms the more substituted (more stable) alkene predominantly.",
+      "opts": [
+        "(A) Markovnikov rule",
+        "(B) Saytzeff (Zaitsev) rule",
+        "(C) Hückel rule",
+        "(D) Kolbe rule"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkanes",
+      "q": "In methane free-radical chlorination, how many propagation steps exist in one cycle?",
+      "ans": "2",
+      "sol": "$\\text{Cl}\\cdot + \\text{CH}_4 \\to \\text{CH}_3\\cdot + \\text{HCl}$, then $\\text{CH}_3\\cdot + \\text{Cl}_2 \\to \\text{CH}_3\\text{Cl} + \\text{Cl}\\cdot$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Baeyer's reagent used to test unsaturation is:",
+      "ans": "(B)",
+      "sol": "Purple $\\text{KMnO}_4$ decolorises (forming brown $\\text{MnO}_2$) with alkenes/alkynes.",
+      "opts": [
+        "(A) Bromine in water",
+        "(B) Cold dilute alkaline $\\text{KMnO}_4$",
+        "(C) Tollens' reagent",
+        "(D) Fehling's solution"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "How many $\\text{C}-\\text{C}$ bonds in benzene share the exact bond order $1.5$?",
+      "ans": "6",
+      "sol": "Resonance equalises all 6 ring bonds."
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "alkynes-arom",
+      "q": "The active electrophile in nitration of benzene ($\\text{HNO}_3 + \\text{H}_2\\text{SO}_4$) is:",
+      "ans": "(B)",
+      "sol": "$\\text{H}_2\\text{SO}_4$ protonates $\\text{HNO}_3$, releasing $\\text{H}_2\\text{O}$ and $\\text{NO}_2^+$.",
+      "opts": [
+        "(A) $\\text{NO}_2$",
+        "(B) $\\text{NO}_2^+$ (nitronium ion)",
+        "(C) $\\text{NO}_3^-$",
+        "(D) $\\text{HNO}_2$"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "alkenes",
+      "q": "Reagent that adds <strong>HBr</strong> across propene to give 1-bromopropane is:",
+      "ans": "(B)",
+      "sol": "Peroxide triggers free-radical anti-Markovnikov addition.",
+      "opts": [
+        "(A) $\\text{HBr}$ alone",
+        "(B) $\\text{HBr}$ + organic peroxide",
+        "(C) $\\text{Br}_2/\\text{CCl}_4$",
+        "(D) $\\text{HBr/AlBr}_3$"
+      ]
+    }
+  ]
+}

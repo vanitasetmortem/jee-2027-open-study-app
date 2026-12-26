@@ -1,0 +1,641 @@
+{
+  "id": "c12-d-f-block",
+  "handbookId": "C12",
+  "subject": "Chemistry",
+  "branch": "Inorganic",
+  "ntaUnit": "Unit 11: d- and f-Block Elements",
+  "title": "d- and f-Block Elements",
+  "teacher": "Om Pandey Sir",
+  "videoUrl": "https://www.youtube.com/watch?v=SjILQ6cX_Vo",
+  "videoTitle": "D & F-BLOCK in One Shot: All Concepts & PYQs Covered | JEE Main & Advanced",
+  "duration": "6:20:56",
+  "status": "done",
+  "updatedAt": "2026-12-25",
+  "extractionAudit": {
+    "transcript": "OK (8,664 Hindi/English auto-caption segments + 24 YouTube chapter markers)",
+    "boardFrames": "BLOCKED (googlevideo.com returned HTTP 403 from cloud VM; no screenshots copied; all formulas, exceptions & trends cross-checked against NCERT & repo bank/c.json)",
+    "unverifiedItems": [
+      "Exact colour-shaded redox table spoken at 04:08:08 (standard KMnO₄ & K₂Cr₂O₇ half-equations verified against NCERT Class XII Ch 8)."
+    ]
+  },
+  "priority": {
+    "rank": "#4 Chemistry Overall (58-shift audit)",
+    "avgQs": 1.5,
+    "shiftsSeen": "51 / 58 (2024–2026)",
+    "trend": "2024: 1.8 → 2025: 1.3 → 2026: 1.2 Qs/paper",
+    "prerequisites": [
+      "Periodicity (C9)",
+      "Redox (C1)"
+    ],
+    "bankPyqCount": 118,
+    "bankLink": {
+      "subj": "c",
+      "ch": 13
+    },
+    "studyLink": "C12"
+  },
+  "coreNotes": [
+    {
+      "id": "ov-sec-config",
+      "title": "Electronic Config, Transition Definition & Exceptions",
+      "ts": "00:05:42",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=342s",
+      "points": [
+        {
+          "text": "Group 12 ($\\mathrm{Zn, Cd, Hg}$) are NOT regarded as transition elements because they have fully filled $(n-1)d^{10}$ in both atom and common $+2$ ion.",
+          "ts": "00:34:45",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=2085s"
+        },
+        {
+          "text": "3d exceptions: $\\mathrm{Cr} = [\\mathrm{Ar}]3d^5 4s^1$, $\\mathrm{Cu} = [\\mathrm{Ar}]3d^{10} 4s^1$. Highest OS in 3d = $\\mathrm{Mn(+7)}$; overall periodic table = $\\mathrm{Os/Ru(+8)}$.",
+          "ts": "00:34:45",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=2085s"
+        },
+        {
+          "text": "Melting point & enthalpy of atomisation peak at half-filled $d^5$ (Cr/Mo/W) and dip sharply at **Mn** & **Tc** (extra stability of $d^5$ weakens metallic bonding) and **Zn/Cd/Hg**.",
+          "ts": "01:35:02",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=5702s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-e0",
+      "title": "E° Reduction Potential, Interstitial & Catalysis",
+      "ts": "01:55:02",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=6902s",
+      "points": [
+        {
+          "text": "In the 3d series, **only Copper ($\\mathrm{Cu}$)** has positive $E^\\circ(\\mathrm{M^{2+}/M}) = +0.34$ V (high atomisation + IE, insufficient hydration enthalpy) ⇒ Cu does NOT liberate $\\mathrm{H_2}$ from dilute acids!",
+          "ts": "01:55:02",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=6902s"
+        },
+        {
+          "text": "$\\mathrm{Mn^{3+}}$ and $\\mathrm{Co^{3+}}$ are strong oxidising agents; $\\mathrm{Cr^{2+}}$ is a strong reducing agent (converts $d^4 \\to$ half-filled $t_{2g}^3$ in water!).",
+          "ts": "01:55:02",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=6902s"
+        },
+        {
+          "text": "Interstitial compounds ($\\mathrm{TiC, Mn_4N, Fe_3H}$) are non-stoichiometric, very hard, high MP, retain metallic conductivity. Catalytic activity comes from variable OS & surface adsorption.",
+          "ts": "02:45:06",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=9906s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-kmno4",
+      "title": "KMnO₄ & K₂Cr₂O₇ Oxidising Reactions",
+      "ts": "04:02:00",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=14520s",
+      "points": [
+        {
+          "text": "$\\mathrm{KMnO_4}$ (purple, $\\mathrm{Mn^{+7}}, d^0$, LMCT): acidic $\\to \\mathrm{Mn^{2+}}$ ($n$-factor = **5**); neutral / faintly alkaline $\\to \\mathrm{MnO_2}$ ($n$-factor = **3**); strongly alkaline $\\to \\mathrm{MnO_4^{2-}}$ ($n$-factor = **1**).",
+          "ts": "04:08:08",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=14888s"
+        },
+        {
+          "text": "Important $\\mathrm{KMnO_4}$ trap: in **acidic** medium $\\mathrm{I^- \\to I_2}$; in **neutral/faintly alkaline** medium $\\mathrm{I^- \\to IO_3^-}$ (iodate!) and $\\mathrm{S_2O_3^{2-} \\to SO_4^{2-}}$!",
+          "ts": "04:51:36",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=17496s"
+        },
+        {
+          "text": "$\\mathrm{K_2Cr_2O_7}$ (orange, $\\mathrm{Cr^{+6}}, d^0$, LMCT): chromate ($\\mathrm{CrO_4^{2-}}$, yellow) $\\xrightleftharpoons[\\text{OH}^-]{\\text{H}^+}$ dichromate ($\\mathrm{Cr_2O_7^{2-}}$, orange). In acidic medium, $\\mathrm{Cr_2O_7^{2-} \\to 2Cr^{3+}}$ ($n$-factor = **6**).",
+          "ts": "05:15:25",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=18925s"
+        }
+      ]
+    },
+    {
+      "id": "ov-sec-lanth",
+      "title": "Lanthanoids & Actinoids",
+      "ts": "05:48:12",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=20892s",
+      "points": [
+        {
+          "text": "Lanthanoid contraction: steady size drop from $\\mathrm{La^{3+}}$ to $\\mathrm{Lu^{3+}}$ due to poor $4f$ shielding ⇒ basicity drops ($\\mathrm{La(OH)_3 > Lu(OH)_3}$), $4d \\approx 5d$ radii match.",
+          "ts": "05:58:56",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=21536s"
+        },
+        {
+          "text": "Common OS for lanthanoids = **$+3$**. Key extras: $\\mathrm{Ce^{4+}}$ (good oxidant, $4f^0$), $\\mathrm{Eu^{2+}}$ & $\\mathrm{Yb^{2+}}$ (good reductants, $4f^7 / 4f^{14}$). **Mischmetal**: ~95% lanthanoids + ~5% Fe + traces S/C/Ca/Al.",
+          "ts": "06:15:30",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=22530s"
+        },
+        {
+          "text": "Actinoids show wider OS range ($+3$ to $+7$, e.g. $\\mathrm{U, Np, Pu}$) because $5f, 6d, 7s$ energies are very close; all actinoids are radioactive.",
+          "ts": "06:03:02",
+          "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=21782s"
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "KMnO₄ n-Factors",
+      "latex": "\\text{Acidic: } 5 \\quad|\\quad \\text{Neutral: } 3 \\quad|\\quad \\text{Alkaline: } 1",
+      "units": "e⁻ per MnO₄⁻",
+      "condition": "Products: Mn²⁺ (acid), MnO₂ (neutral/weak base), MnO₄²⁻ (strong base).",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=14888s"
+    },
+    {
+      "name": "K₂Cr₂O₇ n-Factor",
+      "latex": "\\mathrm{Cr_2O_7^{2-} + 14H^+ + 6e^- \\to 2Cr^{3+} + 7H_2O}",
+      "units": "n-factor = 6",
+      "condition": "3e⁻ per Cr atom; used for Mohr's salt & oxalic acid titrations.",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=18925s"
+    },
+    {
+      "name": "Spin-Only Magnetic Moment",
+      "latex": "\\mu = \\sqrt{n(n+2)}\\;\\mathrm{BM}",
+      "units": "BM",
+      "condition": "Works closely for 3d ions; less accurate for 4f lanthanoids (use orbital + spin!).",
+      "status": "NCERT verified",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=21782s"
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "KMnO₄ Reduction Products by Medium (pH Switch)",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"KMnO₄ Oxidation State Switch\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">KMnO₄ Oxidation State Switch</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">Acidic (H⁺)</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MnO₄⁻ → Mn²⁺</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Colourless</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">n-factor = 5</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">Neutral / Weak OH⁻</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MnO₄⁻ → MnO₂</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Brown ppt (I⁻→IO₃⁻)</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">n-factor = 3</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">Strong Alkaline</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">MnO₄⁻ → MnO₄²⁻</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Green</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">n-factor = 1</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Always check medium pH before balancing redox or predicting iodide product</text>\n</svg>",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=14888s"
+    }
+  ],
+  "tricks": [
+    {
+      "name": "pH-Controlled Iodide Product",
+      "trick": "With $\\mathrm{KMnO_4}$: acidic gives $\\mathrm{I_2}$; neutral/faintly alkaline gives **$\\mathrm{IO_3^-}$**!",
+      "fails": "Do NOT apply this swap to $\\mathrm{K_2Cr_2O_7}$ — in strong base dichromate converts to yellow chromate ($\\mathrm{CrO_4^{2-}}$) which is a poor oxidant.",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=17496s"
+    },
+    {
+      "name": "Only +ve E° in 3d Series",
+      "trick": "Among 3d metals (Sc–Zn), only $\\mathrm{Cu}$ has $E^\\circ(\\mathrm{M^{2+}/M}) > 0$ (+0.34 V).",
+      "fails": "Remember **3d** only — noble 4d/5d metals ($\\mathrm{Ag, Pt, Au, Hg}$) also have positive $E^\\circ$!",
+      "url": "https://www.youtube.com/watch?v=SjILQ6cX_Vo&t=6902s"
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — d- and f-Block",
+    "mustKnow": [
+      "Zn, Cd, Hg are NOT transition metals (d¹⁰ in atom and +2 ion).",
+      "Cr: [Ar]3d⁵4s¹ | Cu: [Ar]3d¹⁰4s¹. Highest OS: Mn(+7) in 3d, Os/Ru(+8) overall.",
+      "Only Cu in 3d has +ve E°(M²⁺/M) = +0.34 V. Cr²⁺ reduces (→ t₂g³); Mn³⁺/Co³⁺ oxidise.",
+      "KMnO₄ n-factors: 5 (acidic→Mn²⁺), 3 (neutral→MnO₂), 1 (strong base→MnO₄²⁻).",
+      "KMnO₄ + I⁻: acidic → I₂; neutral/weakly alkaline → IO₃⁻.",
+      "CrO₄²⁻ (yellow, tetrahedral) ⇌ Cr₂O₇²⁻ (orange, two tetrahedra sharing 1 O).",
+      "Lanthanoids: common OS +3; Ce⁴⁺ oxidant, Eu²⁺/Yb²⁺ reductant; basicity La(OH)₃ > Lu(OH)₃.",
+      "Mischmetal ≈ 95% lanthanoids + ~5% Fe."
+    ],
+    "formulas": [
+      "KMnO₄ n = 5 (acid), 3 (neut), 1 (base)",
+      "K₂Cr₂O₇ n = 6",
+      "μ = √(n(n+2)) BM"
+    ],
+    "trapKillers": [
+      "Neutral KMnO₄ turns I⁻ into IO₃⁻, NOT I₂!",
+      "Mn & Tc dip in melting point despite d⁵ configuration.",
+      "Cr₂O₇²⁻ has 6 equivalent terminal Cr–O + 2 longer bridging Cr–O–Cr bonds."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Which element is NOT regarded as a transition element?",
+      "ans": "(B)",
+      "sol": "Zn has $3d^{10}$ in both atom and $\\mathrm{Zn^{2+}}$. Cu has $3d^9$ in $\\mathrm{Cu^{2+}}$, so Cu IS a transition metal.",
+      "opts": [
+        "(A) Cu",
+        "(B) Zn",
+        "(C) Fe",
+        "(D) Cr"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-e0",
+      "q": "Which 3d metal has a positive $E^\\circ(\\mathrm{M^{2+}/M})$?",
+      "ans": "(C)",
+      "sol": "$E^\\circ(\\mathrm{Cu^{2+}/Cu}) = +0.34$ V.",
+      "opts": [
+        "(A) Fe",
+        "(B) Ni",
+        "(C) Cu",
+        "(D) Zn"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "In **neutral/faintly alkaline** medium, $\\mathrm{MnO_4^-}$ reduces to:",
+      "ans": "(B)",
+      "sol": "Brown ppt $\\mathrm{MnO_2}$ (OS +7 → +4, n-factor = 3).",
+      "opts": [
+        "(A) Mn²⁺",
+        "(B) MnO₂",
+        "(C) MnO₄²⁻",
+        "(D) Mn"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "Adding base ($\\mathrm{OH^-}$) to orange $\\mathrm{K_2Cr_2O_7}$ turns it:",
+      "ans": "(C)",
+      "sol": "Forms yellow chromate $\\mathrm{CrO_4^{2-}}$. Acid shifts back to orange dichromate.",
+      "opts": [
+        "(A) Purple",
+        "(B) Green",
+        "(C) Yellow",
+        "(D) Colourless"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-lanth",
+      "q": "The most common stable oxidation state of lanthanoids is:",
+      "ans": "(B)",
+      "sol": "All lanthanoids exhibit $+3$.",
+      "opts": [
+        "(A) +2",
+        "(B) +3",
+        "(C) +4",
+        "(D) +6"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-lanth",
+      "q": "Which lanthanoid ion is a strong **oxidising agent**?",
+      "ans": "(C)",
+      "sol": "$\\mathrm{Ce^{4+}}$ ($4f^0$) readily reduces to stable $\\mathrm{Ce^{3+}}$. Eu²⁺/Yb²⁺ are reductants.",
+      "opts": [
+        "(A) Eu²⁺",
+        "(B) Yb²⁺",
+        "(C) Ce⁴⁺",
+        "(D) La³⁺"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "What is the $n$-factor of $\\mathrm{KMnO_4}$ in acidic medium?",
+      "ans": "5",
+      "sol": "+7 → +2 = 5 electrons."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "What is the $n$-factor of $\\mathrm{K_2Cr_2O_7}$ in acidic medium?",
+      "ans": "6",
+      "sol": "Two Cr atoms drop from +6 to +3: $2\\times 3 = 6$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "How many unpaired electrons are in $\\mathrm{Mn^{2+}}$ ($Z=25$)?",
+      "ans": "5",
+      "sol": "$3d^5$ ⇒ 5 unpaired ($\\mu \\approx 5.92$ BM)."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Highest oxidation state exhibited by Mn in any compound is:",
+      "ans": "7",
+      "sol": "$\\mathrm{KMnO_4, Mn_2O_7}$ (+7)."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "Number of equivalent terminal Cr–O bonds in $\\mathrm{Cr_2O_7^{2-}}$ is:",
+      "ans": "6",
+      "sol": "Each Cr has 3 terminal O + 1 shared bridging O = **6** equivalent terminal Cr–O bonds."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-e0",
+      "q": "Which ion is **colourless** in aqueous solution?",
+      "ans": "(B)",
+      "sol": "$\\mathrm{Sc^{3+}}$ is $3d^0$ ⇒ no $d$–$d$ transition.",
+      "opts": [
+        "(A) Ti³⁺",
+        "(B) Sc³⁺",
+        "(C) V³⁺",
+        "(D) Cu²⁺"
+      ]
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "When $\\mathrm{KMnO_4}$ oxidises $\\mathrm{I^-}$ in **faintly alkaline** solution, iodine is converted to:",
+      "ans": "(B)",
+      "sol": "Famous NCERT reaction: $2\\mathrm{MnO_4^- + H_2O + I^- \\to 2MnO_2 + 2OH^- + IO_3^-}$.",
+      "opts": [
+        "(A) I₂",
+        "(B) IO₃⁻",
+        "(C) IO₄⁻",
+        "(D) HI"
+      ]
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-e0",
+      "q": "Why is $\\mathrm{Cr^{2+}}$ a stronger reducing agent than $\\mathrm{Fe^{2+}}$ in water?",
+      "ans": "(B)",
+      "sol": "$d^4 \\to d^3$ achieves stable half-filled $t_{2g}^3$ in octahedral aqua field.",
+      "opts": [
+        "(A) Cr²⁺ has smaller radius",
+        "(B) Cr³⁺ gains half-filled t₂g³ stability",
+        "(C) Fe³⁺ is d⁰",
+        "(D) Cr²⁺ is d¹⁰"
+      ]
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "How many moles of $\\mathrm{FeSO_4}$ are oxidised by 1 mol of $\\mathrm{K_2Cr_2O_7}$ in acidic medium?",
+      "ans": "6",
+      "sol": "$\\mathrm{Cr_2O_7^{2-}}$ ($n=6$) oxidises 6 mol $\\mathrm{Fe^{2+} \\to Fe^{3+}}$ ($n=1$)."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "How many moles of $\\mathrm{KMnO_4}$ react with 5 mol of $\\mathrm{FeC_2O_4}$ (ferrous oxalate) in acidic medium?",
+      "ans": "3",
+      "sol": "$\\mathrm{Fe^{2+}\\to Fe^{3+}}$ (1) + $\\mathrm{C_2O_4^{2-}\\to 2CO_2}$ (2) ⇒ total $n=3$. $5\\times 3 = 15$ eq; $15/5 = \\mathbf{3}$ mol $\\mathrm{KMnO_4}$."
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Which pair has **identical** spin-only magnetic moment?",
+      "ans": "(A)",
+      "sol": "Both $\\mathrm{Mn^{2+}}$ and $\\mathrm{Fe^{3+}}$ are $3d^5$ ($n=5$, 5.92 BM).",
+      "opts": [
+        "(A) Mn²⁺ & Fe³⁺",
+        "(B) Fe²⁺ & Mn²⁺",
+        "(C) Cr³⁺ & Fe²⁺",
+        "(D) Cu²⁺ & Ni²⁺"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-lanth",
+      "q": "Correct order of basic strength:",
+      "ans": "(A)",
+      "sol": "Lanthanoid contraction shrinks cation ⇒ higher covalent character ⇒ lower basicity.",
+      "opts": [
+        "(A) La(OH)₃ > Ce(OH)₃ > Lu(OH)₃",
+        "(B) Lu(OH)₃ > La(OH)₃",
+        "(C) Equal",
+        "(D) Ce(OH)₃ > La(OH)₃"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Spin-only magnetic moment (BM, nearest integer) of $\\mathrm{V^{3+}}$ ($Z=23$) is:",
+      "ans": "3",
+      "sol": "$3d^2$ ($n=2$) ⇒ $\\sqrt{8} \\approx 2.83 \\to \\mathbf{3}$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "How many moles of $\\mathrm{KMnO_4}$ are required to oxidise **3 mol** of $\\mathrm{S_2O_3^{2-}}$ to $\\mathrm{SO_4^{2-}}$ in neutral/faintly alkaline medium?",
+      "ans": "8",
+      "sol": "S goes $+2 \\to +6$ ($\\Delta = 4 \\times 2 = 8\\,e^-$ per $\\mathrm{S_2O_3^{2-}}$). Total $e^- = 3 \\times 8 = 24$. Neutral $\\mathrm{KMnO_4}$ ($n=3$) needs $24/3 = \\mathbf{8}$ mol."
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Why does **Mn** have an unexpectedly low melting point in the 3d series?",
+      "ans": "(B)",
+      "sol": "Stable $d^5$ reduces delocalised $d$-electron participation.",
+      "opts": [
+        "(A) It is a gas",
+        "(B) Half-filled 3d⁵ electrons are tightly held, weakening metallic bonding",
+        "(C) It forms Mn₂",
+        "(D) Radioactivity"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-lanth",
+      "q": "Mischmetal consists mainly of:",
+      "ans": "(B)",
+      "sol": "Used in Mg-based alloys for bullets, shells, and lighter flints.",
+      "opts": [
+        "(A) Fe + Cr",
+        "(B) ~95% lanthanoids + ~5% Fe",
+        "(C) Cu + Zn",
+        "(D) Ti + Al"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Among $\\mathrm{Sc^{3+}, Ti^{4+}, V^{5+}, Cu^{2+}, Zn^{2+}, Fe^{2+}}$, how many are **diamagnetic**?",
+      "ans": "4",
+      "sol": "$\\mathrm{Sc^{3+}(d^0), Ti^{4+}(d^0), V^{5+}(d^0), Zn^{2+}(d^{10})}$ = **4**."
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "Statement I: $\\mathrm{CrO_4^{2-}}$ is tetrahedral. Statement II: $\\mathrm{KMnO_4}$ is diamagnetic and intensely purple due to $d$–$d$ transition.",
+      "ans": "(C)",
+      "sol": "II is false: purple colour is **LMCT**, NOT $d$–$d$ ($\\mathrm{Mn^{+7}}$ is $d^0$).",
+      "opts": [
+        "(A) Both true",
+        "(B) Both false",
+        "(C) I true, II false",
+        "(D) I false, II true"
+      ]
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Ground state config of Cr ($Z=24$) is:",
+      "ans": "(B)",
+      "sol": "Half-filled stability.",
+      "opts": [
+        "(A) [Ar]3d⁴4s²",
+        "(B) [Ar]3d⁵4s¹",
+        "(C) [Ar]3d⁶",
+        "(D) [Ar]3d³4s³"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-kmno4",
+      "q": "Oxidation state of Cr in $\\mathrm{CrO_5}$ (butterfly peroxide) is:",
+      "ans": "6",
+      "sol": "Four peroxide O (−1 each) + one oxo O (−2) ⇒ $x = +6$."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Oxidation state of Mn in green manganate ion $\\mathrm{MnO_4^{2-}}$ is:",
+      "ans": "6",
+      "sol": "$x - 8 = -2 \\Rightarrow x = +6$ (1 unpaired $e^-$, paramagnetic!)."
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-lanth",
+      "q": "Highest OS among actinoids is shown by:",
+      "ans": "(C)",
+      "sol": "Np and Pu reach **+7**.",
+      "opts": [
+        "(A) Th",
+        "(B) Pa",
+        "(C) Np / Pu",
+        "(D) Lr"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Med",
+      "source": "Original",
+      "noteId": "ov-sec-e0",
+      "q": "Which dissolves in **amphoteric** oxide fashion / shows acidic oxide?",
+      "ans": "(C)",
+      "sol": "Highest OS $\\mathrm{Mn_2O_7}$ (+7) is strongly acidic.",
+      "opts": [
+        "(A) MnO",
+        "(B) Mn₂O₃",
+        "(C) Mn₂O₇",
+        "(D) CrO"
+      ]
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "ov-sec-config",
+      "q": "Which pair gives coloured ions due to **LMCT** (not $d$–$d$)?",
+      "ans": "(B)",
+      "sol": "Both are $d^0$ oxo-anions with intense LMCT colour.",
+      "opts": [
+        "(A) Cr³⁺, Fe²⁺",
+        "(B) MnO₄⁻, Cr₂O₇²⁻",
+        "(C) Cu²⁺, Ni²⁺",
+        "(D) Ti³⁺, Co²⁺"
+      ]
+    }
+  ]
+}

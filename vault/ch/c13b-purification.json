@@ -1,0 +1,665 @@
+{
+  "id": "c13b-purification",
+  "handbookId": "C13b",
+  "subject": "Chemistry",
+  "branch": "Organic",
+  "ntaUnit": "Unit 13 — Purification and Characterisation of Organic Compounds",
+  "title": "Purification & Quantitative Analysis (Lassaigne, Dumas, Kjeldahl, Carius)",
+  "teacher": "NCERT + PYQ Reference Supplement (No Video in Drive PDF)",
+  "videoUrl": null,
+  "videoTitle": "No dedicated lecture in Drive PDF — compiled directly from NCERT Class 11 Ch. 8 & verified repo bank/c.json ch 17",
+  "duration": "Self-Study",
+  "status": "done",
+  "updatedAt": "2026-12-26",
+  "extractionAudit": {
+    "transcript": "N/A — Unit 13 has NO dedicated One-Shot video in Chemistry Lectures_Design.pdf.pdf.",
+    "boardFrames": "N/A — built purely from NCERT Class 11 standard procedures & bank/c.json (95 official PYQs) so 20/20 Chemistry units are covered.",
+    "unverifiedItems": [
+      "No source video exists in the Drive folder for Unit 13; all formulas and qualitative colour tests are NCERT-verified.",
+      "Always check normality vs molarity of H₂SO₄ in Kjeldahl numericals (1 M H₂SO₄ = 2 N H₂SO₄!)."
+    ]
+  },
+  "priority": {
+    "rank": "#16 Chemistry Overall (58-shift audit)",
+    "avgQs": 0.9,
+    "shiftsSeen": "49 / 58 (2024–2026 — high consistency!)",
+    "trend": "2024: 0.8 → 2025: 0.9 → 2026: 0.9 Qs/paper",
+    "prerequisites": [
+      "Mole Concept (C1)",
+      "Basic GOC (C15)"
+    ],
+    "bankPyqCount": 95,
+    "bankLink": {
+      "subj": "c",
+      "ch": 17
+    },
+    "studyLink": "C14"
+  },
+  "coreNotes": [
+    {
+      "id": "purif-methods",
+      "title": "Purification Methods & Chromatography (Rf)",
+      "ts": "NCERT",
+      "url": "",
+      "points": [
+        {
+          "text": "<strong>Sublimation</strong>: sublimable solids (camphor, naphthalene, benzoic acid, anthracene) separated from non-volatile impurities.",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Simple vs Fractional Distillation</strong>: simple when $\\Delta\\text{BP} > 25\\text{–}30\\text{ K}$ (e.g., $\\text{CHCl}_3 + \\text{aniline}$); fractional with column when $\\Delta\\text{BP}$ is small.",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Distillation under Reduced Pressure (Vacuum)</strong>: liquids that decompose near BP (e.g., <strong>glycerol</strong> from spent lye).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Steam Distillation</strong>: water-immiscible, steam-volatile liquids/solids (<strong>aniline</strong>, <strong><em>o</em>-nitrophenol</strong> vs <em>p</em>-nitrophenol). Boils when $P_w + P_{\\text{org}} = P_{\\text{atm}}$ (below $100^\\circ\\text{C}$!).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Chromatography</strong>: Adsorption (column, TLC on silica/alumina; $R_f = d_{\\text{solute}}/d_{\\text{solvent}} \\le 1$) vs Partition (paper chromatography — liquid stationary phase).",
+          "ts": "NCERT",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "lassaigne",
+      "title": "Qualitative Analysis — Lassaigne's Sodium Fusion Tests",
+      "ts": "NCERT",
+      "url": "",
+      "points": [
+        {
+          "text": "<strong>Nitrogen (N)</strong>: $\\text{NaCN} + \\text{FeSO}_4 + \\text{FeCl}_3 \\to$ <strong>Prussian blue</strong> ($\\text{Fe}_4[\\text{Fe(CN)}_6]_3$). <em>Exception</em>: hydrazine ($\\text{NH}_2\\text{NH}_2$) lacks C $\\implies$ fails!",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Sulphur (S)</strong>: (1) Sodium nitroprusside $\\to$ <strong>violet</strong> ($\\text{Na}_4[\\text{Fe(CN)}_5\\text{NOS}]$). (2) Lead acetate + acetic acid $\\to$ <strong>black $\\text{PbS}$ ppt</strong>.",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Both N + S present</strong>: $\\text{NaSCN} + \\text{FeCl}_3 \\to$ <strong>blood-red</strong> $[\\text{Fe(SCN)}]^{2+}$ (with excess Na, breaks back to $\\text{NaCN} + \\text{Na}_2\\text{S}$!).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Halogens (X)</strong>: ALWAYS boil extract with <strong>conc. $\\text{HNO}_3$ first</strong> to expel $\\text{HCN}/\\text{H}_2\\text{S}$, then add $\\text{AgNO}_3$: $\\text{AgCl}$ (white, soluble in $\\text{NH}_4\\text{OH}$), $\\text{AgBr}$ (pale yellow, sparingly soluble), $\\text{AgI}$ (yellow, insoluble).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Phosphorus (P)</strong>: fuse with $\\text{Na}_2\\text{O}_2 \\to \\text{H}_3\\text{PO}_4 \\xrightarrow{\\text{HNO}_3,\\;\\text{amm. molybdate}}$ <strong>canary-yellow ppt</strong>.",
+          "ts": "NCERT",
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "quant-est",
+      "title": "Quantitative Estimation: Liebig, Dumas, Kjeldahl & Carius",
+      "ts": "NCERT",
+      "url": "",
+      "points": [
+        {
+          "text": "<strong>Liebig (C & H)</strong>: burn in $\\text{CuO}/\\text{O}_2$; trap $\\text{H}_2\\text{O}$ in anhy. $\\text{CaCl}_2$ FIRST, then $\\text{CO}_2$ in conc. $\\text{KOH}$. $12/44$ for C, $2/18$ for H.",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Dumas (N)</strong>: works for <em>ALL</em> N compounds! Yields $\\text{N}_2$ gas measured at STP ($22400\\text{ mL/mol}$).",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Kjeldahl (N)</strong>: faster, converts N $\\to (\\text{NH}_4)_2\\text{SO}_4 \\to \\text{NH}_3$. <strong>FAILS</strong> for $-\\text{NO}_2$, azo ($-\\text{N=N}-$), and pyridine-like ring N!",
+          "ts": "NCERT",
+          "url": ""
+        },
+        {
+          "text": "<strong>Carius (X, S, P)</strong>: heat with fuming $\\text{HNO}_3$ (+ $\\text{AgNO}_3$ for X $\\to \\text{AgX}$; or $\\text{BaCl}_2$ for S $\\to \\text{BaSO}_4$; or magnesia mix for P $\\to \\text{Mg}_2\\text{P}_2\\text{O}_7$).",
+          "ts": "NCERT",
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "name": "Liebig % C and % H",
+      "latex": "\\%\\text{C} = \\frac{12}{44}\\frac{m_{\\text{CO}_2}}{w}\\!\\times\\!100, \\quad \\%\\text{H} = \\frac{2}{18}\\frac{m_{\\text{H}_2\\text{O}}}{w}\\!\\times\\!100",
+      "units": "w/w %",
+      "condition": "Absorb $\\text{H}_2\\text{O}$ ($\\text{CaCl}_2$) before $\\text{CO}_2$ ($\\text{KOH}$)",
+      "status": "verified",
+      "url": ""
+    },
+    {
+      "name": "Dumas % N",
+      "latex": "\\%\\text{N} = \\frac{28}{22400}\\frac{V_{\\text{STP (mL)}}}{w}\\!\\times\\!100",
+      "units": "w/w %",
+      "condition": "Convert $V$ to STP using $\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}$ (subtract aqueous tension!)",
+      "status": "verified",
+      "url": ""
+    },
+    {
+      "name": "Kjeldahl % N",
+      "latex": "\\%\\text{N} = \\frac{1.4 \\times N_{\\text{acid}} \\times V_{\\text{mL}}}{w}",
+      "units": "w/w %",
+      "condition": "Use $N = 2M$ for $\\text{H}_2\\text{SO}_4$; fails on nitro, azo, ring N!",
+      "status": "verified",
+      "url": ""
+    },
+    {
+      "name": "Carius % X, % S & % P",
+      "latex": "\\%\\text{Cl}=\\frac{35.5}{143.5}\\frac{m_{\\text{AgCl}}}{w}\\!\\cdot\\!100 \\;\\;|\\;\\; \\%\\text{S}=\\frac{32}{233}\\frac{m_{\\text{BaSO}_4}}{w}\\!\\cdot\\!100 \\;\\;|\\;\\; \\%\\text{P}=\\frac{62}{222}\\frac{m_{\\text{Mg}_2\\text{P}_2\\text{O}_7}}{w}\\!\\cdot\\!100",
+      "units": "w/w %",
+      "condition": "For Br use $80/188$ ($\\text{AgBr}$); for I use $127/235$ ($\\text{AgI}$)",
+      "status": "verified",
+      "url": ""
+    },
+    {
+      "name": "Chromatography Rf",
+      "latex": "R_f = \\frac{\\text{distance travelled by substance}}{\\text{distance travelled by solvent front}}",
+      "units": "dimensionless",
+      "condition": "Always satisfies $0 \\le R_f \\le 1$",
+      "status": "verified",
+      "url": ""
+    }
+  ],
+  "diagrams": [
+    {
+      "title": "Lassaigne's Qualitative Colour Tests — Quick Reference",
+      "svg": "<svg viewBox=\"0 0 540 175\" class=\"ov-svg\" role=\"img\" aria-label=\"Lassaigne's Sodium Fusion Colour Tests\">\n  <text x=\"270\" y=\"22\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"currentColor\">Lassaigne's Sodium Fusion Colour Tests</text>\n  <rect x=\"34\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--accent)\">NITROGEN / BOTH</text><text x=\"110\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">N: Prussian blue</text><text x=\"110\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Fe₄[Fe(CN)₆]₃</text><text x=\"110\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">N+S: Blood-red</text><text x=\"110\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">[Fe(SCN)]²⁺</text><rect x=\"194\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--ok)\" stroke-width=\"2\"/><text x=\"270\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--ok)\">SULPHUR / PHOS.</text><text x=\"270\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">S: Violet (nitroprusside)</text><text x=\"270\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">S: Black PbS ppt</text><text x=\"270\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">P: Canary-yellow</text><text x=\"270\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">amm. phosphomolybdate</text><rect x=\"354\" y=\"42\" width=\"152\" height=\"102\" rx=\"8\" fill=\"none\" stroke=\"var(--tier-b)\" stroke-width=\"2\"/><text x=\"430\" y=\"68\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"var(--tier-b)\">HALOGENS (+HNO₃)</text><text x=\"430\" y=\"92\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Cl: White AgCl (sol.)</text><text x=\"430\" y=\"109\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">Br: Pale yellow (sparing)</text><text x=\"430\" y=\"126\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">I: Yellow AgI (insol.)</text><text x=\"430\" y=\"143\" text-anchor=\"middle\" font-size=\"10.2\" fill=\"currentColor\">in NH₄OH</text>\n  <text x=\"270\" y=\"164\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"currentColor\" opacity=\"0.8\">Always boil with conc. HNO₃ before AgNO₃ to destroy interfering NaCN & Na₂S!</text>\n</svg>",
+      "url": ""
+    }
+  ],
+  "tricks": [
+    {
+      "name": "1.4·N·V/w Kjeldahl Shortcut",
+      "trick": "Use $N = n_f \\times M$ ($2M$ for $\\text{H}_2\\text{SO}_4$!) and plug directly into $1.4 N V / w$. Saves 60 seconds every exam!",
+      "fails": "Fails if you plug molarity of $\\text{H}_2\\text{SO}_4$ instead of normality — gives half the true answer!",
+      "url": ""
+    },
+    {
+      "name": "Kjeldahl Blacklist (N-A-P)",
+      "trick": "Remember <strong>N-A-P</strong> fails Kjeldahl: <strong>N</strong>itro ($-\\text{NO}_2$), <strong>A</strong>zo ($-\\text{N=N}-$), <strong>P</strong>yridine (ring N).",
+      "fails": "Does NOT fail for aniline, urea, or amides (all give positive Kjeldahl!).",
+      "url": ""
+    },
+    {
+      "name": "Hydrazine Breaks Lassaigne's N",
+      "trick": "Lassaigne's test requires <strong>$\\text{NaCN}$</strong>, so carbon-free nitrogen compounds like hydrazine ($\\text{NH}_2\\text{NH}_2$) and hydroxylamine give NO Prussian blue!",
+      "fails": "Fails only if a carbon source is added externally during fusion.",
+      "url": ""
+    },
+    {
+      "name": "100 − Sum = % Oxygen",
+      "trick": "If Liebig/Dumas/Carius percentages don't total $100\\%$, the remainder is almost always <strong>$\\%\\text{O}$</strong> (unless another element is named).",
+      "fails": "Fails if an unmeasured heteroatom (F, S, P, X) is also present.",
+      "url": ""
+    }
+  ],
+  "revisionCard": {
+    "title": "10-Minute Revision Card — Unit 13 Purification & Analysis",
+    "mustKnow": [
+      "o-Nitrophenol vs p-nitrophenol → Steam distillation (intramolecular H-bond).",
+      "Glycerol → Vacuum distillation (decomposes at normal BP).",
+      "Lassaigne: N = Prussian blue; S = violet (nitroprusside) / black PbS; N+S = blood-red [Fe(SCN)]²⁺.",
+      "Boil with conc. HNO₃ before AgNO₃ to destroy NaCN & Na₂S.",
+      "Kjeldahl FAILS on N-A-P (Nitro, Azo, Pyridine ring N); Dumas works on ALL.",
+      "Rf = spot distance / solvent front (0 ≤ Rf ≤ 1). P test → canary-yellow ppt."
+    ],
+    "formulas": [
+      "%C = (12/44)(m/w)×100",
+      "%N(Kjeldahl) = 1.4·N·V/w",
+      "%S = (32/233)(m/w)×100",
+      "%P = (62/222)(m/w)×100"
+    ],
+    "trapKillers": [
+      "Always double H₂SO₄ molarity to normality in Kjeldahl's formula!",
+      "Hydrazine (NH₂NH₂) fails Lassaigne's N test (no carbon to make NaCN).",
+      "In Liebig apparatus, CaCl₂ (H₂O) MUST come BEFORE KOH (CO₂)."
+    ]
+  },
+  "practice": [
+    {
+      "n": 1,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "Which purification technique separates a mixture of <strong>o-nitrophenol</strong> and <strong>p-nitrophenol</strong> most cleanly?",
+      "ans": "(B)",
+      "sol": "<em>o</em>-Nitrophenol has intramolecular H-bonding (steam volatile), whereas <em>p</em>-nitrophenol associates via intermolecular H-bonding (higher BP, non-volatile in steam).",
+      "opts": [
+        "(A) Fractional crystallisation only",
+        "(B) Steam distillation",
+        "(C) Sublimation",
+        "(D) Simple distillation"
+      ]
+    },
+    {
+      "n": 2,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "Glycerol decomposes before its normal boiling point ($290^\\circ\\text{C}$). It is purified from spent lye in the soap industry by:",
+      "ans": "(B)",
+      "sol": "Lowering external pressure drops the boiling point well below decomposition temperature.",
+      "opts": [
+        "(A) Steam distillation",
+        "(B) Distillation under reduced pressure (vacuum distillation)",
+        "(C) Fractional distillation",
+        "(D) Sublimation"
+      ]
+    },
+    {
+      "n": 3,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "Which pair of liquids is best separated by <strong>fractional distillation</strong>?",
+      "ans": "(B)",
+      "sol": "Simple distillation handles wide BP gaps ($\\Delta\\text{BP} > 25\\text{–}30\\text{ K}$); a fractionating column handles close-boiling miscible liquids.",
+      "opts": [
+        "(A) Chloroform ($\\text{BP } 334\\text{ K}$) & Aniline ($\\text{BP } 457\\text{ K}$)",
+        "(B) Two miscible liquids whose boiling points differ by less than $25\\text{ K}$",
+        "(C) Water & Aniline (immiscible)",
+        "(D) Camphor & $\\text{NaCl}$"
+      ]
+    },
+    {
+      "n": 4,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "During Lassaigne's test for nitrogen, the <strong>Prussian blue</strong> precipitate/colour is due to:",
+      "ans": "(A)",
+      "sol": "Ferric ferrocyanide, $\\text{Fe}_4[\\text{Fe(CN)}_6]_3\\cdot x\\text{H}_2\\text{O}$, produces the Prussian blue colour.",
+      "opts": [
+        "(A) $\\text{Fe}_4[\\text{Fe(CN)}_6]_3$",
+        "(B) $\\text{Fe(SCN)}^{2+}$",
+        "(C) $\\text{Na}_4[\\text{Fe(CN)}_5\\text{NOS}]$",
+        "(D) $\\text{Na}_2[\\text{Fe(CN)}_6]$"
+      ]
+    },
+    {
+      "n": 5,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "When an organic compound contains <strong>both N and S</strong>, Lassaigne's extract treated with $\\text{FeCl}_3$ gives a <strong>blood-red</strong> colouration due to:",
+      "ans": "(B)",
+      "sol": "Sodium thiocyanate ($\\text{NaSCN}$) reacts with $\\text{Fe}^{3+}$ to give blood-red $[\\text{Fe(SCN)}]^{2+}$.",
+      "opts": [
+        "(A) $\\text{Fe}_4[\\text{Fe(CN)}_6]_3$",
+        "(B) $[\\text{Fe(SCN)}]^{2+}$",
+        "(C) $\\text{FeS}$",
+        "(D) $\\text{Ag}_2\\text{S}$"
+      ]
+    },
+    {
+      "n": 6,
+      "stage": "Concept Check",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "<strong>Kjeldahl's method</strong> for estimating nitrogen is <strong>NOT applicable</strong> to:",
+      "ans": "(C)",
+      "sol": "Nitrogen in $-\\text{NO}_2$, azo ($-\\text{N=N}-$), and ring N (pyridine) does not convert quantitatively to $(\\text{NH}_4)_2\\text{SO}_4$.",
+      "opts": [
+        "(A) Urea",
+        "(B) Aniline",
+        "(C) Nitrobenzene, azo & pyridine compounds",
+        "(D) Acetamide"
+      ]
+    },
+    {
+      "n": 7,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Liebig's combustion analysis, $0.15\\text{ g}$ of an organic compound produces $0.22\\text{ g}$ of $\\text{CO}_2$. Calculate the percentage of carbon (to 1 decimal place).",
+      "ans": "40",
+      "sol": "$\\%\\text{C} = \\dfrac{12}{44} \\times \\dfrac{0.22}{0.15} \\times 100 = 40.0\\%$."
+    },
+    {
+      "n": 8,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In the same analysis ($0.15\\text{ g}$ compound), $0.09\\text{ g}$ of $\\text{H}_2\\text{O}$ is collected. Find the percentage of hydrogen (to 2 decimal places).",
+      "ans": "6.67",
+      "sol": "$\\%\\text{H} = \\dfrac{2}{18} \\times \\dfrac{0.09}{0.15} \\times 100 = 6.67\\%$."
+    },
+    {
+      "n": 9,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Dumas' method, $0.50\\text{ g}$ of an organic compound yields $56\\text{ mL}$ of $\\text{N}_2$ gas at STP ($22400\\text{ mL/mol}$). Find the percentage of nitrogen.",
+      "ans": "14",
+      "sol": "$\\%\\text{N} = \\dfrac{28}{22400} \\times \\dfrac{56}{0.50} \\times 100 = 14.0\\%$."
+    },
+    {
+      "n": 10,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Kjeldahl's estimation, ammonia evolved from $0.28\\text{ g}$ of sample is neutralised by $20\\text{ mL}$ of $0.1\\text{ N}$ acid. Calculate $\\% \\text{N}$.",
+      "ans": "10",
+      "sol": "$\\%\\text{N} = \\dfrac{1.4 \\times N \\times V}{w} = \\dfrac{1.4 \\times 0.1 \\times 20}{0.28} = 10\\%$."
+    },
+    {
+      "n": 11,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Carius estimation of chlorine, $0.20\\text{ g}$ of an organic compound yields $0.287\\text{ g}$ of $\\text{AgCl}$ ($M=143.5$). Find $\\% \\text{Cl}$ (to 1 decimal place).",
+      "ans": "35.5",
+      "sol": "$\\%\\text{Cl} = \\dfrac{35.5}{143.5} \\times \\dfrac{0.287}{0.20} \\times 100 = 35.5\\%$."
+    },
+    {
+      "n": 12,
+      "stage": "Single-Step",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "In TLC, a compound moves $3.6\\text{ cm}$ while the solvent front moves $6.0\\text{ cm}$. Calculate its retardation factor $R_f$.",
+      "ans": "0.6",
+      "sol": "$R_f = \\dfrac{\\text{distance of spot}}{\\text{distance of solvent front}} = \\dfrac{3.6}{6.0} = 0.60$."
+    },
+    {
+      "n": 13,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Carius estimation of sulphur, $0.32\\text{ g}$ of an organic compound yields $0.466\\text{ g}$ of $\\text{BaSO}_4$ ($M=233$). Find $\\% \\text{S}$.",
+      "ans": "20",
+      "sol": "$\\%\\text{S} = \\dfrac{32}{233} \\times \\dfrac{0.466}{0.32} \\times 100 = 20\\%$."
+    },
+    {
+      "n": 14,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Carius estimation of bromine, $0.20\\text{ g}$ of sample yields $0.188\\text{ g}$ of $\\text{AgBr}$ ($M=188$). Find $\\% \\text{Br}$.",
+      "ans": "40",
+      "sol": "$\\%\\text{Br} = \\dfrac{80}{188} \\times \\dfrac{0.188}{0.20} \\times 100 = 40\\%$."
+    },
+    {
+      "n": 15,
+      "stage": "Multi-Concept",
+      "type": "num",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "For phosphorus estimation, $0.31\\text{ g}$ of compound produces $0.222\\text{ g}$ of $\\text{Mg}_2\\text{P}_2\\text{O}_7$ ($M=222$). Find $\\% \\text{P}$.",
+      "ans": "20",
+      "sol": "$\\%\\text{P} = \\dfrac{62}{222} \\times \\dfrac{0.222}{0.31} \\times 100 = 20\\%$."
+    },
+    {
+      "n": 16,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "Why is Lassaigne's extract <strong>boiled with conc. $\\text{HNO}_3$</strong> before adding $\\text{AgNO}_3$ to test for halogens?",
+      "ans": "(B)",
+      "sol": "Without boiling with $\\text{HNO}_3$, $\\text{AgCN}$ (white ppt) and $\\text{Ag}_2\\text{S}$ (black ppt) mimic/mask $\\text{AgX}$ precipitates.",
+      "opts": [
+        "(A) To oxidise $\\text{Ag}^+$ to $\\text{Ag}^{2+}$",
+        "(B) To decompose interfering $\\text{NaCN}$ and $\\text{Na}_2\\text{S}$ into volatile $\\text{HCN}$ & $\\text{H}_2\\text{S}$",
+        "(C) To precipitate $\\text{NaNO}_3$",
+        "(D) To intensify Prussian blue"
+      ]
+    },
+    {
+      "n": 17,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "In the sodium nitroprusside test for sulphur, the <strong>violet</strong> colour is due to:",
+      "ans": "(A)",
+      "sol": "$\\text{S}^{2-} + [\\text{Fe(CN)}_5\\text{NO}]^{2-} \\to [\\text{Fe(CN)}_5\\text{NOS}]^{4-}$ (deep violet).",
+      "opts": [
+        "(A) $\\text{Na}_4[\\text{Fe(CN)}_5\\text{NOS}]$",
+        "(B) $\\text{Fe}_4[\\text{Fe(CN)}_6]_3$",
+        "(C) $\\text{Fe(SCN)}^{2+}$",
+        "(D) $\\text{Cu}_2[\\text{Fe(CN)}_6]$"
+      ]
+    },
+    {
+      "n": 18,
+      "stage": "Multi-Concept",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "Which chromatography type uses a <strong>liquid stationary phase</strong> supported on moist filter paper (cellulose)?",
+      "ans": "(C)",
+      "sol": "Water trapped inside cellulose pores serves as the stationary liquid phase in partition chromatography.",
+      "opts": [
+        "(A) Column adsorption chromatography",
+        "(B) Thin-layer chromatography (TLC)",
+        "(C) Paper (partition) chromatography",
+        "(D) Sublimation"
+      ]
+    },
+    {
+      "n": 19,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Kjeldahl's method, $0.56\\text{ g}$ of sample evolves $\\text{NH}_3$ that neutralises $20\\text{ mL}$ of $0.2\\text{ M}$ <strong>$\\text{H}_2\\text{SO}_4$</strong> (note: dibasic!). Find $\\% \\text{N}$.",
+      "ans": "20",
+      "sol": "Normality of $\\text{H}_2\\text{SO}_4 = 2 \\times 0.2 = 0.4\\text{ N}$. $\\% \\text{N} = \\dfrac{1.4 \\times 0.4 \\times 20}{0.56} = 20\\%$."
+    },
+    {
+      "n": 20,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "Which compound fails to give a positive <strong>Lassaigne's test for nitrogen</strong> even though it contains nitrogen?",
+      "ans": "(C)",
+      "sol": "Hydrazine lacks carbon, so no $\\text{NaCN}$ can form on sodium fusion!",
+      "opts": [
+        "(A) Aniline",
+        "(B) Urea",
+        "(C) Hydrazine ($\\text{NH}_2\\text{NH}_2$)",
+        "(D) Benzamide"
+      ]
+    },
+    {
+      "n": 21,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "In the Beilstein/$\\text{AgNO}_3$ test on Lassaigne's extract, a <strong>pale-yellow ppt sparingly soluble in $\\text{NH}_4\\text{OH}$</strong> indicates:",
+      "ans": "(B)",
+      "sol": "$\\text{AgCl}$ = white, soluble; $\\text{AgBr}$ = pale yellow, sparingly soluble; $\\text{AgI}$ = yellow, insoluble in $\\text{NH}_4\\text{OH}$.",
+      "opts": [
+        "(A) Chlorine ($\\text{AgCl}$)",
+        "(B) Bromine ($\\text{AgBr}$)",
+        "(C) Iodine ($\\text{AgI}$)",
+        "(D) Fluorine ($\\text{AgF}$)"
+      ]
+    },
+    {
+      "n": 22,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Liebig's combustion apparatus, $\\text{CO}_2$ and $\\text{H}_2\\text{O}$ are absorbed respectively by:",
+      "ans": "(B)",
+      "sol": "$\\text{H}_2\\text{O}$ must be trapped first so $\\text{KOH}$ absorbs ONLY $\\text{CO}_2$!",
+      "opts": [
+        "(A) $\\text{CaCl}_2$ then $\\text{KOH}$",
+        "(B) Anhydrous $\\text{CaCl}_2$ (for $\\text{H}_2\\text{O}$) first, then conc. $\\text{KOH}$ (for $\\text{CO}_2$)",
+        "(C) $\\text{H}_2\\text{SO}_4$ then $\\text{NaCl}$",
+        "(D) $\\text{P}_2\\text{O}_5$ then $\\text{CuSO}_4$"
+      ]
+    },
+    {
+      "n": 23,
+      "stage": "PYQ Level",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "Which principle governs separation in <strong>column & TLC chromatography</strong>?",
+      "ans": "(B)",
+      "sol": "Components with stronger affinity for the polar adsorbent travel more slowly (lower $R_f$).",
+      "opts": [
+        "(A) Differential solubility only",
+        "(B) Differential adsorption on the stationary phase (silica gel / alumina)",
+        "(C) Boiling point difference",
+        "(D) Magnetic susceptibility"
+      ]
+    },
+    {
+      "n": 24,
+      "stage": "PYQ Level",
+      "type": "num",
+      "diff": "Hard",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "In Carius estimation of phosphorus, what is the molar mass of ammonium phosphomolybdate or magnesium pyrophosphate? Enter the numerator coefficient of $\\text{Mg}_2\\text{P}_2\\text{O}_7$ in $\\%\\text{P} = \\dfrac{x}{222}\\times\\dfrac{m_{\\text{ppt}}}{m_{\\text{org}}}\\times 100$.",
+      "ans": "62",
+      "sol": "One $\\text{Mg}_2\\text{P}_2\\text{O}_7$ contains 2 P atoms: $2 \\times 31 = 62$."
+    },
+    {
+      "n": 25,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "Camphor, naphthalene, and benzoic acid are commonly purified by:",
+      "ans": "(B)",
+      "sol": "Sublimable solids pass directly from solid to vapour on heating without melting.",
+      "opts": [
+        "(A) Steam distillation",
+        "(B) Sublimation",
+        "(C) Differential extraction",
+        "(D) Kjeldahl's method"
+      ]
+    },
+    {
+      "n": 26,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "What is the maximum possible numerical value of the retardation factor $R_f$ in chromatography?",
+      "ans": "1",
+      "sol": "A solute cannot travel farther than the solvent front ($0 \\le R_f \\le 1$)."
+    },
+    {
+      "n": 27,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "In the test for phosphorus, oxidation with $\\text{Na}_2\\text{O}_2$ followed by $\\text{HNO}_3$ and ammonium molybdate gives a:",
+      "ans": "(B)",
+      "sol": "Ammonium phosphomolybdate $(\\text{NH}_4)_3\\text{PO}_4\\cdot 12\\text{MoO}_3$ is canary yellow.",
+      "opts": [
+        "(A) White ppt",
+        "(B) Canary-yellow ppt",
+        "(C) Blood-red colour",
+        "(D) Violet colour"
+      ]
+    },
+    {
+      "n": 28,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "lassaigne",
+      "q": "Which reagent gives a <strong>black ppt of $\\text{PbS}$</strong> with Lassaigne's extract confirming sulphur?",
+      "ans": "(B)",
+      "sol": "Acidified lead acetate precipitates black $\\text{PbS}$.",
+      "opts": [
+        "(A) $\\text{AgNO}_3$",
+        "(B) Lead acetate + acetic acid",
+        "(C) $\\text{FeCl}_3$",
+        "(D) $\\text{Na}_2\\text{CO}_3$"
+      ]
+    },
+    {
+      "n": 29,
+      "stage": "Timed Mixed Set",
+      "type": "num",
+      "diff": "Easy",
+      "source": "Original",
+      "noteId": "quant-est",
+      "q": "How many nitrogen atoms are present in one molecule of urea ($\\text{NH}_2\\text{CONH}_2$), which gives a positive Kjeldahl test?",
+      "ans": "2",
+      "sol": "Urea contains 2 $-\\text{NH}_2$ groups ($\\approx 46.7\\%\\text{ N}$)."
+    },
+    {
+      "n": 30,
+      "stage": "Timed Mixed Set",
+      "type": "mcq",
+      "diff": "Medium",
+      "source": "Original",
+      "noteId": "purif-methods",
+      "q": "Aniline (insoluble in water, steam volatile) is separated from non-volatile impurities by:",
+      "ans": "(B)",
+      "sol": "Mixture boils below $100^\\circ\\text{C}$ because $P_{\\text{total}} = P_{\\text{water}} + P_{\\text{aniline}} = 1\\text{ atm}$.",
+      "opts": [
+        "(A) Sublimation",
+        "(B) Steam distillation",
+        "(C) Simple filtration only",
+        "(D) Fractional distillation"
+      ]
+    }
+  ]
+}
