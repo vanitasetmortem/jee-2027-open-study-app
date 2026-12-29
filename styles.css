@@ -5223,3 +5223,156 @@ html[data-theme="dark"] .mar-subj-tag.is-m { color: #FCD34D; }
   .s26-qcard-body { padding: 10px 8px 12px; }
   .s26-formula-grid { grid-template-columns: 1fr; }
 }
+
+/* ==================== UX/UI SMOOTHNESS PASS (v44) ==================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 76px;
+}
+
+button, a, select, input, summary, .nav-tab, .chip, .prac-subtab, .plan-subtab, .s26-subtab {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-primary:active,
+.btn-subtle:active,
+.btn-xs:active,
+.chip:active,
+.nav-tab:active,
+.s26-qjump:active,
+.s26-ak-cell:active,
+.s26-shift-pill:active,
+.timer-pill:active,
+.icon-btn:active {
+  transform: scale(0.975);
+}
+
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.view.active {
+  animation: viewEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Harmonious 1-row desktop hero stats */
+.hero-meta-strip {
+  gap: 10px 15px;
+  font-size: 12.2px;
+}
+
+/* Subtle scrollable subtab rails with smooth edge fade */
+.prac-subtabs,
+.plan-subtabs,
+.s26-subtabs,
+.s26-shift-rail {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.prac-subtabs::-webkit-scrollbar,
+.plan-subtabs::-webkit-scrollbar,
+.s26-subtabs::-webkit-scrollbar,
+.s26-shift-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cleaner single-row mobile nav (reclaims ~75px on phones) */
+@media (max-width: 720px) {
+  .main-nav {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    gap: 4px !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    flex: 0 0 auto;
+    padding: 6px 11px !important;
+    font-size: 12px !important;
+    border-radius: 999px !important;
+    scroll-snap-align: center;
+  }
+  .prac-subtabs,
+  .plan-subtabs,
+  .s26-subtabs {
+    padding-right: 18px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent 100%);
+  }
+  #hubResumeBtn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    line-height: 1.38;
+    white-space: normal;
+  }
+}
+
+/* Floating Back-to-Top button */
+.back-top-btn {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(28, 25, 23, 0.14);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease;
+}
+.back-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.back-top-btn:hover {
+  border-color: var(--accent);
+}
+.back-top-btn:active {
+  transform: scale(0.96);
+}
+
+/* Tactile card hover elevation */
+.prac-mode-card:hover,
+.subject-card:hover,
+.ts-card:hover {
+  box-shadow: 0 8px 22px rgba(28, 25, 23, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

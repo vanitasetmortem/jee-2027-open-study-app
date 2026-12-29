@@ -1015,7 +1015,7 @@
           <div class="cbt-rev-toolbar">
             <div>
               <strong>Solutions, Concepts, Formulas &amp; Tricks (${filtered.length} Qs)</strong>
-              <div class="cbt-sub">Every question shows official answer key, Chemistry worked solutions (where available), matched formulas, tricks, traps &amp; worked calculations</div>
+              <div class="cbt-sub">Auto-shown verified step-by-step worked solutions (plus official Chemistry PNGs where present) and collapsible chapter formula sheets</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
               <button class="btn btn-sm" id="btnToggleAllSol">${SOL_OPEN ? "Hide All Solutions" : "Show All Solutions"}</button>
@@ -1024,13 +1024,18 @@
               `).join("")}
             </div>
           </div>
+          ${filtered.length > 1 ? `
+            <div class="cbt-jump-strip" aria-label="Jump to question">
+              ${filtered.map((it) => `<button type="button" class="cbt-jump-pill ${it.state === "ok" ? "ok" : it.state === "bad" ? "bad" : ""}" data-rev-jump="${it.q.n}" title="Jump to Q#${it.q.n}">Q${it.q.n}</button>`).join("")}
+            </div>
+          ` : ""}
           <div style="display:flex;flex-direction:column;gap:12px">
             ${(() => {
               const loggedQids = new Set((readStudio().mistakes || []).map((m) => m.qid).filter(Boolean));
               return filtered.map((it) => {
                 const isLogged = it.q.qid && loggedQids.has(it.q.qid);
                 return `
-              <div class="cbt-rev-item">
+              <div class="cbt-rev-item" id="rev-q-${it.q.n}">
                 <div class="cbt-rev-head">
                   <div>
                     <strong>Q#${it.q.n} · ${SUB_NAMES[it.q.sub]} (${it.q.type.toUpperCase()})</strong>
@@ -1095,6 +1100,10 @@
       $("#btnRetake")?.addEventListener("click", () => { RUN = null; render(); window.scrollTo(0, 0); });
       $("#btnToggleAllSol")?.addEventListener("click", () => { SOL_OPEN = !SOL_OPEN; render(); });
       document.querySelectorAll("[data-rf]").forEach((b) => b.addEventListener("click", () => { reviewFilter = b.dataset.rf; render(); }));
+      document.querySelectorAll("[data-rev-jump]").forEach((b) => b.addEventListener("click", () => {
+        const target = document.getElementById(`rev-q-${b.dataset.revJump}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
       document.querySelectorAll("[data-add-mk]").forEach((b) => b.addEventListener("click", () => {
         const qn = Number(b.dataset.addMk);
         const item = RUN.result.items.find((it) => it.q.n === qn);
@@ -1180,6 +1189,19 @@
     } catch (err) {
       $("#app").innerHTML = `<div class="cbt-boot" style="flex-direction:column;gap:12px;text-align:center;padding:24px"><div>${esc(err.message)}</div><a class="btn btn-primary" href="../index.html">← Back to Studio</a></div>`;
     }
+  }
+
+  // Floating Back-to-Top pill for long 50Q/75Q review pages
+  if (!document.getElementById("cbtTopBtn")) {
+    const tBtn = document.createElement("button");
+    tBtn.id = "cbtTopBtn";
+    tBtn.type = "button";
+    tBtn.className = "cbt-top-btn";
+    tBtn.setAttribute("aria-label", "Scroll to top");
+    tBtn.textContent = "↑ Top";
+    tBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(tBtn);
+    window.addEventListener("scroll", () => tBtn.classList.toggle("visible", window.scrollY > 480), { passive: true });
   }
 
   init();

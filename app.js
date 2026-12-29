@@ -536,7 +536,7 @@ function switchView(name) {
       syncReaderToolbarUI();
     }
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 // ==================== PDF READER ENGINE ====================
@@ -1604,7 +1604,7 @@ function renderHub() {
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="hubResumeBtn">
-              Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500">· p.${state.lastPage || 3}</span> →
+              <span>Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500;white-space:nowrap">· p.${state.lastPage || 3}</span> →</span>
             </button>
             <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
             <button class="btn-subtle" data-go="plan">Plan &amp; Weightage</button>
@@ -6169,9 +6169,41 @@ function init() {
   tickCountdown();
   setInterval(tickCountdown, 1000);
 
-  // Register offline Service Worker on HTTPS hosts (Netlify Drop, Cloudflare Pages, GitHub Pages)
+  // Floating Back-to-Top button for long chapters, solved papers & practice lists
+  if (!document.getElementById("backTopBtn")) {
+    const btt = document.createElement("button");
+    btt.id = "backTopBtn";
+    btt.type = "button";
+    btt.className = "back-top-btn";
+    btt.setAttribute("aria-label", "Scroll to top");
+    btt.textContent = "↑ Top";
+    btt.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(btt);
+    let bttRaf = 0;
+    window.addEventListener("scroll", () => {
+      if (bttRaf) return;
+      bttRaf = requestAnimationFrame(() => {
+        btt.classList.toggle("visible", window.scrollY > 480);
+        bttRaf = 0;
+      });
+    }, { passive: true });
+  }
+
+  // Register offline Service Worker on HTTPS hosts with seamless auto-update on reopen
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    let reloadedForSw = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (reloadedForSw) return;
+      // Avoid interrupting an active focus timer mid-session
+      if (typeof timerRunning !== "undefined" && timerRunning) return;
+      reloadedForSw = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register("./sw.js").then((reg) => {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") reg.update().catch(() => {});
+      });
+    }).catch(() => {});
   }
 }
 

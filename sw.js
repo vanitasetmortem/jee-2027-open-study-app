@@ -1,12 +1,12 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v43";
+const CACHE_NAME = "jee-2027-studio-v44";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=41",
+  "./styles.css?v=44",
   "./lib/katex/katex.min.css",
   "./lib/katex/katex.min.js",
-  "./app.js?v=42",
+  "./app.js?v=44",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -31,8 +31,8 @@ const PRECACHE_URLS = [
   "./bank/qtop.json",
   "./bank/solutions.json",
   "./cbt/index.html",
-  "./cbt/cbt.css?v=43",
-  "./cbt/cbt.js?v=43",
+  "./cbt/cbt.css?v=44",
+  "./cbt/cbt.js?v=44",
   "./cbt/packs/fm1/solutions.json"
 ];
 
@@ -63,7 +63,7 @@ self.addEventListener("fetch", (event) => {
   const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
   if (isShell) {
     event.respondWith(
-      fetch(event.request).then((resp) => {
+      fetch(event.request, { cache: "no-cache" }).then((resp) => {
         if (resp && resp.status === 200) {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
