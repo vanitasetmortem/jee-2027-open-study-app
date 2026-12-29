@@ -524,6 +524,7 @@ function switchView(name) {
   if (name === "practice") renderPractice();
   if (name === "marathon") renderMarathon();
   if (name === "daily129") renderDaily129();
+  if (name === "solved2026") renderSolved2026();
   if (name === "saved") renderSaved();
   if (name === "vault") renderVault();
   if (name === "reader") {
@@ -1689,14 +1690,14 @@ function renderHub() {
 
       <div class="arch-banner" style="margin:14px 0 6px">
         <div style="min-width:220px;flex:1">
-          <div class="hero-eyebrow" style="margin-bottom:2px">NEW · JEE MAIN 2026 COMPLETE COMPILED PDF · 209 PAGES</div>
-          <div style="font-weight:700;font-size:15px">All 19 Official Shifts (Jan + Apr) &amp; Pools — Solutions, Formulas &amp; Tricks</div>
-          <div class="section-sub" style="margin-top:2px"><strong>1,308</strong> official 2026 Qs · <strong>313</strong> worked Chemistry solution PNGs · HCV Vol 1 &amp; 2 + Chem HQ formula sheets · 1-page printable Answer Key Matrix.</div>
+          <div class="hero-eyebrow" style="margin-bottom:2px">NEW · 2026 COMPLETE STEP-BY-STEP SOLUTIONS · 19 SHIFTS</div>
+          <div style="font-weight:700;font-size:15px">JEE Main 2026 Solved Papers (Jan + Apr) &amp; Complete Formula Sub-Tab</div>
+          <div class="section-sub" style="margin-top:2px"><strong>55</strong> full worked-solution PDFs (Physics, Chemistry &amp; Maths · 461 vector pages) + <strong>297</strong> KaTeX formulas, <strong>257</strong> traps &amp; 9 Chemistry recall tables.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn-primary" id="hubOpenJee2026Btn" type="button">Read in App →</button>
-          <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">Download PDF (33.7 MB)</a>
-          <a class="btn-subtle" href="${JEE2026_PDF_URL}" target="_blank" rel="noopener" style="text-decoration:none">Open PDF ↗</a>
+          <button class="btn-primary" id="hubOpenJee2026Btn" type="button">Open 2026 Solved Tab →</button>
+          <button class="btn-subtle" id="hubOpenJee2026FormulasBtn" type="button">Every Formula &amp; Trap →</button>
+          <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">209p Reference PDF</a>
         </div>
       </div>
 
@@ -1802,7 +1803,12 @@ function renderHub() {
     openInReader(1, "weightage");
   });
   document.getElementById("hubOpenJee2026Btn")?.addEventListener("click", () => {
-    openInReader(1, "jee2026");
+    solved2026State.subTab = "papers";
+    switchView("solved2026");
+  });
+  document.getElementById("hubOpenJee2026FormulasBtn")?.addEventListener("click", () => {
+    solved2026State.subTab = "formulas";
+    switchView("solved2026");
   });
   view.querySelectorAll("[data-go]").forEach((b) => {
     b.addEventListener("click", () => switchView(b.dataset.go));
@@ -8994,7 +9000,10 @@ async function renderVault() {
 
   // Paper Lab handlers
   if (ovState.hqMode === "papers" && bankC) {
-    document.getElementById("ovOpenJee2026Btn")?.addEventListener("click", () => openInReader(1, "jee2026"));
+    document.getElementById("ovOpenJee2026Btn")?.addEventListener("click", () => {
+      solved2026State.subTab = "papers";
+      switchView("solved2026");
+    });
     ovEnsurePaperKeys();
     const pa = ovState.paperActive;
     if (pa && !pa.submitted) {
@@ -9979,3 +9988,430 @@ function renderDaily129() {
     }
   });
 }
+
+// ==================== JEE MAIN 2026 SOLVED PAPERS & FORMULAS TAB ====================
+const solved2026State = {
+  subTab: "papers", // "papers" | "formulas"
+  session: "jan", // "jan" | "apr"
+  shiftId: "2026-01-21_S1",
+  subject: "Physics", // "Physics" | "Chemistry" | "Maths" | "NTA"
+  page: 1,
+  zoomMode: "fit",
+  zoomScale: 1,
+  invert: false,
+  formulaSubj: "Physics", // "Physics" | "Chemistry" | "Mathematics"
+  formulaQuery: "",
+};
+const s26PdfCache = new Map();
+let s26RenderTask = null;
+let s26ChemRef = null;
+let s26ChemRefLoading = false;
+
+function s26RenderTex(expr, displayMode = false) {
+  if (!window.katex || typeof window.katex.renderToString !== "function") return `<code>${esc(expr)}</code>`;
+  try {
+    return window.katex.renderToString(String(expr || "").trim(), { throwOnError: false, strict: false, displayMode });
+  } catch {
+    return `<code>${esc(expr)}</code>`;
+  }
+}
+
+function s26RichText(raw) {
+  const s = String(raw || "");
+  const tokens = [];
+  const ph = s.replace(/\$([^$]+)\$/g, (_, expr) => {
+    const i = tokens.length;
+    tokens.push(s26RenderTex(expr, false));
+    return `\u0000M${i}\u0000`;
+  });
+  const html = esc(ph)
+    .replace(/&lt;(\/?(?:strong|em|code)|br\s*\/?)&gt;/gi, "<$1>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+  return html.replace(/\u0000M(\d+)\u0000/g, (_, i) => tokens[Number(i)] || "");
+}
+
+async function s26EnsurePdfJs() {
+  if (!globalThis.JEE_PDFJS) {
+    const pdfjsModule = await import("./lib/pdf.min.mjs");
+    globalThis.JEE_PDFJS = pdfjsModule.default || pdfjsModule;
+    if (globalThis.JEE_PDFJS.GlobalWorkerOptions) {
+      globalThis.JEE_PDFJS.GlobalWorkerOptions.workerSrc =
+        new URL("./lib/pdf.worker.min.mjs", document.baseURI).href;
+    }
+  }
+  return globalThis.JEE_PDFJS;
+}
+
+async function s26LoadPdf(url) {
+  if (s26PdfCache.has(url)) return s26PdfCache.get(url);
+  const pdfjs = await s26EnsurePdfJs();
+  const doc = await pdfjs.getDocument({ url }).promise;
+  s26PdfCache.set(url, doc);
+  return doc;
+}
+
+async function s26DrawCurrentPage(meta) {
+  const loading = document.getElementById("s26Loading");
+  const canvas = document.getElementById("s26Canvas");
+  const box = document.getElementById("s26CanvasBox");
+  const pgInp = document.getElementById("s26PageInp");
+  const pgTot = document.getElementById("s26PageTot");
+  const prevBtn = document.getElementById("s26PrevBtn");
+  const nextBtn = document.getElementById("s26NextBtn");
+  const zoomLbl = document.getElementById("s26ZoomReset");
+  if (!canvas || !box || !meta) return;
+
+  if (loading) loading.classList.remove("hidden");
+  try {
+    const doc = await s26LoadPdf(meta.url);
+    const total = doc.numPages;
+    const clamped = Math.max(1, Math.min(total, Number(solved2026State.page) || 1));
+    solved2026State.page = clamped;
+    if (pgInp) { pgInp.value = clamped; pgInp.max = total; }
+    if (pgTot) pgTot.textContent = `/ ${total}`;
+    if (prevBtn) prevBtn.disabled = clamped <= 1;
+    if (nextBtn) nextBtn.disabled = clamped >= total;
+
+    if (s26RenderTask) {
+      try { s26RenderTask.cancel(); } catch {}
+      s26RenderTask = null;
+    }
+    const page = await doc.getPage(clamped);
+    const availW = Math.max(280, Math.min(box.clientWidth - 28, 1080));
+    const baseVp = page.getViewport({ scale: 1 });
+    const fitScale = Math.max(0.45, Math.min(2.4, availW / baseVp.width));
+    const cssScale = solved2026State.zoomMode === "fit" ? fitScale : Math.max(0.45, Math.min(2.6, solved2026State.zoomScale || fitScale));
+    solved2026State.zoomScale = cssScale;
+    if (zoomLbl) zoomLbl.textContent = solved2026State.zoomMode === "fit" ? "Fit" : `${Math.round(cssScale * 100)}%`;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vp = page.getViewport({ scale: cssScale * dpr });
+    const ctx = canvas.getContext("2d");
+    canvas.width = Math.floor(vp.width);
+    canvas.height = Math.floor(vp.height);
+    canvas.style.width = `${Math.floor(baseVp.width * cssScale)}px`;
+    canvas.style.height = `${Math.floor(baseVp.height * cssScale)}px`;
+    box.classList.toggle("invert", Boolean(solved2026State.invert));
+
+    s26RenderTask = page.render({ canvasContext: ctx, viewport: vp });
+    await s26RenderTask.promise;
+    s26RenderTask = null;
+    if (solved2026State.zoomMode === "fit") { box.scrollTop = 0; box.scrollLeft = 0; }
+  } catch (err) {
+    if (err?.name !== "RenderingCancelledException") {
+      console.error("2026 Solved PDF render error:", err);
+      toast?.("Could not load this PDF page. Try Open PDF ↗ or Download.");
+    }
+  } finally {
+    if (loading) loading.classList.add("hidden");
+  }
+}
+
+async function s26EnsureChemRef() {
+  if (s26ChemRef || s26ChemRefLoading) return;
+  s26ChemRefLoading = true;
+  try {
+    const r = await fetch("./vault/chem-hq-reference.json");
+    if (r.ok) {
+      s26ChemRef = await r.json();
+      if (activeView === "solved2026" && solved2026State.subTab === "formulas" && solved2026State.formulaSubj === "Chemistry") {
+        renderSolved2026();
+      }
+    }
+  } catch {} finally {
+    s26ChemRefLoading = false;
+  }
+}
+
+function s26BuildFormulasHtml() {
+  const subj = solved2026State.formulaSubj;
+  const q = solved2026State.formulaQuery.trim().toLowerCase();
+  const chapters = (window.JEE_NCERT_77?.chapters || []).filter((c) => c.subject === subj);
+  const totalF = chapters.reduce((acc, c) => acc + (c.formulas || []).length, 0);
+  const totalT = chapters.reduce((acc, c) => acc + (c.traps || []).length, 0);
+
+  const cardsHtml = chapters.map((c) => {
+    const fList = (c.formulas || []).filter((f) => {
+      if (!q) return true;
+      return `${c.title} ${f.name} ${f.latex || ""} ${f.symbols || ""} ${f.validity || ""}`.toLowerCase().includes(q);
+    });
+    const tList = (c.traps || []).filter((t) => {
+      if (!q) return true;
+      return `${c.title} ${t.title} ${t.detail || ""}`.toLowerCase().includes(q);
+    });
+    if (q && !fList.length && !tList.length && !c.title.toLowerCase().includes(q)) return "";
+    const showF = q && !fList.length && c.title.toLowerCase().includes(q) ? (c.formulas || []) : fList;
+    const showT = q && !tList.length && c.title.toLowerCase().includes(q) ? (c.traps || []) : tList;
+    return `
+      <article class="s26-fcard">
+        <div class="s26-fcard-head">
+          <h3>${esc(c.title)}</h3>
+          <span class="s26-pill">${(c.formulas || []).length}F · ${(c.traps || []).length}T</span>
+        </div>
+        ${showF.map((f) => `
+          <div class="s26-fitem">
+            <span class="s26-fname">${s26RichText(f.name)}</span>
+            <div>${s26RenderTex(f.latex, false)}</div>
+            ${f.validity ? `<div class="s26-fcond">${s26RichText(f.validity)}</div>` : ""}
+          </div>
+        `).join("")}
+        ${showT.map((t) => `
+          <div class="s26-ftrap"><strong>Trap: ${s26RichText(t.title)}</strong> — ${s26RichText(t.detail)}</div>
+        `).join("")}
+      </article>
+    `;
+  }).filter(Boolean).join("");
+
+  let recallHtml = "";
+  if (subj === "Chemistry") {
+    if (!s26ChemRef) {
+      s26EnsureChemRef();
+      recallHtml = `<div class="s26-note" style="margin-top:14px">Loading 9 Chemistry quick-recall tables (Named Reactions, Reagents, Lab Tests, VSEPR, Isomerism, Constants)…</div>`;
+    } else {
+      const matchRow = (obj) => !q || Object.values(obj).join(" ").toLowerCase().includes(q);
+      const makeTbl = (title, cols, rows) => {
+        const filtered = (rows || []).filter(matchRow);
+        if (!filtered.length) return "";
+        return `
+          <div class="s26-table-card">
+            <h3>${esc(title)} (${filtered.length})</h3>
+            <div class="s26-table-scroll">
+              <table class="s26-table">
+                <thead><tr>${cols.map((c) => `<th>${esc(c[1])}</th>`).join("")}</tr></thead>
+                <tbody>${filtered.map((r) => `<tr>${cols.map((c, idx) => `<td>${idx === 0 ? `<strong>${s26RichText(r[c[0]])}</strong>` : s26RichText(r[c[0]])}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+          </div>`;
+      };
+      recallHtml = `
+        <div class="s26-recall-wrap">
+          ${makeTbl("A–Z Named Organic Reactions", [["name", "Reaction"], ["rxn", "Equation"], ["note", "Condition / Trap"]], s26ChemRef.namedReactions)}
+          ${makeTbl("Master Organic Reagents", [["reagent", "Reagent"], ["group", "Group"], ["transforms", "Transforms"], ["spares", "Spares"], ["trap", "Trap"]], s26ChemRef.organicReagents)}
+          ${makeTbl("Lab Identification Tests", [["test", "Test"], ["cat", "Category"], ["detects", "Detects"], ["result", "Observation"], ["trap", "Trap"]], s26ChemRef.labTests)}
+          ${makeTbl("High-Yield Exceptions", [["title", "Exception"], ["area", "Area"], ["rule", "Rule"], ["why", "Why"]], s26ChemRef.exceptions)}
+          ${makeTbl("VSEPR Hybridisation & Geometry", [["sn", "SN"], ["hyb", "Hyb."], ["shape", "Shape"], ["angle", "Angle"], ["ex", "Examples"]], s26ChemRef.vseprTable)}
+          ${makeTbl("Coordination Stereoisomerism", [["type", "Complex Type"], ["gi", "GI"], ["oi", "OI"], ["total", "Total"], ["trap", "Trap"]], s26ChemRef.coordIsomerism)}
+          ${makeTbl("Biomolecules Quick Sheet", [["topic", "Topic"], ["fact", "Key Fact"], ["trap", "Trap"]], s26ChemRef.biomoleculesSheet)}
+          ${makeTbl("Oxoacids & Alloys", [["name", "Name"], ["formula", "Formula / Composition"], ["note", "Note"]], s26ChemRef.oxoacidsAndAlloys)}
+          ${makeTbl("Physical Constants & Speed Math", [["name", "Constant"], ["val", "Value"], ["use", "Exam Use"]], s26ChemRef.constants)}
+        </div>`;
+    }
+  }
+
+  return `
+    <div class="s26-formula-controls">
+      <div class="filter-group" style="flex-wrap:wrap">
+        <button class="chip ${subj === "Physics" ? "active" : ""}" data-s26-fsubj="Physics">Physics (+ HCV Vol 1 &amp; 2)</button>
+        <button class="chip ${subj === "Chemistry" ? "active" : ""}" data-s26-fsubj="Chemistry">Chemistry (+ 9 Recall Tables)</button>
+        <button class="chip ${subj === "Mathematics" ? "active" : ""}" data-s26-fsubj="Mathematics">Mathematics</button>
+      </div>
+      <input type="search" class="s26-fsearch" id="s26FormulaSearch" placeholder="Search formulas, laws, reactions, traps…" value="${esc(solved2026State.formulaQuery)}" />
+    </div>
+    <div class="s26-note">
+      Showing <strong>${chapters.length} chapters</strong> · <strong>${totalF} KaTeX formulas</strong> · <strong>${totalT} exam traps &amp; tricks</strong>${subj === "Physics" ? " (includes all 51 H. C. Verma Vol 1 &amp; 2 additions &amp; 26 Objective-II traps)" : subj === "Chemistry" ? " + all 9 Chemistry quick-recall tables below" : ""}. Aligned strictly to JEE Main 2027 syllabus.
+    </div>
+    <div class="s26-formula-grid">${cardsHtml || `<div class="s26-note">No formulas matched “${esc(solved2026State.formulaQuery)}”.</div>`}</div>
+    ${recallHtml}
+  `;
+}
+
+function renderSolved2026() {
+  const view = document.getElementById("view-solved2026");
+  if (!view) return;
+  const idx = window.JEE_2026_SOLVED;
+  if (!idx || !Array.isArray(idx.shifts)) {
+    view.innerHTML = `<div class="page-wrap"><div class="card" style="padding:20px">2026 Solved index failed to load. Hard-refresh to update cache.</div></div>`;
+    return;
+  }
+
+  const meta = idx.meta || {};
+  const sessionShifts = idx.shifts.filter((s) => s.session === solved2026State.session);
+  let activeShift = sessionShifts.find((s) => s.id === solved2026State.shiftId) || sessionShifts[0];
+  solved2026State.shiftId = activeShift.id;
+
+  const availSubjs = [];
+  for (const subj of ["Physics", "Chemistry", "Maths"]) {
+    if (activeShift.subjects?.[subj]) availSubjs.push({ key: subj, label: subj, ...activeShift.subjects[subj] });
+  }
+  if (activeShift.ntaPaper) {
+    availSubjs.push({ key: "NTA", label: "Official NTA Paper (Full P/C/M)", ...activeShift.ntaPaper });
+  }
+  let activeSubjObj = availSubjs.find((x) => x.key === solved2026State.subject) || availSubjs[0];
+  solved2026State.subject = activeSubjObj.key;
+
+  const formulaSubjFromViewer = activeSubjObj.key === "Maths" ? "Mathematics" : activeSubjObj.key === "Chemistry" ? "Chemistry" : "Physics";
+
+  let bodyHtml = "";
+  if (solved2026State.subTab === "papers") {
+    bodyHtml = `
+      <div class="s26-session-bar">
+        <div class="filter-group" style="flex-wrap:wrap">
+          <button class="chip ${solved2026State.session === "jan" ? "active" : ""}" data-s26-sess="jan">Session 1 · Jan 2026 (${meta.janShifts || 10} Shifts)</button>
+          <button class="chip ${solved2026State.session === "apr" ? "active" : ""}" data-s26-sess="apr">Session 2 · Apr 2026 (${meta.aprShifts || 9} Shifts)</button>
+        </div>
+        <button class="btn-subtle" id="s26JumpFormulasBtn" type="button">${esc(formulaSubjFromViewer)} Formulas &amp; Traps →</button>
+      </div>
+
+      <div class="s26-shift-grid">
+        ${sessionShifts.map((sh) => `
+          <button type="button" class="s26-shift-card ${sh.id === activeShift.id ? "active" : ""}" data-s26-shift="${sh.id}">
+            <span class="s26-shift-name">${esc(sh.label)}</span>
+            <span class="s26-shift-pills">
+              <span class="s26-pill ${sh.subjects.Physics ? "ok" : "nta"}">${sh.subjects.Physics ? "Phy ✓" : "Phy NTA"}</span>
+              <span class="s26-pill ${sh.subjects.Chemistry ? "ok" : "nta"}">${sh.subjects.Chemistry ? "Chem ✓" : "Chem NTA"}</span>
+              <span class="s26-pill ${sh.subjects.Maths ? "ok" : "nta"}">${sh.subjects.Maths ? "Math ✓" : "Math NTA"}</span>
+            </span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="s26-viewer-shell">
+        <div class="s26-viewer-bar">
+          <div class="s26-viewer-group">
+            <strong style="font-size:13.5px;margin-right:4px">${esc(activeShift.label)}:</strong>
+            ${availSubjs.map((sb) => `
+              <button type="button" class="chip ${sb.key === activeSubjObj.key ? "active" : ""}" data-s26-subj="${sb.key}">
+                ${esc(sb.label)} <span style="opacity:.7;font-size:11px">(${sb.pages}p)</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="s26-viewer-group">
+            <button type="button" class="btn-xs" id="s26PrevBtn">← Prev</button>
+            <input type="number" class="s26-pg-input tabular" id="s26PageInp" min="1" max="${activeSubjObj.pages}" value="${solved2026State.page}" aria-label="Page number" />
+            <span class="tabular" id="s26PageTot" style="font-size:12px;color:var(--ink-soft)">/ ${activeSubjObj.pages}</span>
+            <button type="button" class="btn-xs" id="s26NextBtn">Next →</button>
+            <button type="button" class="btn-xs" id="s26ZoomOut" title="Zoom out">−</button>
+            <button type="button" class="btn-xs tabular" id="s26ZoomReset" title="Fit width">${solved2026State.zoomMode === "fit" ? "Fit" : Math.round(solved2026State.zoomScale * 100) + "%"}</button>
+            <button type="button" class="btn-xs" id="s26ZoomIn" title="Zoom in">+</button>
+            <button type="button" class="btn-xs ${solved2026State.invert ? "active" : ""}" id="s26InvertBtn" title="Night-invert PDF page">Invert</button>
+            <a class="btn-xs" href="${activeSubjObj.url}" target="_blank" rel="noopener" style="text-decoration:none">Open ↗</a>
+            <a class="btn-primary" href="${activeSubjObj.url}" download="${esc(activeSubjObj.filename)}" style="text-decoration:none;padding:4px 9px;font-size:11.5px">Download (${activeSubjObj.kb} KB)</a>
+          </div>
+        </div>
+        ${activeShift.id === "2026-04-06_S2" && activeSubjObj.key === "NTA" ? `<div class="s26-note" style="margin:8px 12px 0">06 Apr · Shift 2 includes full worked Chemistry solutions + the complete 31-page Official NTA Question Paper (Physics &amp; Maths worked PDFs were not in the source archive).</div>` : ""}
+        <div class="s26-canvas-box ${solved2026State.invert ? "invert" : ""}" id="s26CanvasBox">
+          <div class="s26-loading" id="s26Loading"><span class="spinner"></span><span>Loading worked solution page…</span></div>
+          <canvas id="s26Canvas"></canvas>
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = s26BuildFormulasHtml();
+  }
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="s26-hero">
+        <div style="flex:1;min-width:240px">
+          <div class="hero-eyebrow">JEE MAIN 2026 · COMPLETE STEP-BY-STEP WORKED SOLUTIONS</div>
+          <h1>2026 Session-Wise Papers, Solutions &amp; Every Formula</h1>
+          <div class="section-sub">
+            All <strong>${meta.totalShifts || 19} shifts</strong> (${meta.janShifts || 10} Jan + ${meta.aprShifts || 9} Apr) · <strong>${meta.solvedPdfs || 55} full worked-solution PDFs</strong> (${meta.totalPages || 461} crisp vector pages) with complete equations, diagrams &amp; final answers for Physics, Chemistry &amp; Maths.
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">209p Quick-Ref &amp; Keys PDF</a>
+        </div>
+      </div>
+
+      <div class="s26-subtabs" role="tablist">
+        <button type="button" class="s26-subtab ${solved2026State.subTab === "papers" ? "active" : ""}" data-s26-tab="papers">Session Papers &amp; Full Solutions (19 Shifts)</button>
+        <button type="button" class="s26-subtab ${solved2026State.subTab === "formulas" ? "active" : ""}" data-s26-tab="formulas">Every Formula, Trap &amp; Recall Table</button>
+      </div>
+
+      ${bodyHtml}
+    </div>
+  `;
+
+  view.querySelectorAll("[data-s26-tab]").forEach((b) => {
+    b.addEventListener("click", () => {
+      solved2026State.subTab = b.dataset.s26Tab;
+      renderSolved2026();
+    });
+  });
+
+  if (solved2026State.subTab === "papers") {
+    view.querySelectorAll("[data-s26-sess]").forEach((b) => {
+      b.addEventListener("click", () => {
+        solved2026State.session = b.dataset.s26Sess;
+        const first = idx.shifts.find((s) => s.session === solved2026State.session);
+        if (first) solved2026State.shiftId = first.id;
+        solved2026State.subject = "Physics";
+        solved2026State.page = 1;
+        renderSolved2026();
+      });
+    });
+    view.querySelectorAll("[data-s26-shift]").forEach((b) => {
+      b.addEventListener("click", () => {
+        solved2026State.shiftId = b.dataset.s26Shift;
+        solved2026State.page = 1;
+        renderSolved2026();
+      });
+    });
+    view.querySelectorAll("[data-s26-subj]").forEach((b) => {
+      b.addEventListener("click", () => {
+        solved2026State.subject = b.dataset.s26Subj;
+        solved2026State.page = 1;
+        renderSolved2026();
+      });
+    });
+    document.getElementById("s26JumpFormulasBtn")?.addEventListener("click", () => {
+      solved2026State.formulaSubj = formulaSubjFromViewer;
+      solved2026State.subTab = "formulas";
+      renderSolved2026();
+    });
+    document.getElementById("s26PrevBtn")?.addEventListener("click", () => {
+      if (solved2026State.page > 1) { solved2026State.page--; s26DrawCurrentPage(activeSubjObj); }
+    });
+    document.getElementById("s26NextBtn")?.addEventListener("click", () => {
+      if (solved2026State.page < activeSubjObj.pages) { solved2026State.page++; s26DrawCurrentPage(activeSubjObj); }
+    });
+    document.getElementById("s26PageInp")?.addEventListener("change", (e) => {
+      solved2026State.page = Number(e.target.value) || 1;
+      s26DrawCurrentPage(activeSubjObj);
+    });
+    document.getElementById("s26ZoomOut")?.addEventListener("click", () => {
+      solved2026State.zoomMode = "custom";
+      solved2026State.zoomScale = Math.max(0.5, (solved2026State.zoomScale || 1) - 0.18);
+      s26DrawCurrentPage(activeSubjObj);
+    });
+    document.getElementById("s26ZoomIn")?.addEventListener("click", () => {
+      solved2026State.zoomMode = "custom";
+      solved2026State.zoomScale = Math.min(2.6, (solved2026State.zoomScale || 1) + 0.18);
+      s26DrawCurrentPage(activeSubjObj);
+    });
+    document.getElementById("s26ZoomReset")?.addEventListener("click", () => {
+      solved2026State.zoomMode = "fit";
+      s26DrawCurrentPage(activeSubjObj);
+    });
+    document.getElementById("s26InvertBtn")?.addEventListener("click", (e) => {
+      solved2026State.invert = !solved2026State.invert;
+      e.currentTarget.classList.toggle("active", solved2026State.invert);
+      document.getElementById("s26CanvasBox")?.classList.toggle("invert", solved2026State.invert);
+    });
+    s26DrawCurrentPage(activeSubjObj);
+  } else {
+    view.querySelectorAll("[data-s26-fsubj]").forEach((b) => {
+      b.addEventListener("click", () => {
+        solved2026State.formulaSubj = b.dataset.s26Fsubj;
+        renderSolved2026();
+      });
+    });
+    const srch = document.getElementById("s26FormulaSearch");
+    if (srch) {
+      srch.addEventListener("input", () => {
+        solved2026State.formulaQuery = srch.value;
+        const caret = srch.selectionStart;
+        renderSolved2026();
+        const nextInp = document.getElementById("s26FormulaSearch");
+        if (nextInp) {
+          nextInp.focus();
+          try { nextInp.setSelectionRange(caret, caret); } catch {}
+        }
+      });
+    }
+  }
+}
+
