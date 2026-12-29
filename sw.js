@@ -1,12 +1,12 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v41";
+const CACHE_NAME = "jee-2027-studio-v42";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./styles.css?v=41",
   "./lib/katex/katex.min.css",
   "./lib/katex/katex.min.js",
-  "./app.js?v=41",
+  "./app.js?v=42",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -58,8 +58,6 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  // Stream large compiled PDFs directly (supports HTTP Range without bloating SW cache)
-  if (url.pathname.endsWith("jee-main-2026-all-shifts-guide.pdf")) return;
   const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
   if (isShell) {
     event.respondWith(

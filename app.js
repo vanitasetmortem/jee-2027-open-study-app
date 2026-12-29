@@ -540,21 +540,9 @@ function switchView(name) {
 }
 
 // ==================== PDF READER ENGINE ====================
-const pdfDocs = { handbook: null, weightage: null, jee2026: null };
-const JEE2026_PDF_URL = "./assets/jee-main-2026-all-shifts-guide.pdf";
-const JEE2026_QUICK_JUMPS = [
-  { p: 1, label: "Cover" },
-  { p: 2, label: "Audit & 99%ile" },
-  { p: 3, label: "Physics Form" },
-  { p: 7, label: "Chem Form + HQ" },
-  { p: 12, label: "Maths Form" },
-  { p: 14, label: "Jan S1 (10 Shifts)" },
-  { p: 97, label: "Apr S2 (9 Shifts)" },
-  { p: 173, label: "Pools (206 Qs)" },
-  { p: 209, label: "Answer Keys" },
-];
+const pdfDocs = { handbook: null, weightage: null };
 let readerMode = "chapter"; // "chapter" | "pdf"
-let currentDocName = state.lastDoc || "handbook";
+let currentDocName = state.lastDoc === "weightage" ? "weightage" : "handbook";
 let currentPage = state.lastPage || 3;
 let currentChapterId = null;
 let chrCardFilter = "all";
@@ -600,16 +588,6 @@ async function getPdfDoc(name) {
         new URL("./lib/pdf.worker.min.mjs", document.baseURI).href;
     }
   }
-  if (name === "jee2026") {
-    const task = globalThis.JEE_PDFJS.getDocument({
-      url: JEE2026_PDF_URL,
-      disableAutoFetch: true,
-      disableStream: false,
-      rangeChunkSize: 65536,
-    });
-    pdfDocs[name] = await task.promise;
-    return pdfDocs[name];
-  }
   const src = name === "handbook" ? "./data/handbook-pdf.js" : "./data/weightage-pdf.js";
   const varName = name === "handbook" ? "JEE_HANDBOOK_PDF_B64" : "JEE_WEIGHTAGE_PDF_B64";
   if (!window[varName]) {
@@ -622,6 +600,11 @@ async function getPdfDoc(name) {
 }
 
 async function renderPdfPage(pageNum, docName = currentDocName) {
+  if (docName === "jee2026") {
+    solved2026State.subTab = "papers";
+    switchView("solved2026");
+    return;
+  }
   readerMode = "pdf";
   currentDocName = docName;
   syncReaderToolbarUI();
@@ -667,14 +650,6 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
       if (document.getElementById("notesDrawer").classList.contains("open")) {
         renderNotesDrawer(ch);
       }
-    } else if (docName === "jee2026") {
-      document.getElementById("readerChCode").textContent = "2026";
-      document.getElementById("readerChTitle").textContent = "JEE Main 2026 All Shifts & Solutions (209 pp)";
-      document.getElementById("chapterStatusSelect").style.display = "none";
-      document.getElementById("prevChapterBtn").style.visibility = "hidden";
-      document.getElementById("nextChapterBtn").style.visibility = "hidden";
-      state.lastDoc = "jee2026";
-      saveState();
     } else {
       document.getElementById("readerChCode").textContent = "PDF";
       document.getElementById("readerChTitle").textContent = "Chapter-Wise Weightage Guide (2024–2026)";
@@ -691,14 +666,7 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
     const skipAlert = docName === "handbook" ? (DATA.meta?.skipPageAlerts?.[String(clamped)] || "") : "";
     let sideNoteShown = false;
     if (banner) {
-      if (docName === "jee2026") {
-        banner.innerHTML = `<button class="pdf-side-note-close" id="pdfSideNoteClose" title="Dismiss note" aria-label="Dismiss side note">×</button><span class="pdf-side-note-lbl">2026 Master PDF · 209 pp</span><div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">${JEE2026_QUICK_JUMPS.map((j) => `<button type="button" class="chip ${clamped === j.p ? "active" : ""}" style="font-size:11px;padding:3px 7px" data-jee26-jump="${j.p}">${esc(j.label)} · p.${j.p}</button>`).join("")}</div><div style="display:flex;flex-direction:column;gap:5px"><a class="btn-primary" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-align:center;text-decoration:none;font-size:12px;padding:6px 10px">Download PDF (33.7 MB)</a><a class="btn-subtle" href="${JEE2026_PDF_URL}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;font-size:12px;padding:5px 10px">Open Native PDF ↗</a></div>`;
-        banner.style.display = "block";
-        sideNoteShown = true;
-        banner.querySelectorAll("[data-jee26-jump]").forEach((btn) => {
-          btn.addEventListener("click", () => renderPdfPage(Number(btn.dataset.jee26Jump), "jee2026"));
-        });
-      } else if (activeSearchHighlight && docName === "handbook") {
+      if (activeSearchHighlight && docName === "handbook") {
         banner.innerHTML = `<button class="pdf-side-note-close" id="pdfSideNoteClose" title="Dismiss note" aria-label="Dismiss side note">×</button><span class="pdf-side-note-lbl">Search Match · p.${clamped}</span><div>“${esc(activeSearchHighlight)}”${skipAlert ? `<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border)"><strong>2027 Note:</strong> ${esc(skipAlert)}</div>` : ""}</div>`;
         banner.style.display = "block";
         sideNoteShown = true;
@@ -764,11 +732,9 @@ function syncReaderToolbarUI() {
   const cBtn = document.getElementById("docChapterBtn");
   const hBtn = document.getElementById("docHandbookBtn");
   const wBtn = document.getElementById("docWeightageBtn");
-  const j26Btn = document.getElementById("docJee2026Btn");
   if (cBtn) cBtn.classList.toggle("active", isChapter);
   if (hBtn) hBtn.classList.toggle("active", isPdf && currentDocName === "handbook");
   if (wBtn) wBtn.classList.toggle("active", isPdf && currentDocName === "weightage");
-  if (j26Btn) j26Btn.classList.toggle("active", isPdf && currentDocName === "jee2026");
 
   const toc = document.getElementById("tocDrawer");
   const tocBtn = document.getElementById("toggleTocBtn");
@@ -1305,9 +1271,11 @@ function ensureReaderInitialized(skipDefaultRender = false) {
       const ch = getChapterForPage(state.lastPage || 3) || DATA.chapters[0];
       if (state.lastDoc === "weightage") {
         renderPdfPage(1, "weightage");
-      } else if (state.lastDoc === "jee2026") {
-        renderPdfPage(1, "jee2026");
       } else {
+        if (state.lastDoc === "jee2026") {
+          state.lastDoc = "handbook";
+          saveState();
+        }
         renderChapterReader(ch);
       }
     }
@@ -1315,10 +1283,15 @@ function ensureReaderInitialized(skipDefaultRender = false) {
 }
 
 function openInReader(page, docName = "handbook", highlight = "", mode = null) {
+  if (docName === "jee2026") {
+    solved2026State.subTab = "papers";
+    switchView("solved2026");
+    return;
+  }
   activeSearchHighlight = highlight;
   switchView("reader");
   readerInitialized = true;
-  const resolvedMode = mode || (docName === "weightage" || docName === "jee2026" || highlight ? "pdf" : "chapter");
+  const resolvedMode = mode || (docName === "weightage" || highlight ? "pdf" : "chapter");
   if (resolvedMode === "pdf") {
     renderPdfPage(page, docName);
   } else {
@@ -1352,12 +1325,11 @@ function toggleBookmarkCurrent() {
     toast(`Removed bookmark on p.${currentPage}`);
   } else {
     const ch = currentDocName === "handbook" ? getChapterForPage(currentPage) : null;
-    const isJ26 = currentDocName === "jee2026";
     state.bookmarks.unshift({
       doc: currentDocName,
       page: currentPage,
-      chapterId: ch ? ch.id : isJ26 ? "JEE2026" : "WEIGHTAGE",
-      label: ch ? `${ch.code} · ${ch.title}` : isJ26 ? `JEE Main 2026 PDF · Page ${currentPage}` : `Weightage Sheet · Page ${currentPage}`,
+      chapterId: ch ? ch.id : "WEIGHTAGE",
+      label: ch ? `${ch.code} · ${ch.title}` : `Weightage Sheet · Page ${currentPage}`,
       ts: Date.now(),
     });
     toast(`Bookmarked page ${currentPage}`);
@@ -1697,7 +1669,6 @@ function renderHub() {
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-primary" id="hubOpenJee2026Btn" type="button">Open 2026 Solved Tab →</button>
           <button class="btn-subtle" id="hubOpenJee2026FormulasBtn" type="button">Every Formula &amp; Trap →</button>
-          <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">209p Reference PDF</a>
         </div>
       </div>
 
@@ -2603,8 +2574,7 @@ function renderLibrary() {
             <div class="section-sub" style="margin-top:2px">${window.JEE_5YR_ARCHIVE.meta.archiveFiles} organized PDFs &amp; datasets (${window.JEE_5YR_ARCHIVE.meta.archiveSizeMb} MB): 3 PYQ books, 8 NTA final keys, 104 shift papers, and 58-shift post-cut weightage audit.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn-primary" href="${JEE2026_PDF_URL}" target="_blank" rel="noopener" style="text-decoration:none">2026 All Shifts PDF (209p) ↗</a>
-            <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">Download PDF</a>
+            <button class="btn-primary" data-go="solved2026">Open 2026 Solved (19 Shifts) →</button>
             <a class="btn-subtle" href="${esc(window.JEE_5YR_ARCHIVE.meta.masterPdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none">30p Master PDF ↗</a>
             <a class="btn-subtle" href="${esc(window.JEE_5YR_ARCHIVE.meta.archiveRootUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Drive Archive (210) ↗</a>
             <button class="btn-subtle" data-go="weightage">58-Shift Insights →</button>
@@ -5990,13 +5960,14 @@ function init() {
     renderPdfPage(1, "weightage");
   });
   document.getElementById("docJee2026Btn")?.addEventListener("click", () => {
-    renderPdfPage(1, "jee2026");
+    solved2026State.subTab = "papers";
+    switchView("solved2026");
   });
   document.getElementById("prevPageBtn").addEventListener("click", () => {
     if (currentPage > 1) renderPdfPage(currentPage - 1, currentDocName);
   });
   document.getElementById("nextPageBtn").addEventListener("click", () => {
-    const max = pdfDocs[currentDocName]?.numPages || (currentDocName === "handbook" ? 474 : currentDocName === "jee2026" ? 209 : 5);
+    const max = pdfDocs[currentDocName]?.numPages || (currentDocName === "handbook" ? 474 : 5);
     if (currentPage < max) renderPdfPage(currentPage + 1, currentDocName);
   });
   document.getElementById("pageJumpInput").addEventListener("change", (e) => {
@@ -7868,12 +7839,11 @@ async function renderVault() {
 
           <div class="arch-banner" style="margin:0 0 12px">
             <div style="min-width:200px;flex:1">
-              <div class="hero-eyebrow" style="margin-bottom:2px">2026 FULL COMPILATION · 209 PP · FM-3 PRINT STYLE</div>
-              <div style="font-weight:700;font-size:14px">All 19 Official JEE Main 2026 Shifts + Pools PDF (1,308 Qs · 313 Worked Chem Sols)</div>
+              <div class="hero-eyebrow" style="margin-bottom:2px">19 OFFICIAL SHIFTS · 1,424 WORKED CARDS</div>
+              <div style="font-weight:700;font-size:14px">All 19 JEE Main 2026 Shifts — Complete Step-by-Step Solutions</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn-primary" id="ovOpenJee2026Btn" type="button" style="padding:6px 12px;font-size:12px">Read PDF in App →</button>
-              <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none;padding:6px 11px;font-size:12px">Download (33.7 MB)</a>
+              <button class="btn-primary" id="ovOpenJee2026Btn" type="button" style="padding:6px 12px;font-size:12px">Open 2026 Solved →</button>
             </div>
           </div>
 
@@ -10472,9 +10442,6 @@ function renderSolved2026() {
           <div class="section-sub">
             <strong>${meta.totalCards || 1424} unbroken question + solution cards</strong> across all ${meta.totalShifts || 19}/19 shifts (57/57 P/C/M solved PDFs) — no split pages, no cramped 2-column reading.
           </div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">209p Keys &amp; Ref PDF</a>
         </div>
       </div>
 
