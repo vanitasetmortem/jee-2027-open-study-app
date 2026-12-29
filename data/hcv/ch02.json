@@ -1,0 +1,813 @@
+{
+  "ch": 2,
+  "id": "ch02",
+  "vol": 1,
+  "title": "Physics and Mathematics",
+  "bookPages": "12–30",
+  "pdfPages": "22–40",
+  "ntaUnit": "Unit 1 (Sig Figs & Errors) · Vectors across Unit 2–13 · Calculus toolkit",
+  "ntaSummary": "PARTIAL",
+  "overview": "HCV's mathematical toolkit builds three pillars — vector algebra (addition, subtraction, resolution, dot & cross products), single-variable calculus (derivatives, maxima/minima, Riemann/definite integrals), and experimental numeracy (significant digits, banker's rounding, random errors via standard deviation). No footnotes appear in this chapter; every equation, table, figure concept, inline Example (2.1–2.13), Worked Out Example (1–18), QSA (1–14), Obj-I/II, and Exercise pattern (1–35) is rewritten below with 3 original vector SVGs.",
+  "textbookErrata": [
+    "Book p. 27 (PDF p. 37), WOE 16: minor typo 'Simiplifying' in source text; math and final result $v = \\sqrt{v_0^2 - \\omega^2 x^2}$ are exact.",
+    "Book p. 29 (PDF p. 39), Exercise 22 refers to a 'charging R–C circuit' while Exercise 23 calls the identical expression $i = i_0 e^{-t/RC}$ a 'discharging R–C circuit' — both are physically accurate because current decays exponentially in both charging and discharging RC circuits (only charge $q(t)$ differs).",
+    "Book p. 28 (PDF p. 38), Objective I Q6: radius $r = 2.12\\,\\text{cm}$ (3 sig figs) gives $\\pi r^2 = 14.1124...\\,\\text{cm}^2$, rounded to 3 sig figs as $14.1\\,\\text{cm}^2$ (key: b); note $\\pi$ is treated as exact here.",
+    "[CHECK] Book p. 23 (PDF p. 33), Sec. 2.14 defines population-style standard deviation $\\sigma = \\sqrt{\\frac{1}{N}\\sum (x_i - \\bar x)^2}$ (dividing by $N$, not Bessel-corrected $N-1$). HCV notes it is reasonably reliable when $N > 8$. For JEE Main, know both $\\sigma$ (this section) and mean absolute/percentage error propagation."
+  ],
+  "sections": [
+    {
+      "id": "2.1",
+      "num": "2.1",
+      "title": "Vectors and Scalars",
+      "pages": "pp. 12–13 (PDF 22–23)",
+      "syllabus": "IN",
+      "syllabusNote": "Foundational prerequisite for NTA 2027 Physics Units 2, 3, 4, 5, 11, 13 (also Maths Vector Algebra).",
+      "concepts": [
+        "**Scalars** are completely specified by a numeric value with units and combine by ordinary arithmetic (e.g., $5\\,\\text{kg} + 2\\,\\text{kg} = 7\\,\\text{kg}$) (p. 12).",
+        "**Vectors** require magnitude (with units), direction in space, **and** must combine according to the **triangle rule of addition** (e.g., velocity, displacement, force, linear momentum, electric field, magnetic field) (pp. 12–13).",
+        "Arrow representation: draw a scaled line segment parallel to the vector; the rear end is the **tail** and the tip carrying the arrowhead is the **head** (p. 12).",
+        "Classic simultaneous-motion motivation: a ball moving $3\\,\\text{m/s}$ along a tube while the tube moves $4\\,\\text{m/s}$ perpendicular to itself gives a resultant displacement of $5\\,\\text{m}$ in $1\\,\\text{s}$ at $\\theta = 53^\\circ$ to the tube (Fig. 2.2, p. 12).",
+        "**Triangle rule:** place the tail of the second vector at the head of the first; the vector from the first tail to the second head is their sum (Fig. 2.3, pp. 12–13).",
+        "Notation: arrow overhead ($\\vec{AB}, \\vec{v}, \\vec{F}$) or boldface ($\\mathbf{AB}, \\mathbf{v}, \\mathbf{f}$) (p. 13).",
+        "**Crucial exclusion:** electric current has both magnitude and direction along a wire, yet does NOT combine by the triangle rule — therefore current is **not** a vector (p. 13; QSA 5, p. 28)."
+      ],
+      "derivations": [],
+      "formulas": [],
+      "specialCases": [
+        {
+          "label": "Causal wording check (QSA 6)",
+          "detail": "Saying *'Force is a vector because two forces obey the triangle rule'* is logically more accurate than the reverse — obeying the vector addition law is part of the definition of being a vector (p. 28).",
+          "page": "p. 28"
+        }
+      ],
+      "diagrams": [],
+      "workedExamples": [],
+      "traps": [
+        {
+          "title": "Magnitude + direction alone does NOT make a vector",
+          "detail": "Electric current (and finite rotations) carry magnitude and direction but fail triangle-rule addition, so they are scalars/non-vectors.",
+          "source": "Sec. 2.1 · QSA 5",
+          "page": "pp. 13, 28"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.2",
+      "num": "2.2",
+      "title": "Equality of Vectors",
+      "pages": "p. 13 (PDF 23)",
+      "syllabus": "IN",
+      "syllabusNote": "Foundational vector property used throughout NTA 2027 Mechanics & EM.",
+      "concepts": [
+        "Two vectors representing the **same physical quantity** are equal iff they share identical magnitude **and** identical direction (p. 13).",
+        "Translating a vector parallel to itself without changing length or orientation leaves the vector unchanged (**free vector** property; Obj-I Q1d, p. 28) (p. 13)."
+      ],
+      "derivations": [],
+      "formulas": [],
+      "specialCases": [
+        {
+          "label": "Coordinate rotation invariance (Obj-II Q1)",
+          "detail": "Rotating the coordinate axes changes a vector's **components**, NOT the scalar values, NOT the geometric vector itself, and NOT its magnitude (p. 28).",
+          "page": "p. 28"
+        }
+      ],
+      "diagrams": [],
+      "workedExamples": [],
+      "traps": [
+        {
+          "title": "Rotating a vector vs. translating it parallel",
+          "detail": "Rotating a nonzero vector through a non-multiple of $360^\\circ$ always changes its direction and therefore changes the vector (QSA 1, p. 27; Obj-I Q1, p. 28).",
+          "source": "QSA 1 · Obj-I Q1",
+          "page": "pp. 27–28"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.3",
+      "num": "2.3",
+      "title": "Addition of Vectors (Triangle & Parallelogram Laws)",
+      "pages": "p. 13 (PDF 23)",
+      "syllabus": "IN",
+      "syllabusNote": "Core prerequisite for NTA 2027 Unit 2 (relative velocity, projectiles) & Unit 3 (forces).",
+      "concepts": [
+        "**Triangle law (head-to-tail):** join tail of $\\vec b$ to head of $\\vec a$; resultant runs from tail of $\\vec a$ to head of $\\vec b$ (Fig. 2.4a, p. 13).",
+        "**Parallelogram law (common tails):** draw $\\vec a$ and $\\vec b$ from a shared tail, complete the parallelogram; the diagonal leaving that shared tail is $\\vec a + \\vec b$ (Fig. 2.4b, p. 13).",
+        "The resultant always tilts closer to the **larger** vector: if resultant makes angle $\\alpha$ with $\\vec A$ and $\\beta$ with $\\vec B$, then $\\alpha < \\beta$ iff $A > B$ (Obj-I Q3, p. 28)."
+      ],
+      "derivations": [
+        {
+          "title": "Magnitude and Direction of $\\vec a + \\vec b$",
+          "assumptions": "Vectors $\\vec a$ and $\\vec b$ lie in a plane with angle $\\theta$ between their positive directions (drawn tail-to-tail, Fig. 2.5).",
+          "steps": [
+            "Complete parallelogram $ABDC$ with $AB = a$, $BD = b$ parallel to $AC$, and angle between $BD$ and extension of $AB$ equal to $\\theta$.",
+            "Drop perpendicular $DE$ onto extended $AB$: $BE = b\\cos\\theta$ and $DE = b\\sin\\theta$.",
+            "Apply Pythagoras to right triangle $AED$: $AD^2 = (AB + BE)^2 + DE^2 = (a + b\\cos\\theta)^2 + (b\\sin\\theta)^2$.",
+            "Expand using $\\cos^2\\theta + \\sin^2\\theta = 1$: $AD^2 = a^2 + b^2 + 2ab\\cos\\theta$.",
+            "Direction angle $\\alpha$ relative to $\\vec a$: $\\tan\\alpha = DE/AE = \\dfrac{b\\sin\\theta}{a + b\\cos\\theta}$."
+          ],
+          "result": "$|\\vec a + \\vec b| = \\sqrt{a^2 + b^2 + 2ab\\cos\\theta}$, $\\tan\\alpha = \\dfrac{b\\sin\\theta}{a + b\\cos\\theta}$",
+          "page": "p. 13 (Eq. 2.1–2.2)"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Resultant Magnitude (Parallelogram Law)",
+          "latex": "R = |\\vec a + \\vec b| = \\sqrt{a^2 + b^2 + 2ab\\cos\\theta}",
+          "symbols": "$a = |\\vec a|$, $b = |\\vec b|$, $\\theta$: angle between $\\vec a$ and $\\vec b$ ($0 \\le \\theta \\le 180^\\circ$)",
+          "units": "Same unit as $\\vec a, \\vec b$ (can only add identical dimensions)",
+          "validity": "Any two coplanar vectors of the same physical quantity.",
+          "dimCheck": "OK — all terms under root share $[a]^2$, so $[R] = [a]$.",
+          "page": "p. 13 (Eq. 2.1)"
+        },
+        {
+          "name": "Resultant Direction Angle",
+          "latex": "\\tan\\alpha = \\frac{b\\sin\\theta}{a + b\\cos\\theta}",
+          "symbols": "$\\alpha$: angle of $\\vec a + \\vec b$ measured from $\\vec a$ toward $\\vec b$",
+          "units": "$\\tan\\alpha$ dimensionless; $\\alpha$ in rad or degrees",
+          "validity": "Watch quadrant when $a + b\\cos\\theta < 0$ (then $\\alpha > 90^\\circ$).",
+          "dimCheck": "OK — numerator and denominator both share $[a]$.",
+          "page": "p. 13 (Eq. 2.2)"
+        },
+        {
+          "name": "Equal-Magnitude Resultant Shortcut",
+          "latex": "a = b = A \\implies R = 2A\\cos\\frac{\\theta}{2}, \\quad \\alpha = \\frac{\\theta}{2}",
+          "symbols": "$A$: common magnitude, $\\theta$: angle between the two vectors",
+          "units": "Same unit as $A$",
+          "validity": "Equal magnitudes $|\\vec a| = |\\vec b| = A$; resultant always bisects $\\theta$.",
+          "dimCheck": "OK — $[2A\\cos(\\theta/2)] = [A]$.",
+          "page": "p. 13 (Ex. 2.1)"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "ch02-vector-add-sub",
+          "title": "Original Diagram: Triangle / Parallelogram Addition & Subtraction Geometry",
+          "caption": "Head-to-tail triangle rule, parallelogram diagonal with projection triangle (a + b cos θ, b sin θ), and vector subtraction a − b = a + (−b) (pp. 13–14).",
+          "page": "pp. 13–14",
+          "svg": "<svg viewBox=\"0 0 680 190\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Vector addition and subtraction geometry\"><style>.v1{stroke:var(--phy,#335C7D);stroke-width:2.3;fill:none;marker-end:url(#mp)}.v2{stroke:var(--accent,#A95432);stroke-width:2.3;fill:none;marker-end:url(#ma)}.vr{stroke:var(--ok,#2D6A4F);stroke-width:2.5;fill:none;marker-end:url(#mg)}.dash{stroke:var(--ink-muted,#6E6154);stroke-width:1.2;stroke-dasharray:4 3;fill:none}.t{font:700 11px ui-sans-serif,system-ui,sans-serif;fill:var(--ink,#2B241E)}.s{font:600 10px ui-sans-serif,system-ui,sans-serif;fill:var(--ink-secondary,#564B41)}</style><defs><marker id=\"mp\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"var(--phy,#335C7D)\"/></marker><marker id=\"ma\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"var(--accent,#A95432)\"/></marker><marker id=\"mg\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"var(--ok,#2D6A4F)\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"678\" height=\"188\" rx=\"10\" fill=\"var(--bg-subtle,#EDE5D7)\" stroke=\"var(--border,#E0D5C3)\"/><text x=\"108\" y=\"22\" text-anchor=\"middle\" class=\"t\">Triangle Rule (head→tail)</text><line x1=\"32\" y1=\"138\" x2=\"128\" y2=\"138\" class=\"v1\"/><text x=\"80\" y=\"154\" text-anchor=\"middle\" class=\"s\">a</text><line x1=\"130\" y1=\"138\" x2=\"174\" y2=\"62\" class=\"v2\"/><text x=\"164\" y=\"104\" class=\"s\">b</text><line x1=\"32\" y1=\"138\" x2=\"172\" y2=\"64\" class=\"vr\"/><text x=\"88\" y=\"90\" class=\"s\">a + b</text><line x1=\"214\" y1=\"16\" x2=\"214\" y2=\"174\" stroke=\"var(--border,#E0D5C3)\"/><text x=\"344\" y=\"22\" text-anchor=\"middle\" class=\"t\">Parallelogram Proof (Eq. 2.1–2.2)</text><line x1=\"244\" y1=\"138\" x2=\"344\" y2=\"138\" class=\"v1\"/><text x=\"294\" y=\"154\" text-anchor=\"middle\" class=\"s\">a</text><line x1=\"244\" y1=\"138\" x2=\"290\" y2=\"62\" class=\"v2\"/><text x=\"254\" y=\"96\" class=\"s\">b</text><line x1=\"290\" y1=\"62\" x2=\"390\" y2=\"62\" class=\"dash\"/><line x1=\"344\" y1=\"138\" x2=\"390\" y2=\"62\" class=\"dash\"/><line x1=\"344\" y1=\"138\" x2=\"390\" y2=\"138\" class=\"dash\"/><line x1=\"390\" y1=\"62\" x2=\"390\" y2=\"138\" class=\"dash\"/><line x1=\"244\" y1=\"138\" x2=\"388\" y2=\"64\" class=\"vr\"/><text x=\"330\" y=\"90\" class=\"s\">R = a + b</text><text x=\"367\" y=\"152\" text-anchor=\"middle\" class=\"s\">b cosθ</text><text x=\"424\" y=\"104\" text-anchor=\"middle\" class=\"s\">b sinθ</text><text x=\"268\" y=\"122\" class=\"s\">θ</text><text x=\"294\" y=\"132\" class=\"s\">α</text><line x1=\"464\" y1=\"16\" x2=\"464\" y2=\"174\" stroke=\"var(--border,#E0D5C3)\"/><text x=\"570\" y=\"22\" text-anchor=\"middle\" class=\"t\">Subtraction: a − b = a + (−b)</text><line x1=\"510\" y1=\"96\" x2=\"610\" y2=\"96\" class=\"v1\"/><text x=\"562\" y=\"88\" text-anchor=\"middle\" class=\"s\">a</text><line x1=\"510\" y1=\"96\" x2=\"546\" y2=\"44\" class=\"dash\"/><text x=\"538\" y=\"62\" class=\"s\">+b</text><line x1=\"510\" y1=\"96\" x2=\"474\" y2=\"148\" class=\"v2\"/><text x=\"480\" y=\"126\" class=\"s\">−b</text><line x1=\"610\" y1=\"96\" x2=\"574\" y2=\"148\" class=\"dash\"/><line x1=\"510\" y1=\"96\" x2=\"572\" y2=\"147\" class=\"vr\"/><text x=\"560\" y=\"132\" class=\"s\">a − b</text><text x=\"570\" y=\"174\" text-anchor=\"middle\" class=\"s\">angle(a, −b) = 180° − θ</text></svg>"
+        }
+      ],
+      "workedExamples": [
+        {
+          "num": "Example 2.1",
+          "page": "p. 13",
+          "idea": "Resultant of two equal vectors $A$ at angle $\\theta$.",
+          "method": "Use $1+\\cos\\theta = 2\\cos^2(\\theta/2)$ and $\\sin\\theta = 2\\sin(\\theta/2)\\cos(\\theta/2)$ to collapse $R = 2A\\cos(\\theta/2)$ and $\\alpha = \\theta/2$.",
+          "takeaway": "Memorize $2A\\cos(\\theta/2)$ — instantaneous for $\\theta = 60^\\circ (\\sqrt{3}A)$, $90^\\circ (\\sqrt{2}A)$, $120^\\circ (A)$."
+        }
+      ],
+      "specialCases": [
+        {
+          "label": "Triangle inequality for three vectors summing to zero",
+          "detail": "Three magnitudes $(a,b,c)$ can add to zero only if the largest is $\\le$ sum of the other two (e.g., `(1, 2, 1)` works collinearly, while `(2, 4, 8)` fails — Obj-I Q2, p. 28). Two unequal vectors can never sum to zero (QSA 2, p. 27).",
+          "page": "pp. 27–28"
+        },
+        {
+          "label": "Angle 120° comparison (Obj-II Q3)",
+          "detail": "For nonzero vectors at $120^\\circ$, $C^2 = A^2 + B^2 - AB = (A - B)^2 + AB > (A - B)^2$, so $C > |A - B|$ **always**.",
+          "page": "p. 28"
+        }
+      ],
+      "traps": [
+        {
+          "title": "Assuming |a + b| is always ≥ |a|",
+          "detail": "When $\\theta > 90^\\circ$, $|\\vec a + \\vec b|$ can be strictly smaller than BOTH $|\\vec a|$ and $|\\vec b|$ (e.g., equal vectors at $130^\\circ$ or $180^\\circ$; Obj-II Q2b, p. 28).",
+          "source": "Obj-II Q2",
+          "page": "p. 28"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.4",
+      "num": "2.4",
+      "title": "Multiplication of a Vector by a Scalar (Number)",
+      "pages": "p. 14 (PDF 24)",
+      "syllabus": "IN",
+      "syllabusNote": "Core vector operation across NTA 2027 Physics.",
+      "concepts": [
+        "For real scalar $k$ and vector $\\vec a$ (magnitude $a$), $\\vec b = k\\vec a$ has magnitude $|k|a$, same direction as $\\vec a$ if $k > 0$, and exact opposite direction if $k < 0$ (p. 14).",
+        "Multiplying by $-1$ reverses direction while preserving magnitude (p. 14).",
+        "Any nonzero vector splits into magnitude × unit vector: $\\vec a = a\\hat u$ (p. 14; WOE 7, p. 25)."
+      ],
+      "derivations": [],
+      "formulas": [
+        {
+          "name": "Scalar Scaling & Unit Vector",
+          "latex": "\\vec b = k\\vec a, \\quad |\\vec b| = |k|\\,a, \\qquad \\hat u = \\frac{\\vec a}{|\\vec a|}",
+          "symbols": "$k$: real number (or scalar quantity with units); $\\hat u$: dimensionless unit vector along $\\vec a$",
+          "units": "$[\\vec b] = [k][\\vec a]$; $\\hat u$ has no units",
+          "validity": "Unit vector requires $|\\vec a| \\ne 0$.",
+          "dimCheck": "OK — dividing by $|\\vec a|$ cancels dimensions to yield pure direction.",
+          "page": "pp. 14, 25"
+        }
+      ],
+      "specialCases": [],
+      "diagrams": [],
+      "workedExamples": [],
+      "traps": [
+        {
+          "title": "Vector division is undefined!",
+          "detail": "If $\\vec B = k\\vec A$ (e.g., $\\vec B = -1.5\\vec A$), that relation IS valid, but writing $\\vec B / \\vec A = k$ is meaningless because division by a vector is undefined (QSA 14, p. 28).",
+          "source": "QSA 14",
+          "page": "p. 28"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.5",
+      "num": "2.5",
+      "title": "Subtraction of Vectors",
+      "pages": "p. 14 (PDF 24)",
+      "syllabus": "IN",
+      "syllabusNote": "Used directly in relative velocity ($\\vec v_{AB} = \\vec v_A - \\vec v_B$) and $\\Delta\\vec v$ acceleration problems.",
+      "concepts": [
+        "Define $\\vec a - \\vec b \\equiv \\vec a + (-\\vec b)$: flip $\\vec b$ by $180^\\circ$ and add it to $\\vec a$ (Fig. 2.6, p. 14).",
+        "If angle between $\\vec a$ and $\\vec b$ is $\\theta$, then angle between $\\vec a$ and $-\\vec b$ is $180^\\circ - \\theta$, replacing $+2ab\\cos\\theta$ with $-2ab\\cos\\theta$ (Ex. 2.2, p. 14)."
+      ],
+      "derivations": [],
+      "formulas": [
+        {
+          "name": "Difference Magnitude",
+          "latex": "|\\vec a - \\vec b| = \\sqrt{a^2 + b^2 - 2ab\\cos\\theta}",
+          "symbols": "$\\theta$: angle between $\\vec a$ and $\\vec b$",
+          "units": "Same unit as $\\vec a, \\vec b$",
+          "validity": "Equal magnitudes $a=b=A$ simplify to $2A\\sin(\\theta/2)$.",
+          "dimCheck": "OK — all terms under radical share $[a]^2$.",
+          "page": "p. 14 (Ex. 2.2)"
+        }
+      ],
+      "workedExamples": [
+        {
+          "num": "Example 2.2",
+          "page": "p. 14",
+          "idea": "Two vectors of length $5$ at $60^\\circ$: find $|\\vec A + \\vec B|$ and $|\\vec A - \\vec B|$.",
+          "method": "Sum uses $60^\\circ$: $2(5)\\cos 30^\\circ = 5\\sqrt{3}$. Difference flips $\\vec B$ so angle becomes $120^\\circ$: $2(5)\\cos 60^\\circ = 5$.",
+          "takeaway": "Equal vectors at $60^\\circ$ form an equilateral triangle with their difference vector."
+        }
+      ],
+      "specialCases": [],
+      "diagrams": [],
+      "traps": [],
+      "tables": []
+    },
+    {
+      "id": "2.6",
+      "num": "2.6",
+      "title": "Resolution of Vectors into Rectangular Components",
+      "pages": "pp. 14–15 (PDF 24–25)",
+      "syllabus": "IN",
+      "syllabusNote": "Core tool for projectile motion, inclined planes, force equilibrium, and 3D fields.",
+      "concepts": [
+        "Any vector $\\vec a$ can be split along mutually perpendicular axes using orthogonal projections onto unit vectors $\\hat i, \\hat j, \\hat k$ (Fig. 2.8, p. 14).",
+        "In 3D, if $\\vec a$ makes direction angles $\\alpha, \\beta, \\gamma$ with $+X, +Y, +Z$, its components are $(a\\cos\\alpha, a\\cos\\beta, a\\cos\\gamma)$ (p. 14).",
+        "In general, the scalar component of $\\vec a$ along *any* line making angle $\\theta$ with $\\vec a$ is $a\\cos\\theta$ (Fig. 2.9, pp. 14–15).",
+        "Adding multiple vectors reduces to adding their scalar components axis by axis, then recombining with Pythagoras and $\\tan\\alpha = R_y/R_x$ (p. 15)."
+      ],
+      "derivations": [],
+      "formulas": [
+        {
+          "name": "3D Component Expansion",
+          "latex": "\\vec a = a\\cos\\alpha\\,\\hat i + a\\cos\\beta\\,\\hat j + a\\cos\\gamma\\,\\hat k = a_x\\hat i + a_y\\hat j + a_z\\hat k",
+          "symbols": "$\\alpha,\\beta,\\gamma$: angles with $+X, +Y, +Z$; $a = \\sqrt{a_x^2+a_y^2+a_z^2}$",
+          "units": "Same unit as $\\vec a$; unit vectors $\\hat i, \\hat j, \\hat k$ dimensionless",
+          "validity": "Orthogonal Cartesian axes (note $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$).",
+          "dimCheck": "OK — each component matches $[\\vec a]$.",
+          "page": "p. 14 (Eq. 2.3)"
+        },
+        {
+          "name": "Component Sum (2D Resultant)",
+          "latex": "R = \\sqrt{(\\sum a_x)^2 + (\\sum a_y)^2}, \\qquad \\tan\\alpha = \\frac{\\sum a_y}{\\sum a_x}",
+          "symbols": "$R$: resultant magnitude, $\\alpha$: angle with $+X$ axis",
+          "units": "Same unit as input vectors",
+          "validity": "Coplanar vectors in $XY$ plane; check signs of $(\\sum a_x, \\sum a_y)$ for quadrant.",
+          "dimCheck": "OK — $\\sum a_x, \\sum a_y$ share $[a]$.",
+          "page": "p. 15"
+        }
+      ],
+      "workedExamples": [
+        {
+          "num": "Example 2.3",
+          "page": "p. 15",
+          "idea": "Vertical component of a $10.5\\,\\text{N}$ force at $37^\\circ$ to the vertical.",
+          "method": "$10.5 \\cos 37^\\circ = 10.5 \\times \\tfrac{4}{5} = 8.40\\,\\text{N}$.",
+          "takeaway": "Memorize the 3–4–5 triangle: $\\cos 37^\\circ = \\sin 53^\\circ = 4/5$, $\\sin 37^\\circ = \\cos 53^\\circ = 3/5$."
+        }
+      ],
+      "specialCases": [
+        {
+          "label": "Zero component along a line ≠ zero vector",
+          "detail": "A nonzero vector perpendicular to a line has zero projection on it (QSA 8, p. 28). Also, a vector's rectangular component satisfies $|a_i| \\le |\\vec a|$ (equal when parallel; Obj-I Q4 tests 'always less' → false, 'none of these'!).",
+          "page": "p. 28"
+        }
+      ],
+      "diagrams": [],
+      "traps": [
+        {
+          "title": "Trusting tan⁻¹(y/x) blindly for direction",
+          "detail": "$\\vec A$ and $-\\vec A$ share the exact same $\\tan\\varepsilon = y/x$ ratio because $(-y)/(-x) = y/x$ (QSA 9, p. 28). Always inspect the signs of $A_x$ and $A_y$ to pick the right quadrant!",
+          "source": "QSA 9",
+          "page": "p. 28"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.7",
+      "num": "2.7",
+      "title": "Dot Product (Scalar Product)",
+      "pages": "pp. 15–16 (PDF 25–26)",
+      "syllabus": "IN",
+      "syllabusNote": "Used in Work ($W = \\vec F \\cdot \\vec r$), Power, Flux, and angle-between-vectors problems.",
+      "concepts": [
+        "Scalar product maps two vectors to a scalar: $\\vec a \\cdot \\vec b = ab\\cos\\theta$, vanishing when $\\theta = 90^\\circ$ (orthogonality test) (p. 15).",
+        "Algebraic properties: **commutative** ($\\vec a \\cdot \\vec b = \\vec b \\cdot \\vec a$) and **distributive** ($\\vec a \\cdot (\\vec b + \\vec c) = \\vec a \\cdot \\vec b + \\vec a \\cdot \\vec c$) (p. 15).",
+        "Orthonormal basis identities: $\\hat i\\cdot\\hat i = \\hat j\\cdot\\hat j = \\hat k\\cdot\\hat k = 1$ and all mixed dot products equal $0$ (p. 16).",
+        "Multiplying vectors of *different* physical dimensions IS allowed (e.g., force × displacement = work); *adding* them is forbidden (QSA 7, p. 28)."
+      ],
+      "derivations": [
+        {
+          "title": "Component Formula for $\\vec a \\cdot \\vec b$",
+          "assumptions": "$\\hat i, \\hat j, \\hat k$ are mutually perpendicular unit vectors.",
+          "steps": [
+            "Expand $(a_x\\hat i + a_y\\hat j + a_z\\hat k) \\cdot (b_x\\hat i + b_y\\hat j + b_z\\hat k)$ into 9 terms using distributivity.",
+            "All 6 cross terms vanish because $\\hat i\\cdot\\hat j = \\hat i\\cdot\\hat k = \\hat j\\cdot\\hat k = 0$.",
+            "The 3 diagonal terms give $1$ each, leaving $a_x b_x + a_y b_y + a_z b_z$."
+          ],
+          "result": "$\\vec a \\cdot \\vec b = a_x b_x + a_y b_y + a_z b_z$",
+          "page": "pp. 15–16"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Dot Product (Geometric & Component Forms)",
+          "latex": "\\vec a \\cdot \\vec b = ab\\cos\\theta = a_x b_x + a_y b_y + a_z b_z",
+          "symbols": "$a,b$: magnitudes; $\\theta$: smaller angle between $\\vec a, \\vec b$",
+          "units": "$[\\vec a \\cdot \\vec b] = [\\vec a][\\vec b]$ (e.g., $\\text{N}\\cdot\\text{m} = \\text{J}$)",
+          "validity": "Valid for any two vectors (even of distinct physical dimensions).",
+          "dimCheck": "OK — both sides carry $[a][b]$.",
+          "page": "pp. 15–16 (Eq. 2.4)"
+        }
+      ],
+      "workedExamples": [
+        {
+          "num": "Example 2.4",
+          "page": "p. 15",
+          "idea": "Work done by $12\\,\\text{N}$ upward force during $2.0\\,\\text{m}$ downward displacement.",
+          "method": "$\\theta = 180^\\circ \\Rightarrow W = 12 \\times 2.0 \\times \\cos 180^\\circ = -24\\,\\text{J}$.",
+          "takeaway": "Opposing force and displacement yield negative work."
+        }
+      ],
+      "specialCases": [],
+      "diagrams": [],
+      "traps": [
+        {
+          "title": "Dot-product cancellation fails",
+          "detail": "$\\vec A \\cdot \\vec B = \\vec C \\cdot \\vec B$ does NOT imply $\\vec A = \\vec C$ — only that $(\\vec A - \\vec C) \\perp \\vec B$ (Exercise 19, p. 29).",
+          "source": "Ex. 19",
+          "page": "p. 29"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.8",
+      "num": "2.8",
+      "title": "Cross Product (Vector Product) & Zero Vector",
+      "pages": "pp. 16–17 (PDF 26–27)",
+      "syllabus": "IN",
+      "syllabusNote": "Used in torque ($\\vec r\\times\\vec F$), angular momentum ($\\vec r\\times\\vec p$), Lorentz force ($q\\vec v\\times\\vec B$).",
+      "concepts": [
+        "The cross product $\\vec a \\times \\vec b$ is a vector of magnitude $ab\\sin\\theta$ (where $\\theta$ is the **smaller** angle, $0 \\le \\theta \\le 180^\\circ$), perpendicular to the plane of $\\vec a$ and $\\vec b$ (Fig. 2.11, p. 16).",
+        "**Right-hand thumb rule:** align stretched right-hand fingers along $\\vec a$, curl toward $\\vec b$ through the smaller angle; the thumb points along $\\vec a \\times \\vec b$ (Fig. 2.12, p. 16). Left-handers must still use their right hand!",
+        "Cross product is **anti-commutative** ($\\vec a \\times \\vec b = -\\vec b \\times \\vec a$), **distributive**, and **NOT associative**: $\\vec a \\times (\\vec b \\times \\vec c) \\ne (\\vec a \\times \\vec b) \\times \\vec c$ (p. 16).",
+        "A **right-handed coordinate system** enforces $\\hat i \\times \\hat j = \\hat k$, $\\hat j \\times \\hat k = \\hat i$, $\\hat k \\times \\hat i = \\hat j$, and zero for self-cross products (p. 16).",
+        "**Zero vector ($\\vec 0$):** has zero magnitude and indeterminate direction; introduced for algebraic closure (e.g., $\\vec A + (-\\vec A) = \\vec 0$ or parallel cross product $\\vec A \\times \\vec B = \\vec 0$) (p. 17; QSA 3, p. 27)."
+      ],
+      "derivations": [
+        {
+          "title": "Component Expansion of $\\vec a \\times \\vec b$",
+          "assumptions": "Right-handed orthonormal frame $(\\hat i, \\hat j, \\hat k)$.",
+          "steps": [
+            "Expand $(a_x\\hat i + a_y\\hat j + a_z\\hat k) \\times (b_x\\hat i + b_y\\hat j + b_z\\hat k)$ into 9 terms.",
+            "Drop the 3 zero self-products ($\\hat i\\times\\hat i = \\hat j\\times\\hat j = \\hat k\\times\\hat k = \\vec 0$).",
+            "Substitute cyclic rules ($\\hat i\\times\\hat j = \\hat k, \\hat i\\times\\hat k = -\\hat j$, etc.) and group by $\\hat i, \\hat j, \\hat k$."
+          ],
+          "result": "$\\vec a \\times \\vec b = (a_y b_z - a_z b_y)\\hat i + (a_z b_x - a_x b_z)\\hat j + (a_x b_y - a_y b_x)\\hat k$",
+          "page": "pp. 16–17"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Cross Product Magnitude",
+          "latex": "|\\vec a \\times \\vec b| = ab\\sin\\theta \\qquad (0 \\le \\theta \\le 180^\\circ)",
+          "symbols": "$a,b$: magnitudes; $\\theta$: smaller tail-to-tail angle",
+          "units": "$[\\vec a \\times \\vec b] = [\\vec a][\\vec b]$",
+          "validity": "Always satisfies $0 \\le |\\vec a \\times \\vec b| \\le ab$ (Obj-II Q5: b, c, d).",
+          "dimCheck": "OK — $\\sin\\theta$ is dimensionless.",
+          "page": "p. 16 (Eq. 2.5)"
+        },
+        {
+          "name": "Component Form (Determinant Mnemonic)",
+          "latex": "\\vec a \\times \\vec b = (a_y b_z - a_z b_y)\\hat i + (a_z b_x - a_x b_z)\\hat j + (a_x b_y - a_y b_x)\\hat k",
+          "symbols": "Cartesian components in a right-handed frame",
+          "units": "$[\\vec a][\\vec b]$",
+          "validity": "Must use right-handed axes ($\\hat i\\times\\hat j = \\hat k$).",
+          "dimCheck": "OK — every term has product $[a][b]$.",
+          "page": "p. 17"
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "ch02-rhr-axes",
+          "title": "Original Diagram: Right-Handed Cyclic Axes & Cross-Product Direction",
+          "caption": "Cyclic triad (i → j → k) gives positive cross products clockwise; reversing arrow flips sign. Right panel shows a × b perpendicular to the ab-plane.",
+          "page": "p. 16",
+          "svg": "<svg viewBox=\"0 0 680 185\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Right-handed unit vector cycle and cross product\"><style>.c{stroke:var(--phy,#335C7D);stroke-width:2.2;fill:none;marker-end:url(#mp2)}.ac{stroke:var(--accent,#A95432);stroke-width:2.3;fill:none;marker-end:url(#ma2)}.n{fill:var(--bg-elevated,#FCF9F3);stroke:var(--phy,#335C7D);stroke-width:1.8}.t{font:700 12px ui-sans-serif,system-ui,sans-serif;fill:var(--ink,#2B241E)}.s{font:600 10.5px ui-sans-serif,system-ui,sans-serif;fill:var(--ink-secondary,#564B41)}.p{fill:var(--phy-soft,#E5EDF2);stroke:var(--border-strong,#CBBBA3);stroke-width:1.2}</style><defs><marker id=\"mp2\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"var(--phy,#335C7D)\"/></marker><marker id=\"ma2\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"var(--accent,#A95432)\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"678\" height=\"183\" rx=\"10\" fill=\"var(--bg-subtle,#EDE5D7)\" stroke=\"var(--border,#E0D5C3)\"/><text x=\"165\" y=\"23\" text-anchor=\"middle\" class=\"t\">Cyclic Rule (Right-Handed Axes)</text><path d=\"M165,44 A56,56 0 0,1 215,126\" class=\"c\"/><path d=\"M212,130 A56,56 0 0,1 118,130\" class=\"c\"/><path d=\"M115,126 A56,56 0 0,1 162,44\" class=\"c\"/><circle cx=\"165\" cy=\"42\" r=\"15\" class=\"n\"/><text x=\"165\" y=\"46\" text-anchor=\"middle\" class=\"t\">î</text><circle cx=\"217\" cy=\"130\" r=\"15\" class=\"n\"/><text x=\"217\" y=\"134\" text-anchor=\"middle\" class=\"t\">ĵ</text><circle cx=\"113\" cy=\"130\" r=\"15\" class=\"n\"/><text x=\"113\" y=\"134\" text-anchor=\"middle\" class=\"t\">k̂</text><text x=\"165\" y=\"97\" text-anchor=\"middle\" class=\"s\">+ cycle</text><text x=\"165\" y=\"112\" text-anchor=\"middle\" class=\"s\">î×ĵ=k̂, ĵ×k̂=î, k̂×î=ĵ</text><text x=\"165\" y=\"169\" text-anchor=\"middle\" class=\"s\">reverse arrow → minus sign</text><line x1=\"330\" y1=\"16\" x2=\"330\" y2=\"169\" stroke=\"var(--border,#E0D5C3)\"/><text x=\"505\" y=\"23\" text-anchor=\"middle\" class=\"t\">a × b Perpendicular to Plane(a, b)</text><polygon points=\"378,128 564,128 626,86 440,86\" class=\"p\"/><line x1=\"465\" y1=\"114\" x2=\"558\" y2=\"114\" class=\"c\"/><text x=\"564\" y=\"118\" class=\"s\">a</text><line x1=\"465\" y1=\"114\" x2=\"522\" y2=\"92\" class=\"c\"/><text x=\"530\" y=\"96\" class=\"s\">b</text><line x1=\"465\" y1=\"114\" x2=\"465\" y2=\"40\" class=\"ac\"/><text x=\"475\" y=\"52\" class=\"t\" style=\"fill:var(--accent,#A95432)\">a × b</text><line x1=\"465\" y1=\"114\" x2=\"465\" y2=\"162\" stroke=\"var(--ink-muted,#6E6154)\" stroke-width=\"1.6\" stroke-dasharray=\"3 3\"/><text x=\"475\" y=\"158\" class=\"s\">b × a = −(a × b)</text><text x=\"512\" y=\"107\" class=\"s\">θ</text></svg>"
+        }
+      ],
+      "workedExamples": [
+        {
+          "num": "Example 2.5",
+          "page": "p. 16",
+          "idea": "Find angle between $|\\vec A| = 5, |\\vec B| = 6$ given $|\\vec A \\times \\vec B| = 15$.",
+          "method": "$\\sin\\theta = 15 / (5 \\times 6) = 1/2 \\Rightarrow \\theta = 30^\\circ$ or $150^\\circ$.",
+          "takeaway": "Cross-product magnitude alone always leaves an acute/obtuse ambiguity ($\\theta$ and $180^\\circ - \\theta$)."
+        }
+      ],
+      "traps": [
+        {
+          "title": "Equating a vector (a × b) to a scalar (a · b)",
+          "detail": "$\\vec A \\times \\vec B = \\vec A \\cdot \\vec B$ is **meaningless/impossible** for nonzero vectors — one side is a vector, the other a scalar. Even if one vector is $\\vec 0$, one side is $\\vec 0$ (vector) and the other is $0$ (scalar) (QSA 12, p. 28).",
+          "source": "QSA 12",
+          "page": "p. 28"
+        },
+        {
+          "title": "Thinking A × B = 0 implies A = B or A ≠ B",
+          "detail": "Parallel/antiparallel vectors of *any* lengths (or either vector being zero) yield zero cross product — so neither $A = B$ nor $A \\ne B$ can be concluded (QSA 13, p. 28).",
+          "source": "QSA 13",
+          "page": "p. 28"
+        },
+        {
+          "title": "Geographic RHR check (Up × North)",
+          "detail": "Point right fingers UP, curl toward NORTH → thumb points **WEST** (Obj-I Q5a, p. 28).",
+          "source": "Obj-I Q5",
+          "page": "p. 28"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.9",
+      "num": "2.9",
+      "title": "Differential Calculus: dy/dx as Rate Measurer",
+      "pages": "pp. 17–18 (PDF 27–28)",
+      "syllabus": "OUT",
+      "syllabusNote": "Pure calculus toolkit (examined formally under Maths Calculus, NOT listed inside NTA 2027 Physics Unit 1; heavily used throughout Physics derivations).",
+      "concepts": [
+        "Over a finite interval $[x, x+\\Delta x]$, the average rate of change $\\Delta y/\\Delta x$ equals the slope of secant chord $AB$ (Fig. 2.13, p. 17).",
+        "Shrinking $\\Delta x \\to 0$ turns the secant into the **tangent line at $x$**, whose slope defines the instantaneous derivative $dy/dx$ (p. 17).",
+        "Linear approximation for small increments: $\\Delta y \\approx (dy/dx)\\,\\Delta x$ (p. 17; WOE 11 & Ex 21, 23).",
+        "Sign meaning: $dy/dx > 0$ when $y$ increases with $x$; $dy/dx < 0$ when $y$ decreases with $x$ (p. 17)."
+      ],
+      "derivations": [
+        {
+          "title": "Derivative of Square Area $A = L^2$ from First Principles",
+          "assumptions": "Square side changes smoothly from $L$ to $L + \\Delta L$ (Fig. 2.15).",
+          "steps": [
+            "$A + \\Delta A = (L + \\Delta L)^2 = L^2 + 2L\\Delta L + (\\Delta L)^2$.",
+            "Subtract $A = L^2$ and divide by $\\Delta L$: $\\Delta A / \\Delta L = 2L + \\Delta L$.",
+            "Take limit $\\Delta L \\to 0$ so the corner term vanishes."
+          ],
+          "result": "$\\dfrac{dA}{dL} = 2L$",
+          "page": "p. 18"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Definition of Derivative & Linear Approximation",
+          "latex": "\\frac{dy}{dx} = \\lim_{\\Delta x \\to 0}\\frac{\\Delta y}{\\Delta x}, \\qquad \\Delta y \\approx \\frac{dy}{dx}\\,\\Delta x",
+          "symbols": "$\\Delta x$: small change in $x$; $\\Delta y$: corresponding change in $y$",
+          "units": "$[dy/dx] = [y]/[x]$",
+          "validity": "Differentiable curve; approximation accurate when higher-order $(\\Delta x)^2$ terms are negligible.",
+          "dimCheck": "OK — ratio of increments has $[y]/[x]$.",
+          "page": "p. 17"
+        },
+        {
+          "name": "Composite Differentiation Rules (a)–(e)",
+          "latex": "(cu)'=cu',\\; (u+v)'=u'+v',\\; (uv)'=uv'+vu',\\; \\left(\\frac{u}{v}\\right)'=\\frac{vu'-uv'}{v^2},\\; \\frac{dy}{dx}=\\frac{dy}{du}\\frac{du}{dx}",
+          "symbols": "$c$: constant; $u, v$: differentiable functions of $x$",
+          "units": "Respects units term by term",
+          "validity": "Quotient rule requires $v \\ne 0$.",
+          "dimCheck": "OK — quotient gives $[u]/[v][x]$.",
+          "page": "p. 18"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Common Derivatives (Table 2.1)",
+          "page": "p. 18",
+          "headers": ["$y$", "$dy/dx$", "$y$", "$dy/dx$"],
+          "rows": [
+            ["$x^n$", "$n x^{n-1}$", "$\\sec x$", "$\\sec x\\tan x$"],
+            ["$\\sin x$", "$\\cos x$", "$\\operatorname{cosec} x$", "$-\\operatorname{cosec} x\\cot x$"],
+            ["$\\cos x$", "$-\\sin x$", "$\\ln x$", "$1/x$"],
+            ["$\\tan x$", "$\\sec^2 x$", "$e^x$", "$e^x$"],
+            ["$\\cot x$", "$-\\operatorname{cosec}^2 x$", "*(const $c$)*", "$0$"]
+          ]
+        }
+      ],
+      "workedExamples": [
+        { "num": "Example 2.6", "page": "pp. 17–18", "idea": "Read $dy/dx$ directly from tangent lines on Fig. 2.14.", "method": "Tangent slopes at $x = 2, 6, 10$ give $+5/4$, $0$ (horizontal peak), and $-5/4$.", "takeaway": "On any graph, derivative = rise/run of the tangent line (with sign)." },
+        { "num": "Example 2.7", "page": "p. 18", "idea": "Differentiate $y = e^x\\sin x$.", "method": "Product rule: $e^x\\cos x + e^x\\sin x = e^x(\\cos x + \\sin x)$.", "takeaway": "Split products cleanly before differentiating." }
+      ],
+      "specialCases": [],
+      "diagrams": [],
+      "traps": [
+        {
+          "title": "Degrees vs. radians in trig calculus",
+          "detail": "$d(\\sin x)/dx = \\cos x$ holds strictly when $x$ is measured in **radians** (e.g., Ex 21 uses $\\Delta x = \\pi/100\\,\\text{rad}$).",
+          "source": "Sec. 2.9 · Ex. 21",
+          "page": "pp. 18, 29"
+        }
+      ]
+    },
+    {
+      "id": "2.10",
+      "num": "2.10",
+      "title": "Maxima and Minima",
+      "pages": "pp. 18–19 (PDF 28–29)",
+      "syllabus": "OUT",
+      "syllabusNote": "Pure calculus toolkit (Maths AOD; applied routinely to Physics optimization questions).",
+      "concepts": [
+        "At a smooth local maximum or minimum, the tangent is horizontal so $dy/dx = 0$ (Fig. 2.16, pp. 18–19).",
+        "At a **maximum**, slope drops from positive → 0 → negative, so its rate of change is negative: $d^2y/dx^2 < 0$ (p. 19).",
+        "At a **minimum**, slope rises from negative → 0 → positive, so $d^2y/dx^2 > 0$ (p. 19).",
+        "When physical context already confirms whether a unique stationary point is a max or min, the second-derivative check may be skipped (p. 19)."
+      ],
+      "derivations": [],
+      "formulas": [
+        {
+          "name": "Second-Derivative Test (Max & Min)",
+          "latex": "\\text{Max: } \\frac{dy}{dx}=0,\\; \\frac{d^2y}{dx^2}<0 \\qquad \\text{Min: } \\frac{dy}{dx}=0,\\; \\frac{d^2y}{dx^2}>0",
+          "symbols": "$y = y(x)$ twice differentiable near stationary point",
+          "units": "$[d^2y/dx^2] = [y]/[x]^2$",
+          "validity": "Interior smooth extrema (check endpoints & points of non-differentiability separately; if $d^2y/dx^2 = 0$, test is inconclusive).",
+          "dimCheck": "OK — differentiating twice divides by $[x]^2$.",
+          "page": "p. 19 (Eq. 2.6–2.7)"
+        }
+      ],
+      "workedExamples": [
+        { "num": "Example 2.8", "page": "p. 19", "idea": "Time to reach peak height for $h = ut - \\tfrac{1}{2}gt^2$.", "method": "Set $dh/dt = u - gt = 0 \\Rightarrow t = u/g$ (parabola opens downward, so it is a max).", "takeaway": "Calculus confirms peak occurs at zero vertical velocity." }
+      ],
+      "specialCases": [],
+      "diagrams": [],
+      "traps": [],
+      "tables": []
+    },
+    {
+      "id": "2.11",
+      "num": "2.11",
+      "title": "Integral Calculus (Area & Antiderivatives)",
+      "pages": "pp. 19–21 (PDF 29–31)",
+      "syllabus": "OUT",
+      "syllabusNote": "Pure calculus toolkit (Maths Integration; applied across Physics kinematics, work, COM, MI, EM).",
+      "concepts": [
+        "Partition $[a,b]$ into $N$ thin vertical strips of width $\\Delta x = (b-a)/N$; the total strip area $I' = \\sum_{i=1}^N f(x_i)\\Delta x$ approximates the area under $y=f(x)$ (Fig. 2.17, p. 19).",
+        "Taking the limit $N \\to \\infty$ ($\\Delta x \\to 0$) removes the tiny triangular leftover gaps and defines the **definite integral** $\\int_a^b f(x)\\,dx$ (p. 20).",
+        "**Fundamental theorem shortcut:** find an antiderivative (indefinite integral) $F(x)$ such that $F'(x) = f(x)$; then $\\int_a^b f(x)\\,dx = [F(x)]_a^b = F(b) - F(a)$ (pp. 20–21).",
+        "Always include an arbitrary constant $+C$ for an indefinite integral (Ex 29, p. 30)."
+      ],
+      "derivations": [
+        {
+          "title": "Area of Trapezium under $y = x$ via Riemann Sum",
+          "assumptions": "$y = x$ over $[a, b]$, split into $N$ uniform strips $\\Delta x = (b-a)/N$ (Fig. 2.18).",
+          "steps": [
+            "Left-endpoint strip heights form an AP: $a, a+\\Delta x, \\dots, a+(N-1)\\Delta x$.",
+            "Sum AP: $I' = \\frac{N}{2}[2a + (N-1)\\Delta x]\\Delta x = \\frac{N\\Delta x}{2}[2a + N\\Delta x - \\Delta x]$.",
+            "Substitute $N\\Delta x = b - a$: $I' = \\frac{b-a}{2}[a + b - \\Delta x]$.",
+            "Let $\\Delta x \\to 0$: $I = \\frac{1}{2}(b-a)(a+b) = \\frac{1}{2}(b^2 - a^2)$."
+          ],
+          "result": "$\\int_a^b x\\,dx = \\tfrac{1}{2}(b^2 - a^2)$ — matches antiderivative $[\\tfrac{1}{2}x^2]_a^b$.",
+          "page": "pp. 20–21 (Eq. 2.9)"
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Definite Integral (Limit of Sum & FTC)",
+          "latex": "\\int_a^b f(x)\\,dx = \\lim_{\\Delta x\\to 0}\\sum_{i=1}^N f(x_i)\\,\\Delta x = F(b) - F(a)",
+          "symbols": "$a$: lower limit, $b$: upper limit, $F'(x) = f(x)$",
+          "units": "$[\\int f(x)\\,dx] = [f]\\cdot[x]$",
+          "validity": "Continuous/piecewise-continuous $f(x)$ on $[a,b]$; signed area (negative below X-axis).",
+          "dimCheck": "OK — area of rectangle $[f][\\Delta x]$.",
+          "page": "pp. 19–20 (Eq. 2.8)"
+        },
+        {
+          "name": "Integration Linearity & Scaling Rules",
+          "latex": "\\int c f(x)\\,dx = c\\int f(x)\\,dx,\\quad \\int f(cx)\\,dx = \\frac{1}{c}F(cx),\\quad \\int (f+g)\\,dx = \\int f\\,dx + \\int g\\,dx",
+          "symbols": "$c \\ne 0$ constant; $F' = f$",
+          "units": "Follows integrand × differential",
+          "validity": "Scaling rule requires nonzero constant $c$.",
+          "dimCheck": "OK — if $[c]=[x]^{-1}$, $1/c$ carries $[x]$.",
+          "page": "p. 21"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Standard Antiderivatives (Table 2.2)",
+          "page": "p. 21",
+          "headers": ["$f(x)$", "$\\int f(x)\\,dx$", "$f(x)$", "$\\int f(x)\\,dx$"],
+          "rows": [
+            ["$\\sin x$", "$-\\cos x$", "$x^n\\;(n \\ne -1)$", "$x^{n+1}/(n+1)$"],
+            ["$\\cos x$", "$\\sin x$", "$1/x$", "$\\ln x$ (for $x>0$)"],
+            ["$\\sec^2 x$", "$\\tan x$", "$1/(x^2+a^2)$", "$\\frac{1}{a}\\tan^{-1}(x/a)$"],
+            ["$\\operatorname{cosec}^2 x$", "$-\\cot x$", "$1/\\sqrt{a^2-x^2}$", "$\\sin^{-1}(x/a)$"],
+            ["$\\sec x\\tan x$", "$\\sec x$", "$\\operatorname{cosec} x\\cot x$", "$-\\operatorname{cosec} x$"]
+          ]
+        }
+      ],
+      "diagrams": [
+        {
+          "id": "ch02-riemann-sum",
+          "title": "Original Diagram: Definite Integral as Limit of Rectangular Strips",
+          "caption": "Approximating the area PABQ between x = a and x = b with N strips of width Δx = (b − a)/N; shaded leftover triangles vanish as N → ∞ (Fig. 2.17–2.18, pp. 19–20).",
+          "page": "pp. 19–20",
+          "svg": "<svg viewBox=\"0 0 680 185\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Riemann sum area under curve\"><style>.ax{stroke:var(--ink,#2B241E);stroke-width:1.6;fill:none;marker-end:url(#axh)}.bar{fill:var(--phy-soft,#E5EDF2);stroke:var(--phy,#335C7D);stroke-width:1.1}.cur{stroke:var(--accent,#A95432);stroke-width:2.5;fill:none}.t{font:700 11px ui-sans-serif,system-ui,sans-serif;fill:var(--ink,#2B241E)}.s{font:600 10px ui-sans-serif,system-ui,sans-serif;fill:var(--ink-secondary,#564B41)}</style><defs><marker id=\"axh\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0,0 L7,3.5 L0,7 z\" fill=\"var(--ink,#2B241E)\"/></marker></defs><rect x=\"1\" y=\"1\" width=\"678\" height=\"183\" rx=\"10\" fill=\"var(--bg-subtle,#EDE5D7)\" stroke=\"var(--border,#E0D5C3)\"/><line x1=\"55\" y1=\"146\" x2=\"365\" y2=\"146\" class=\"ax\"/><line x1=\"75\" y1=\"160\" x2=\"75\" y2=\"24\" class=\"ax\"/><rect x=\"120\" y=\"114\" width=\"38\" height=\"32\" class=\"bar\"/><rect x=\"158\" y=\"101\" width=\"38\" height=\"45\" class=\"bar\"/><rect x=\"196\" y=\"84\" width=\"38\" height=\"62\" class=\"bar\"/><rect x=\"234\" y=\"63\" width=\"38\" height=\"83\" class=\"bar\"/><rect x=\"272\" y=\"46\" width=\"38\" height=\"100\" class=\"bar\"/><path d=\"M95,121 Q210,98 330,36\" class=\"cur\"/><text x=\"326\" y=\"29\" class=\"s\" style=\"fill:var(--accent,#A95432)\">y = f(x)</text><text x=\"120\" y=\"161\" text-anchor=\"middle\" class=\"s\">a</text><text x=\"310\" y=\"161\" text-anchor=\"middle\" class=\"s\">b</text><text x=\"215\" y=\"174\" text-anchor=\"middle\" class=\"s\">Δx = (b − a) / N</text><text x=\"362\" y=\"161\" class=\"s\">x</text><text x=\"63\" y=\"32\" class=\"s\">y</text><rect x=\"395\" y=\"34\" width=\"262\" height=\"118\" rx=\"9\" fill=\"var(--bg-elevated,#FCF9F3)\" stroke=\"var(--border-strong,#CBBBA3)\"/><text x=\"526\" y=\"58\" text-anchor=\"middle\" class=\"t\">Strip Sum → Exact Area</text><text x=\"526\" y=\"82\" text-anchor=\"middle\" class=\"s\">Each bar area = f(xᵢ) · Δx</text><text x=\"526\" y=\"102\" text-anchor=\"middle\" class=\"s\">Leftover tiny curved wedges → 0</text><text x=\"526\" y=\"122\" text-anchor=\"middle\" class=\"s\">as N → ∞  (Δx → 0)</text><text x=\"526\" y=\"141\" text-anchor=\"middle\" class=\"t\" style=\"fill:var(--phy,#335C7D)\">∫ₐᵇ f(x) dx = F(b) − F(a)</text></svg>"
+        }
+      ],
+      "workedExamples": [
+        { "num": "Example 2.9", "page": "p. 21", "idea": "Evaluate $\\int_3^6 (2x^2 + 3x + 5)\\,dx$.", "method": "Integrate termwise to $[\\frac{2}{3}x^3 + \\frac{3}{2}x^2 + 5x]_3^6 = 126 + 40.5 + 15 = 181.5$.", "takeaway": "Remember $5 = 5x^0$ integrates to $5x$." }
+      ],
+      "specialCases": [],
+      "traps": [],
+      "tables": []
+    },
+    {
+      "id": "2.12",
+      "num": "2.12",
+      "title": "Significant Digits & Reading Calibrated Scales",
+      "pages": "pp. 21–22 (PDF 31–32)",
+      "syllabus": "IN",
+      "syllabusNote": "NTA 2027 Unit 1: 'least count, significant figures'.",
+      "concepts": [
+        "**Least count:** the smallest subdivision marked on a calibrated instrument (e.g., $1\\,\\text{mm}$ on a standard metre scale) (p. 21).",
+        "A recorded reading retains **every certain digit** read straight off the scale **plus one estimated (doubtful) digit** at the right end (e.g., `10.46 cm`: `1, 0, 4` certain; `6` doubtful → 4 significant digits) (Fig. 2.19, p. 21).",
+        "Rightmost digit = *least significant digit*; leftmost nonzero digit = *most significant digit* (p. 21).",
+        "**Trailing zeros ambiguity:** `600 mm` has 1, 2, or 3 significant digits depending on whether the ruler had metre, cm, or mm marks. Use scientific notation to remove ambiguity: `6 × 10²`, `6.0 × 10²`, or `6.00 × 10²` mm (p. 22).",
+        "**Leading zeros:** when the integer part is 0, continuous zeros immediately after the decimal point are NOT significant (`0.0023` → 2 sig figs), whereas zeros sandwiched between nonzero digits ARE significant (`1.0023` → 5 sig figs) (p. 22)."
+      ],
+      "derivations": [],
+      "formulas": [],
+      "specialCases": [
+        {
+          "label": "Sig figs on a mm-graduated metre scale (Ex. 31)",
+          "detail": "Because a metre scale spans $0$ to $1000\\,\\text{mm}$, a measured length can fall in the mm, cm, dm, or m decade — yielding **1, 2, 3, or 4** significant digits (p. 30).",
+          "page": "p. 30"
+        }
+      ],
+      "diagrams": [],
+      "workedExamples": [],
+      "traps": [
+        {
+          "title": "Counting leading zeros as significant",
+          "detail": "`0.001001` has **4** significant digits (only the trapped zeros count, not the three leading ones) (Ex. 30d, p. 30).",
+          "source": "Sec. 2.12 · Ex. 30",
+          "page": "pp. 22, 30"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.13",
+      "num": "2.13",
+      "title": "Significant Digits in Arithmetic & Rounding Rules",
+      "pages": "pp. 22–23 (PDF 32–33)",
+      "syllabus": "IN",
+      "syllabusNote": "NTA 2027 Unit 1: 'significant figures' — tested every year in JEE Main.",
+      "concepts": [
+        "**Multiplication / Division:** round final result to the **minimum count of significant digits** among the inputs (e.g., `12.0 / 7.0` → 2 sig figs) (p. 22).",
+        "**Rounding rule (half-to-even / banker's rounding):** next digit $> 5$ → round up; $< 5$ → leave unchanged; **exactly $5$** → round up if preceding digit is **odd**, leave unchanged if **even** (p. 22).",
+        "Dropped insignificant digits **after** the decimal are discarded; **before** the decimal they are replaced by **zeros** (e.g., `15462` → 3 sig figs = `15500`) (Ex. 2.10a, p. 22).",
+        "**Addition / Subtraction:** stack numbers aligned by decimal point, locate the leftmost column containing a doubtful digit, round every term to that column, then add/subtract (p. 22; Ex. 2.12, p. 23)."
+      ],
+      "derivations": [],
+      "formulas": [],
+      "workedExamples": [
+        { "num": "Example 2.10", "page": "p. 22", "idea": "Round 4 numbers to 3 sig figs.", "method": "`15462 → 15500` (replace dropped integer digits with 0); `14.745 → 14.7`; `14.750 → 14.8` (7 odd); `14.650×10¹² → 14.6×10¹²` (6 even).", "takeaway": "Exact `5` triggers round-to-even!" },
+        { "num": "Example 2.11", "page": "p. 22", "idea": "Evaluate $(25.2 \\times 1374)/33.3$.", "method": "Exact `1039.7838…` capped at 3 sig figs → `1040`.", "takeaway": "Keep extra digits inside intermediate products, round at the end." },
+        { "num": "Example 2.12", "page": "p. 23", "idea": "Evaluate $24.36 + 0.0623 + 256.2$.", "method": "First doubtful column is tenths (`256.2`) → round to `24.4 + 0.1 + 256.2 = 280.7`.", "takeaway": "Addition/subtraction tracks **decimal place**, NOT total sig-fig count." }
+      ],
+      "specialCases": [],
+      "diagrams": [],
+      "traps": [
+        {
+          "title": "Using sig-fig count instead of decimal place in sums",
+          "detail": "In `90.0 + 2.13 = 92.1` (Ex. 35, p. 30), `90.0` is doubtful at tenths, so the answer stops at tenths even though both numbers have 3 sig figs.",
+          "source": "Ex. 35",
+          "page": "p. 30"
+        }
+      ],
+      "tables": []
+    },
+    {
+      "id": "2.14",
+      "num": "2.14",
+      "title": "Errors in Measurement & Standard Deviation",
+      "pages": "p. 23 (PDF 33)",
+      "syllabus": "IN",
+      "syllabusNote": "NTA 2027 Unit 1: 'Errors in measurements' (random errors, mean, spread).",
+      "concepts": [
+        "Three sources of experimental error: **faulty equipment** and **carelessness** (both removable once detected), plus **random errors** (no assignable cause; remain even in careful work) (p. 23).",
+        "Because random errors fluctuate above and below zero, averaging $N$ repeated trials approaches the true value; remaining spread is estimated by the **standard deviation $\\sigma$** (p. 23).",
+        "Confidence intervals (for large $N$, practically $N > 8$): **$\\bar x \\pm 1.96\\sigma$** holds the true value with ~**95%** probability; **$\\bar x \\pm 3\\sigma$** holds it with **> 99%** probability (p. 23)."
+      ],
+      "derivations": [],
+      "formulas": [
+        {
+          "name": "Sample Mean & Standard Deviation (HCV Form)",
+          "latex": "\\bar x = \\frac{1}{N}\\sum_{i=1}^{N} x_i, \\qquad \\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\bar x)^2}",
+          "symbols": "$x_i$: $i$-th trial measurement; $N$: total repeats",
+          "units": "Same unit as $x_i$",
+          "validity": "Random errors; best reliable when $N > 8$ (uses $1/N$, not $1/(N-1)$ — see errata note).",
+          "dimCheck": "OK — square root of average squared deviation has $[x]$.",
+          "page": "p. 23"
+        }
+      ],
+      "workedExamples": [
+        { "num": "Example 2.13", "page": "p. 23", "idea": "10 mirror focal-length trials around 25.4 cm.", "method": "$\\bar f = 25.37 \\approx 25.4\\,\\text{cm}$; $\\sum(f_i - \\bar f)^2 = 0.33\\,\\text{cm}^2$; $\\sigma = \\sqrt{0.033} = 0.18 \\approx 0.2\\,\\text{cm} \\Rightarrow (25.4 \\pm 0.2)\\,\\text{cm}$.", "takeaway": "Round $\\sigma$ to 1 sig fig matching the mean's decimal place." }
+      ],
+      "specialCases": [],
+      "diagrams": [],
+      "traps": [
+        {
+          "title": "Averaging cancels random, NOT systematic, errors",
+          "detail": "Repeating a measurement 100 times with a miscalibrated zero-offset ruler reduces random scatter but leaves the constant bias intact.",
+          "source": "Sec. 2.14",
+          "page": "p. 23"
+        }
+      ],
+      "tables": []
+    }
+  ],
+  "workedOutExamples": [
+    { "num": "WOE 1", "page": "p. 24", "idea": "Vector with $(25, 60)$ components.", "method": "$A = \\sqrt{25^2 + 60^2} = 65$, $\\tan\\alpha = 60/25$.", "takeaway": "5–12–13 Pythagorean triple × 5." },
+    { "num": "WOE 2", "page": "p. 24", "idea": "Resultant of 3 vectors (Fig. 2-W1: 5.0 m at 37°, 3.0 m along X, 2.0 m along Y).", "method": "$\\sum x = 4.0 + 3.0 = 7.0$, $\\sum y = 3.0 + 2.0 = 5.0 \\Rightarrow R = 8.6\\,\\text{m}, \\theta = 35.5^\\circ$.", "takeaway": "Always sum orthogonal components first." },
+    { "num": "WOE 3", "page": "pp. 24–25", "idea": "Three vectors sum to zero (Fig. 2-W2: $OA = 5\\,\\text{m}$ down, $OB$ right, $OC$ at $45^\\circ$ in Q2).", "method": "Balance $y$: $OC/\\sqrt{2} = 5 \\Rightarrow OC = 5\\sqrt{2}\\,\\text{m}$; balance $x$: $OB = OC/\\sqrt{2} = 5\\,\\text{m}$.", "takeaway": "Zero resultant = two independent scalar equations ($\\sum F_x = 0, \\sum F_y = 0$)." },
+    { "num": "WOE 4", "page": "pp. 24–25", "idea": "Direction of $\\vec{OA}+\\vec{OB}-\\vec{OC}$ for equal vectors (Fig. 2-W3).", "method": "Subtract $OC$'s components carefully (negate both $x$ and $y$); $\\tan\\theta = (1-\\sqrt{3}-\\sqrt{2})/(1+\\sqrt{3}+\\sqrt{2})$.", "takeaway": "Double-check sign flips when subtracting vectors." },
+    { "num": "WOE 5", "page": "p. 25", "idea": "Resultant of three equal radii $R$ at $45^\\circ$ gaps (Fig. 2-W4).", "method": "Pair symmetric outer vectors first: $OA + OC = 2R\\cos 45^\\circ = R\\sqrt{2}$ along $OB$, total $R(1+\\sqrt{2})$.", "takeaway": "Exploit symmetry before grinding components!" },
+    { "num": "WOE 6", "page": "p. 25", "idea": "Resultant of $OA = 4\\,\\text{m}$ and $OB = 6\\,\\text{m}$ perpendicular to $OA$ (Fig. 2-W5).", "method": "Set component along $OA$ to zero: $4 + 6\\cos\\theta = 0 \\Rightarrow \\cos\\theta = -2/3$.", "takeaway": "'Resultant $\\perp$ vector A' immediately gives $A + B\\cos\\theta = 0$." },
+    { "num": "WOE 7", "page": "p. 25", "idea": "Unit vector along $5\\hat i + \\hat j - 2\\hat k$.", "method": "Divide by $\\sqrt{25+1+4} = \\sqrt{30}$.", "takeaway": "Quickly verify: sum of squared components = 1." },
+    { "num": "WOE 8", "page": "p. 25", "idea": "Prove $|\\vec a+\\vec b| = |\\vec a-\\vec b| \\Rightarrow \\vec a \\perp \\vec b$.", "method": "Square both sides via dot product: $4\\vec a\\cdot\\vec b = 0 \\Rightarrow \\vec a \\perp \\vec b$.", "takeaway": "Geometric meaning: rectangle diagonals are equal." },
+    { "num": "WOE 9", "page": "pp. 25–26", "idea": "Angle between $(2,3,4)$ and $(4,3,2)$.", "method": "$\\cos\\theta = (8+9+8)/(\\sqrt{29}\\sqrt{29}) = 25/29$.", "takeaway": "Use dot product for angles in 3D." },
+    { "num": "WOE 10", "page": "p. 26", "idea": "Scalar triple product $\\vec A \\cdot (\\vec B \\times \\vec C)$.", "method": "Compute $\\vec B \\times \\vec C = -2\\hat i + \\hat j + \\hat k$, then dot with $\\vec A$ → $0$.", "takeaway": "Zero scalar triple product means the three vectors are coplanar." },
+    { "num": "WOE 11", "page": "p. 26", "idea": "Sphere volume rate $dV/dR$ and $\\Delta V$ from $20.0 \\to 20.1\\,\\text{cm}$.", "method": "$dV/dR = 4\\pi R^2 = 1600\\pi\\,\\text{cm}^2 \\Rightarrow \\Delta V \\approx 160\\pi\\,\\text{cm}^3$.", "takeaway": "Differentiating volume gives surface area ($4\\pi R^2\\,dR$ = thin shell!)." },
+    { "num": "WOE 12", "page": "p. 26", "idea": "Differentiate $x^2\\sin x$, $(\\sin x)/x$, and $\\sin(x^2)$.", "method": "Apply product, quotient, and chain rules cleanly.", "takeaway": "Notice $\\sin(x^2) \\ne (\\sin x)^2$." },
+    { "num": "WOE 13", "page": "p. 26", "idea": "Min/max of $y = x + 1/x$ for $x > 0$.", "method": "$y' = 1 - 1/x^2 = 0 \\Rightarrow x = 1$; since $y \\to \\infty$ as $x \\to 0^+$ or $\\infty$, minimum is $y = 2$.", "takeaway": "Boundary behavior is an instant alternative to $y''$." },
+    { "num": "WOE 14", "page": "pp. 26–27", "idea": "Area under $y = x^2$ on $[0, 6]$ (Fig. 2-W6).", "method": "$\\int_0^6 x^2\\,dx = [x^3/3]_0^6 = 72$.", "takeaway": "Set strip $dA = y\\,dx$." },
+    { "num": "WOE 15", "page": "p. 27", "idea": "Evaluate $\\int_0^t A\\sin\\omega t\\,dt$.", "method": "$A[-\\cos(\\omega t)/\\omega]_0^t = (A/\\omega)(1 - \\cos\\omega t)$.", "takeaway": "Don't forget the lower-limit contribution $\\cos 0 = 1$!" },
+    { "num": "WOE 16", "page": "p. 27", "idea": "Integrate SHM equation $v\\,dv/dx = -\\omega^2 x$ from $(0, v_0)$ to $(x, v)$.", "method": "Separate variables: $\\int_{v_0}^v v\\,dv = -\\omega^2\\int_0^x x\\,dx \\Rightarrow v = \\sqrt{v_0^2 - \\omega^2 x^2}$.", "takeaway": "Match lower and upper limits on both sides to the exact same physical states." },
+    { "num": "WOE 17", "page": "p. 27", "idea": "Total charge from $dq = e^{-t/\\tau}dt$ over $[0, \\tau]$.", "method": "$Q = [-\\tau e^{-t/\\tau}]_0^\\tau = \\tau(1 - 1/e)$.", "takeaway": "Classic RC exponential integration." },
+    { "num": "WOE 18", "page": "p. 27", "idea": "Evaluate $(21.6002 + 234 + 2732.10) \\times 13$.", "method": "Round sum at ones place (`22 + 234 + 2732 = 2988`), multiply by `13` (`38844`), round to 2 sig figs → `39000`.", "takeaway": "Apply addition rule inside parentheses first, multiplication rule last." }
+  ],
+  "qsaAndObjectiveTraps": [
+    { "ref": "QSA 1–4", "page": "p. 27", "prompt": "Rotation, zero-vector direction, unequal 2-vector / 3-unit-vector sum.", "insight": "Rotating changes a vector (1); two unequal vectors never cancel, three equal at $120^\\circ$ do (2); $\\vec 0$ has no physical direction (3); three unit vectors can sum to a unit vector (e.g., $\\hat i - \\hat i + \\hat j = \\hat j$) even with two along coordinate axes (4)." },
+    { "ref": "QSA 5–8", "page": "p. 28", "prompt": "Non-vector directed quantities, triangle definition, mixed-dimension ops, zero component.", "insight": "Current isn't a vector (5); triangle rule *defines* vectors (6b); can multiply different dimensions, cannot add them (7); perpendicular vector has zero component yet nonzero length (8)." },
+    { "ref": "QSA 9–14", "page": "p. 28", "prompt": "$\\tan\\varepsilon$ sign ambiguity, $\\hat i + \\hat j$, equal-magnitude distinct vectors, vector division.", "insight": "Check quadrant for $\\tan\\varepsilon$ (9); $(\\hat i+\\hat j)/\\sqrt{2}$ is unit (10); infinite vectors share $|\\vec A| = 5$ (11); $\\vec A\\times\\vec B = \\vec A\\cdot\\vec B$ impossible (12); $\\vec A\\times\\vec B = 0$ leaves $A$ vs $B$ open (13); $\\vec B/\\vec A$ undefined (14)." },
+    { "ref": "Obj-I 1–6", "page": "p. 28", "prompt": "Keys: 1d, 2c, 3c, 4d, 5a, 6b", "insight": "Parallel slide leaves vector unchanged (1d); `(1,2,1)` closes collinearly (2c); angle smaller with bigger vector (3c); component $\\le$ magnitude, not strictly `<` (4d); Up × North = West (5a); $\\pi(2.12)^2 = 14.1\\,\\text{cm}^2$ (6b)." },
+    { "ref": "Obj-II 1–5", "page": "p. 28", "prompt": "Keys: 1acd, 2b, 3c, 4abd, 5bcd", "insight": "Components depend on axes (1acd); resultant can be shorter than both operands (2b); at $120^\\circ$, $C > |A-B|$ (3c); $R_x \\le \\sum |\\vec v_i|$ (4abd); $|\\vec a\\times\\vec b| \\le ab$ (5bcd)." }
+  ],
+  "exercisesSummary": {
+    "count": 35,
+    "pages": "pp. 29–30",
+    "keyPatterns": [
+      "Ex 1–10: 2D/3D displacements, polygon additions, carrom rebound geometry ($\\frac{2}{3}\\sqrt{10}$, $\\frac{4}{3}\\sqrt{10}$, $2\\sqrt{2}\\,\\text{ft}$), mosquito net diagonal ($\\sqrt{74}\\,\\text{ft}$), scalar scaling.",
+      "Ex 11–19: Dot & cross products, hexagon cosine sum = 0, triple product identity, collinear straight-line $\\vec{OP}\\times\\vec v$ (angular momentum conservation preview!), Lorentz velocity selector ($v = E/B$ along $+Z$).",
+      "Ex 20–23: Graphical tangent slopes, small-change linear approx ($\\Delta\\sin x$ near $\\pi/3$, RC current decay at $t = 0.3 \\to 0.31\\,\\text{s}$).",
+      "Ex 24–29: Definite integrals under polynomials/$\\sin x$/$e^{-x}$, variable-density rod mass $aL + bL^2/2$, integrating $dp/dt$ for momentum, indefinite $+C$.",
+      "Ex 30–35: Sig figs, banker's rounding (`2.55 → 2.6`, `28.5 → 28`), cylinder volume (`43.7 cm³`), plate average (`2.17 mm`), pendulum effective length (`92.1 cm`)."
+    ]
+  },
+  "coverageTable": [
+    { "section": "2.1 Vectors and Scalars (Fig. 2.1–2.3)", "pages": "pp. 12–13 (PDF 22–23)", "covered": true, "syllabus": "IN" },
+    { "section": "2.2 Equality of Vectors", "pages": "p. 13 (PDF 23)", "covered": true, "syllabus": "IN" },
+    { "section": "2.3 Addition of Vectors + Ex 2.1 (Fig. 2.4–2.5)", "pages": "p. 13 (PDF 23)", "covered": true, "syllabus": "IN" },
+    { "section": "2.4 Multiplication by a Number", "pages": "p. 14 (PDF 24)", "covered": true, "syllabus": "IN" },
+    { "section": "2.5 Subtraction of Vectors + Ex 2.2 (Fig. 2.6–2.7)", "pages": "p. 14 (PDF 24)", "covered": true, "syllabus": "IN" },
+    { "section": "2.6 Resolution of Vectors + Ex 2.3 (Fig. 2.8–2.9)", "pages": "pp. 14–15 (PDF 24–25)", "covered": true, "syllabus": "IN" },
+    { "section": "2.7 Dot Product + Ex 2.4 (Fig. 2.10)", "pages": "pp. 15–16 (PDF 25–26)", "covered": true, "syllabus": "IN" },
+    { "section": "2.8 Cross Product + Zero Vector + Ex 2.5 (Fig. 2.11–2.12)", "pages": "pp. 16–17 (PDF 26–27)", "covered": true, "syllabus": "IN" },
+    { "section": "2.9 Differential Calculus + Table 2.1 + Ex 2.6–2.7", "pages": "pp. 17–18 (PDF 27–28)", "covered": true, "syllabus": "OUT" },
+    { "section": "2.10 Maxima and Minima + Ex 2.8 (Fig. 2.16)", "pages": "pp. 18–19 (PDF 28–29)", "covered": true, "syllabus": "OUT" },
+    { "section": "2.11 Integral Calculus + Table 2.2 + Ex 2.9", "pages": "pp. 19–21 (PDF 29–31)", "covered": true, "syllabus": "OUT" },
+    { "section": "2.12 Significant Digits (Fig. 2.19)", "pages": "pp. 21–22 (PDF 31–32)", "covered": true, "syllabus": "IN" },
+    { "section": "2.13 Sig Digits in Calculations + Ex 2.10–2.12", "pages": "pp. 22–23 (PDF 32–33)", "covered": true, "syllabus": "IN" },
+    { "section": "2.14 Errors & Standard Deviation + Ex 2.13", "pages": "p. 23 (PDF 33)", "covered": true, "syllabus": "IN" },
+    { "section": "Worked Out Examples 1–18 (Fig. 2-W1–W6)", "pages": "pp. 24–27 (PDF 34–37)", "covered": true, "syllabus": "IN" },
+    { "section": "QSA 1–14, Obj-I 1–6, Obj-II 1–5", "pages": "pp. 27–28 (PDF 37–38)", "covered": true, "syllabus": "IN" },
+    { "section": "Exercises 1–35 & Answers (Fig. 2-E1–E2)", "pages": "pp. 29–30 (PDF 39–40)", "covered": true, "syllabus": "IN" }
+  ],
+  "searchText": "vectors scalars triangle parallelogram law resolution components dot product scalar product cross product right hand thumb rule zero vector derivative differentiation table 2.1 maxima minima integral riemann sum table 2.2 significant digits rounding even banker standard deviation random error 95 99 confidence"
+}

@@ -14,7 +14,7 @@ window.JEE_HCV_INDEX = {
     vol2PdfPages: 480,
     vol2BookPages: 459,
     totalChapters: 47,
-    completedChapters: 1,
+    completedChapters: 2,
     lastUpdated: "2026-12-29",
     syllabusSource: "Official NTA JEE Main 2027 Paper 1 Syllabus (assets/nta_syllabus_2027.pdf)"
   },
@@ -31,8 +31,8 @@ window.JEE_HCV_INDEX = {
       ch: 2, id: "ch02", vol: 1, title: "Physics and Mathematics",
       bookStart: 12, bookEnd: 30, bookPages: 19, pdfStart: 22, pdfEnd: 40, sectionsCount: 14,
       ntaUnit: "Unit 1 & Math Toolkit (Errors / Sig Figs / Vectors / Calculus)", ntaTag: "PARTIAL", hbIds: ["P1", "P2"],
-      encodedText: false, status: "pending", file: "data/hcv/ch02.json",
-      keywords: "vectors dot cross product resolution differentiation maxima minima integration significant figures rounding errors propagation"
+      encodedText: false, status: "done", file: "data/hcv/ch02.json",
+      keywords: "vectors dot cross product resolution differentiation maxima minima integration significant figures rounding errors propagation standard deviation riemann sum"
     },
     {
       ch: 3, id: "ch03", vol: 1, title: "Rest and Motion : Kinematics",

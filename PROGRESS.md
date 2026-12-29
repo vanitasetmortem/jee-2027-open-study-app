@@ -4,10 +4,10 @@
   - **Vol 1:** `concepts_of_physics_by_h.c._verma_volume_1.pdf` (471 PDF pp. · 456 book pp., `PDF = book + 10`)
   - **Vol 2:** `HC Verma vol 2.pdf` (480 PDF pp. · 459 printed book pp., `PDF = book + 15`; blank PDF pp. 2, 4, 6, 10, 475)
 - **Syllabus reference:** Official NTA JEE Main 2027 Paper 1 Syllabus (`assets/nta_syllabus_2027.pdf`)
-- **App tab:** `HCV Theory` (`#hcv` · `data/hcv-index.js` + lazy `data/hcv/chXX.json` · SW `jee-2027-studio-v43`)
+- **App tab:** `HCV Theory` (`#hcv` · `data/hcv-index.js` + lazy `data/hcv/chXX.json` · SW `jee-2027-studio-v44`)
 - **Rules:** Own words only (no copied sentences or book page images), every section + footnote + caption + WOE + QSA + Obj-I/II + exercises checked, dimensional verification + `[CHECK]` flags, original SVGs, `IN` / `OUT` syllabus tags (`OUT` auto-collapsed), commit after every chapter.
-- **Completed:** **1 / 47** chapters (`ch01`)
-- **Next to extract:** **Ch 02** (*Physics and Mathematics*, Vol 1 book pp. 12–30, PDF pp. 22–40)
+- **Completed:** **2 / 47** chapters (`ch01`, `ch02`)
+- **Next to extract:** **Ch 03** (*Rest and Motion : Kinematics*, Vol 1 book pp. 31–55, PDF pp. 41–65)
 
 ## Encoding Warnings (Read Rendered PNGs Directly)
 - **Ch 23** (*Heat and Temperature*): 6/14 pages shifted (`PDF = 16–18, 20–22`)
@@ -20,8 +20,8 @@
 | Ch | Vol | Title | Book pp. | PDF pp. | NTA 2027 | Encoding | Status | File | Notes |
 |---:|---:|---|---|---|---:|---|---|---|---|
 | 01 | 1 | Introduction to Physics | 1–11 | 11–21 | PARTIAL | OK | **DONE** | `data/hcv/ch01.json` | 8 secs, 2 orig SVGs, 10 WOE, QSA/Obj/19 Ex, 2 `[CHECK]` PDF typos caught (Kelvin p.3, Candela p.4) |
-| 02 | 1 | Physics and Mathematics | 12–30 | 22–40 | PARTIAL | OK | pending | `data/hcv/ch02.json` | Next up |
-| 03 | 1 | Rest and Motion : Kinematics | 31–55 | 41–65 | IN | OK | pending | `data/hcv/ch03.json` | |
+| 02 | 1 | Physics and Mathematics | 12–30 | 22–40 | PARTIAL | OK | **DONE** | `data/hcv/ch02.json` | 14 secs (2.9–2.11 tagged OUT as Maths toolkit), 3 orig SVGs, 18 WOE, QSA/Obj/35 Ex, `[CHECK]` pop. $\sigma$ note |
+| 03 | 1 | Rest and Motion : Kinematics | 31–55 | 41–65 | IN | OK | pending | `data/hcv/ch03.json` | Next up |
 | 04 | 1 | The Forces | 56–63 | 66–73 | PARTIAL | OK | pending | `data/hcv/ch04.json` | |
 | 05 | 1 | Newton’s Laws of Motion | 64–84 | 74–94 | IN | OK | pending | `data/hcv/ch05.json` | |
 | 06 | 1 | Friction | 85–100 | 95–110 | IN | OK | pending | `data/hcv/ch06.json` | |
