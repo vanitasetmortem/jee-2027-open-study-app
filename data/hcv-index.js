@@ -289,7 +289,7 @@ window.JEE_HCV_INDEX = {
     },
     {
       ch: 39, id: "ch39", vol: 2, title: "Alternating Current",
-      bookStart: 316, bookEnd: 331, bookPages: 16, pdfStart: 331, pdfEnd: 346, sectionsCount: 11,
+      bookStart: 316, bookEnd: 331, bookPages: 16, pdfStart: 331, pdfEnd: 346, sectionsCount: 12,
       ntaUnit: "Unit 14: EMI and AC", ntaTag: "IN", hbIds: ["P19"],
       encodedText: false, status: "pending", file: "data/hcv/ch39.json",
       keywords: "ac rms peak phasor reactance impedance lcr series resonance power factor wattless choke dynamo motor transformer"

@@ -4,9 +4,10 @@
   - **Vol 1:** `concepts_of_physics_by_h.c._verma_volume_1.pdf` (471 PDF pp. · 456 book pp., `PDF = book + 10`)
   - **Vol 2:** `HC Verma vol 2.pdf` (480 PDF pp. · 459 printed book pp., `PDF = book + 15`; blank PDF pp. 2, 4, 6, 10, 475)
 - **Syllabus reference:** Official NTA JEE Main 2027 Paper 1 Syllabus (`assets/nta_syllabus_2027.pdf`)
-- **App tab:** `HCV Theory` (`#hcv` · `data/hcv-index.js` + lazy `data/hcv/chXX.json` · SW `jee-2027-studio-v47`)
+- **App tab:** `HCV Theory` (`#hcv` · `data/hcv-index.js` + `data/hcv-coverage.js` + lazy `data/hcv/chXX.json` · SW `jee-2027-studio-v48`)
+- **Coverage Tables:** **47 / 47 chapters** (**725** total rows: **551 IN**, **174 OUT**; **28/725** rows extracted across Ch 01–02) — source TOC typos annotated (`Ch 2.7`, `Ch 39.5`, `Ch 39.10`).
 - **Rules:** Own words only (no copied sentences or book page images), every section + footnote + caption + WOE + QSA + Obj-I/II + exercises checked, dimensional verification + `[CHECK]` flags, original SVGs, `IN` / `OUT` syllabus tags (`OUT` auto-collapsed), commit after every chapter.
-- **Completed:** **2 / 47** chapters (`ch01`, `ch02`)
+- **Completed full theory:** **2 / 47** chapters (`ch01`, `ch02`)
 - **Next to extract:** **Ch 03** (*Rest and Motion : Kinematics*, Vol 1 book pp. 31–55, PDF pp. 41–65)
 
 ## Encoding Warnings (Read Rendered PNGs Directly)

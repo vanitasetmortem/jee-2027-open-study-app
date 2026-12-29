@@ -10734,12 +10734,59 @@ const hcvState = {
   selectedId: "ch01",
   secFilter: "all", // "all" | "IN" | "OUT"
   expandMode: "auto", // "auto" (IN open, OUT collapsed) | "open" | "closed"
+  showAllCov: false, // toggle unified 47-chapter coverage matrix
 };
 const hcvChapterCache = new Map();
 const hcvInflight = new Map();
 
 function hcvIsRevised(id) {
   return Boolean(state.hcvRevised && state.hcvRevised[id]);
+}
+
+function hcvGetCoverageRows(meta, chData) {
+  if (chData && Array.isArray(chData.coverageTable) && chData.coverageTable.length) {
+    return chData.coverageTable;
+  }
+  const allCov = window.JEE_HCV_COVERAGE?.byChapter;
+  return (allCov && meta && Array.isArray(allCov[meta.id])) ? allCov[meta.id] : [];
+}
+
+function hcvRenderCoverageTableHtml(rows, { open = false, title = "", subtitle = "", filter = "all" } = {}) {
+  if (!rows || !rows.length) return "";
+  const shown = rows.filter((r) => filter === "all" || r.syllabus === filter);
+  const covCnt = rows.filter((r) => r.covered).length;
+  const inCnt = rows.filter((r) => r.syllabus === "IN").length;
+  const outCnt = rows.filter((r) => r.syllabus === "OUT").length;
+  const headTitle = title || `Coverage Verification Table (${covCnt}/${rows.length} covered · ${inCnt} IN · ${outCnt} OUT)`;
+  return `
+    <details class="hcv-sec" id="hcv-sec-cov" ${open ? "open" : ""}>
+      <summary>
+        <span class="hcv-sec-head-left">
+          <span class="hcv-ch-num">CHK</span>
+          <span>${esc(headTitle)}</span>
+        </span>
+        <span class="hcv-sec-head-right">
+          <span class="hcv-badge ${covCnt === rows.length ? "hcv-badge-in" : "hcv-badge-partial"}">${covCnt}/${rows.length}</span>
+        </span>
+      </summary>
+      <div class="hcv-sec-body">
+        ${subtitle ? `<div class="chr-sec-sub" style="margin:-4px 0 0">${subtitle}</div>` : ""}
+        <div class="hcv-table-wrap">
+          <table class="hcv-table">
+            <thead><tr><th>Section</th><th>Pages</th><th>Covered</th><th>NTA 2027</th></tr></thead>
+            <tbody>
+              ${shown.map((r) => `
+                <tr>
+                  <td>${esc(r.section)}</td>
+                  <td class="tabular">${esc(r.pages)}</td>
+                  <td>${r.covered ? `<span class="hcv-badge hcv-badge-in">YES</span>` : `<span class="hcv-badge hcv-badge-out">NO</span>`}</td>
+                  <td>${hcvTagBadge(r.syllabus)}</td>
+                </tr>`).join("") || `<tr><td colspan="4" style="color:var(--ink-muted)">No rows match this filter.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>`;
 }
 
 function hcvLoadChapter(meta) {
@@ -10774,6 +10821,8 @@ function hcvMatchesQuery(meta, chData, q) {
   if (!q) return true;
   const base = `${meta.ch} ${meta.title} ${meta.ntaUnit} ${meta.keywords || ""}`.toLowerCase();
   if (base.includes(q)) return true;
+  const covRows = hcvGetCoverageRows(meta, chData);
+  if (covRows.some((r) => `${r.section} ${r.pages}`.toLowerCase().includes(q))) return true;
   if (chData) {
     if ((chData.searchText || "").toLowerCase().includes(q)) return true;
     if ((chData.overview || "").toLowerCase().includes(q)) return true;
@@ -10959,11 +11008,31 @@ function hcvRenderChapterBody(meta, chData, loadErr) {
     </div>`;
 
   if (meta.status !== "done") {
+    const covRows = hcvGetCoverageRows(meta, null);
+    const inCnt = covRows.filter((r) => r.syllabus === "IN").length;
+    const outCnt = covRows.filter((r) => r.syllabus === "OUT").length;
+    const fRows = q ? covRows.filter((r) => `${r.section} ${r.pages}`.toLowerCase().includes(q)) : covRows;
     return `${headHtml}
-      <div class="hcv-card empty-state" style="padding:28px 18px">
-        <strong style="display:block;margin-bottom:6px;color:var(--ink)">Chapter ${meta.ch} is queued for extraction</strong>
-        <span>Source: HCV Vol ${meta.vol}, book pp. ${meta.bookStart}–${meta.bookEnd} (PDF pp. ${meta.pdfStart}–${meta.pdfEnd}, ~${meta.sectionsCount} sections). Track progress in <code>PROGRESS.md</code>.</span>
-      </div>`;
+      <div class="hcv-card" style="padding:14px 18px;font-size:13.2px;line-height:1.5;color:var(--ink-secondary)">
+        <strong style="color:var(--ink)">Chapter ${meta.ch} full theory is queued for extraction.</strong>
+        Its exact section-by-section coverage table (book &amp; PDF pages verified from your original HCV Vol ${meta.vol} Table of Contents, NTA 2027 IN/OUT tagged) is ready below. Track progress in <code>PROGRESS.md</code>.
+      </div>
+      ${covRows.length ? `
+        <div class="hcv-controls-bar">
+          <div class="hcv-filter-row">
+            <button type="button" class="chip ${hcvState.secFilter === "all" ? "active" : ""}" data-hcv-sfilt="all">All (${covRows.length})</button>
+            <button type="button" class="chip ${hcvState.secFilter === "IN" ? "active" : ""}" data-hcv-sfilt="IN">IN 2027 (${inCnt})</button>
+            <button type="button" class="chip ${hcvState.secFilter === "OUT" ? "active" : ""}" data-hcv-sfilt="OUT">OUT (${outCnt})</button>
+          </div>
+          <span class="tag-pill tabular">0/${covRows.length} extracted</span>
+        </div>
+        ${hcvRenderCoverageTableHtml(fRows.length ? fRows : covRows, {
+          open: true,
+          filter: hcvState.secFilter,
+          title: `Coverage Table — ${meta.title} (0/${covRows.length} extracted · ${inCnt} IN · ${outCnt} OUT)`,
+          subtitle: meta.encodedText ? "Note: This chapter has Caesar-shifted PDF text layer pages; full theory will be read visually from rendered PNGs." : "All page numbers map directly to your source PDF (Vol " + meta.vol + ").",
+        })}
+      ` : ""}`;
   }
 
   if (loadErr) {
@@ -11120,12 +11189,13 @@ function renderHcv() {
         <div class="hcv-progress-strip">
           <span class="hcv-stat-pill"><strong>${doneCount} / ${all.length}</strong> chapters extracted</span>
           <span class="hcv-stat-pill"><strong>${revisedCount} / ${all.length}</strong> revised</span>
+          <button type="button" class="chip ${hcvState.showAllCov ? "active" : ""}" id="hcvAllCovBtn" title="View all 47 chapters' verified coverage tables together">All 47 Coverage Tables (${window.JEE_HCV_COVERAGE?.meta?.totalRows || 725})</button>
         </div>
       </div>
 
       <div class="hcv-layout">
         <aside class="hcv-sidebar" aria-label="HCV Chapter list">
-          <input type="search" class="hcv-search" id="hcvSearchInp" placeholder="Search chapters, formulas, concepts…" value="${esc(hcvState.search)}" aria-label="Search HCV chapters and theory" />
+          <input type="search" class="hcv-search" id="hcvSearchInp" placeholder="Search chapters, sections, formulas…" value="${esc(hcvState.search)}" aria-label="Search HCV chapters and theory" />
           <div class="hcv-filter-row">
             <button type="button" class="chip ${hcvState.volFilter === "all" ? "active" : ""}" data-hcv-vol="all">All</button>
             <button type="button" class="chip ${hcvState.volFilter === "1" ? "active" : ""}" data-hcv-vol="1">Vol 1</button>
@@ -11140,8 +11210,10 @@ function renderHcv() {
           </div>
           <div class="hcv-ch-list" id="hcvChList">
             ${filtered.map((c) => {
-              const isAct = c.id === activeMeta.id;
+              const isAct = !hcvState.showAllCov && c.id === activeMeta.id;
               const rev = hcvIsRevised(c.id);
+              const cRows = hcvGetCoverageRows(c, hcvChapterCache.get(c.id));
+              const cCov = cRows.filter((r) => r.covered).length;
               return `
                 <button type="button" class="hcv-ch-btn ${isAct ? "active" : ""} ${c.status !== "done" ? "is-pending" : ""}" data-hcv-ch="${esc(c.id)}">
                   <span class="hcv-ch-num">${String(c.ch).padStart(2, "0")}</span>
@@ -11149,6 +11221,7 @@ function renderHcv() {
                     <span class="hcv-ch-title">${esc(c.title)}</span>
                     <span class="hcv-ch-sub">
                       <span>V${c.vol} · p.${c.bookStart}–${c.bookEnd}</span>
+                      ${cRows.length ? `<span class="tabular">${cCov}/${cRows.length}</span>` : ""}
                       ${c.status === "done" ? `<span class="hcv-badge hcv-badge-done">READY</span>` : ""}
                       ${c.ntaTag === "OUT" ? `<span class="hcv-badge hcv-badge-out">OUT</span>` : ""}
                       ${rev ? `<span class="hcv-badge hcv-badge-in">✓</span>` : ""}
@@ -11160,7 +11233,84 @@ function renderHcv() {
         </aside>
 
         <div class="hcv-main" id="hcvMain">
-          ${hcvRenderChapterBody(activeMeta, cachedData, null)}
+          ${hcvState.showAllCov ? (() => {
+            const covMeta = window.JEE_HCV_COVERAGE?.meta || {};
+            const allRowsShown = filtered.reduce((acc, c) => acc + hcvGetCoverageRows(c, hcvChapterCache.get(c.id)).length, 0);
+            const allCovDone = filtered.reduce((acc, c) => acc + hcvGetCoverageRows(c, hcvChapterCache.get(c.id)).filter((r) => r.covered).length, 0);
+            const allIn = filtered.reduce((acc, c) => acc + hcvGetCoverageRows(c, hcvChapterCache.get(c.id)).filter((r) => r.syllabus === "IN").length, 0);
+            const allOut = filtered.reduce((acc, c) => acc + hcvGetCoverageRows(c, hcvChapterCache.get(c.id)).filter((r) => r.syllabus === "OUT").length, 0);
+            return `
+              <div class="hcv-card">
+                <div class="hcv-ch-header">
+                  <div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+                      <span class="hcv-ch-num">VOL 1 + 2</span>
+                      <span class="hcv-badge hcv-badge-in">${allIn} IN 2027</span>
+                      <span class="hcv-badge hcv-badge-out">${allOut} OUT</span>
+                      <span class="hcv-badge hcv-badge-partial">${allCovDone} / ${allRowsShown} extracted</span>
+                    </div>
+                    <h2>All ${filtered.length} Chapters — Verified Coverage Tables</h2>
+                    <div class="section-sub">Every numbered section, Worked Out Examples, QSA, Objective I/II &amp; Exercises from both original HCV PDFs (${covMeta.totalRows || 725} total rows). Click any chapter title to open it.</div>
+                  </div>
+                  <button type="button" class="btn-subtle" id="hcvCloseAllCovBtn">← Back to Chapter</button>
+                </div>
+              </div>
+              <div class="hcv-controls-bar">
+                <div class="hcv-filter-row">
+                  <button type="button" class="chip ${hcvState.secFilter === "all" ? "active" : ""}" data-hcv-sfilt="all">All rows (${allRowsShown})</button>
+                  <button type="button" class="chip ${hcvState.secFilter === "IN" ? "active" : ""}" data-hcv-sfilt="IN">IN 2027 (${allIn})</button>
+                  <button type="button" class="chip ${hcvState.secFilter === "OUT" ? "active" : ""}" data-hcv-sfilt="OUT">OUT (${allOut})</button>
+                </div>
+                <div class="hcv-filter-row">
+                  <button type="button" class="btn-xs ${hcvState.expandMode === "open" ? "active" : ""}" data-hcv-exp="open">Expand All</button>
+                  <button type="button" class="btn-xs ${hcvState.expandMode === "closed" ? "active" : ""}" data-hcv-exp="closed">Collapse All</button>
+                </div>
+              </div>
+              ${filtered.map((c) => {
+                const cRows = hcvGetCoverageRows(c, hcvChapterCache.get(c.id));
+                const fRows = cRows.filter((r) => (hcvState.secFilter === "all" || r.syllabus === hcvState.secFilter));
+                const openIt = hcvState.expandMode === "open" || (hcvState.expandMode !== "closed" && (c.status === "done" || Boolean(q)));
+                const cCov = cRows.filter((r) => r.covered).length;
+                const cIn = cRows.filter((r) => r.syllabus === "IN").length;
+                const cOut = cRows.filter((r) => r.syllabus === "OUT").length;
+                return `
+                  <details class="hcv-sec" ${openIt ? "open" : ""}>
+                    <summary>
+                      <span class="hcv-sec-head-left">
+                        <span class="hcv-ch-num">V${c.vol}·${String(c.ch).padStart(2, "0")}</span>
+                        <span>${esc(c.title)}</span>
+                        ${hcvTagBadge(c.ntaTag)}
+                        ${c.encodedText ? `<span class="hcv-badge hcv-badge-enc" title="Source PDF text layer shifted; read PNGs during extraction">SHIFTED</span>` : ""}
+                      </span>
+                      <span class="hcv-sec-head-right">
+                        <span class="tabular">${cCov}/${cRows.length} done · ${cIn} IN · ${cOut} OUT</span>
+                        <span class="tag-pill tabular">pp. ${c.bookStart}–${c.bookEnd}</span>
+                      </span>
+                    </summary>
+                    <div class="hcv-sec-body">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                        <span class="chr-sec-sub"><strong>NTA 2027:</strong> ${esc(c.ntaUnit)}</span>
+                        <button type="button" class="btn-xs" data-hcv-ch="${esc(c.id)}">${c.status === "done" ? "Open full notes →" : "Open chapter →"}</button>
+                      </div>
+                      <div class="hcv-table-wrap">
+                        <table class="hcv-table">
+                          <thead><tr><th>Section</th><th>Pages</th><th>Covered</th><th>NTA 2027</th></tr></thead>
+                          <tbody>
+                            ${fRows.map((r) => `
+                              <tr>
+                                <td>${esc(r.section)}</td>
+                                <td class="tabular">${esc(r.pages)}</td>
+                                <td>${r.covered ? `<span class="hcv-badge hcv-badge-in">YES</span>` : `<span class="hcv-badge hcv-badge-out">NO</span>`}</td>
+                                <td>${hcvTagBadge(r.syllabus)}</td>
+                              </tr>`).join("") || `<tr><td colspan="4" style="color:var(--ink-muted)">No rows match this filter.</td></tr>`}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </details>`;
+              }).join("") || `<div class="hcv-card empty-state">No chapters matched your filters.</div>`}
+            `;
+          })() : hcvRenderChapterBody(activeMeta, cachedData, null)}
         </div>
       </div>
     </div>
@@ -11182,6 +11332,7 @@ function renderHcv() {
     view.querySelectorAll("[data-hcv-sfilt]").forEach((b) => {
       b.addEventListener("click", () => {
         hcvState.secFilter = b.dataset.hcvSfilt;
+        if (hcvState.showAllCov) { renderHcv(); return; }
         const mainEl = document.getElementById("hcvMain");
         if (mainEl) {
           mainEl.innerHTML = hcvRenderChapterBody(activeMeta, hcvChapterCache.get(activeMeta.id) || null, null);
@@ -11192,6 +11343,7 @@ function renderHcv() {
     view.querySelectorAll("[data-hcv-exp]").forEach((b) => {
       b.addEventListener("click", () => {
         hcvState.expandMode = b.dataset.hcvExp;
+        if (hcvState.showAllCov) { renderHcv(); return; }
         const mainEl = document.getElementById("hcvMain");
         if (mainEl) {
           mainEl.innerHTML = hcvRenderChapterBody(activeMeta, hcvChapterCache.get(activeMeta.id) || null, null);
@@ -11202,9 +11354,20 @@ function renderHcv() {
   };
   bindMainControls();
 
+  document.getElementById("hcvAllCovBtn")?.addEventListener("click", () => {
+    hcvState.showAllCov = !hcvState.showAllCov;
+    hcvState.secFilter = "all";
+    renderHcv();
+  });
+  document.getElementById("hcvCloseAllCovBtn")?.addEventListener("click", () => {
+    hcvState.showAllCov = false;
+    renderHcv();
+  });
+
   view.querySelectorAll("[data-hcv-ch]").forEach((b) => {
     b.addEventListener("click", () => {
       hcvState.selectedId = b.dataset.hcvCh;
+      hcvState.showAllCov = false;
       hcvState.secFilter = "all";
       renderHcv();
       if (window.innerWidth <= 900) {
@@ -11233,11 +11396,11 @@ function renderHcv() {
   }
 
   // Lazy-fetch chapter JSON if done and not yet cached
-  if (activeMeta.status === "done" && !cachedData) {
+  if (!hcvState.showAllCov && activeMeta.status === "done" && !cachedData) {
     const targetId = activeMeta.id;
     hcvLoadChapter(activeMeta)
       .then((data) => {
-        if (activeView === "hcv" && hcvState.selectedId === targetId && data) {
+        if (activeView === "hcv" && !hcvState.showAllCov && hcvState.selectedId === targetId && data) {
           const mainEl = document.getElementById("hcvMain");
           if (mainEl) {
             mainEl.innerHTML = hcvRenderChapterBody(activeMeta, data, null);
@@ -11246,7 +11409,7 @@ function renderHcv() {
         }
       })
       .catch((err) => {
-        if (activeView === "hcv" && hcvState.selectedId === targetId) {
+        if (activeView === "hcv" && !hcvState.showAllCov && hcvState.selectedId === targetId) {
           const mainEl = document.getElementById("hcvMain");
           if (mainEl) {
             mainEl.innerHTML = hcvRenderChapterBody(activeMeta, null, err);
