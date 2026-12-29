@@ -523,6 +523,7 @@ function switchView(name) {
   if (name === "plan") renderPlan();
   if (name === "practice") renderPractice();
   if (name === "marathon") renderMarathon();
+  if (name === "daily129") renderDaily129();
   if (name === "saved") renderSaved();
   if (name === "vault") renderVault();
   if (name === "reader") {
@@ -9687,4 +9688,198 @@ function renderMarathon() {
     ovState.bankPage = 0;
     switchView("vault");
   }));
+}
+
+
+// ==================== DAILY 129 MIXED WEIGHTAGE PYQ TAB ====================
+let daily129State = {
+  subject: "All",
+  qtype: "All",
+  showKey: false,
+  showSolutions: false,
+  answers: {},
+};
+
+try {
+  const savedD129 = JSON.parse(localStorage.getItem("jee2027_daily129_answers_v1") || "{}");
+  if (savedD129 && typeof savedD129 === "object") daily129State.answers = savedD129;
+} catch (_) {}
+
+function saveDaily129Answers() {
+  try {
+    localStorage.setItem("jee2027_daily129_answers_v1", JSON.stringify(daily129State.answers));
+  } catch (_) {}
+}
+
+function formatDaily129Math(str) {
+  const raw = String(str ?? "");
+  if (!window.katex || typeof window.katex.renderToString !== "function") return esc(raw);
+  return raw.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (_, disp, inl) => {
+    const tex = disp !== undefined ? disp : inl;
+    try {
+      return window.katex.renderToString(tex, { displayMode: disp !== undefined, throwOnError: false, strict: false });
+    } catch (_) {
+      return esc(tex);
+    }
+  });
+}
+
+function renderDaily129() {
+  const view = document.getElementById("view-daily129");
+  const data = window.DAILY_129_DATA;
+  if (!view || !data || !Array.isArray(data.questions)) {
+    if (view) view.innerHTML = `<div class="page-wrap"><div class="card"><h2>Daily 129 PYQs not loaded</h2></div></div>`;
+    return;
+  }
+
+  const allQs = data.questions;
+  let score = 0, correct = 0, wrong = 0, attempted = 0;
+  allQs.forEach((q, i) => {
+    const userAns = (daily129State.answers[i] ?? "").toString().trim();
+    if (!userAns) return;
+    attempted++;
+    if (userAns.toUpperCase() === String(q.ans).trim().toUpperCase()) {
+      correct++;
+      score += 4;
+    } else {
+      wrong++;
+      score -= 1;
+    }
+  });
+
+  const filtered = allQs
+    .map((q, idx) => ({ q, idx }))
+    .filter(({ q }) => (daily129State.subject === "All" || q.subject === daily129State.subject) &&
+                        (daily129State.qtype === "All" || q.type === daily129State.qtype));
+
+  const cards = filtered.map(({ q, idx }) => {
+    const qNo = idx + 1;
+    const userAns = (daily129State.answers[idx] ?? "").toString().trim();
+    const isCorrect = userAns && userAns.toUpperCase() === String(q.ans).trim().toUpperCase();
+    const statusBadge = !userAns ? "" : isCorrect
+      ? `<span style="color:#059669;font-weight:700;margin-left:auto;">✓ +4</span>`
+      : `<span style="color:#dc2626;font-weight:700;margin-left:auto;">✗ −1 (Ans: ${esc(q.ans)})</span>`;
+
+    let inputHtml = "";
+    if (q.type === "MCQ") {
+      const labels = ["A", "B", "C", "D"];
+      inputHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px;">` +
+        q.options.map((opt, oi) => {
+          const lbl = labels[oi];
+          const picked = userAns === lbl;
+          return `<button type="button" class="btn-subtle d129-opt ${picked ? "is-picked" : ""}" data-qidx="${idx}" data-val="${lbl}" style="text-align:left;padding:8px 10px;border:${picked ? "2px solid var(--accent)" : "1px solid var(--border)"};background:${picked ? "var(--bg-subtle)" : "transparent"};"><strong>(${lbl})</strong> ${formatDaily129Math(opt)}</button>`;
+        }).join("") + `</div>`;
+    } else {
+      inputHtml = `<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <label style="font-size:0.85rem;color:var(--text-muted);">Numerical Answer:</label>
+        <input type="text" class="toc-search d129-num" data-qidx="${idx}" value="${esc(userAns)}" placeholder="Enter value…" style="max-width:160px;" />
+      </div>`;
+    }
+
+    const solHtml = daily129State.showSolutions ? `
+      <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg-subtle);border-left:3px solid var(--accent);font-size:0.9rem;">
+        <strong>Ans: ${esc(q.ans)}</strong> — ${formatDaily129Math(q.sol)}
+      </div>` : "";
+
+    return `
+      <div class="card" style="margin-bottom:12px;padding:16px;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:0.8rem;">
+          <strong>Q${String(qNo).padStart(3, "0")}</strong>
+          <span class="chip" style="padding:2px 8px;">${esc(q.subject)}</span>
+          <span style="color:var(--text-muted);">${esc(q.topic)} (${esc(q.share)})</span>
+          <span class="chip" style="padding:2px 8px;">${esc(q.type)}</span>
+          ${statusBadge}
+        </div>
+        <div style="font-size:0.97rem;line-height:1.55;">${formatDaily129Math(q.q)}</div>
+        ${inputHtml}
+        ${solHtml}
+      </div>`;
+  }).join("");
+
+  const keyHtml = daily129State.showKey ? `
+    <div class="card" style="margin:16px 0;padding:16px;">
+      <h3 style="margin-top:0;">Complete Answer Key (Q001–Q129)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;">
+        ${allQs.map((q, i) => `<div style="display:flex;justify-content:space-between;padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:0.82rem;"><span>Q${String(i+1).padStart(3,"0")}</span><strong>${esc(q.ans)}</strong></div>`).join("")}
+      </div>
+    </div>` : "";
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="card" style="margin-bottom:16px;padding:18px;">
+        <div class="hero-eyebrow">Updated Daily · Tier A Marks-Weightage Mix (${esc(data.date)})</div>
+        <h1 style="margin:4px 0 6px;">${esc(data.title)}</h1>
+        <p style="margin:0 0 12px;color:var(--text-muted);">${esc(data.subtitle)}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+          <span class="chip">Attempted: <strong>${attempted}/129</strong></span>
+          <span class="chip">Score: <strong>${score} / 516</strong> (✓ ${correct} · ✗ ${wrong})</span>
+          <button class="btn-subtle" id="d129NotifyBtn">Enable Phone/Browser Reminder</button>
+          <button class="btn-subtle" id="d129ClearBtn">Reset Attempt</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          ${["All", "Physics", "Chemistry", "Mathematics"].map((s) =>
+            `<button class="chip ${daily129State.subject === s ? "active" : ""}" data-d129-subj="${s}">${s}</button>`
+          ).join("")}
+          <span style="width:1px;height:18px;background:var(--border);margin:0 4px;"></span>
+          ${["All", "MCQ", "NUM"].map((t) =>
+            `<button class="chip ${daily129State.qtype === t ? "active" : ""}" data-d129-type="${t}">${t}</button>`
+          ).join("")}
+          <span style="width:1px;height:18px;background:var(--border);margin:0 4px;"></span>
+          <button class="btn-subtle" id="d129KeyBtn">${daily129State.showKey ? "Hide Answer Key" : "Show Answer Key"}</button>
+          <button class="btn-primary" id="d129SolBtn">${daily129State.showSolutions ? "Hide Solutions" : "Show All Solutions"}</button>
+        </div>
+      </div>
+      ${keyHtml}
+      <div id="d129List">${cards}</div>
+    </div>`;
+
+  view.querySelectorAll("[data-d129-subj]").forEach((b) => {
+    b.addEventListener("click", () => { daily129State.subject = b.dataset.d129Subj; renderDaily129(); });
+  });
+  view.querySelectorAll("[data-d129-type]").forEach((b) => {
+    b.addEventListener("click", () => { daily129State.qtype = b.dataset.d129Type; renderDaily129(); });
+  });
+  view.querySelectorAll(".d129-opt").forEach((b) => {
+    b.addEventListener("click", () => {
+      const idx = Number(b.dataset.qidx);
+      daily129State.answers[idx] = daily129State.answers[idx] === b.dataset.val ? "" : b.dataset.val;
+      saveDaily129Answers();
+      renderDaily129();
+    });
+  });
+  view.querySelectorAll(".d129-num").forEach((inp) => {
+    inp.addEventListener("change", () => {
+      daily129State.answers[Number(inp.dataset.qidx)] = inp.value.trim();
+      saveDaily129Answers();
+      renderDaily129();
+    });
+  });
+  document.getElementById("d129KeyBtn")?.addEventListener("click", () => {
+    daily129State.showKey = !daily129State.showKey;
+    renderDaily129();
+  });
+  document.getElementById("d129SolBtn")?.addEventListener("click", () => {
+    daily129State.showSolutions = !daily129State.showSolutions;
+    renderDaily129();
+  });
+  document.getElementById("d129ClearBtn")?.addEventListener("click", () => {
+    daily129State.answers = {};
+    saveDaily129Answers();
+    renderDaily129();
+  });
+  document.getElementById("d129NotifyBtn")?.addEventListener("click", async () => {
+    if (!("Notification" in window)) {
+      showToast("Notifications not supported in this browser.");
+      return;
+    }
+    const perm = await Notification.requestPermission();
+    if (perm === "granted") {
+      new Notification("JEE Main 2027 Daily 129 PYQs", {
+        body: "Today's 129-question mixed weightage sheet is ready!",
+      });
+      showToast("Notifications enabled!");
+    } else {
+      showToast("Notification permission denied.");
+    }
+  });
 }
