@@ -9999,6 +9999,7 @@ const solved2026State = {
   cardWidth: "comfort", // "compact" | "comfort" | "wide"
   singleIdx: 0, // 0-based index into cards array
   hideAns: false,
+  showAkPanel: false,
   page: 1, // used only for NTA raw fallback PDF
   zoomMode: "fit",
   zoomScale: 1,
@@ -10366,6 +10367,7 @@ function renderSolved2026() {
             <button type="button" class="btn-xs ${solved2026State.cardWidth === "compact" ? "active" : ""}" data-s26-width="compact">S</button>
             <button type="button" class="btn-xs ${solved2026State.cardWidth === "comfort" ? "active" : ""}" data-s26-width="comfort" title="Comfortable reading width">M</button>
             <button type="button" class="btn-xs ${solved2026State.cardWidth === "wide" ? "active" : ""}" data-s26-width="wide">L</button>
+            <button type="button" class="btn-xs ${solved2026State.showAkPanel ? "active" : ""}" id="s26AkToggleBtn" title="Toggle clean Answer Key table">Answer Key</button>
             <button type="button" class="btn-xs ${solved2026State.hideAns ? "active" : ""}" id="s26HideAnsBtn" title="Hide or show answer pills">${solved2026State.hideAns ? "Keys Hidden" : "Hide Keys"}</button>
             <button type="button" class="btn-xs ${solved2026State.invert ? "active" : ""}" id="s26InvertBtn" title="Soft dark invert">Invert</button>
             <a class="btn-xs" href="${activeSubjObj.url}" download="${esc(activeSubjObj.filename)}" style="text-decoration:none" title="Download zero-split PDF">PDF (${activeSubjObj.kb} KB)</a>
@@ -10377,6 +10379,23 @@ function renderSolved2026() {
           `).join("")}
         </div>
       </div>
+
+      ${solved2026State.showAkPanel ? `
+        <div class="s26-ak-panel" aria-label="Clean Answer Key">
+          <div class="s26-ak-head">
+            <span>${esc(activeShift.label)} · ${esc(activeSubjObj.label)} — Official Answer Key (${cards.length} Qs)</span>
+            <button type="button" class="btn-xs" id="s26AkCloseBtn">Close</button>
+          </div>
+          <div class="s26-ak-grid">
+            ${cards.map((c, i) => `
+              <button type="button" class="s26-ak-cell" data-s26-jump="${i}" title="Jump to Q${c.q}">
+                <span class="s26-ak-q">Q${c.q}</span>
+                <span class="s26-ak-a">${esc(c.ans || "—")}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      ` : ""}
 
       <div class="s26-stream w-${solved2026State.cardWidth} ${solved2026State.invert ? "invert" : ""}" id="s26Stream">
         ${solved2026State.viewMode === "single"
@@ -10529,6 +10548,14 @@ function renderSolved2026() {
           if (st) st.className = `s26-stream w-${solved2026State.cardWidth} ${solved2026State.invert ? "invert" : ""}`;
           view.querySelectorAll("[data-s26-width]").forEach((x) => x.classList.toggle("active", x.dataset.s26Width === solved2026State.cardWidth));
         });
+      });
+      document.getElementById("s26AkToggleBtn")?.addEventListener("click", () => {
+        solved2026State.showAkPanel = !solved2026State.showAkPanel;
+        renderSolved2026();
+      });
+      document.getElementById("s26AkCloseBtn")?.addEventListener("click", () => {
+        solved2026State.showAkPanel = false;
+        renderSolved2026();
       });
       document.getElementById("s26HideAnsBtn")?.addEventListener("click", () => {
         solved2026State.hideAns = !solved2026State.hideAns;
