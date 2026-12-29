@@ -527,6 +527,7 @@ function switchView(name) {
   if (name === "daily129") renderDaily129();
   if (name === "solved2026") renderSolved2026();
   if (name === "hcv") renderHcv();
+  if (name === "analysis") window.JEE_ANALYSIS_APP?.render();
   if (name === "saved") renderSaved();
   if (name === "vault") renderVault();
   if (name === "reader") {

@@ -1,12 +1,13 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v46";
+const CACHE_NAME = "jee-2027-studio-v47";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=46",
+  "./styles.css?v=47",
   "./lib/katex/katex.min.css",
   "./lib/katex/katex.min.js",
-  "./app.js?v=46",
+  "./analysis.js?v=47",
+  "./app.js?v=47",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -26,7 +27,7 @@ const PRECACHE_URLS = [
   "./data/handbook-pdf.js",
   "./data/weightage-pdf.js",
   "./data/solved-2026-index.js?v=41",
-  "./data/hcv-index.js?v=46",
+  "./data/hcv-index.js?v=47",
   "./data/hcv/ch01.json",
   "./data/hcv/ch02.json",
   "./vault/index.json",
@@ -63,7 +64,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
+  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|analysis\.js|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
   if (isShell) {
     event.respondWith(
       fetch(event.request, { cache: "no-cache" }).then((resp) => {
