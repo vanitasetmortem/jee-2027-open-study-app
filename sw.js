@@ -26,6 +26,8 @@ const PRECACHE_URLS = [
   "./data/handbook-pdf.js",
   "./data/weightage-pdf.js",
   "./data/solved-2026-index.js?v=41",
+  "./data/hcv-index.js?v=43",
+  "./data/hcv/ch01.json",
   "./vault/index.json",
   "./vault/chem-hq-reference.json",
   "./bank/qtop.json",

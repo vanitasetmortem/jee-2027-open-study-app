@@ -202,6 +202,7 @@ const defaultState = () => ({
   zoomScale: 1.0,
   chapterStatus: {}, // { P21: "mastered" }
   ncertStatus: {}, // { "phy-11-01-units": "mastered" }
+  hcvRevised: {}, // { ch01: true }
   bookmarks: [], // [{ doc, page, chapterId, label, ts }]
   notes: {}, // { P21: "text" }
   recentPages: [], // [{ page, chapterId, ts }]
@@ -525,6 +526,7 @@ function switchView(name) {
   if (name === "marathon") renderMarathon();
   if (name === "daily129") renderDaily129();
   if (name === "solved2026") renderSolved2026();
+  if (name === "hcv") renderHcv();
   if (name === "saved") renderSaved();
   if (name === "vault") renderVault();
   if (name === "reader") {
@@ -5921,7 +5923,7 @@ function applyHashRoute() {
   else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
   else if (h === "guides" || h === "notes") { openStudyGuidesMode(); }
   else if (h === "study" || h === "reader") { switchView("reader"); }
-  else if (["ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon"].includes(h)) switchView(h);
+  else if (["ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "hcv", "solved2026", "daily129"].includes(h)) switchView(h);
   else if (h === "hub") switchView("hub");
   else renderHub();
 }
@@ -10722,4 +10724,536 @@ function renderSolved2026() {
     }
   }
 }
+
+// ==================== H. C. VERMA COMPLETE THEORY TAB ====================
+const hcvState = {
+  volFilter: "all", // "all" | "1" | "2"
+  tagFilter: "all", // "all" | "IN" | "OUT" | "done" | "revised"
+  search: "",
+  selectedId: "ch01",
+  secFilter: "all", // "all" | "IN" | "OUT"
+  expandMode: "auto", // "auto" (IN open, OUT collapsed) | "open" | "closed"
+};
+const hcvChapterCache = new Map();
+const hcvInflight = new Map();
+
+function hcvIsRevised(id) {
+  return Boolean(state.hcvRevised && state.hcvRevised[id]);
+}
+
+function hcvLoadChapter(meta) {
+  if (!meta || meta.status !== "done" || !meta.file) return Promise.resolve(null);
+  if (hcvChapterCache.has(meta.id)) return Promise.resolve(hcvChapterCache.get(meta.id));
+  if (hcvInflight.has(meta.id)) return hcvInflight.get(meta.id);
+  const p = fetch(meta.file)
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then((json) => {
+      hcvChapterCache.set(meta.id, json);
+      hcvInflight.delete(meta.id);
+      return json;
+    })
+    .catch((err) => {
+      hcvInflight.delete(meta.id);
+      throw err;
+    });
+  hcvInflight.set(meta.id, p);
+  return p;
+}
+
+function hcvTagBadge(tag) {
+  if (tag === "IN") return `<span class="hcv-badge hcv-badge-in">IN 2027</span>`;
+  if (tag === "OUT") return `<span class="hcv-badge hcv-badge-out">OUT</span>`;
+  return `<span class="hcv-badge hcv-badge-partial">PARTIAL</span>`;
+}
+
+function hcvMatchesQuery(meta, chData, q) {
+  if (!q) return true;
+  const base = `${meta.ch} ${meta.title} ${meta.ntaUnit} ${meta.keywords || ""}`.toLowerCase();
+  if (base.includes(q)) return true;
+  if (chData) {
+    if ((chData.searchText || "").toLowerCase().includes(q)) return true;
+    if ((chData.overview || "").toLowerCase().includes(q)) return true;
+    return (chData.sections || []).some((s) => JSON.stringify(s).toLowerCase().includes(q));
+  }
+  return false;
+}
+
+function hcvSectionMatches(sec, q) {
+  if (!q) return true;
+  return `${sec.num} ${sec.title} ${sec.syllabusNote || ""} ${(sec.concepts || []).join(" ")} ${(sec.formulas || []).map((f) => `${f.name} ${f.symbols} ${f.validity} ${f.dimCheck}`).join(" ")} ${(sec.derivations || []).map((d) => `${d.title} ${d.assumptions} ${(d.steps || []).join(" ")} ${d.result}`).join(" ")} ${(sec.traps || []).map((t) => `${t.title} ${t.detail}`).join(" ")} ${(sec.specialCases || []).map((c) => `${c.label} ${c.detail}`).join(" ")} ${(sec.workedExamples || []).map((w) => `${w.num} ${w.idea} ${w.method} ${w.takeaway}`).join(" ")}`.toLowerCase().includes(q);
+}
+
+function hcvRenderSectionHtml(sec, idx, q) {
+  const isOut = sec.syllabus === "OUT";
+  const matched = q ? hcvSectionMatches(sec, q) : true;
+  if (hcvState.secFilter === "IN" && isOut) return "";
+  if (hcvState.secFilter === "OUT" && !isOut) return "";
+  if (q && !matched) return "";
+
+  const shouldOpen = hcvState.expandMode === "open"
+    ? true
+    : hcvState.expandMode === "closed"
+      ? false
+      : (q ? true : !isOut);
+
+  const countBits = [];
+  if ((sec.formulas || []).length) countBits.push(`${sec.formulas.length}F`);
+  if ((sec.derivations || []).length) countBits.push(`${sec.derivations.length}D`);
+  if ((sec.diagrams || []).length) countBits.push(`${sec.diagrams.length} SVG`);
+  if ((sec.traps || []).length) countBits.push(`${sec.traps.length}T`);
+
+  return `
+    <details class="hcv-sec ${isOut ? "is-out" : ""}" id="hcv-sec-${esc(sec.id)}" ${shouldOpen ? "open" : ""}>
+      <summary>
+        <span class="hcv-sec-head-left">
+          <span class="hcv-ch-num">${esc(sec.num)}</span>
+          <span>${esc(sec.title)}</span>
+          ${hcvTagBadge(sec.syllabus)}
+        </span>
+        <span class="hcv-sec-head-right">
+          ${countBits.length ? `<span>${countBits.join(" · ")}</span>` : ""}
+          <span class="tag-pill tabular">${esc(sec.pages)}</span>
+        </span>
+      </summary>
+      <div class="hcv-sec-body">
+        ${sec.syllabusNote ? `<div class="chr-sec-sub" style="margin:-4px 0 0"><strong>NTA 2027:</strong> ${esc(sec.syllabusNote)}</div>` : ""}
+
+        ${(sec.concepts || []).length ? `
+          <div>
+            <h4>Core Concepts &amp; Definitions</h4>
+            <ul class="hcv-list">${sec.concepts.map((c) => `<li>${ncertRich(c)}</li>`).join("")}</ul>
+          </div>` : ""}
+
+        ${(sec.derivations || []).length ? `
+          <div>
+            <h4>Step-by-Step Derivations &amp; Assumptions</h4>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              ${sec.derivations.map((d) => `
+                <div class="hcv-deriv">
+                  <div class="hcv-deriv-title">${ncertRich(d.title)} <span class="tag-pill tabular" style="float:right">${esc(d.page || "")}</span></div>
+                  ${d.assumptions ? `<div class="hcv-deriv-meta"><strong>Assumptions:</strong> ${ncertRich(d.assumptions)}</div>` : ""}
+                  <ol>${(d.steps || []).map((st) => `<li>${ncertRich(st)}</li>`).join("")}</ol>
+                  ${d.result ? `<div class="hcv-deriv-res">Result: ${ncertRich(d.result)}</div>` : ""}
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        ${(sec.formulas || []).length ? `
+          <div>
+            <h4>Formulas, Units, Validity &amp; Dimensional Checks</h4>
+            <div class="hcv-fgrid">
+              ${sec.formulas.map((f) => {
+                const isCheck = String(f.dimCheck || "").includes("[CHECK]");
+                return `
+                  <div class="ncert-formula-card">
+                    <div class="ncert-f-head">
+                      <span class="ncert-f-name">${esc(f.name)}</span>
+                      <span class="ncert-f-sec">${esc(f.page || "")}</span>
+                    </div>
+                    <div class="ncert-f-eq">${ncertKatex(f.latex, true)}</div>
+                    ${f.symbols ? `<div class="ncert-f-meta"><strong>Symbols:</strong> ${ncertRich(f.symbols)}</div>` : ""}
+                    ${f.units ? `<div class="ncert-f-meta"><strong>Units:</strong> ${ncertRich(f.units)}</div>` : ""}
+                    ${f.validity ? `<div class="ncert-f-meta"><strong>Valid when:</strong> ${ncertRich(f.validity)}</div>` : ""}
+                    ${f.dimCheck ? `<div class="hcv-fdim ${isCheck ? "is-check" : ""}"><strong>Dim check:</strong> ${ncertRich(f.dimCheck)}</div>` : ""}
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>` : ""}
+
+        ${(sec.tables || []).length ? sec.tables.map((tb) => `
+          <div>
+            <h4>${esc(tb.title)} ${tb.page ? `<span class="tag-pill">${esc(tb.page)}</span>` : ""}</h4>
+            <div class="hcv-table-wrap">
+              <table class="hcv-table">
+                <thead><tr>${(tb.headers || []).map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+                <tbody>${(tb.rows || []).map((r) => `<tr>${r.map((cell) => `<td>${ncertRich(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+          </div>`).join("") : ""}
+
+        ${(sec.diagrams || []).length ? `
+          <div>
+            <h4>Original Vector Diagrams</h4>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              ${sec.diagrams.map((dg) => `
+                <figure class="hcv-svg-box" style="margin:0">
+                  <div style="font-size:12.4px;font-weight:700;margin-bottom:6px;color:var(--ink)">${esc(dg.title)} <span class="tag-pill">${esc(dg.page || "")}</span></div>
+                  ${dg.svg}
+                  ${dg.caption ? `<figcaption class="hcv-svg-cap">${esc(dg.caption)}</figcaption>` : ""}
+                </figure>`).join("")}
+            </div>
+          </div>` : ""}
+
+        ${(sec.specialCases || []).length ? `
+          <div>
+            <h4>Special Cases, Limits &amp; Subtle Points</h4>
+            <div class="ncert-ss-list">
+              ${sec.specialCases.map((sc) => `
+                <div class="ncert-ss-item">
+                  <strong>${ncertRich(sc.label)} ${sc.page ? `<span class="tag-pill">${esc(sc.page)}</span>` : ""}</strong>
+                  <div>${ncertRich(sc.detail)}</div>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        ${(sec.workedExamples || []).length ? `
+          <div>
+            <h4>Inline Example Ideas</h4>
+            <div class="hcv-woe-grid">
+              ${sec.workedExamples.map((w) => `
+                <div class="hcv-woe-card">
+                  <div class="hcv-woe-head"><span>${esc(w.num)}</span><span>${esc(w.page || "")}</span></div>
+                  <div><strong>Idea:</strong> ${ncertRich(w.idea)}</div>
+                  <div><strong>Method:</strong> ${ncertRich(w.method)}</div>
+                  <div><strong>Takeaway:</strong> ${ncertRich(w.takeaway)}</div>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        ${(sec.traps || []).length ? `
+          <div>
+            <h4>Common Traps</h4>
+            <div class="ncert-trap-list">
+              ${sec.traps.map((t) => `
+                <div class="ncert-trap-card">
+                  <strong>${ncertRich(t.title)} <span class="tag-pill">${esc(t.source || "")}${t.page ? " · " + esc(t.page) : ""}</span></strong>
+                  <div>${ncertRich(t.detail)}</div>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+      </div>
+    </details>`;
+}
+
+function hcvRenderChapterBody(meta, chData, loadErr) {
+  const q = hcvState.search.trim().toLowerCase();
+  const revised = hcvIsRevised(meta.id);
+  const headHtml = `
+    <div class="hcv-card">
+      <div class="hcv-ch-header">
+        <div style="flex:1;min-width:220px">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+            <span class="hcv-ch-num">V${meta.vol} · Ch ${String(meta.ch).padStart(2, "0")}</span>
+            ${hcvTagBadge(meta.ntaTag)}
+            ${meta.encodedText ? `<span class="hcv-badge hcv-badge-enc" title="Source PDF text layer is Caesar-shifted; extracted visually from rendered PNGs">PNG-verified source</span>` : ""}
+            <span class="tag-pill tabular">Book pp. ${meta.bookStart}–${meta.bookEnd} (${meta.bookPages}p) · PDF pp. ${meta.pdfStart}–${meta.pdfEnd}</span>
+          </div>
+          <h2>${esc(meta.title)}</h2>
+          <div class="section-sub"><strong>NTA 2027 Mapping:</strong> ${esc(meta.ntaUnit)}</div>
+        </div>
+        <label class="hcv-rev-toggle ${revised ? "checked" : ""}">
+          <input type="checkbox" id="hcvRevisedChk" data-hcv-rev="${esc(meta.id)}" ${revised ? "checked" : ""} />
+          <span>${revised ? "Revised ✓" : "Mark Revised"}</span>
+        </label>
+      </div>
+      ${chData?.overview ? `<p style="margin:10px 0 0;font-size:13.6px;line-height:1.55;color:var(--ink-secondary)">${ncertRich(chData.overview)}</p>` : ""}
+      ${(chData?.textbookErrata || []).length ? `
+        <div class="hcv-errata" style="margin-top:12px">
+          <strong>Source Verification &amp; Errata Flags</strong>
+          <ul>${chData.textbookErrata.map((e) => `<li>${ncertRich(e)}</li>`).join("")}</ul>
+        </div>` : ""}
+    </div>`;
+
+  if (meta.status !== "done") {
+    return `${headHtml}
+      <div class="hcv-card empty-state" style="padding:28px 18px">
+        <strong style="display:block;margin-bottom:6px;color:var(--ink)">Chapter ${meta.ch} is queued for extraction</strong>
+        <span>Source: HCV Vol ${meta.vol}, book pp. ${meta.bookStart}–${meta.bookEnd} (PDF pp. ${meta.pdfStart}–${meta.pdfEnd}, ~${meta.sectionsCount} sections). Track progress in <code>PROGRESS.md</code>.</span>
+      </div>`;
+  }
+
+  if (loadErr) {
+    return `${headHtml}<div class="hcv-card empty-state">Could not load <code>${esc(meta.file)}</code> offline yet (${esc(String(loadErr.message || loadErr))}). Reload while online once to cache it.</div>`;
+  }
+
+  if (!chData) {
+    return `${headHtml}<div class="hcv-card empty-state"><span class="spinner"></span> Loading Chapter ${meta.ch} complete notes…</div>`;
+  }
+
+  const secs = chData.sections || [];
+  const inCount = secs.filter((s) => s.syllabus === "IN").length;
+  const outCount = secs.filter((s) => s.syllabus === "OUT").length;
+  const secsHtml = secs.map((s, i) => hcvRenderSectionHtml(s, i, q)).filter(Boolean).join("");
+
+  const woeHtml = (chData.workedOutExamples || []).length ? `
+    <details class="hcv-sec" id="hcv-sec-woe" ${hcvState.expandMode === "closed" ? "" : "open"}>
+      <summary>
+        <span class="hcv-sec-head-left">
+          <span class="hcv-ch-num">WOE</span>
+          <span>Worked Out Examples — Ideas &amp; Methods (${chData.workedOutExamples.length})</span>
+          <span class="hcv-badge hcv-badge-in">IN 2027</span>
+        </span>
+      </summary>
+      <div class="hcv-sec-body">
+        <div class="hcv-woe-grid">
+          ${chData.workedOutExamples.map((w) => `
+            <div class="hcv-woe-card">
+              <div class="hcv-woe-head"><span>${esc(w.num)}</span><span>${esc(w.page || "")}</span></div>
+              <div><strong>Idea:</strong> ${ncertRich(w.idea)}</div>
+              <div><strong>Method:</strong> ${ncertRich(w.method)}</div>
+              <div><strong>Takeaway:</strong> ${ncertRich(w.takeaway)}</div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </details>` : "";
+
+  const qsaHtml = (chData.qsaAndObjectiveTraps || []).length ? `
+    <details class="hcv-sec" id="hcv-sec-qsa" ${hcvState.expandMode === "closed" ? "" : "open"}>
+      <summary>
+        <span class="hcv-sec-head-left">
+          <span class="hcv-ch-num">QSA</span>
+          <span>Short Answer &amp; Objective I/II Traps (${chData.qsaAndObjectiveTraps.length})</span>
+        </span>
+      </summary>
+      <div class="hcv-sec-body">
+        <div class="ncert-trap-list">
+          ${chData.qsaAndObjectiveTraps.map((t) => `
+            <div class="ncert-trap-card">
+              <strong>${esc(t.ref)} <span class="tag-pill">${esc(t.page || "")}</span> — ${ncertRich(t.prompt)}</strong>
+              <div>${ncertRich(t.insight)}</div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </details>` : "";
+
+  const exHtml = chData.exercisesSummary ? `
+    <details class="hcv-sec" id="hcv-sec-ex" ${hcvState.expandMode === "open" ? "open" : ""}>
+      <summary>
+        <span class="hcv-sec-head-left">
+          <span class="hcv-ch-num">EX</span>
+          <span>Exercise Problem Patterns (${chData.exercisesSummary.count || 0} Qs)</span>
+        </span>
+        <span class="hcv-sec-head-right"><span class="tag-pill tabular">${esc(chData.exercisesSummary.pages || "")}</span></span>
+      </summary>
+      <div class="hcv-sec-body">
+        <ul class="hcv-list">${(chData.exercisesSummary.keyPatterns || []).map((k) => `<li>${ncertRich(k)}</li>`).join("")}</ul>
+      </div>
+    </details>` : "";
+
+  const covHtml = (chData.coverageTable || []).length ? `
+    <details class="hcv-sec" id="hcv-sec-cov">
+      <summary>
+        <span class="hcv-sec-head-left">
+          <span class="hcv-ch-num">CHK</span>
+          <span>Step 3 Coverage Verification Table (${chData.coverageTable.filter((r) => r.covered).length}/${chData.coverageTable.length} covered)</span>
+        </span>
+      </summary>
+      <div class="hcv-sec-body">
+        <div class="hcv-table-wrap">
+          <table class="hcv-table">
+            <thead><tr><th>Section</th><th>Pages</th><th>Covered</th><th>NTA 2027</th></tr></thead>
+            <tbody>
+              ${chData.coverageTable.map((r) => `
+                <tr>
+                  <td>${esc(r.section)}</td>
+                  <td class="tabular">${esc(r.pages)}</td>
+                  <td>${r.covered ? `<span class="hcv-badge hcv-badge-in">YES</span>` : `<span class="hcv-badge hcv-badge-enc">NO</span>`}</td>
+                  <td>${hcvTagBadge(r.syllabus)}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>` : "";
+
+  return `
+    ${headHtml}
+    <div class="hcv-controls-bar">
+      <div class="hcv-filter-row">
+        <button type="button" class="chip ${hcvState.secFilter === "all" ? "active" : ""}" data-hcv-sfilt="all">All sections (${secs.length})</button>
+        <button type="button" class="chip ${hcvState.secFilter === "IN" ? "active" : ""}" data-hcv-sfilt="IN">IN 2027 (${inCount})</button>
+        <button type="button" class="chip ${hcvState.secFilter === "OUT" ? "active" : ""}" data-hcv-sfilt="OUT">OUT (${outCount})</button>
+      </div>
+      <div class="hcv-filter-row">
+        <button type="button" class="btn-xs ${hcvState.expandMode === "auto" ? "active" : ""}" data-hcv-exp="auto" title="Keep IN open and OUT collapsed">Auto (IN open)</button>
+        <button type="button" class="btn-xs ${hcvState.expandMode === "open" ? "active" : ""}" data-hcv-exp="open">Expand All</button>
+        <button type="button" class="btn-xs ${hcvState.expandMode === "closed" ? "active" : ""}" data-hcv-exp="closed">Collapse All</button>
+      </div>
+    </div>
+    ${secsHtml || `<div class="hcv-card empty-state">No sections in Chapter ${meta.ch} matched “${esc(hcvState.search)}” with the current filter.</div>`}
+    ${woeHtml}
+    ${qsaHtml}
+    ${exHtml}
+    ${covHtml}
+  `;
+}
+
+function renderHcv() {
+  const view = document.getElementById("view-hcv");
+  if (!view) return;
+  const idx = window.JEE_HCV_INDEX;
+  if (!idx || !Array.isArray(idx.chapters)) {
+    view.innerHTML = `<div class="page-wrap"><div class="card" style="padding:20px">HCV Theory index failed to load. Hard-refresh to update offline cache.</div></div>`;
+    return;
+  }
+
+  const all = idx.chapters;
+  const doneCount = all.filter((c) => c.status === "done").length;
+  const revisedCount = all.filter((c) => hcvIsRevised(c.id)).length;
+  const q = hcvState.search.trim().toLowerCase();
+
+  const filtered = all.filter((c) => {
+    if (hcvState.volFilter !== "all" && String(c.vol) !== hcvState.volFilter) return false;
+    if (hcvState.tagFilter === "IN" && c.ntaTag === "OUT") return false;
+    if (hcvState.tagFilter === "OUT" && c.ntaTag !== "OUT") return false;
+    if (hcvState.tagFilter === "done" && c.status !== "done") return false;
+    if (hcvState.tagFilter === "revised" && !hcvIsRevised(c.id)) return false;
+    return hcvMatchesQuery(c, hcvChapterCache.get(c.id), q);
+  });
+
+  const activeMeta = all.find((c) => c.id === hcvState.selectedId) || filtered[0] || all[0];
+  hcvState.selectedId = activeMeta.id;
+  const cachedData = hcvChapterCache.get(activeMeta.id) || null;
+
+  view.innerHTML = `
+    <div class="page-wrap">
+      <div class="hcv-hero">
+        <div>
+          <div class="hero-eyebrow">CONCEPTS OF PHYSICS · VOL 1 &amp; VOL 2 · ORIGINAL REWRITTEN NOTES</div>
+          <h1>HCV Theory</h1>
+          <div class="section-sub">Own-words notes from your H. C. Verma PDFs with step-by-step derivations, original SVGs, dimensional checks, traps &amp; NTA 2027 IN/OUT tags.</div>
+        </div>
+        <div class="hcv-progress-strip">
+          <span class="hcv-stat-pill"><strong>${doneCount} / ${all.length}</strong> chapters extracted</span>
+          <span class="hcv-stat-pill"><strong>${revisedCount} / ${all.length}</strong> revised</span>
+        </div>
+      </div>
+
+      <div class="hcv-layout">
+        <aside class="hcv-sidebar" aria-label="HCV Chapter list">
+          <input type="search" class="hcv-search" id="hcvSearchInp" placeholder="Search chapters, formulas, concepts…" value="${esc(hcvState.search)}" aria-label="Search HCV chapters and theory" />
+          <div class="hcv-filter-row">
+            <button type="button" class="chip ${hcvState.volFilter === "all" ? "active" : ""}" data-hcv-vol="all">All</button>
+            <button type="button" class="chip ${hcvState.volFilter === "1" ? "active" : ""}" data-hcv-vol="1">Vol 1</button>
+            <button type="button" class="chip ${hcvState.volFilter === "2" ? "active" : ""}" data-hcv-vol="2">Vol 2</button>
+          </div>
+          <div class="hcv-filter-row">
+            <button type="button" class="chip ${hcvState.tagFilter === "all" ? "active" : ""}" data-hcv-tag="all">All</button>
+            <button type="button" class="chip ${hcvState.tagFilter === "done" ? "active" : ""}" data-hcv-tag="done">Ready (${doneCount})</button>
+            <button type="button" class="chip ${hcvState.tagFilter === "IN" ? "active" : ""}" data-hcv-tag="IN">IN</button>
+            <button type="button" class="chip ${hcvState.tagFilter === "OUT" ? "active" : ""}" data-hcv-tag="OUT">OUT</button>
+            <button type="button" class="chip ${hcvState.tagFilter === "revised" ? "active" : ""}" data-hcv-tag="revised">Revised</button>
+          </div>
+          <div class="hcv-ch-list" id="hcvChList">
+            ${filtered.map((c) => {
+              const isAct = c.id === activeMeta.id;
+              const rev = hcvIsRevised(c.id);
+              return `
+                <button type="button" class="hcv-ch-btn ${isAct ? "active" : ""} ${c.status !== "done" ? "is-pending" : ""}" data-hcv-ch="${esc(c.id)}">
+                  <span class="hcv-ch-num">${String(c.ch).padStart(2, "0")}</span>
+                  <span class="hcv-ch-meta">
+                    <span class="hcv-ch-title">${esc(c.title)}</span>
+                    <span class="hcv-ch-sub">
+                      <span>V${c.vol} · p.${c.bookStart}–${c.bookEnd}</span>
+                      ${c.status === "done" ? `<span class="hcv-badge hcv-badge-done">READY</span>` : ""}
+                      ${c.ntaTag === "OUT" ? `<span class="hcv-badge hcv-badge-out">OUT</span>` : ""}
+                      ${rev ? `<span class="hcv-badge hcv-badge-in">✓</span>` : ""}
+                    </span>
+                  </span>
+                </button>`;
+            }).join("") || `<div class="empty-state" style="padding:12px">No chapters matched.</div>`}
+          </div>
+        </aside>
+
+        <div class="hcv-main" id="hcvMain">
+          ${hcvRenderChapterBody(activeMeta, cachedData, null)}
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Wire events
+  const bindMainControls = () => {
+    const revChk = document.getElementById("hcvRevisedChk");
+    if (revChk) {
+      revChk.addEventListener("change", () => {
+        if (!state.hcvRevised) state.hcvRevised = {};
+        if (revChk.checked) state.hcvRevised[activeMeta.id] = true;
+        else delete state.hcvRevised[activeMeta.id];
+        saveState();
+        toast(revChk.checked ? `Ch ${activeMeta.ch} marked Revised` : `Ch ${activeMeta.ch} unmarked`);
+        renderHcv();
+      });
+    }
+    view.querySelectorAll("[data-hcv-sfilt]").forEach((b) => {
+      b.addEventListener("click", () => {
+        hcvState.secFilter = b.dataset.hcvSfilt;
+        const mainEl = document.getElementById("hcvMain");
+        if (mainEl) {
+          mainEl.innerHTML = hcvRenderChapterBody(activeMeta, hcvChapterCache.get(activeMeta.id) || null, null);
+          bindMainControls();
+        }
+      });
+    });
+    view.querySelectorAll("[data-hcv-exp]").forEach((b) => {
+      b.addEventListener("click", () => {
+        hcvState.expandMode = b.dataset.hcvExp;
+        const mainEl = document.getElementById("hcvMain");
+        if (mainEl) {
+          mainEl.innerHTML = hcvRenderChapterBody(activeMeta, hcvChapterCache.get(activeMeta.id) || null, null);
+          bindMainControls();
+        }
+      });
+    });
+  };
+  bindMainControls();
+
+  view.querySelectorAll("[data-hcv-ch]").forEach((b) => {
+    b.addEventListener("click", () => {
+      hcvState.selectedId = b.dataset.hcvCh;
+      hcvState.secFilter = "all";
+      renderHcv();
+      if (window.innerWidth <= 900) {
+        document.getElementById("hcvMain")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+  view.querySelectorAll("[data-hcv-vol]").forEach((b) => {
+    b.addEventListener("click", () => { hcvState.volFilter = b.dataset.hcvVol; renderHcv(); });
+  });
+  view.querySelectorAll("[data-hcv-tag]").forEach((b) => {
+    b.addEventListener("click", () => { hcvState.tagFilter = b.dataset.hcvTag; renderHcv(); });
+  });
+  const srch = document.getElementById("hcvSearchInp");
+  if (srch) {
+    srch.addEventListener("input", () => {
+      hcvState.search = srch.value;
+      const caret = srch.selectionStart;
+      renderHcv();
+      const next = document.getElementById("hcvSearchInp");
+      if (next) {
+        next.focus();
+        try { next.setSelectionRange(caret, caret); } catch {}
+      }
+    });
+  }
+
+  // Lazy-fetch chapter JSON if done and not yet cached
+  if (activeMeta.status === "done" && !cachedData) {
+    const targetId = activeMeta.id;
+    hcvLoadChapter(activeMeta)
+      .then((data) => {
+        if (activeView === "hcv" && hcvState.selectedId === targetId && data) {
+          const mainEl = document.getElementById("hcvMain");
+          if (mainEl) {
+            mainEl.innerHTML = hcvRenderChapterBody(activeMeta, data, null);
+            bindMainControls();
+          }
+        }
+      })
+      .catch((err) => {
+        if (activeView === "hcv" && hcvState.selectedId === targetId) {
+          const mainEl = document.getElementById("hcvMain");
+          if (mainEl) {
+            mainEl.innerHTML = hcvRenderChapterBody(activeMeta, null, err);
+            bindMainControls();
+          }
+        }
+      });
+  }
+}
+
 
