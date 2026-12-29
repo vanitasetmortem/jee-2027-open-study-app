@@ -3389,11 +3389,73 @@ const qbState = {
   year: "all",
   type: "all",
   status: "all",
+  onlySolved: false,
   idx: 0,
   showSol: false,
   showSelfAns: false,
   invertDark: true,
 };
+
+let workedSolBank = null;
+let workedSolBankPromise = null;
+async function ensureWorkedSolBank() {
+  if (workedSolBank) return workedSolBank;
+  if (!workedSolBankPromise) {
+    workedSolBankPromise = fetch("./bank/solutions.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { workedSolBank = (d && d.solutions) ? d.solutions : {}; return workedSolBank; })
+      .catch(() => { workedSolBank = {}; return workedSolBank; });
+  }
+  return workedSolBankPromise;
+}
+
+function renderWorkedMathText(str) {
+  if (!str) return "";
+  const k = window.katex;
+  const parts = [];
+  let t = String(str).replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+    let html = esc(tex.trim());
+    if (k?.renderToString) {
+      try { html = k.renderToString(tex.trim(), { throwOnError: false, displayMode: true }); } catch {}
+    }
+    return `\u0000W${parts.push(html) - 1}\u0000`;
+  });
+  t = t.replace(/\$([^$\n]+?)\$/g, (_, tex) => {
+    let html = esc(tex.trim());
+    if (k?.renderToString) {
+      try { html = k.renderToString(tex.trim(), { throwOnError: false, displayMode: false }); } catch {}
+    }
+    return `\u0000W${parts.push(html) - 1}\u0000`;
+  });
+  t = esc(t)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/\n/g, "<br>");
+  return t.replace(/\u0000W(\d+)\u0000/g, (_, i) => parts[Number(i)]);
+}
+
+function renderInlineWorkedSolCard(sol, keyFallback) {
+  if (!sol) return "";
+  const ansShow = sol.ans || keyFallback || "";
+  const flag = sol.sourceNote
+    ? `<div class="sol-source-flag">⚠ <strong>Source key note:</strong> ${esc(sol.sourceNote)}</div>`
+    : "";
+  return `
+    <div class="inline-worked-sol">
+      <div class="inline-worked-head">
+        <div>
+          <span class="inline-worked-badge">Verified Worked Solution</span>
+          ${sol.topic ? `<strong style="margin-left:6px;font-size:12.5px">${esc(sol.topic)}</strong>` : ""}
+        </div>
+        ${ansShow ? `<span style="font-size:11.5px;font-weight:700">Key: <code>${esc(ansShow)}</code></span>` : ""}
+      </div>
+      ${flag}
+      ${sol.formula ? `<div class="inline-worked-formula"><span class="inline-worked-lbl">FORMULA:</span> ${renderWorkedMathText(sol.formula)}</div>` : ""}
+      ${sol.steps ? `<div class="inline-worked-steps">${renderWorkedMathText(sol.steps)}</div>` : ""}
+      ${sol.trick ? `<div class="inline-worked-trick"><strong>Trick / Trap:</strong> ${renderWorkedMathText(sol.trick)}</div>` : ""}
+    </div>
+  `;
+}
 const QB_META = {
   p: { name: "Physics", total: 2832, full: "Physics" },
   c: { name: "Chemistry", total: 2391, full: "Chemistry" },
@@ -3622,7 +3684,7 @@ async function renderPyqBankInto(mount) {
   mount.innerHTML = `<div class="card empty-state">Loading ${QB_META[s].name} question bank (${QB_META[s].total.toLocaleString()} questions)…</div>`;
   let bank;
   try {
-    bank = await qbLoadBank(s);
+    [bank] = await Promise.all([qbLoadBank(s), ensureWorkedSolBank()]);
   } catch (err) {
     mount.innerHTML = `<div class="card empty-state">Could not load ${QB_META[s].name} PYQ bank (${esc(err.message)}).</div>`;
     return;
@@ -3655,6 +3717,7 @@ async function renderPyqBankInto(mount) {
     if (qbState.status === "ok" && state.pyqAttempts[q.id]?.ok !== true) return false;
     if (qbState.status === "bad" && state.pyqAttempts[q.id]?.ok !== false) return false;
     if (qbState.status === "bm" && !state.pyqBookmarks[q.id]) return false;
+    if (qbState.onlySolved && !q.sol && !workedSolBank?.[q.id]) return false;
     return true;
   });
 
@@ -3727,6 +3790,9 @@ async function renderPyqBankInto(mount) {
           <option value="ok" ${qbState.status === "ok" ? "selected" : ""}>Solved ✓</option>
           <option value="bm" ${qbState.status === "bm" ? "selected" : ""}>Bookmarked ★</option>
         </select>
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;white-space:nowrap;font-weight:600;color:var(--ok)">
+          <input type="checkbox" id="qbOnlySolvedChk" ${qbState.onlySolved ? "checked" : ""} /> Full solutions only
+        </label>
         ${isDark ? `<button class="btn-xs" id="qbInvertBtn">${qbState.invertDark ? "Warm Dark" : "White Image"}</button>` : ""}
         <button class="btn-xs" id="qbRandomBtn" ${filtered.length < 2 ? "disabled" : ""}>Random 🎲</button>
       </div>
@@ -3786,13 +3852,14 @@ async function renderPyqBankInto(mount) {
           </div>
         ` : ""}
 
-        ${q.sol ? `
+        ${(q.sol || workedSolBank?.[q.id]) ? `
           <div class="qb-sol-box">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <strong style="font-size:13px">Official Solution</strong>
+              <strong style="font-size:13px">${workedSolBank?.[q.id] ? "Verified Worked Solution" : "Official Solution"}</strong>
               <button class="btn-xs" id="qbSolBtn">${qbState.showSol ? "Hide Solution" : "Show Solution"}</button>
             </div>
-            ${qbState.showSol ? `<div class="qb-img-wrap ${qbState.invertDark ? "qb-invert-on" : ""}" id="qbSolWrap"><span class="section-sub">Loading solution image…</span></div>` : ""}
+            ${qbState.showSol && workedSolBank?.[q.id] ? renderInlineWorkedSolCard(workedSolBank[q.id], q.a) : ""}
+            ${qbState.showSol && q.sol ? `<div class="qb-img-wrap ${qbState.invertDark ? "qb-invert-on" : ""}" id="qbSolWrap"><span class="section-sub">Loading solution image…</span></div>` : ""}
           </div>
         ` : ""}
 
@@ -3849,6 +3916,7 @@ async function renderPyqBankInto(mount) {
   document.getElementById("qbYearSel")?.addEventListener("change", (e) => { qbState.year = e.target.value; resetAndRender(false); });
   document.getElementById("qbTypeSel")?.addEventListener("change", (e) => { qbState.type = e.target.value; resetAndRender(false); });
   document.getElementById("qbStatusSel")?.addEventListener("change", (e) => { qbState.status = e.target.value; resetAndRender(false); });
+  document.getElementById("qbOnlySolvedChk")?.addEventListener("change", (e) => { qbState.onlySolved = e.target.checked; resetAndRender(false); });
   document.getElementById("qbInvertBtn")?.addEventListener("click", () => { qbState.invertDark = !qbState.invertDark; resetAndRender(true); });
   document.getElementById("qbRandomBtn")?.addEventListener("click", () => {
     if (filtered.length < 2) return;
@@ -3902,6 +3970,7 @@ async function renderPyqBankInto(mount) {
         subject: QB_META[s].full,
         chapterId: "",
         category: "Concept Gap",
+        qid: q.id,
         qRef: `${q.id}${q.src ? " · " + q.src : ""}`,
         note: `Review ${bank.chapters[qbState.ch].n} — Key: ${q.a}`,
         resolved: false,
@@ -3924,6 +3993,7 @@ const ctState = {
   years: new Set(), // empty = all years
   types: new Set(["mcq", "num"]),
   status: "all", // "all" | "unatt" | "bad" | "bm"
+  onlySolved: false,
   marking: "4:-1", // "4:-1" | "4:0" | "3:-1"
   timed: true,
   duration: 72,
@@ -3938,6 +4008,7 @@ function ctMatchesFilters(q) {
   if (ctState.status === "unatt" && state.pyqAttempts?.[q.id]) return false;
   if (ctState.status === "bad" && state.pyqAttempts?.[q.id]?.ok !== false) return false;
   if (ctState.status === "bm" && !state.pyqBookmarks?.[q.id]) return false;
+  if (ctState.onlySolved && !q.sol && !workedSolBank?.[q.id]) return false;
   if (!q.a || String(q.a).trim() === "") return false;
   return true;
 }
@@ -3955,7 +4026,7 @@ async function renderCustomTestBuilderInto(mount) {
   if (!mount) return;
   mount.innerHTML = `<div class="card empty-state">Loading all 7,652 PYQ Bank indexes (Physics, Chemistry, Maths)…</div>`;
   try {
-    await Promise.all(["p", "c", "m"].map((s) => qbLoadBank(s)));
+    await Promise.all([...["p", "c", "m"].map((s) => qbLoadBank(s)), ensureWorkedSolBank()]);
   } catch (err) {
     mount.innerHTML = `<div class="card empty-state">Could not load question banks (${esc(err.message)}).</div>`;
     return;
@@ -4074,6 +4145,9 @@ async function renderCustomTestBuilderInto(mount) {
           </label>
           <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer">
             <input type="checkbox" id="ctShuffleChk" ${ctState.shuffle ? "checked" : ""} /> Shuffle questions
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;font-weight:600;color:var(--ok)">
+            <input type="checkbox" id="ctOnlySolvedChk" ${ctState.onlySolved ? "checked" : ""} /> Full solutions only
           </label>
         </div>
       </div>
@@ -4232,6 +4306,7 @@ async function renderCustomTestBuilderInto(mount) {
   document.getElementById("ctStatusSel")?.addEventListener("change", (e) => { ctState.status = e.target.value; renderCustomTestBuilderInto(mount); });
   document.getElementById("ctTimedChk")?.addEventListener("change", (e) => { ctState.timed = e.target.checked; renderCustomTestBuilderInto(mount); });
   document.getElementById("ctShuffleChk")?.addEventListener("change", (e) => { ctState.shuffle = e.target.checked; });
+  document.getElementById("ctOnlySolvedChk")?.addEventListener("change", (e) => { ctState.onlySolved = e.target.checked; renderCustomTestBuilderInto(mount); });
 
   mount.querySelectorAll("[data-ct-src]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.ctSrc;
@@ -5141,6 +5216,11 @@ function renderPractice() {
       ` : ""}
     `;
   } else if (pracState.tab === "mistakes") {
+    if (!workedSolBank) {
+      ensureWorkedSolBank().then(() => {
+        if (activeView === "practice" && pracState.tab === "mistakes") renderPractice();
+      });
+    }
     const filtered = mistakes.filter((m) => {
       if (pracState.mkSubj !== "All" && m.subject !== pracState.mkSubj) return false;
       if (pracState.mkCat !== "All" && m.category !== pracState.mkCat) return false;
@@ -5200,6 +5280,8 @@ function renderPractice() {
       <div class="prac-mistake-list">
         ${filtered.length ? filtered.map((m) => {
           const ch = chapterById.get(m.chapterId);
+          const mkQid = m.qid || (String(m.qRef || "").match(/^([pcm]:[^\s·]+)/)?.[1] || "");
+          const mkSol = mkQid && workedSolBank ? workedSolBank[mkQid] : null;
           return `
             <div class="prac-mistake-card ${m.resolved ? "resolved" : ""}">
               <div class="prac-mistake-top">
@@ -5216,6 +5298,12 @@ function renderPractice() {
                 </div>
               </div>
               <div style="font-size:13.5px;line-height:1.5;color:var(--ink)">${esc(m.note)}</div>
+              ${mkSol ? `
+                <details class="mk-sol-details">
+                  <summary>View Worked Solution (${esc(mkQid)})</summary>
+                  <div style="margin-top:8px">${renderInlineWorkedSolCard(mkSol)}</div>
+                </details>
+              ` : ""}
             </div>
           `;
         }).join("") : `<div class="card empty-state">No mistakes logged here yet — great start! Add wrong questions above to revise smarter.</div>`}
@@ -10208,94 +10296,44 @@ async function s26EnsureChemRef() {
 }
 
 function s26BuildFormulasHtml() {
-  const subj = solved2026State.formulaSubj;
-  const q = solved2026State.formulaQuery.trim().toLowerCase();
-  const chapters = (window.JEE_NCERT_77?.chapters || []).filter((c) => c.subject === subj);
-  const totalF = chapters.reduce((acc, c) => acc + (c.formulas || []).length, 0);
-  const totalT = chapters.reduce((acc, c) => acc + (c.traps || []).length, 0);
-
-  const cardsHtml = chapters.map((c) => {
-    const fList = (c.formulas || []).filter((f) => {
-      if (!q) return true;
-      return `${c.title} ${f.name} ${f.latex || ""} ${f.symbols || ""} ${f.validity || ""}`.toLowerCase().includes(q);
-    });
-    const tList = (c.traps || []).filter((t) => {
-      if (!q) return true;
-      return `${c.title} ${t.title} ${t.detail || ""}`.toLowerCase().includes(q);
-    });
-    if (q && !fList.length && !tList.length && !c.title.toLowerCase().includes(q)) return "";
-    const showF = q && !fList.length && c.title.toLowerCase().includes(q) ? (c.formulas || []) : fList;
-    const showT = q && !tList.length && c.title.toLowerCase().includes(q) ? (c.traps || []) : tList;
-    return `
-      <article class="s26-fcard">
-        <div class="s26-fcard-head">
-          <h3>${esc(c.title)}</h3>
-          <span class="s26-pill">${(c.formulas || []).length}F · ${(c.traps || []).length}T</span>
-        </div>
-        ${showF.map((f) => `
-          <div class="s26-fitem">
-            <span class="s26-fname">${s26RichText(f.name)}</span>
-            <div>${s26RenderTex(f.latex, false)}</div>
-            ${f.validity ? `<div class="s26-fcond">${s26RichText(f.validity)}</div>` : ""}
-          </div>
-        `).join("")}
-        ${showT.map((t) => `
-          <div class="s26-ftrap"><strong>Trap: ${s26RichText(t.title)}</strong> — ${s26RichText(t.detail)}</div>
-        `).join("")}
-      </article>
-    `;
-  }).filter(Boolean).join("");
-
-  let recallHtml = "";
-  if (subj === "Chemistry") {
-    if (!s26ChemRef) {
-      s26EnsureChemRef();
-      recallHtml = `<div class="s26-note" style="margin-top:14px">Loading 9 Chemistry quick-recall tables (Named Reactions, Reagents, Lab Tests, VSEPR, Isomerism, Constants)…</div>`;
-    } else {
-      const matchRow = (obj) => !q || Object.values(obj).join(" ").toLowerCase().includes(q);
-      const makeTbl = (title, cols, rows) => {
-        const filtered = (rows || []).filter(matchRow);
-        if (!filtered.length) return "";
-        return `
-          <div class="s26-table-card">
-            <h3>${esc(title)} (${filtered.length})</h3>
-            <div class="s26-table-scroll">
-              <table class="s26-table">
-                <thead><tr>${cols.map((c) => `<th>${esc(c[1])}</th>`).join("")}</tr></thead>
-                <tbody>${filtered.map((r) => `<tr>${cols.map((c, idx) => `<td>${idx === 0 ? `<strong>${s26RichText(r[c[0]])}</strong>` : s26RichText(r[c[0]])}</td>`).join("")}</tr>`).join("")}</tbody>
-              </table>
-            </div>
-          </div>`;
-      };
-      recallHtml = `
-        <div class="s26-recall-wrap">
-          ${makeTbl("A–Z Named Organic Reactions", [["name", "Reaction"], ["rxn", "Equation"], ["note", "Condition / Trap"]], s26ChemRef.namedReactions)}
-          ${makeTbl("Master Organic Reagents", [["reagent", "Reagent"], ["group", "Group"], ["transforms", "Transforms"], ["spares", "Spares"], ["trap", "Trap"]], s26ChemRef.organicReagents)}
-          ${makeTbl("Lab Identification Tests", [["test", "Test"], ["cat", "Category"], ["detects", "Detects"], ["result", "Observation"], ["trap", "Trap"]], s26ChemRef.labTests)}
-          ${makeTbl("High-Yield Exceptions", [["title", "Exception"], ["area", "Area"], ["rule", "Rule"], ["why", "Why"]], s26ChemRef.exceptions)}
-          ${makeTbl("VSEPR Hybridisation & Geometry", [["sn", "SN"], ["hyb", "Hyb."], ["shape", "Shape"], ["angle", "Angle"], ["ex", "Examples"]], s26ChemRef.vseprTable)}
-          ${makeTbl("Coordination Stereoisomerism", [["type", "Complex Type"], ["gi", "GI"], ["oi", "OI"], ["total", "Total"], ["trap", "Trap"]], s26ChemRef.coordIsomerism)}
-          ${makeTbl("Biomolecules Quick Sheet", [["topic", "Topic"], ["fact", "Key Fact"], ["trap", "Trap"]], s26ChemRef.biomoleculesSheet)}
-          ${makeTbl("Oxoacids & Alloys", [["name", "Name"], ["formula", "Formula / Composition"], ["note", "Note"]], s26ChemRef.oxoacidsAndAlloys)}
-          ${makeTbl("Physical Constants & Speed Math", [["name", "Constant"], ["val", "Value"], ["use", "Exam Use"]], s26ChemRef.constants)}
-        </div>`;
-    }
-  }
-
   return `
-    <div class="s26-formula-controls">
-      <div class="filter-group" style="flex-wrap:wrap">
-        <button class="chip ${subj === "Physics" ? "active" : ""}" data-s26-fsubj="Physics">Physics (+ HCV Vol 1 &amp; 2)</button>
-        <button class="chip ${subj === "Chemistry" ? "active" : ""}" data-s26-fsubj="Chemistry">Chemistry (+ 9 Recall Tables)</button>
-        <button class="chip ${subj === "Mathematics" ? "active" : ""}" data-s26-fsubj="Mathematics">Mathematics</button>
+    <div class="s26-jump-hub">
+      <div class="s26-note" style="margin-bottom:0">
+        No duplicate formula tables here — every formula, trap, and Chemistry recall sheet opens directly from its single source of truth inside <strong>Study</strong> and <strong>Vault</strong>.
       </div>
-      <input type="search" class="s26-fsearch" id="s26FormulaSearch" placeholder="Search formulas, laws, reactions, traps…" value="${esc(solved2026State.formulaQuery)}" />
+      <div class="s26-jump-grid">
+        <button type="button" class="s26-jump-card" data-s26-open-study="P1">
+          <span class="hero-eyebrow" style="margin:0">STUDY · PHYSICS</span>
+          <strong>Physics Formulas &amp; HCV Vol 1 &amp; 2</strong>
+          <span class="section-sub">All 29 chapters + 51 HCV additions &amp; 26 Objective-II traps</span>
+        </button>
+        <button type="button" class="s26-jump-card" data-s26-open-study="M1">
+          <span class="hero-eyebrow" style="margin:0">STUDY · MATHEMATICS</span>
+          <strong>Mathematics Formulas &amp; Shortcuts</strong>
+          <span class="section-sub">All 27 chapters, standard forms, identities &amp; exam traps</span>
+        </button>
+        <button type="button" class="s26-jump-card" data-s26-open-vault="cheats">
+          <span class="hero-eyebrow" style="margin:0">VAULT · CHEMISTRY</span>
+          <strong>Cheat Sheets &amp; 9 Recall Tables</strong>
+          <span class="section-sub">VSEPR, Coordination Isomerism, Biomolecules, Oxoacids, Alloys &amp; Constants</span>
+        </button>
+        <button type="button" class="s26-jump-card" data-s26-open-vault="reactions">
+          <span class="hero-eyebrow" style="margin:0">VAULT · ORGANIC</span>
+          <strong>Named Reactions &amp; Reagents</strong>
+          <span class="section-sub">All 26 A–Z Named Reactions + 17 Organic Reagent Cards</span>
+        </button>
+        <button type="button" class="s26-jump-card" data-s26-open-vault="tests">
+          <span class="hero-eyebrow" style="margin:0">VAULT · LAB &amp; SALT</span>
+          <strong>Confirmatory Lab &amp; Salt Tests</strong>
+          <span class="section-sub">All 21 qualitative analysis &amp; organic functional-group tests</span>
+        </button>
+        <button type="button" class="s26-jump-card" data-s26-open-vault="exceptions">
+          <span class="hero-eyebrow" style="margin:0">VAULT · EXCEPTIONS</span>
+          <strong>Inorganic &amp; Trend Exceptions</strong>
+          <span class="section-sub">All 12 high-frequency NTA exception traps</span>
+        </button>
+      </div>
     </div>
-    <div class="s26-note">
-      Showing <strong>${chapters.length} chapters</strong> · <strong>${totalF} KaTeX formulas</strong> · <strong>${totalT} exam traps &amp; tricks</strong>${subj === "Physics" ? " (includes all 51 H. C. Verma Vol 1 &amp; 2 additions &amp; 26 Objective-II traps)" : subj === "Chemistry" ? " + all 9 Chemistry quick-recall tables below" : ""}. Aligned strictly to JEE Main 2027 syllabus.
-    </div>
-    <div class="s26-formula-grid">${cardsHtml || `<div class="s26-note">No formulas matched “${esc(solved2026State.formulaQuery)}”.</div>`}</div>
-    ${recallHtml}
   `;
 }
 
@@ -10445,7 +10483,10 @@ function renderSolved2026() {
           <button class="chip ${solved2026State.session === "jan" ? "active" : ""}" data-s26-sess="jan">Session 1 · Jan (${meta.janShifts || 10})</button>
           <button class="chip ${solved2026State.session === "apr" ? "active" : ""}" data-s26-sess="apr">Session 2 · Apr (${meta.aprShifts || 9})</button>
         </div>
-        <button class="btn-subtle" id="s26JumpFormulasBtn" type="button">${esc(formulaSubjFromViewer)} Formulas &amp; Traps →</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn-xs" id="s26SaveShiftBtn" type="button" title="Download and cache all PDFs of this shift for offline reading">Save Shift Offline</button>
+          <button class="btn-subtle" id="s26JumpFormulasBtn" type="button">${esc(formulaSubjFromViewer)} Formulas &amp; Traps →</button>
+        </div>
       </div>
 
       <div class="s26-shift-rail" aria-label="Select 2026 shift">
@@ -10479,7 +10520,7 @@ function renderSolved2026() {
 
       <div class="s26-subtabs" role="tablist">
         <button type="button" class="s26-subtab ${solved2026State.subTab === "papers" ? "active" : ""}" data-s26-tab="papers">Session Papers &amp; Solutions (19 Shifts)</button>
-        <button type="button" class="s26-subtab ${solved2026State.subTab === "formulas" ? "active" : ""}" data-s26-tab="formulas">Every Formula, Trap &amp; Recall Table</button>
+        <button type="button" class="s26-subtab ${solved2026State.subTab === "formulas" ? "active" : ""}" data-s26-tab="formulas">Formulas &amp; Recall →</button>
       </div>
 
       ${bodyHtml}
@@ -10522,10 +10563,58 @@ function renderSolved2026() {
       });
     });
     document.getElementById("s26JumpFormulasBtn")?.addEventListener("click", () => {
-      solved2026State.formulaSubj = formulaSubjFromViewer;
-      solved2026State.subTab = "formulas";
-      renderSolved2026();
+      if (formulaSubjFromViewer === "Chemistry") {
+        ovState.hqMode = "cheats";
+        switchView("vault");
+      } else {
+        const targetCode = formulaSubjFromViewer === "Mathematics" ? "M1" : "P1";
+        const ch = chapterById.get(targetCode) || DATA.chapters[0];
+        openInReader(ch ? ch.startPage : 3, "handbook", "", "chapter");
+      }
     });
+    const saveShiftBtn = document.getElementById("s26SaveShiftBtn");
+    if (saveShiftBtn && "caches" in window) {
+      const shiftUrls = availSubjs.map((sb) => sb.url).filter(Boolean);
+      const getAppCache = async () => {
+        const keys = await caches.keys();
+        const cur = keys.filter((k) => k.startsWith("jee-2027-studio-")).sort().pop() || "jee-2027-studio-v45";
+        return caches.open(cur);
+      };
+      (async () => {
+        try {
+          const cache = await getAppCache();
+          const hits = await Promise.all(shiftUrls.map((u) => cache.match(u)));
+          if (hits.every(Boolean) && document.body.contains(saveShiftBtn)) {
+            saveShiftBtn.textContent = `✓ Saved Offline (${shiftUrls.length})`;
+            saveShiftBtn.classList.add("active");
+          }
+        } catch {}
+      })();
+      saveShiftBtn.addEventListener("click", async () => {
+        saveShiftBtn.disabled = true;
+        try {
+          const cache = await getAppCache();
+          let done = 0;
+          for (const u of shiftUrls) {
+            const exists = await cache.match(u);
+            if (!exists) {
+              saveShiftBtn.textContent = `Saving ${done + 1}/${shiftUrls.length}…`;
+              const resp = await fetch(u);
+              if (resp.ok) await cache.put(u, resp.clone());
+            }
+            done++;
+          }
+          saveShiftBtn.textContent = `✓ Saved Offline (${shiftUrls.length})`;
+          saveShiftBtn.classList.add("active");
+          toast(`${activeShift.label} saved for offline reading!`);
+        } catch (err) {
+          saveShiftBtn.textContent = "Retry Save Offline";
+          toast(`Could not cache shift: ${err.message}`);
+        } finally {
+          saveShiftBtn.disabled = false;
+        }
+      });
+    }
     document.getElementById("s26InvertBtn")?.addEventListener("click", (e) => {
       solved2026State.invert = !solved2026State.invert;
       e.currentTarget.classList.toggle("active", solved2026State.invert);
@@ -10600,6 +10689,18 @@ function renderSolved2026() {
       s26DrawCurrentPage(activeSubjObj);
     }
   } else {
+    view.querySelectorAll("[data-s26-open-study]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const ch = chapterById.get(b.dataset.s26OpenStudy) || DATA.chapters[0];
+        if (ch) openInReader(ch.startPage, "handbook", "", "chapter");
+      });
+    });
+    view.querySelectorAll("[data-s26-open-vault]").forEach((b) => {
+      b.addEventListener("click", () => {
+        ovState.hqMode = b.dataset.s26OpenVault;
+        switchView("vault");
+      });
+    });
     view.querySelectorAll("[data-s26-fsubj]").forEach((b) => {
       b.addEventListener("click", () => {
         solved2026State.formulaSubj = b.dataset.s26Fsubj;

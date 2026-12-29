@@ -72,6 +72,9 @@
   function renderWorkedSolCard(sol, keyVal) {
     if (!sol) return "";
     const ansShow = sol.ans || keyVal || "";
+    const flagHtml = sol.sourceNote
+      ? `<div class="cbt-source-flag">⚠ <strong>Source key note:</strong> ${esc(sol.sourceNote)}</div>`
+      : "";
     return `
       <div class="cbt-worked-sol">
         <div class="cbt-worked-head">
@@ -81,6 +84,7 @@
           </div>
           <span style="font-size:12px;font-weight:700">Key: <code>${esc(ansShow)}</code></span>
         </div>
+        ${flagHtml}
         ${sol.formula ? `<div class="cbt-worked-formula"><span style="font-size:11px;font-weight:700;opacity:.7;margin-right:6px">FORMULA / CONCEPT:</span>${formatWorkedText(sol.formula)}</div>` : ""}
         ${sol.steps ? `<div class="cbt-worked-steps">${formatWorkedText(sol.steps)}</div>` : ""}
         ${sol.trick ? `<div class="cbt-worked-trick"><strong>Trick / Trap:</strong> ${formatWorkedText(sol.trick)}</div>` : ""}
