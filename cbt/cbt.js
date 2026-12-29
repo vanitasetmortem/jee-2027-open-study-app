@@ -28,7 +28,65 @@
   // Post-submit Solutions, Concepts, Formulas & Tricks caches
   let qtopMapPromise = null;
   let qtopMap = null;
+  let workedSolPromise = null;
+  let workedSolMap = null;
   const guideCache = new Map();
+
+  async function ensureWorkedSolutions() {
+    if (workedSolMap) return workedSolMap;
+    if (!workedSolPromise) {
+      workedSolPromise = (async () => {
+        try {
+          const url = IS_CUSTOM ? "../bank/solutions.json" : "packs/fm1/solutions.json";
+          const r = await fetch(url);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const raw = await r.json();
+          workedSolMap = (raw && raw.solutions) ? raw.solutions : (raw || {});
+        } catch {
+          workedSolMap = {};
+        }
+        return workedSolMap;
+      })();
+    }
+    return workedSolPromise;
+  }
+
+  function formatWorkedText(str) {
+    if (!str) return "";
+    const parts = [];
+    let s = String(str).replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+      const idx = parts.push(`<span class="kx dmath" data-t="${esc(tex.trim())}"></span>`) - 1;
+      return `\u0000M${idx}\u0000`;
+    });
+    s = s.replace(/\$([^$\n]+?)\$/g, (_, tex) => {
+      const idx = parts.push(`<span class="kx" data-t="${esc(tex.trim())}"></span>`) - 1;
+      return `\u0000M${idx}\u0000`;
+    });
+    s = esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+      .replace(/\n/g, "<br>");
+    return s.replace(/\u0000M(\d+)\u0000/g, (_, i) => parts[Number(i)]);
+  }
+
+  function renderWorkedSolCard(sol, keyVal) {
+    if (!sol) return "";
+    const ansShow = sol.ans || keyVal || "";
+    return `
+      <div class="cbt-worked-sol">
+        <div class="cbt-worked-head">
+          <div>
+            <span class="cbt-worked-badge">Verified Worked Solution</span>
+            ${sol.topic ? `<strong style="margin-left:8px;font-size:13px">${esc(sol.topic)}</strong>` : ""}
+          </div>
+          <span style="font-size:12px;font-weight:700">Key: <code>${esc(ansShow)}</code></span>
+        </div>
+        ${sol.formula ? `<div class="cbt-worked-formula"><span style="font-size:11px;font-weight:700;opacity:.7;margin-right:6px">FORMULA / CONCEPT:</span>${formatWorkedText(sol.formula)}</div>` : ""}
+        ${sol.steps ? `<div class="cbt-worked-steps">${formatWorkedText(sol.steps)}</div>` : ""}
+        ${sol.trick ? `<div class="cbt-worked-trick"><strong>Trick / Trap:</strong> ${formatWorkedText(sol.trick)}</div>` : ""}
+      </div>
+    `;
+  }
 
   async function ensureQtopMap() {
     if (qtopMap) return qtopMap;
@@ -256,20 +314,24 @@
   async function hydrateSolutions() {
     const containers = Array.from(document.querySelectorAll(".cbt-sol-dynamic[data-qn]"));
     if (!containers.length) return;
-    await ensureQtopMap();
+    const [wMap] = await Promise.all([ensureWorkedSolutions(), ensureQtopMap()]);
     for (const el of containers) {
       if (!document.body.contains(el)) return;
       const qn = Number(el.dataset.qn);
       const item = RUN?.result?.items?.find((it) => it.q.n === qn);
       if (!item) continue;
       const q = item.q;
+      const wKey = IS_CUSTOM ? q.qid : String(q.n);
+      const worked = wKey && wMap ? wMap[wKey] : null;
+      const workedHtml = worked ? renderWorkedSolCard(worked, item.keyVal) : "";
       const match = findGuideMatchSync(q);
       if (!match) {
-        el.innerHTML = calcChecklistHtml(q, item.keyVal, item.state) +
+        el.innerHTML = workedHtml + (worked ? "" : calcChecklistHtml(q, item.keyVal, item.state)) +
           `<div class="cbt-sol-actions">
             <a class="btn btn-sm" href="../index.html#guides">Browse All 93 Study Guides →</a>
             <a class="btn btn-sm" href="../index.html#notes">54 Formula Unit Notes →</a>
           </div>`;
+        renderKaTeXIn(el);
         continue;
       }
       try {
@@ -287,24 +349,28 @@
             ? `<button class="btn btn-sm" data-sol-less="${qn}">Show compact summary</button>`
             : "";
 
-        el.innerHTML = `
+        const guideBlock = `
           <div class="cbt-sol-head">
             <span class="cbt-sol-title">${esc(guide.title || match.gid)}${secTitle ? ` · ${esc(secTitle)}` : ""}</span>
             <span class="cbt-sol-pill">${match.exact ? "EXACT TOPIC MATCH" : "CHAPTER GUIDE"}</span>
           </div>
-          ${calcChecklistHtml(q, item.keyVal, item.state)}
+          ${worked ? "" : calcChecklistHtml(q, item.keyVal, item.state)}
           <div class="cbt-sol-grid">${cardsHtml || `<div class="cbt-sub">Open the full Study Guide below for complete diagrams, derivations, and solved examples.</div>`}</div>
           <div class="cbt-sol-actions">
             ${moreBtn}
             <a class="btn btn-sm" href="${guideUrl}">Open Full Guide &amp; Diagrams →</a>
           </div>
         `;
+        el.innerHTML = workedHtml
+          ? `${workedHtml}<details style="margin-top:4px"><summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-2)">Related chapter concepts &amp; formula sheet (${esc(guide.title || match.gid)})</summary><div style="margin-top:8px">${guideBlock}</div></details>`
+          : guideBlock;
         renderKaTeXIn(el);
         el.querySelector("[data-sol-more]")?.addEventListener("click", () => { SOL_EXPANDED_QS.add(qn); hydrateSolutions(); });
         el.querySelector("[data-sol-less]")?.addEventListener("click", () => { SOL_EXPANDED_QS.delete(qn); hydrateSolutions(); });
       } catch {
-        el.innerHTML = calcChecklistHtml(q, item.keyVal, item.state) +
+        el.innerHTML = workedHtml + (worked ? "" : calcChecklistHtml(q, item.keyVal, item.state)) +
           `<div class="cbt-sol-actions"><a class="btn btn-sm" href="../index.html#guides">Open Study Guides (93) →</a></div>`;
+        renderKaTeXIn(el);
       }
     }
   }
@@ -713,10 +779,10 @@
               <div class="cbt-kpi"><div class="cbt-kpi-lbl">Max Marks</div><div class="cbt-kpi-val">${PACK.maxMarks}</div><div class="cbt-kpi-sub">Marking: ${markingLabel()}</div></div>
               <div class="cbt-kpi"><div class="cbt-kpi-lbl">Duration</div><div class="cbt-kpi-val">${PACK.duration}m</div><div class="cbt-kpi-sub">${TIMED ? "Timed mode" : "Untimed practice"}</div></div>
               ${(() => {
-                const solCount = PACK.questions.filter((q) => q.sol).length;
+                const solCount = PACK.questions.filter((q) => q.sol || (workedSolMap && workedSolMap[q.qid])).length;
                 return solCount > 0
-                  ? `<div class="cbt-kpi"><div class="cbt-kpi-lbl">Solutions</div><div class="cbt-kpi-val">${solCount}</div><div class="cbt-kpi-sub">Chem solutions on review</div></div>`
-                  : `<div class="cbt-kpi"><div class="cbt-kpi-lbl">Review</div><div class="cbt-kpi-val">Answer Key</div><div class="cbt-kpi-sub">Auto-graded on submit</div></div>`;
+                  ? `<div class="cbt-kpi"><div class="cbt-kpi-lbl">Solutions</div><div class="cbt-kpi-val">${solCount}/${PACK.questions.length}</div><div class="cbt-kpi-sub">Auto-shown after submit</div></div>`
+                  : `<div class="cbt-kpi"><div class="cbt-kpi-lbl">Review</div><div class="cbt-kpi-val">Solutions</div><div class="cbt-kpi-sub">Auto-shown on submit</div></div>`;
               })()}
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px">
@@ -1103,11 +1169,13 @@
         }
         TIMED = PACK.timed !== false;
         render();
+        ensureWorkedSolutions().then(() => { if (!RUN) render(); });
       } else {
         const resp = await fetch("packs/fm1/pack.json");
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         PACK = await resp.json();
         render();
+        ensureWorkedSolutions();
       }
     } catch (err) {
       $("#app").innerHTML = `<div class="cbt-boot" style="flex-direction:column;gap:12px;text-align:center;padding:24px"><div>${esc(err.message)}</div><a class="btn btn-primary" href="../index.html">← Back to Studio</a></div>`;

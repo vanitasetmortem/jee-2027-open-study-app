@@ -614,6 +614,55 @@ html, body {
   flex-wrap: wrap;
 }
 
+.cbt-worked-sol {
+  background: var(--bg-soft, var(--surface));
+  border: 1.5px solid var(--ok, #1f8a55);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.58;
+}
+.cbt-worked-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cbt-worked-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ok, #1f8a55);
+  background: color-mix(in srgb, var(--ok, #1f8a55) 12%, transparent);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.cbt-worked-formula {
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  padding: 6px 10px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+.cbt-worked-steps {
+  color: var(--ink);
+  overflow-x: auto;
+}
+.cbt-worked-trick {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--warn, #b45309) 8%, transparent);
+  border-left: 3px solid var(--warn, #b45309);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
 @media (max-width: 900px) {
   .cbt-exam { grid-template-columns: 1fr; }
   .cbt-side { border-left: 0; border-top: 1px solid var(--border); }
