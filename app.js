@@ -1692,7 +1692,7 @@ function renderHub() {
         <div style="min-width:220px;flex:1">
           <div class="hero-eyebrow" style="margin-bottom:2px">NEW · 2026 COMPLETE STEP-BY-STEP SOLUTIONS · 19 SHIFTS</div>
           <div style="font-weight:700;font-size:15px">JEE Main 2026 Solved Papers (Jan + Apr) &amp; Complete Formula Sub-Tab</div>
-          <div class="section-sub" style="margin-top:2px"><strong>1,374</strong> zero-split single-column solved cards (Physics, Chemistry &amp; Maths · 19 shifts) + <strong>297</strong> KaTeX formulas, <strong>257</strong> traps &amp; 9 Chemistry recall tables.</div>
+          <div class="section-sub" style="margin-top:2px"><strong>1,424</strong> zero-split single-column solved cards (ALL 19/19 shifts · Physics, Chemistry &amp; Maths) + <strong>297</strong> KaTeX formulas, <strong>257</strong> traps &amp; 9 Chemistry recall tables.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-primary" id="hubOpenJee2026Btn" type="button">Open 2026 Solved Tab →</button>
@@ -10410,7 +10410,7 @@ function renderSolved2026() {
           </div>
         </div>
       </div>
-      <div class="s26-note">06 Apr · Shift 2 includes full zero-split worked <strong>Chemistry</strong> cards + this 31-page Official NTA Question Paper (Physics &amp; Maths solved PDFs were not in the source archive).</div>
+      <div class="s26-note">Bonus: Official 31-page NTA Question Paper for 06 Apr · Shift 2 (complete zero-split worked cards for Physics, Chemistry &amp; Maths are all available above!).</div>
       <div class="s26-viewer-shell">
         <div class="s26-canvas-box ${solved2026State.invert ? "invert" : ""}" id="s26CanvasBox">
           <div class="s26-loading" id="s26Loading"><span class="spinner"></span><span>Loading NTA paper page…</span></div>
@@ -10451,7 +10451,7 @@ function renderSolved2026() {
           <div class="hero-eyebrow">JEE MAIN 2026 · ZERO-SPLIT SINGLE-COLUMN SOLUTIONS</div>
           <h1>2026 Solved Papers &amp; Every Formula</h1>
           <div class="section-sub">
-            <strong>${meta.totalCards || 1374} unbroken question + solution cards</strong> across all ${meta.totalShifts || 19} shifts — no split pages, no cramped 2-column reading.
+            <strong>${meta.totalCards || 1424} unbroken question + solution cards</strong> across all ${meta.totalShifts || 19}/19 shifts (57/57 P/C/M solved PDFs) — no split pages, no cramped 2-column reading.
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
