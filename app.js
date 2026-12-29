@@ -9763,22 +9763,34 @@ function renderDaily129() {
     let inputHtml = "";
     if (q.type === "MCQ") {
       const labels = ["A", "B", "C", "D"];
-      inputHtml = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px;">` +
+      inputHtml = `<div class="d129-opts">` +
         q.options.map((opt, oi) => {
           const lbl = labels[oi];
           const picked = userAns === lbl;
-          return `<button type="button" class="btn-subtle d129-opt ${picked ? "is-picked" : ""}" data-qidx="${idx}" data-val="${lbl}" style="text-align:left;padding:8px 10px;border:${picked ? "2px solid var(--accent)" : "1px solid var(--border)"};background:${picked ? "var(--bg-subtle)" : "transparent"};"><strong>(${lbl})</strong> ${formatDaily129Math(opt)}</button>`;
+          const rightAns = lbl === String(q.ans).trim().toUpperCase();
+          let stateCls = "";
+          if (userAns) {
+            if (rightAns) stateCls = "is-correct";
+            else if (picked) stateCls = "is-wrong";
+          }
+          return `<button type="button" class="d129-opt ${stateCls}" data-qidx="${idx}" data-val="${lbl}">
+            <span class="d129-radio">${lbl}</span>
+            <span>${formatDaily129Math(opt)}</span>
+          </button>`;
         }).join("") + `</div>`;
     } else {
-      inputHtml = `<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      inputHtml = `<div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
         <label style="font-size:0.85rem;color:var(--text-muted);">Numerical Answer:</label>
-        <input type="text" class="toc-search d129-num" data-qidx="${idx}" value="${esc(userAns)}" placeholder="Enter value…" style="max-width:160px;" />
+        <input type="text" class="toc-search d129-num" data-qidx="${idx}" value="${esc(userAns)}" placeholder="Enter value…" style="max-width:150px;" />
+        <button type="button" class="btn-subtle d129-num-check" data-qidx="${idx}">Check</button>
       </div>`;
     }
 
-    const solHtml = daily129State.showSolutions ? `
-      <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg-subtle);border-left:3px solid var(--accent);font-size:0.9rem;">
-        <strong>Ans: ${esc(q.ans)}</strong> — ${formatDaily129Math(q.sol)}
+    const showThisSol = Boolean(userAns) || daily129State.showSolutions;
+    const solCls = !userAns ? "" : (isCorrect ? "is-correct" : "is-wrong");
+    const solHtml = showThisSol ? `
+      <div class="d129-sol-box ${solCls}">
+        <strong>${userAns ? (isCorrect ? "✓ Correct! " : "✗ Incorrect · ") : ""}Ans: ${esc(q.ans)}</strong> — ${formatDaily129Math(q.sol)}
       </div>` : "";
 
     return `
@@ -9850,6 +9862,15 @@ function renderDaily129() {
   view.querySelectorAll(".d129-num").forEach((inp) => {
     inp.addEventListener("change", () => {
       daily129State.answers[Number(inp.dataset.qidx)] = inp.value.trim();
+      saveDaily129Answers();
+      renderDaily129();
+    });
+  });
+  view.querySelectorAll(".d129-num-check").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.qidx);
+      const inp = view.querySelector(`.d129-num[data-qidx="${idx}"]`);
+      daily129State.answers[idx] = (inp ? inp.value : "").trim();
       saveDaily129Answers();
       renderDaily129();
     });
