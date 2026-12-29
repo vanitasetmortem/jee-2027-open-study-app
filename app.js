@@ -1692,7 +1692,7 @@ function renderHub() {
         <div style="min-width:220px;flex:1">
           <div class="hero-eyebrow" style="margin-bottom:2px">NEW · 2026 COMPLETE STEP-BY-STEP SOLUTIONS · 19 SHIFTS</div>
           <div style="font-weight:700;font-size:15px">JEE Main 2026 Solved Papers (Jan + Apr) &amp; Complete Formula Sub-Tab</div>
-          <div class="section-sub" style="margin-top:2px"><strong>55</strong> full worked-solution PDFs (Physics, Chemistry &amp; Maths · 461 vector pages) + <strong>297</strong> KaTeX formulas, <strong>257</strong> traps &amp; 9 Chemistry recall tables.</div>
+          <div class="section-sub" style="margin-top:2px"><strong>1,374</strong> zero-split single-column solved cards (Physics, Chemistry &amp; Maths · 19 shifts) + <strong>297</strong> KaTeX formulas, <strong>257</strong> traps &amp; 9 Chemistry recall tables.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-primary" id="hubOpenJee2026Btn" type="button">Open 2026 Solved Tab →</button>
@@ -9995,7 +9995,11 @@ const solved2026State = {
   session: "jan", // "jan" | "apr"
   shiftId: "2026-01-21_S1",
   subject: "Physics", // "Physics" | "Chemistry" | "Maths" | "NTA"
-  page: 1,
+  viewMode: "stream", // "stream" (All Qs vertical cards) | "single" (One Q at a time)
+  cardWidth: "comfort", // "compact" | "comfort" | "wide"
+  singleIdx: 0, // 0-based index into cards array
+  hideAns: false,
+  page: 1, // used only for NTA raw fallback PDF
   zoomMode: "fit",
   zoomScale: 1,
   invert: false,
@@ -10004,8 +10008,17 @@ const solved2026State = {
 };
 const s26PdfCache = new Map();
 let s26RenderTask = null;
+let s26RenderGen = 0;
+let s26LazyObserver = null;
+let s26ActiveObserver = null;
 let s26ChemRef = null;
 let s26ChemRefLoading = false;
+
+function s26CleanupObservers() {
+  if (s26LazyObserver) { try { s26LazyObserver.disconnect(); } catch {} s26LazyObserver = null; }
+  if (s26ActiveObserver) { try { s26ActiveObserver.disconnect(); } catch {} s26ActiveObserver = null; }
+  s26RenderGen++;
+}
 
 function s26RenderTex(expr, displayMode = false) {
   if (!window.katex || typeof window.katex.renderToString !== "function") return `<code>${esc(expr)}</code>`;
@@ -10052,6 +10065,78 @@ async function s26LoadPdf(url) {
   return doc;
 }
 
+async function s26RenderCardInto(bodyEl, doc, pageNum, gen) {
+  if (!bodyEl || bodyEl.dataset.rendered === "1" || gen !== s26RenderGen) return;
+  bodyEl.dataset.rendered = "1";
+  try {
+    const page = await doc.getPage(pageNum);
+    if (gen !== s26RenderGen || !bodyEl.isConnected) return;
+    const baseVp = page.getViewport({ scale: 1 });
+    const targetW = Math.max(300, Math.min(bodyEl.clientWidth - 24 || 680, 920));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = (targetW / baseVp.width) * dpr;
+    const vp = page.getViewport({ scale });
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(vp.width);
+    canvas.height = Math.floor(vp.height);
+    canvas.style.width = "100%";
+    canvas.style.height = "auto";
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    if (gen !== s26RenderGen || !bodyEl.isConnected) return;
+    bodyEl.innerHTML = "";
+    bodyEl.appendChild(canvas);
+  } catch (err) {
+    bodyEl.dataset.rendered = "0";
+    if (err?.name !== "RenderingCancelledException") {
+      bodyEl.innerHTML = `<div class="s26-card-skel">Could not render card. Use Open ↗ or Download PDF.</div>`;
+    }
+  }
+}
+
+async function s26InitCardStream(meta) {
+  const gen = s26RenderGen;
+  try {
+    const doc = await s26LoadPdf(meta.url);
+    if (gen !== s26RenderGen) return;
+    const bodies = Array.from(document.querySelectorAll("[data-s26-card-page]"));
+    if (!bodies.length) return;
+    if (solved2026State.viewMode === "single" || !("IntersectionObserver" in window)) {
+      for (const el of bodies) await s26RenderCardInto(el, doc, Number(el.dataset.s26CardPage), gen);
+      return;
+    }
+    s26LazyObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          s26LazyObserver?.unobserve(el);
+          s26RenderCardInto(el, doc, Number(el.dataset.s26CardPage), gen);
+        }
+      }
+    }, { rootMargin: "900px 0px" });
+    bodies.forEach((el) => s26LazyObserver.observe(el));
+
+    const cards = Array.from(document.querySelectorAll(".s26-qcard[data-s26-qidx]"));
+    s26ActiveObserver = new IntersectionObserver((entries) => {
+      let topEntry = null;
+      for (const e of entries) {
+        if (e.isIntersecting && (!topEntry || e.boundingClientRect.top < topEntry.boundingClientRect.top)) {
+          topEntry = e;
+        }
+      }
+      if (topEntry) {
+        const idx = topEntry.target.dataset.s26Qidx;
+        document.querySelectorAll(".s26-qjump").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.s26Jump === idx);
+        });
+      }
+    }, { rootMargin: "-140px 0px -65% 0px", threshold: 0.01 });
+    cards.forEach((c) => s26ActiveObserver.observe(c));
+  } catch (err) {
+    console.error("2026 card stream error:", err);
+    toast?.("Could not load solved cards. Try Download PDF.");
+  }
+}
+
 async function s26DrawCurrentPage(meta) {
   const loading = document.getElementById("s26Loading");
   const canvas = document.getElementById("s26Canvas");
@@ -10060,7 +10145,6 @@ async function s26DrawCurrentPage(meta) {
   const pgTot = document.getElementById("s26PageTot");
   const prevBtn = document.getElementById("s26PrevBtn");
   const nextBtn = document.getElementById("s26NextBtn");
-  const zoomLbl = document.getElementById("s26ZoomReset");
   if (!canvas || !box || !meta) return;
 
   if (loading) loading.classList.remove("hidden");
@@ -10079,13 +10163,9 @@ async function s26DrawCurrentPage(meta) {
       s26RenderTask = null;
     }
     const page = await doc.getPage(clamped);
-    const availW = Math.max(280, Math.min(box.clientWidth - 28, 1080));
+    const availW = Math.max(280, Math.min(box.clientWidth - 28, 980));
     const baseVp = page.getViewport({ scale: 1 });
-    const fitScale = Math.max(0.45, Math.min(2.4, availW / baseVp.width));
-    const cssScale = solved2026State.zoomMode === "fit" ? fitScale : Math.max(0.45, Math.min(2.6, solved2026State.zoomScale || fitScale));
-    solved2026State.zoomScale = cssScale;
-    if (zoomLbl) zoomLbl.textContent = solved2026State.zoomMode === "fit" ? "Fit" : `${Math.round(cssScale * 100)}%`;
-
+    const cssScale = Math.max(0.45, Math.min(2.4, availW / baseVp.width));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const vp = page.getViewport({ scale: cssScale * dpr });
     const ctx = canvas.getContext("2d");
@@ -10098,11 +10178,10 @@ async function s26DrawCurrentPage(meta) {
     s26RenderTask = page.render({ canvasContext: ctx, viewport: vp });
     await s26RenderTask.promise;
     s26RenderTask = null;
-    if (solved2026State.zoomMode === "fit") { box.scrollTop = 0; box.scrollLeft = 0; }
   } catch (err) {
     if (err?.name !== "RenderingCancelledException") {
-      console.error("2026 Solved PDF render error:", err);
-      toast?.("Could not load this PDF page. Try Open PDF ↗ or Download.");
+      console.error("2026 NTA PDF render error:", err);
+      toast?.("Could not render NTA PDF page. Try Open ↗ or Download.");
     }
   } finally {
     if (loading) loading.classList.add("hidden");
@@ -10220,6 +10299,7 @@ function s26BuildFormulasHtml() {
 function renderSolved2026() {
   const view = document.getElementById("view-solved2026");
   if (!view) return;
+  s26CleanupObservers();
   const idx = window.JEE_2026_SOLVED;
   if (!idx || !Array.isArray(idx.shifts)) {
     view.innerHTML = `<div class="page-wrap"><div class="card" style="padding:20px">2026 Solved index failed to load. Hard-refresh to update cache.</div></div>`;
@@ -10236,41 +10316,84 @@ function renderSolved2026() {
     if (activeShift.subjects?.[subj]) availSubjs.push({ key: subj, label: subj, ...activeShift.subjects[subj] });
   }
   if (activeShift.ntaPaper) {
-    availSubjs.push({ key: "NTA", label: "Official NTA Paper (Full P/C/M)", ...activeShift.ntaPaper });
+    availSubjs.push({ key: "NTA", label: "NTA Paper", ...activeShift.ntaPaper });
   }
   let activeSubjObj = availSubjs.find((x) => x.key === solved2026State.subject) || availSubjs[0];
   solved2026State.subject = activeSubjObj.key;
+
+  const cards = Array.isArray(activeSubjObj.cards) ? activeSubjObj.cards : [];
+  const isCardPdf = activeSubjObj.key !== "NTA" && cards.length > 0;
+  if (solved2026State.singleIdx >= cards.length) solved2026State.singleIdx = 0;
 
   const formulaSubjFromViewer = activeSubjObj.key === "Maths" ? "Mathematics" : activeSubjObj.key === "Chemistry" ? "Chemistry" : "Physics";
 
   let bodyHtml = "";
   if (solved2026State.subTab === "papers") {
-    bodyHtml = `
-      <div class="s26-session-bar">
-        <div class="filter-group" style="flex-wrap:wrap">
-          <button class="chip ${solved2026State.session === "jan" ? "active" : ""}" data-s26-sess="jan">Session 1 · Jan 2026 (${meta.janShifts || 10} Shifts)</button>
-          <button class="chip ${solved2026State.session === "apr" ? "active" : ""}" data-s26-sess="apr">Session 2 · Apr 2026 (${meta.aprShifts || 9} Shifts)</button>
-        </div>
-        <button class="btn-subtle" id="s26JumpFormulasBtn" type="button">${esc(formulaSubjFromViewer)} Formulas &amp; Traps →</button>
-      </div>
+    const shortLabel = (lbl) => lbl.replace(" · Shift ", " S");
+    const renderCardHtml = (c, i) => {
+      const aspectH = Math.max(120, Math.round((c.h / Math.max(1, c.w)) * 680));
+      const ansPill = c.ans
+        ? `<button type="button" class="s26-ans-pill ${solved2026State.hideAns ? "hidden-ans" : ""}" data-s26-ans-toggle="${i}" data-s26-ans-val="${esc(c.ans)}">${solved2026State.hideAns ? "Show Answer" : `Ans: ${esc(c.ans)}`}</button>`
+        : "";
+      return `
+        <article class="s26-qcard" id="s26-q-${i}" data-s26-qidx="${i}">
+          <div class="s26-qcard-head">
+            <div class="s26-qbadge">
+              <span class="s26-qbadge-num">Q${c.q}</span>
+              <span style="font-weight:600;font-size:12.5px;color:var(--ink-soft)">${esc(activeShift.label)} · ${esc(activeSubjObj.label)}</span>
+            </div>
+            ${ansPill}
+          </div>
+          <div class="s26-qcard-body" data-s26-card-page="${c.p}" style="min-height:${Math.min(aspectH, 420)}px">
+            <div class="s26-card-skel"><span class="spinner"></span><span>Loading Q${c.q} complete solution…</span></div>
+          </div>
+        </article>`;
+    };
 
-      <div class="s26-shift-grid">
-        ${sessionShifts.map((sh) => `
-          <button type="button" class="s26-shift-card ${sh.id === activeShift.id ? "active" : ""}" data-s26-shift="${sh.id}">
-            <span class="s26-shift-name">${esc(sh.label)}</span>
-            <span class="s26-shift-pills">
-              <span class="s26-pill ${sh.subjects.Physics ? "ok" : "nta"}">${sh.subjects.Physics ? "Phy ✓" : "Phy NTA"}</span>
-              <span class="s26-pill ${sh.subjects.Chemistry ? "ok" : "nta"}">${sh.subjects.Chemistry ? "Chem ✓" : "Chem NTA"}</span>
-              <span class="s26-pill ${sh.subjects.Maths ? "ok" : "nta"}">${sh.subjects.Maths ? "Math ✓" : "Math NTA"}</span>
-            </span>
-          </button>
-        `).join("")}
-      </div>
-
-      <div class="s26-viewer-shell">
-        <div class="s26-viewer-bar">
+    const cardsSection = isCardPdf ? `
+      <div class="s26-sticky-bar">
+        <div class="s26-bar-row">
           <div class="s26-viewer-group">
-            <strong style="font-size:13.5px;margin-right:4px">${esc(activeShift.label)}:</strong>
+            ${availSubjs.map((sb) => `
+              <button type="button" class="chip ${sb.key === activeSubjObj.key ? "active" : ""}" data-s26-subj="${sb.key}">
+                ${esc(sb.label)} <span style="opacity:.7;font-size:11px">(${sb.pages})</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="s26-viewer-group">
+            <button type="button" class="btn-xs ${solved2026State.viewMode === "stream" ? "active" : ""}" data-s26-mode="stream" title="Scroll all questions seamlessly">All Qs</button>
+            <button type="button" class="btn-xs ${solved2026State.viewMode === "single" ? "active" : ""}" data-s26-mode="single" title="One question at a time">Single Q</button>
+            <button type="button" class="btn-xs ${solved2026State.cardWidth === "compact" ? "active" : ""}" data-s26-width="compact">S</button>
+            <button type="button" class="btn-xs ${solved2026State.cardWidth === "comfort" ? "active" : ""}" data-s26-width="comfort" title="Comfortable reading width">M</button>
+            <button type="button" class="btn-xs ${solved2026State.cardWidth === "wide" ? "active" : ""}" data-s26-width="wide">L</button>
+            <button type="button" class="btn-xs ${solved2026State.hideAns ? "active" : ""}" id="s26HideAnsBtn" title="Hide or show answer pills">${solved2026State.hideAns ? "Keys Hidden" : "Hide Keys"}</button>
+            <button type="button" class="btn-xs ${solved2026State.invert ? "active" : ""}" id="s26InvertBtn" title="Soft dark invert">Invert</button>
+            <a class="btn-xs" href="${activeSubjObj.url}" download="${esc(activeSubjObj.filename)}" style="text-decoration:none" title="Download zero-split PDF">PDF (${activeSubjObj.kb} KB)</a>
+          </div>
+        </div>
+        <div class="s26-qjump-rail" aria-label="Jump to question">
+          ${cards.map((c, i) => `
+            <button type="button" class="s26-qjump ${(solved2026State.viewMode === "single" ? i === solved2026State.singleIdx : i === 0) ? "active" : ""}" data-s26-jump="${i}">Q${c.q}</button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="s26-stream w-${solved2026State.cardWidth} ${solved2026State.invert ? "invert" : ""}" id="s26Stream">
+        ${solved2026State.viewMode === "single"
+          ? renderCardHtml(cards[solved2026State.singleIdx], solved2026State.singleIdx)
+          : cards.map((c, i) => renderCardHtml(c, i)).join("")}
+      </div>
+
+      ${solved2026State.viewMode === "single" ? `
+        <div class="s26-single-nav" style="max-width:${solved2026State.cardWidth === "wide" ? 920 : solved2026State.cardWidth === "compact" ? 560 : 720}px;margin:14px auto 0">
+          <button type="button" class="btn-subtle" id="s26SinglePrev" ${solved2026State.singleIdx <= 0 ? "disabled" : ""}>← Previous Q</button>
+          <span class="tabular" style="font-size:13px;font-weight:700;color:var(--ink-soft)">Q${cards[solved2026State.singleIdx].q} (${solved2026State.singleIdx + 1} / ${cards.length})</span>
+          <button type="button" class="btn-primary" id="s26SingleNext" ${solved2026State.singleIdx >= cards.length - 1 ? "disabled" : ""}>Next Q →</button>
+        </div>` : ""}
+    ` : `
+      <div class="s26-sticky-bar">
+        <div class="s26-bar-row">
+          <div class="s26-viewer-group">
             ${availSubjs.map((sb) => `
               <button type="button" class="chip ${sb.key === activeSubjObj.key ? "active" : ""}" data-s26-subj="${sb.key}">
                 ${esc(sb.label)} <span style="opacity:.7;font-size:11px">(${sb.pages}p)</span>
@@ -10282,20 +10405,40 @@ function renderSolved2026() {
             <input type="number" class="s26-pg-input tabular" id="s26PageInp" min="1" max="${activeSubjObj.pages}" value="${solved2026State.page}" aria-label="Page number" />
             <span class="tabular" id="s26PageTot" style="font-size:12px;color:var(--ink-soft)">/ ${activeSubjObj.pages}</span>
             <button type="button" class="btn-xs" id="s26NextBtn">Next →</button>
-            <button type="button" class="btn-xs" id="s26ZoomOut" title="Zoom out">−</button>
-            <button type="button" class="btn-xs tabular" id="s26ZoomReset" title="Fit width">${solved2026State.zoomMode === "fit" ? "Fit" : Math.round(solved2026State.zoomScale * 100) + "%"}</button>
-            <button type="button" class="btn-xs" id="s26ZoomIn" title="Zoom in">+</button>
-            <button type="button" class="btn-xs ${solved2026State.invert ? "active" : ""}" id="s26InvertBtn" title="Night-invert PDF page">Invert</button>
-            <a class="btn-xs" href="${activeSubjObj.url}" target="_blank" rel="noopener" style="text-decoration:none">Open ↗</a>
-            <a class="btn-primary" href="${activeSubjObj.url}" download="${esc(activeSubjObj.filename)}" style="text-decoration:none;padding:4px 9px;font-size:11.5px">Download (${activeSubjObj.kb} KB)</a>
+            <button type="button" class="btn-xs ${solved2026State.invert ? "active" : ""}" id="s26InvertBtn">Invert</button>
+            <a class="btn-xs" href="${activeSubjObj.url}" download="${esc(activeSubjObj.filename)}" style="text-decoration:none">Download PDF</a>
           </div>
         </div>
-        ${activeShift.id === "2026-04-06_S2" && activeSubjObj.key === "NTA" ? `<div class="s26-note" style="margin:8px 12px 0">06 Apr · Shift 2 includes full worked Chemistry solutions + the complete 31-page Official NTA Question Paper (Physics &amp; Maths worked PDFs were not in the source archive).</div>` : ""}
+      </div>
+      <div class="s26-note">06 Apr · Shift 2 includes full zero-split worked <strong>Chemistry</strong> cards + this 31-page Official NTA Question Paper (Physics &amp; Maths solved PDFs were not in the source archive).</div>
+      <div class="s26-viewer-shell">
         <div class="s26-canvas-box ${solved2026State.invert ? "invert" : ""}" id="s26CanvasBox">
-          <div class="s26-loading" id="s26Loading"><span class="spinner"></span><span>Loading worked solution page…</span></div>
+          <div class="s26-loading" id="s26Loading"><span class="spinner"></span><span>Loading NTA paper page…</span></div>
           <canvas id="s26Canvas"></canvas>
         </div>
+      </div>`;
+
+    bodyHtml = `
+      <div class="s26-session-bar">
+        <div class="filter-group" style="flex-wrap:wrap">
+          <button class="chip ${solved2026State.session === "jan" ? "active" : ""}" data-s26-sess="jan">Session 1 · Jan (${meta.janShifts || 10})</button>
+          <button class="chip ${solved2026State.session === "apr" ? "active" : ""}" data-s26-sess="apr">Session 2 · Apr (${meta.aprShifts || 9})</button>
+        </div>
+        <button class="btn-subtle" id="s26JumpFormulasBtn" type="button">${esc(formulaSubjFromViewer)} Formulas &amp; Traps →</button>
       </div>
+
+      <div class="s26-shift-rail" aria-label="Select 2026 shift">
+        ${sessionShifts.map((sh) => {
+          const all3 = sh.subjects.Physics && sh.subjects.Chemistry && sh.subjects.Maths;
+          return `
+            <button type="button" class="s26-shift-pill ${sh.id === activeShift.id ? "active" : ""}" data-s26-shift="${sh.id}">
+              <span class="s26-shift-dot ${all3 ? "" : "partial"}" aria-hidden="true"></span>
+              ${esc(shortLabel(sh.label))}
+            </button>`;
+        }).join("")}
+      </div>
+
+      ${cardsSection}
     `;
   } else {
     bodyHtml = s26BuildFormulasHtml();
@@ -10305,19 +10448,19 @@ function renderSolved2026() {
     <div class="page-wrap">
       <div class="s26-hero">
         <div style="flex:1;min-width:240px">
-          <div class="hero-eyebrow">JEE MAIN 2026 · COMPLETE STEP-BY-STEP WORKED SOLUTIONS</div>
-          <h1>2026 Session-Wise Papers, Solutions &amp; Every Formula</h1>
+          <div class="hero-eyebrow">JEE MAIN 2026 · ZERO-SPLIT SINGLE-COLUMN SOLUTIONS</div>
+          <h1>2026 Solved Papers &amp; Every Formula</h1>
           <div class="section-sub">
-            All <strong>${meta.totalShifts || 19} shifts</strong> (${meta.janShifts || 10} Jan + ${meta.aprShifts || 9} Apr) · <strong>${meta.solvedPdfs || 55} full worked-solution PDFs</strong> (${meta.totalPages || 461} crisp vector pages) with complete equations, diagrams &amp; final answers for Physics, Chemistry &amp; Maths.
+            <strong>${meta.totalCards || 1374} unbroken question + solution cards</strong> across all ${meta.totalShifts || 19} shifts — no split pages, no cramped 2-column reading.
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">209p Quick-Ref &amp; Keys PDF</a>
+          <a class="btn-subtle" href="${JEE2026_PDF_URL}" download="JEE_Main_2026_All_Shifts_Compiled_Solutions_Guide.pdf" style="text-decoration:none">209p Keys &amp; Ref PDF</a>
         </div>
       </div>
 
       <div class="s26-subtabs" role="tablist">
-        <button type="button" class="s26-subtab ${solved2026State.subTab === "papers" ? "active" : ""}" data-s26-tab="papers">Session Papers &amp; Full Solutions (19 Shifts)</button>
+        <button type="button" class="s26-subtab ${solved2026State.subTab === "papers" ? "active" : ""}" data-s26-tab="papers">Session Papers &amp; Solutions (19 Shifts)</button>
         <button type="button" class="s26-subtab ${solved2026State.subTab === "formulas" ? "active" : ""}" data-s26-tab="formulas">Every Formula, Trap &amp; Recall Table</button>
       </div>
 
@@ -10339,6 +10482,7 @@ function renderSolved2026() {
         const first = idx.shifts.find((s) => s.session === solved2026State.session);
         if (first) solved2026State.shiftId = first.id;
         solved2026State.subject = "Physics";
+        solved2026State.singleIdx = 0;
         solved2026State.page = 1;
         renderSolved2026();
       });
@@ -10346,6 +10490,7 @@ function renderSolved2026() {
     view.querySelectorAll("[data-s26-shift]").forEach((b) => {
       b.addEventListener("click", () => {
         solved2026State.shiftId = b.dataset.s26Shift;
+        solved2026State.singleIdx = 0;
         solved2026State.page = 1;
         renderSolved2026();
       });
@@ -10353,6 +10498,7 @@ function renderSolved2026() {
     view.querySelectorAll("[data-s26-subj]").forEach((b) => {
       b.addEventListener("click", () => {
         solved2026State.subject = b.dataset.s26Subj;
+        solved2026State.singleIdx = 0;
         solved2026State.page = 1;
         renderSolved2026();
       });
@@ -10362,36 +10508,71 @@ function renderSolved2026() {
       solved2026State.subTab = "formulas";
       renderSolved2026();
     });
-    document.getElementById("s26PrevBtn")?.addEventListener("click", () => {
-      if (solved2026State.page > 1) { solved2026State.page--; s26DrawCurrentPage(activeSubjObj); }
-    });
-    document.getElementById("s26NextBtn")?.addEventListener("click", () => {
-      if (solved2026State.page < activeSubjObj.pages) { solved2026State.page++; s26DrawCurrentPage(activeSubjObj); }
-    });
-    document.getElementById("s26PageInp")?.addEventListener("change", (e) => {
-      solved2026State.page = Number(e.target.value) || 1;
-      s26DrawCurrentPage(activeSubjObj);
-    });
-    document.getElementById("s26ZoomOut")?.addEventListener("click", () => {
-      solved2026State.zoomMode = "custom";
-      solved2026State.zoomScale = Math.max(0.5, (solved2026State.zoomScale || 1) - 0.18);
-      s26DrawCurrentPage(activeSubjObj);
-    });
-    document.getElementById("s26ZoomIn")?.addEventListener("click", () => {
-      solved2026State.zoomMode = "custom";
-      solved2026State.zoomScale = Math.min(2.6, (solved2026State.zoomScale || 1) + 0.18);
-      s26DrawCurrentPage(activeSubjObj);
-    });
-    document.getElementById("s26ZoomReset")?.addEventListener("click", () => {
-      solved2026State.zoomMode = "fit";
-      s26DrawCurrentPage(activeSubjObj);
-    });
     document.getElementById("s26InvertBtn")?.addEventListener("click", (e) => {
       solved2026State.invert = !solved2026State.invert;
       e.currentTarget.classList.toggle("active", solved2026State.invert);
+      document.getElementById("s26Stream")?.classList.toggle("invert", solved2026State.invert);
       document.getElementById("s26CanvasBox")?.classList.toggle("invert", solved2026State.invert);
     });
-    s26DrawCurrentPage(activeSubjObj);
+
+    if (isCardPdf) {
+      view.querySelectorAll("[data-s26-mode]").forEach((b) => {
+        b.addEventListener("click", () => {
+          solved2026State.viewMode = b.dataset.s26Mode;
+          renderSolved2026();
+        });
+      });
+      view.querySelectorAll("[data-s26-width]").forEach((b) => {
+        b.addEventListener("click", () => {
+          solved2026State.cardWidth = b.dataset.s26Width;
+          const st = document.getElementById("s26Stream");
+          if (st) st.className = `s26-stream w-${solved2026State.cardWidth} ${solved2026State.invert ? "invert" : ""}`;
+          view.querySelectorAll("[data-s26-width]").forEach((x) => x.classList.toggle("active", x.dataset.s26Width === solved2026State.cardWidth));
+        });
+      });
+      document.getElementById("s26HideAnsBtn")?.addEventListener("click", () => {
+        solved2026State.hideAns = !solved2026State.hideAns;
+        renderSolved2026();
+      });
+      view.querySelectorAll("[data-s26-ans-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const isHid = btn.classList.toggle("hidden-ans");
+          btn.textContent = isHid ? "Show Answer" : `Ans: ${btn.dataset.s26AnsVal}`;
+        });
+      });
+      view.querySelectorAll("[data-s26-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.s26Jump);
+          if (solved2026State.viewMode === "single") {
+            solved2026State.singleIdx = i;
+            renderSolved2026();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            document.getElementById(`s26-q-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            view.querySelectorAll(".s26-qjump").forEach((x) => x.classList.toggle("active", Number(x.dataset.s26Jump) === i));
+          }
+        });
+      });
+      document.getElementById("s26SinglePrev")?.addEventListener("click", () => {
+        if (solved2026State.singleIdx > 0) { solved2026State.singleIdx--; renderSolved2026(); }
+      });
+      document.getElementById("s26SingleNext")?.addEventListener("click", () => {
+        if (solved2026State.singleIdx < cards.length - 1) { solved2026State.singleIdx++; renderSolved2026(); }
+      });
+      s26InitCardStream(activeSubjObj);
+    } else {
+      document.getElementById("s26PrevBtn")?.addEventListener("click", () => {
+        if (solved2026State.page > 1) { solved2026State.page--; s26DrawCurrentPage(activeSubjObj); }
+      });
+      document.getElementById("s26NextBtn")?.addEventListener("click", () => {
+        if (solved2026State.page < activeSubjObj.pages) { solved2026State.page++; s26DrawCurrentPage(activeSubjObj); }
+      });
+      document.getElementById("s26PageInp")?.addEventListener("change", (e) => {
+        solved2026State.page = Number(e.target.value) || 1;
+        s26DrawCurrentPage(activeSubjObj);
+      });
+      s26DrawCurrentPage(activeSubjObj);
+    }
   } else {
     view.querySelectorAll("[data-s26-fsubj]").forEach((b) => {
       b.addEventListener("click", () => {
