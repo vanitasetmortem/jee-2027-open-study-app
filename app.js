@@ -6297,7 +6297,7 @@ function init() {
   }
 }
 
-init();
+// init() is invoked at the bottom of the module so all state objects are initialized before hash routing.
 
 // ==================== CHEMISTRY 25-CHAPTER PYQ NOTES VIEW ====================
 let chemPyqState = {
@@ -10819,7 +10819,7 @@ function hcvRenderSectionHtml(sec, idx, q) {
         </span>
       </summary>
       <div class="hcv-sec-body">
-        ${sec.syllabusNote ? `<div class="chr-sec-sub" style="margin:-4px 0 0"><strong>NTA 2027:</strong> ${esc(sec.syllabusNote)}</div>` : ""}
+        ${sec.syllabusNote ? `<div class="chr-sec-sub" style="margin:-4px 0 0"><strong>NTA 2027:</strong> ${ncertRich(sec.syllabusNote)}</div>` : ""}
 
         ${(sec.concepts || []).length ? `
           <div>
@@ -11255,5 +11255,8 @@ function renderHcv() {
       });
   }
 }
+
+init();
+
 
 
