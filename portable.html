@@ -1654,7 +1654,7 @@ window.JEE_MASTER_NOTES = {"meta":{"totalUnits":54,"verifiedChecks":54,"gapFille
 (function(){
   const DATA = window.JEE_STUDY_DATA;
 
-  const EXAM_TARGET_MS = new Date("2027-01-20T00:00:00+05:30").getTime();
+  const EXAM_TARGET_MS = new Date("2027-01-22T00:00:00+05:30").getTime();
   function getCD() {
     const diff = Math.max(0, EXAM_TARGET_MS - Date.now());
     const t = Math.floor(diff / 1000);
@@ -1741,7 +1741,7 @@ window.JEE_MASTER_NOTES = {"meta":{"totalUnits":54,"verifiedChecks":54,"gapFille
       .sort((a,b) => b.aggregateShare - a.aggregateShare).slice(0, 6);
     const v = document.getElementById('view-hub');
     const cd = getCD();
-    const cdHtml = '<div class="countdown-strip" id="examCountdownStrip"><div class="cd-info"><span class="cd-kicker">JEE Main 2027 · Session 1 Countdown</span><span class="cd-title">'+(cd.done?'Exam Day is Here — Best of Luck!':'Target Date: 20 January 2027')+'</span><span class="cd-sub">Live timer in IST · focus on Tier A &amp; high-ROI chapters first</span></div><div class="cd-units tabular"><div class="cd-box"><span class="cd-num" id="cdDays">'+p2(cd.days)+'</span><span class="cd-lbl">Days</span></div><div class="cd-box"><span class="cd-num" id="cdHours">'+p2(cd.hours)+'</span><span class="cd-lbl">Hrs</span></div><div class="cd-box"><span class="cd-num" id="cdMins">'+p2(cd.mins)+'</span><span class="cd-lbl">Min</span></div><div class="cd-box"><span class="cd-num" id="cdSecs">'+p2(cd.secs)+'</span><span class="cd-lbl">Sec</span></div></div></div>';
+    const cdHtml = '<div class="countdown-strip" id="examCountdownStrip"><div class="cd-info"><span class="cd-kicker">JEE Main 2027 · Session 1 Countdown</span><span class="cd-title">'+(cd.done?'Exam Day is Here — Best of Luck!':'Target Date: 22 January 2027')+'</span><span class="cd-sub">Live timer in IST · focus on Tier A &amp; high-ROI chapters first</span></div><div class="cd-units tabular"><div class="cd-box"><span class="cd-num" id="cdDays">'+p2(cd.days)+'</span><span class="cd-lbl">Days</span></div><div class="cd-box"><span class="cd-num" id="cdHours">'+p2(cd.hours)+'</span><span class="cd-lbl">Hrs</span></div><div class="cd-box"><span class="cd-num" id="cdMins">'+p2(cd.mins)+'</span><span class="cd-lbl">Min</span></div><div class="cd-box"><span class="cd-num" id="cdSecs">'+p2(cd.secs)+'</span><span class="cd-lbl">Sec</span></div></div></div>';
     v.innerHTML = '<div class="page-wrap">' + cdHtml
       + '<div class="hub-hero">'
       + '<div class="card hero-main"><div>'

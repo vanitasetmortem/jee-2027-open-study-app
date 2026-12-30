@@ -200,7 +200,7 @@ const STATUS_WEIGHT = {
   mastered: 1,
 };
 
-const EXAM_TARGET_MS = new Date("2027-01-20T00:00:00+05:30").getTime();
+const EXAM_TARGET_MS = new Date("2027-01-22T00:00:00+05:30").getTime();
 
 function getCountdownParts() {
   const diff = Math.max(0, EXAM_TARGET_MS - Date.now());
@@ -1609,10 +1609,10 @@ function renderHub() {
   const view = document.getElementById("view-hub");
   view.innerHTML = `
     <div class="page-wrap">
-      <div class="countdown-strip" id="examCountdownStrip" aria-label="Countdown to JEE Main 2027 January 20">
+      <div class="countdown-strip" id="examCountdownStrip" aria-label="Countdown to JEE Main 2027 January 22">
         <div class="cd-info">
           <span class="cd-kicker">JEE Main 2027 · Session 1 Countdown</span>
-          <span class="cd-title">${cd.done ? "Exam Day is Here — Best of Luck!" : "Target Date: 20 January 2027"}</span>
+          <span class="cd-title">${cd.done ? "Exam Day is Here — Best of Luck!" : "Target Date: 22 January 2027"}</span>
           <span class="cd-sub">Live timer in IST · focus on Tier A &amp; high-ROI chapters first</span>
         </div>
         <div class="cd-units tabular">
@@ -3294,7 +3294,7 @@ function renderPlan() {
           <div class="plan-kpi">
             <span class="plan-kpi-lbl">Target Exam Date</span>
             <span class="plan-kpi-val">${countdown.days} days</span>
-            <span class="plan-kpi-sub">20 January 2027 (IST)</span>
+            <span class="plan-kpi-sub">22 January 2027 (IST)</span>
           </div>
         </div>
       </div>
@@ -6328,7 +6328,7 @@ function init() {
     resizeTimer = setTimeout(() => renderPdfPage(currentPage, currentDocName), 180);
   });
 
-  // Live countdown ticker to 20 January 2027 (00:00 IST)
+  // Live countdown ticker to 22 January 2027 (00:00 IST)
   const tickCountdown = () => {
     const dEl = document.getElementById("cdDays");
     if (!dEl) return;
