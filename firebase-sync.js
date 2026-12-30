@@ -37,6 +37,10 @@ let currentUser = null;
 let dirtySlots = new Set();
 let knownCloudSlots = new Set();
 let pushTimer = null;
+let retryTimer = null;
+let retryAttempt = 0;
+let lastPullAt = 0;
+let reconciling = false;
 let suppressLocalMark = false;
 let syncState = {
   status: "signed_out", // signed_out | loading | syncing | synced | offline | error
@@ -202,7 +206,7 @@ function updateSyncUI() {
         ? `<img src="${escapeAttr(u.photoURL)}" alt="" class="auth-avatar" referrerpolicy="no-referrer" />`
         : `<span class="auth-avatar auth-avatar-fallback">${escapeAttr((label || "U")[0].toUpperCase())}</span>`;
       btn.classList.add("signed-in");
-      btn.title = `${u.email || "Google account"} · ${syncState.status === "synced" ? "Synced " + formatSyncTime(syncState.lastSyncAt) : syncState.message || syncState.status}`;
+      btn.title = `${u.email || "Google account"} · Auto-sync ON · ${syncState.status === "synced" ? "Synced " + formatSyncTime(syncState.lastSyncAt) : syncState.message || syncState.status}`;
       btn.innerHTML = `${avatar}<span class="auth-btn-label">${escapeAttr(label)}</span><span class="${dotClass}" aria-hidden="true"></span>`;
     } else {
       btn.classList.remove("signed-in");
@@ -236,10 +240,10 @@ export function renderCloudSyncCard(hostEl) {
 
   if (u) {
     const statusLabel =
-      syncState.status === "syncing" ? "Syncing changes…" :
-      syncState.status === "offline" ? "Offline — queued locally" :
-      syncState.status === "error" ? (syncState.message || "Sync issue") :
-      `Synced · ${formatSyncTime(syncState.lastSyncAt)}`;
+      syncState.status === "syncing" ? "Auto-syncing…" :
+      syncState.status === "offline" ? "Offline — will auto-sync" :
+      syncState.status === "error" ? (syncState.message || "Retrying auto-sync…") :
+      `Auto-sync ON · ${formatSyncTime(syncState.lastSyncAt)}`;
     const badgeClass =
       syncState.status === "syncing" ? "sync-pill syncing" :
       syncState.status === "offline" || syncState.status === "error" ? "sync-pill warn" :
@@ -260,7 +264,7 @@ export function renderCloudSyncCard(hostEl) {
         <span class="${badgeClass}">${escapeAttr(statusLabel)}</span>
       </div>
       <div class="sync-card-meta">
-        Automatically syncs chapter status, notes, bookmarks, mock logs, mistakes, flashcards, custom tests, Vault Chemistry, and Daily 129 across Chrome, phone &amp; iPad.
+        Auto-sync runs continuously on save, tab focus, iPad/phone wake, reconnect, and live updates — keeping chapter status, notes, bookmarks, mock logs, mistakes, flashcards, custom tests, Vault Chemistry, and Daily 129 in sync across all devices.
       </div>
       <div class="sync-card-actions">
         <button class="btn-primary" id="syncNowBtn" type="button">Sync Now</button>
@@ -539,6 +543,7 @@ async function pullAndReconcile(user) {
   }
 
   const now = Date.now();
+  lastPullAt = now;
   const finalMeta = readMeta();
   finalMeta.lastSyncAt = now;
   writeMeta(finalMeta);
@@ -580,6 +585,7 @@ function attachRealtimeListener(user) {
       });
       if (appliedSlots.length > 0) {
         const now = Date.now();
+        lastPullAt = now;
         const m = readMeta();
         m.lastSyncAt = now;
         writeMeta(m);
@@ -593,10 +599,22 @@ function attachRealtimeListener(user) {
   );
 }
 
+function scheduleRetry() {
+  clearTimeout(retryTimer);
+  const delays = [8000, 20000, 45000];
+  const delay = delays[Math.min(retryAttempt, delays.length - 1)];
+  retryAttempt += 1;
+  retryTimer = setTimeout(() => {
+    if (currentUser && navigator.onLine && dirtySlots.size > 0) {
+      flushDirty();
+    }
+  }, delay);
+}
+
 export async function flushDirty() {
   if (!fb || !currentUser || dirtySlots.size === 0) return;
   if (!navigator.onLine) {
-    setStatus({ status: "offline", message: "Offline — will sync when online" });
+    setStatus({ status: "offline", message: "Offline — will auto-sync" });
     return;
   }
   const slots = Array.from(dirtySlots);
@@ -612,6 +630,8 @@ export async function flushDirty() {
       const ts = Number(meta.lastTs[slot] || Date.now());
       await writeSlotDoc(currentUser.uid, slot, raw, ts);
     }
+    retryAttempt = 0;
+    clearTimeout(retryTimer);
     const now = Date.now();
     const m = readMeta();
     m.lastSyncAt = now;
@@ -622,8 +642,9 @@ export async function flushDirty() {
     const offline = !navigator.onLine;
     setStatus({
       status: offline ? "offline" : "error",
-      message: offline ? "Offline — queued locally" : "Sync failed — will retry",
+      message: offline ? "Offline — will auto-sync" : "Retrying auto-sync…",
     });
+    if (!offline) scheduleRetry();
   }
 }
 
@@ -638,7 +659,7 @@ export function markDirty(storageKey) {
   if (!currentUser) return;
   clearTimeout(pushTimer);
   setStatus({ status: "syncing", message: "" });
-  pushTimer = setTimeout(() => { flushDirty(); }, 1800);
+  pushTimer = setTimeout(() => { flushDirty(); }, 800);
 }
 
 export async function syncNow() {
@@ -646,6 +667,8 @@ export async function syncNow() {
     await signIn();
     return;
   }
+  if (reconciling) return;
+  reconciling = true;
   setStatus({ status: "syncing", message: "" });
   try {
     await ensureFirebase();
@@ -654,8 +677,27 @@ export async function syncNow() {
   } catch {
     setStatus({
       status: navigator.onLine ? "error" : "offline",
-      message: navigator.onLine ? "Sync failed — try again" : "Offline — will sync when online",
+      message: navigator.onLine ? "Sync failed — will retry" : "Offline — will auto-sync",
     });
+  } finally {
+    reconciling = false;
+  }
+}
+
+async function autoReconcileIfDue(minGapMs = 8000) {
+  if (!currentUser || !navigator.onLine || reconciling) return;
+  if (dirtySlots.size > 0) {
+    await flushDirty();
+  }
+  if (Date.now() - lastPullAt < minGapMs) return;
+  reconciling = true;
+  try {
+    await ensureFirebase();
+    await pullAndReconcile(currentUser);
+  } catch {
+    // stay quiet during background auto-sync blips
+  } finally {
+    reconciling = false;
   }
 }
 
@@ -714,6 +756,7 @@ export async function signIn() {
 export async function signOutUser() {
   try {
     clearTimeout(pushTimer);
+    clearTimeout(retryTimer);
     if (fb && currentUser && dirtySlots.size > 0 && navigator.onLine) {
       await flushDirty();
     }
@@ -721,6 +764,8 @@ export async function signOutUser() {
     currentUser = null;
     dirtySlots.clear();
     knownCloudSlots.clear();
+    retryAttempt = 0;
+    lastPullAt = 0;
     setStatus({ status: "signed_out", user: null, message: "", fallbackUrl: "", fallbackMsg: "" });
     if (typeof window.jeeToast === "function") window.jeeToast("Signed out — local progress stays safe on this device");
   } catch (err) {
@@ -740,22 +785,39 @@ export function initSync() {
     }
   });
   window.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden" && currentUser && dirtySlots.size > 0) {
-      flushDirty();
+    if (document.visibilityState === "hidden") {
+      if (currentUser && dirtySlots.size > 0) flushDirty();
+    } else if (document.visibilityState === "visible") {
+      autoReconcileIfDue(8000);
     }
+  });
+  window.addEventListener("pagehide", () => {
+    if (currentUser && dirtySlots.size > 0) flushDirty();
+  });
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) autoReconcileIfDue(2000);
+  });
+  window.addEventListener("focus", () => {
+    autoReconcileIfDue(10000);
   });
   window.addEventListener("online", () => {
     if (currentUser) syncNow();
   });
+  // Silent heartbeat catches dropped WebSockets on mobile/iPad Safari.
+  setInterval(() => {
+    if (document.visibilityState === "visible" && navigator.onLine && currentUser) {
+      autoReconcileIfDue(55000);
+    }
+  }, 60000);
   // Warm up Firebase auth listener silently in the background (never blocks boot).
   if (navigator.onLine) {
     const start = () => {
       ensureFirebase().catch(() => {});
     };
     if ("requestIdleCallback" in window) {
-      requestIdleCallback(start, { timeout: 2500 });
+      requestIdleCallback(start, { timeout: 1500 });
     } else {
-      setTimeout(start, 900);
+      setTimeout(start, 600);
     }
   }
 }

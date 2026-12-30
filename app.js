@@ -255,10 +255,32 @@ function loadState() {
 }
 
 let state = loadState();
+const SYNC_KEY_TO_SLOT = {
+  jee2027_open_studio_v1: "studio",
+  "jee2027.vaultErrors": "vaultErrors",
+  "jee2027.vaultAnswers": "vaultAnswers",
+  "jee2027.vaultMastered": "vaultMastered",
+  "jee2027.vaultBankAns": "vaultBankAns",
+  "jee2027.vaultBankErr": "vaultBankErr",
+  "jee2027.vaultPapers": "vaultPapers",
+  jee2027_daily129_answers_v2: "daily129",
+};
+function stampLocalSync(key) {
+  const slot = SYNC_KEY_TO_SLOT[key];
+  if (!slot) return;
+  try {
+    const meta = JSON.parse(localStorage.getItem("jee2027_sync_meta_v1") || "null") || {};
+    meta.lastTs = meta.lastTs && typeof meta.lastTs === "object" ? meta.lastTs : {};
+    meta.lastTs[slot] = Date.now();
+    localStorage.setItem("jee2027_sync_meta_v1", JSON.stringify(meta));
+  } catch {}
+  window.jeeCloudSync?.markDirty(key);
+}
+
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    window.jeeCloudSync?.markDirty(STORAGE_KEY);
+    stampLocalSync(STORAGE_KEY);
   } catch {
     // ignore storage quota errors
   }
@@ -6042,6 +6064,10 @@ function init() {
     const active = document.querySelector(".view.active")?.id?.replace("view-", "") || "hub";
     if (active === "hub" || active === "plan" || active === "practice" || active === "marathon" || active === "vault" || active === "daily129" || active === "saved") {
       switchView(active);
+    } else if (active === "reader" && slots.includes("studio")) {
+      const sel = document.getElementById("chapterStatusSelect");
+      const ch = getActiveReaderChapter?.();
+      if (sel && ch) sel.value = state.status?.[ch.id] || "not_started";
     }
     toast("Synced progress from your Google account");
   });
@@ -6852,7 +6878,7 @@ function ovLoadJsonStore(key, fallback) {
 function ovSaveJsonStore(key, val) {
   try {
     localStorage.setItem(key, JSON.stringify(val));
-    window.jeeCloudSync?.markDirty(key);
+    stampLocalSync(key);
   } catch {}
 }
 function ovRich(raw) {
@@ -9983,7 +10009,7 @@ try {
 function saveDaily129Answers() {
   try {
     localStorage.setItem("jee2027_daily129_answers_v2", JSON.stringify(daily129State.answersByDate));
-    window.jeeCloudSync?.markDirty("jee2027_daily129_answers_v2");
+    stampLocalSync("jee2027_daily129_answers_v2");
   } catch (_) {}
 }
 
