@@ -5733,6 +5733,8 @@ function renderSaved() {
         </div>
       </div>
 
+      <div class="card admin-users-card" id="adminUsersCard" style="display:none"></div>
+
       <div class="saved-grid">
         <div class="card">
           <div class="section-head" style="margin-top:0">
@@ -5827,6 +5829,7 @@ function renderSaved() {
     }
   });
   window.jeeCloudSync?.renderCloudSyncCard(document.getElementById("cloudSyncCard"));
+  window.jeeCloudSync?.renderAdminUsersCard(document.getElementById("adminUsersCard"));
 }
 
 // ==================== GLOBAL INSTANT SEARCH ====================

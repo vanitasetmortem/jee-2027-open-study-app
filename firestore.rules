@@ -5,22 +5,23 @@ rules_version = '2';
 //     uid: string (required, immutable, == userId, 1..128)
 //     email: string (required, immutable, valid email, <= 320)
 //     displayName: string (optional, <= 120)
-//     photoURL: string (optional, empty or http/https URL, <= 2048)
+//     photoURL: string (optional, empty or https URL, <= 2048)
 //     createdAt: timestamp (required, immutable)
 //     updatedAt: timestamp (required)
 //
 //   Subcollection /users/{userId}/sync/{slot} (ID: allowlisted slot name) ->
 //     uid: string (required, immutable, == userId, 1..128)
 //     slot: string (required, immutable, == slot path param, allowlisted enum)
-//     json: string (required, JSON blob string, <= 800000 chars)
-//     clientTs: number (required, >= 0)
+//     json: string (required, JSON blob string, 2..800000 chars)
+//     clientTs: int (required, 0..request.time+24h)
 //     createdAt: timestamp (required, immutable)
 //     updatedAt: timestamp (required)
 //
 // Access Matrix:
 //   /users/{userId} ->
-//     get, delete: owner only (request.auth.uid == userId)
-//     list: denied
+//     get: owner or verified admin (chawhanpiyush5979@gmail.com)
+//     list: verified admin only (chawhanpiyush5979@gmail.com)
+//     delete: owner only (request.auth.uid == userId)
 //     create: owner only, uid == userId, email == verified token email, valid schema, server timestamps
 //     update: owner only, valid schema, uid/email/createdAt immutable, server updatedAt
 //   /users/{userId}/sync/{slot} ->
@@ -38,6 +39,12 @@ service cloud.firestore {
 
     function isOwner(userId) {
       return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.get('email', '') == 'chawhanpiyush5979@gmail.com';
     }
 
     function hasRequiredFields(fields) {
@@ -118,8 +125,9 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      allow get, delete: if isOwner(userId);
-      allow list: if false;
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow delete: if isOwner(userId);
       allow create: if isOwner(userId)
         && isValidUser(request.resource.data, userId)
         && request.resource.data.uid == request.auth.uid

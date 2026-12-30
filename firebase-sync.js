@@ -6,6 +6,8 @@ const FB_BASE = `https://www.gstatic.com/firebasejs/${FB_VER}`;
 const CONFIG_URL = "./firebase-applet-config.json?v=54";
 const SYNC_META_KEY = "jee2027_sync_meta_v1";
 const AUTH_UID_KEY = "jee2027_auth_uid_v1";
+const ADMIN_EMAIL = "chawhanpiyush5979@gmail.com";
+const ADMIN_SEEN_KEY = "jee2027_admin_seen_uids_v1";
 const MAX_JSON_CHARS = 790000; // safely below 800,000 firestore.rules limit
 
 export const SYNC_SLOTS = [
@@ -34,6 +36,10 @@ const OperationType = {
 let fb = null; // loaded Firebase modules + instances
 let initPromise = null;
 let unsubSnapshot = null;
+let unsubAdminUsers = null;
+let adminUsers = [];
+let adminNewUids = new Set();
+let adminFirstSnapDone = false;
 let currentUser = null;
 let dirtySlots = new Set();
 let knownCloudSlots = new Set();
@@ -239,8 +245,130 @@ function updateAuthGateUI() {
   }
 }
 
+function isCurrentAdmin(u = currentUser || syncState.user) {
+  return Boolean(
+    u &&
+    u.email &&
+    String(u.email).toLowerCase() === ADMIN_EMAIL &&
+    (u.emailVerified === undefined ? true : Boolean(u.emailVerified))
+  );
+}
+
+function formatIST(val) {
+  if (!val) return "—";
+  let ms = 0;
+  if (typeof val?.toMillis === "function") ms = val.toMillis();
+  else if (typeof val === "number") ms = val;
+  else if (typeof val === "string") ms = Date.parse(val) || 0;
+  if (!ms) return "—";
+  try {
+    return new Date(ms).toLocaleString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "numeric",
+      month: "short",
+      hour: "numeric",
+      minute: "2-digit",
+    }) + " IST";
+  } catch {
+    return new Date(ms).toLocaleString();
+  }
+}
+
+function tsMillis(val) {
+  if (!val) return 0;
+  if (typeof val?.toMillis === "function") return val.toMillis();
+  if (typeof val === "number") return val;
+  if (typeof val === "string") return Date.parse(val) || 0;
+  return 0;
+}
+
+function readSeenUids() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(ADMIN_SEEN_KEY) || "null");
+    if (Array.isArray(arr)) return new Set(arr.map(String));
+  } catch {}
+  return null;
+}
+
+function saveSeenUids(set) {
+  try {
+    localStorage.setItem(ADMIN_SEEN_KEY, JSON.stringify(Array.from(set)));
+  } catch {}
+}
+
+function updateAdminNavBadge() {
+  const navSaved = document.getElementById("navSaved");
+  if (!navSaved) return;
+  navSaved.classList.toggle("has-new-user", isCurrentAdmin() && adminNewUids.size > 0);
+}
+
+export function renderAdminUsersCard(hostEl) {
+  const host = hostEl || document.getElementById("adminUsersCard");
+  if (!host) return;
+  if (!isCurrentAdmin()) {
+    host.style.display = "none";
+    host.innerHTML = "";
+    return;
+  }
+  host.style.display = "flex";
+  const newCount = adminNewUids.size;
+  const rows = adminUsers.map((u) => {
+    const isNew = adminNewUids.has(u.uid);
+    const name = u.displayName || shortEmail(u.email);
+    const avatar = u.photoURL && /^https:\/\//.test(u.photoURL)
+      ? `<img src="${escapeAttr(u.photoURL)}" alt="" class="admin-user-avatar" referrerpolicy="no-referrer" />`
+      : `<div class="admin-user-avatar admin-user-avatar-fb">${escapeAttr((name || "U")[0].toUpperCase())}</div>`;
+    return `
+      <div class="admin-user-row${isNew ? " is-new" : ""}">
+        <div class="admin-user-main">
+          ${avatar}
+          <div>
+            <div class="admin-user-name">
+              <span>${escapeAttr(name)}</span>
+              ${isNew ? `<span class="admin-new-badge">NEW</span>` : ""}
+            </div>
+            <div class="admin-user-email">${escapeAttr(u.email || "")}</div>
+          </div>
+        </div>
+        <div class="admin-user-times tabular">
+          <span>Joined: ${escapeAttr(formatIST(u.createdAt))}</span>
+          <span>Last active: ${escapeAttr(formatIST(u.updatedAt))}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  host.innerHTML = `
+    <div class="admin-head">
+      <div class="admin-title-row">
+        <h2 class="admin-title">Signed-In Users (Admin)</h2>
+        <span class="sync-pill ok tabular">${adminUsers.length} total</span>
+        ${newCount > 0 ? `<span class="admin-new-badge">${newCount} NEW</span>` : ""}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${newCount > 0 ? `<button class="btn-subtle" id="adminMarkSeenBtn" type="button">Mark all seen</button>` : ""}
+        <button class="btn-subtle" id="adminRefreshUsersBtn" type="button">Refresh</button>
+      </div>
+    </div>
+    <div class="admin-sub">Visible only to <strong>${ADMIN_EMAIL}</strong>. Live toast alerts fire automatically whenever a new Google account signs in.</div>
+    <div class="admin-users-list">
+      ${rows || `<div class="empty-state">${adminFirstSnapDone ? "No users recorded yet." : "Loading signed-in users…"}</div>`}
+    </div>
+  `;
+  host.querySelector("#adminMarkSeenBtn")?.addEventListener("click", () => {
+    saveSeenUids(new Set(adminUsers.map((u) => u.uid)));
+    adminNewUids.clear();
+    updateAdminNavBadge();
+    renderAdminUsersCard(host);
+  });
+  host.querySelector("#adminRefreshUsersBtn")?.addEventListener("click", () => {
+    refreshAdminUsers();
+  });
+}
+
 function updateSyncUI() {
   updateAuthGateUI();
+  updateAdminNavBadge();
   const btn = document.getElementById("authTopBtn");
   if (btn) {
     const u = syncState.user;
@@ -273,6 +401,8 @@ function updateSyncUI() {
 
   const card = document.getElementById("cloudSyncCard");
   if (card) renderCloudSyncCard(card);
+  const adminCard = document.getElementById("adminUsersCard");
+  if (adminCard) renderAdminUsersCard(adminCard);
 }
 
 export function renderCloudSyncCard(hostEl) {
@@ -384,6 +514,13 @@ async function ensureFirebase() {
         try { unsubSnapshot(); } catch {}
         unsubSnapshot = null;
       }
+      if (unsubAdminUsers) {
+        try { unsubAdminUsers(); } catch {}
+        unsubAdminUsers = null;
+      }
+      adminUsers = [];
+      adminNewUids.clear();
+      adminFirstSnapDone = false;
       currentUser = user || null;
       knownCloudSlots.clear();
 
@@ -404,6 +541,7 @@ async function ensureFirebase() {
         user: {
           uid: user.uid,
           email: user.email || "",
+          emailVerified: Boolean(user.emailVerified),
           displayName: user.displayName || "",
           photoURL: user.photoURL || "",
         },
@@ -416,6 +554,7 @@ async function ensureFirebase() {
         await upsertProfile(user);
         await pullAndReconcile(user);
         attachRealtimeListener(user);
+        if (isCurrentAdmin(user)) attachAdminUsersListener(user);
       } catch (err) {
         const offline = !navigator.onLine || /offline|network/i.test(String(err?.message || ""));
         setStatus({
@@ -649,6 +788,87 @@ function attachRealtimeListener(user) {
   );
 }
 
+function handleAdminUsersSnapshot(snap) {
+  const list = [];
+  snap.forEach((d) => {
+    const data = d.data() || {};
+    list.push({
+      uid: d.id,
+      email: data.email || "",
+      displayName: data.displayName || "",
+      photoURL: data.photoURL || "",
+      createdAt: data.createdAt || null,
+      updatedAt: data.updatedAt || null,
+    });
+  });
+  list.sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
+
+  const seen = readSeenUids();
+  const newlyFound = [];
+  if (seen === null) {
+    // First visit on this device: mark only current admin as seen so any other signed-in user shows as NEW!
+    const initSeen = new Set([currentUser?.uid].filter(Boolean));
+    for (const u of list) {
+      if (!initSeen.has(u.uid)) {
+        adminNewUids.add(u.uid);
+        newlyFound.push(u);
+      }
+    }
+    saveSeenUids(initSeen);
+  } else {
+    for (const u of list) {
+      if (!seen.has(u.uid) && !adminNewUids.has(u.uid)) {
+        adminNewUids.add(u.uid);
+        newlyFound.push(u);
+      }
+    }
+  }
+
+  adminUsers = list;
+  adminFirstSnapDone = true;
+  updateAdminNavBadge();
+  const host = document.getElementById("adminUsersCard");
+  if (host) renderAdminUsersCard(host);
+
+  if (newlyFound.length > 0 && typeof window.jeeToast === "function") {
+    if (newlyFound.length === 1) {
+      const u = newlyFound[0];
+      window.jeeToast(`New user signed in: ${u.displayName || u.email} (${u.email})`);
+    } else {
+      window.jeeToast(`${newlyFound.length} new users signed in — open Saved to view`);
+    }
+  }
+}
+
+function attachAdminUsersListener(user) {
+  if (!isCurrentAdmin(user) || !fb) return;
+  if (unsubAdminUsers) {
+    try { unsubAdminUsers(); } catch {}
+    unsubAdminUsers = null;
+  }
+  const { db, fsMod } = fb;
+  const colRef = fsMod.collection(db, "users");
+  unsubAdminUsers = fsMod.onSnapshot(
+    colRef,
+    (snap) => handleAdminUsersSnapshot(snap),
+    (err) => {
+      handleFirestoreError(err, OperationType.LIST, "users");
+    }
+  );
+}
+
+async function refreshAdminUsers() {
+  if (!isCurrentAdmin() || !fb) return;
+  const { db, fsMod } = fb;
+  try {
+    const snap = await fsMod.getDocs(fsMod.collection(db, "users"));
+    handleAdminUsersSnapshot(snap);
+    if (typeof window.jeeToast === "function") window.jeeToast("User list refreshed");
+  } catch (err) {
+    handleFirestoreError(err, OperationType.LIST, "users");
+  }
+}
+
 function scheduleRetry() {
   clearTimeout(retryTimer);
   const delays = [8000, 20000, 45000];
@@ -812,6 +1032,13 @@ export async function signOutUser() {
     }
     if (fb) await fb.authMod.signOut(fb.auth);
     try { localStorage.removeItem(AUTH_UID_KEY); } catch {}
+    if (unsubAdminUsers) {
+      try { unsubAdminUsers(); } catch {}
+      unsubAdminUsers = null;
+    }
+    adminUsers = [];
+    adminNewUids.clear();
+    adminFirstSnapDone = false;
     currentUser = null;
     dirtySlots.clear();
     knownCloudSlots.clear();
@@ -917,6 +1144,7 @@ window.jeeCloudSync = {
   flushDirty,
   getStatus,
   renderCloudSyncCard,
+  renderAdminUsersCard,
   updateSyncUI,
 };
 
