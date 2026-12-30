@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private profile metadata for the signed-in learner (owner-only).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID (immutable, equals document ID).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "description": "Learner Google email address (owner-only PII).",
+          "maxLength": 320,
+          "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the signed-in chip.",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Optional Google avatar URL (http/https or empty string).",
+          "maxLength": 2048
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when the profile was first created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Firestore server timestamp of last sign-in or sync."
+        }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "SyncSlot": {
+      "title": "Progress Sync Slot",
+      "description": "Owner-only JSON snapshot for one localStorage persistence key synced across devices.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner (immutable).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "slot": {
+          "type": "string",
+          "description": "Allowlisted persistence slot name matching the document ID.",
+          "enum": [
+            "studio",
+            "vaultErrors",
+            "vaultAnswers",
+            "vaultMastered",
+            "vaultBankAns",
+            "vaultBankErr",
+            "vaultPapers",
+            "daily129"
+          ]
+        },
+        "json": {
+          "type": "string",
+          "description": "JSON-serialized localStorage payload for this slot (bounded under 1 MiB).",
+          "maxLength": 800000
+        },
+        "clientTs": {
+          "type": "number",
+          "description": "Client epoch milliseconds timestamp used for cross-device merge precedence.",
+          "minimum": 0
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Firestore server timestamp when this slot was first created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Firestore server timestamp of last write."
+        }
+      },
+      "required": ["uid", "slot", "json", "clientTs", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private learner profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/sync/{slot}": {
+      "schema": "SyncSlot",
+      "description": "Per-key synced study progress documents for cross-device restoration."
+    }
+  }
+}

@@ -258,6 +258,7 @@ let state = loadState();
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.jeeCloudSync?.markDirty(STORAGE_KEY);
   } catch {
     // ignore storage quota errors
   }
@@ -5685,8 +5686,8 @@ function renderSaved() {
     <div class="page-wrap">
       <div class="section-head" style="margin-top:0">
         <div>
-          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Bookmarks, Notes & Local Backup</h1>
-          <div class="section-sub">Everything is stored locally in your browser—free, private, no account required.</div>
+          <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Account, Bookmarks, Notes &amp; Backup</h1>
+          <div class="section-sub">Everything works free offline in your browser — optionally sign in with Google to sync across Chrome, phone &amp; iPad.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-subtle" id="exportDataBtn">Export Progress JSON</button>
@@ -5694,6 +5695,19 @@ function renderSaved() {
             Import Backup
             <input type="file" id="importDataInput" accept="application/json" style="display:none" />
           </label>
+        </div>
+      </div>
+
+      <div class="card cloud-sync-card" id="cloudSyncCard">
+        <div class="sync-card-row">
+          <div>
+            <div class="sync-card-name">Google Cloud Sync (Optional)</div>
+            <div class="sync-card-email">Sign in with Gmail to keep all study &amp; test progress synced across Chrome, phone &amp; iPad.</div>
+          </div>
+          <span class="sync-pill">Local mode</span>
+        </div>
+        <div class="sync-card-actions">
+          <button class="btn-primary auth-google-cta" id="cardGoogleSignInBtn" type="button">Continue with Google</button>
         </div>
       </div>
 
@@ -5790,6 +5804,7 @@ function renderSaved() {
       toast("Invalid JSON backup file");
     }
   });
+  window.jeeCloudSync?.renderCloudSyncCard(document.getElementById("cloudSyncCard"));
 }
 
 // ==================== GLOBAL INSTANT SEARCH ====================
@@ -5994,6 +6009,41 @@ function init() {
     state.theme = state.theme === "dark" ? "light" : "dark";
     saveState();
     applyTheme();
+  });
+
+  // Google Sign-In & Cloud Sync
+  window.jeeToast = toast;
+  document.getElementById("authTopBtn")?.addEventListener("click", () => {
+    const status = window.jeeCloudSync?.getStatus?.();
+    if (status?.user) {
+      switchView("saved");
+    } else if (window.jeeCloudSync?.signIn) {
+      window.jeeCloudSync.signIn();
+    } else {
+      switchView("saved");
+    }
+  });
+  window.addEventListener("jee-open-saved-sync", () => {
+    switchView("saved");
+  });
+  window.addEventListener("jee-sync-applied", (e) => {
+    const slots = e?.detail?.slots || [];
+    if (slots.includes("studio")) {
+      state = loadState();
+      applyTheme();
+      updateTimerUI();
+    }
+    if (slots.includes("daily129")) {
+      try {
+        const v2 = JSON.parse(localStorage.getItem("jee2027_daily129_answers_v2") || "null");
+        if (v2 && typeof v2 === "object") daily129State.answersByDate = v2;
+      } catch {}
+    }
+    const active = document.querySelector(".view.active")?.id?.replace("view-", "") || "hub";
+    if (active === "hub" || active === "plan" || active === "practice" || active === "marathon" || active === "vault" || active === "daily129" || active === "saved") {
+      switchView(active);
+    }
+    toast("Synced progress from your Google account");
   });
 
   // Search
@@ -6800,7 +6850,10 @@ function ovLoadJsonStore(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; } catch { return fallback; }
 }
 function ovSaveJsonStore(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+    window.jeeCloudSync?.markDirty(key);
+  } catch {}
 }
 function ovRich(raw) {
   const s = String(raw || "");
@@ -9930,6 +9983,7 @@ try {
 function saveDaily129Answers() {
   try {
     localStorage.setItem("jee2027_daily129_answers_v2", JSON.stringify(daily129State.answersByDate));
+    window.jeeCloudSync?.markDirty("jee2027_daily129_answers_v2");
   } catch (_) {}
 }
 

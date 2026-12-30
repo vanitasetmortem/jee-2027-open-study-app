@@ -1,0 +1,154 @@
+rules_version = '2';
+
+// Assumed Data Model:
+//   Collection /users/{userId} (ID: Firebase Auth UID) ->
+//     uid: string (required, immutable, == userId, 1..128)
+//     email: string (required, immutable, valid email, <= 320)
+//     displayName: string (optional, <= 120)
+//     photoURL: string (optional, empty or http/https URL, <= 2048)
+//     createdAt: timestamp (required, immutable)
+//     updatedAt: timestamp (required)
+//
+//   Subcollection /users/{userId}/sync/{slot} (ID: allowlisted slot name) ->
+//     uid: string (required, immutable, == userId, 1..128)
+//     slot: string (required, immutable, == slot path param, allowlisted enum)
+//     json: string (required, JSON blob string, <= 800000 chars)
+//     clientTs: number (required, >= 0)
+//     createdAt: timestamp (required, immutable)
+//     updatedAt: timestamp (required)
+//
+// Access Matrix:
+//   /users/{userId} ->
+//     get, delete: owner only (request.auth.uid == userId)
+//     list: denied
+//     create: owner only, uid == userId, email == verified token email, valid schema, server timestamps
+//     update: owner only, valid schema, uid/email/createdAt immutable, server updatedAt
+//   /users/{userId}/sync/{slot} ->
+//     get, delete: owner only (request.auth.uid == userId) and valid allowlisted slot
+//     list: owner only (request.auth.uid == userId)
+//     create: owner only, valid slot, uid == userId, slot == path param, valid schema, server timestamps
+//     update: owner only, valid slot, valid schema, uid/slot/createdAt immutable, server updatedAt
+//   All other paths -> denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() <= 320
+        && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
+    }
+
+    function isValidOptionalPhotoUrl(data) {
+      return !('photoURL' in data)
+        || (data.photoURL is string
+          && data.photoURL.size() <= 2048
+          && (data.photoURL == '' || data.photoURL.matches("^https://.*")));
+    }
+
+    function isValidOptionalDisplayName(data) {
+      return !('displayName' in data)
+        || (data.displayName is string && data.displayName.size() <= 120);
+    }
+
+    function isValidUser(data, userId) {
+      return hasRequiredFields(['uid', 'email', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'email', 'displayName', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.uid == userId
+        && isValidEmail(data.email)
+        && isValidOptionalDisplayName(data)
+        && isValidOptionalPhotoUrl(data)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isAllowedSyncSlot(slot) {
+      return slot in [
+        'studio',
+        'vaultErrors',
+        'vaultAnswers',
+        'vaultMastered',
+        'vaultBankAns',
+        'vaultBankErr',
+        'vaultPapers',
+        'daily129'
+      ];
+    }
+
+    function isValidSyncSlot(data, userId, slot) {
+      return isAllowedSyncSlot(slot)
+        && hasRequiredFields(['uid', 'slot', 'json', 'clientTs', 'createdAt', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'slot', 'json', 'clientTs', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid.size() >= 1
+        && data.uid.size() <= 128
+        && data.uid == userId
+        && data.slot is string
+        && data.slot == slot
+        && data.json is string
+        && data.json.size() >= 2
+        && data.json.size() <= 800000
+        && data.clientTs is int
+        && data.clientTs >= 0
+        && data.clientTs <= request.time.toMillis() + 86400000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidUser(request.resource.data, userId)
+        && request.resource.data.uid == request.auth.uid
+        && request.auth.token.get('email_verified', false) == true
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidUser(request.resource.data, userId)
+        && areImmutableFieldsUnchanged(['uid', 'email', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      match /sync/{slot} {
+        allow get, delete: if isOwner(userId) && isAllowedSyncSlot(slot);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId)
+          && isValidSyncSlot(request.resource.data, userId, slot)
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidSyncSlot(request.resource.data, userId, slot)
+          && areImmutableFieldsUnchanged(['uid', 'slot', 'createdAt'])
+          && request.resource.data.updatedAt == request.time;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

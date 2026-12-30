@@ -408,7 +408,13 @@
     try { return JSON.parse(localStorage.getItem(STUDIO_KEY) || "{}") || {}; } catch { return {}; }
   }
   function writeStudio(obj) {
-    try { localStorage.setItem(STUDIO_KEY, JSON.stringify(obj)); } catch {}
+    try {
+      localStorage.setItem(STUDIO_KEY, JSON.stringify(obj));
+      const meta = JSON.parse(localStorage.getItem("jee2027_sync_meta_v1") || "null") || {};
+      meta.lastTs = meta.lastTs && typeof meta.lastTs === "object" ? meta.lastTs : {};
+      meta.lastTs.studio = Date.now();
+      localStorage.setItem("jee2027_sync_meta_v1", JSON.stringify(meta));
+    } catch {}
   }
   function applyTheme(t) {
     const theme = t || readStudio().theme || "light";
