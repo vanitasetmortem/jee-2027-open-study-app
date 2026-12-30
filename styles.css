@@ -4957,8 +4957,8 @@ html[data-theme="dark"] .mar-subj-tag.is-m { color: #FCD34D; }
 /* Daily 129 Interactive Options & Instant Feedback */
 .d129-opts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 10px;
+  grid-template-columns: 1fr;
+  gap: 9px;
   margin-top: 12px;
 }
 .d129-opt {
@@ -4969,14 +4969,14 @@ html[data-theme="dark"] .mar-subj-tag.is-m { color: #FCD34D; }
   height: auto;
   min-height: 44px;
   text-align: left;
-  padding: 11px 13px;
+  padding: 11px 14px;
   border-radius: 10px;
-  border: 1.5px solid var(--border);
-  background: var(--bg-card, var(--bg));
-  color: var(--ink, var(--text));
+  border: 1.5px solid var(--border-strong, var(--border));
+  background: var(--bg-elevated, var(--bg));
+  color: var(--ink);
   cursor: pointer;
-  font-size: 0.94rem;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 1.55;
   white-space: normal;
   overflow: visible;
   overflow-wrap: anywhere;
@@ -4988,8 +4988,9 @@ html[data-theme="dark"] .mar-subj-tag.is-m { color: #FCD34D; }
   white-space: normal;
   overflow-wrap: anywhere;
 }
-@media (max-width: 720px) {
-  .d129-opts { grid-template-columns: 1fr; }
+.d129-opt .katex {
+  max-width: 100%;
+  white-space: normal;
 }
 .d129-opt:hover {
   border-color: var(--accent);
