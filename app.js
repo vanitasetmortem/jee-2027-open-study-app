@@ -1,5 +1,26 @@
 const DATA = window.JEE_STUDY_DATA;
-const SEARCH_INDEX = window.JEE_SEARCH_INDEX || [];
+let SEARCH_INDEX = window.JEE_SEARCH_INDEX || [];
+let chemPyqPromise = null;
+function ensureChemPyqNotes(onReady) {
+  if (window.CHEM_PYQ_NOTES) return Promise.resolve(window.CHEM_PYQ_NOTES);
+  if (!chemPyqPromise) {
+    chemPyqPromise = loadScriptOnce("./data/chem-pyq-notes.js").then(() => window.CHEM_PYQ_NOTES);
+  }
+  if (onReady) chemPyqPromise.then(onReady).catch(() => {});
+  return chemPyqPromise;
+}
+let searchIdxPromise = null;
+function ensureSearchIndex(onReady) {
+  if (SEARCH_INDEX.length) return Promise.resolve(SEARCH_INDEX);
+  if (!searchIdxPromise) {
+    searchIdxPromise = loadScriptOnce("./data/search-index.js").then(() => {
+      SEARCH_INDEX = window.JEE_SEARCH_INDEX || [];
+      return SEARCH_INDEX;
+    });
+  }
+  if (onReady) searchIdxPromise.then(onReady).catch(() => {});
+  return searchIdxPromise;
+}
 const DRIVE_DATA = window.JEE_DRIVE_SYLLABUS || { meta: {}, folders: [], units: {}, deletions2027: {} };
 const MASTER_NOTES = window.JEE_MASTER_NOTES || { meta: {}, units: [] };
 const HB_CARDS = window.JEE_HANDBOOK_CARDS || { total: 0, byChapter: {} };
@@ -906,6 +927,13 @@ function renderChapterReader(ch, scrollSecIdx = null) {
   const hbCards = HB_CARDS.byChapter?.[ch.id] || [];
   const driveFiles = driveByHandbookId.get(ch.id) || [];
   const chemSlugs = HB_TO_CHEM_PYQ[ch.id] || [];
+  if (chemSlugs.length && !window.CHEM_PYQ_NOTES) {
+    ensureChemPyqNotes(() => {
+      if (activeView === "reader" && readerMode === "chapter" && getActiveReaderChapter()?.id === ch.id) {
+        renderChapterReader(ch);
+      }
+    });
+  }
   const chemAll = window.CHEM_PYQ_NOTES?.chapters || [];
   const chemMatches = chemSlugs.map((sl) => chemAll.find((x) => x.slug === sl)).filter(Boolean);
   const chapterGuides = getGuidesForHandbookCh(ch);
@@ -5830,7 +5858,13 @@ function runGlobalSearch(rawQuery) {
     if (chMatches.length >= 12) break;
   }
 
-  // 2) Full-text handbook hits across all 474 pages
+  // 2) Full-text handbook hits across all 474 pages (lazy-loads 650 KB index on first search)
+  if (!SEARCH_INDEX.length) {
+    ensureSearchIndex(() => {
+      const inp = document.getElementById("globalSearchInput");
+      if (inp && inp.value.trim().length >= 2) runGlobalSearch(inp.value);
+    });
+  }
   const pageHits = [];
   for (const entry of SEARCH_INDEX) {
     if (entry.t.toLowerCase().includes(qLower)) {
@@ -7001,6 +7035,11 @@ function ovGetLinkedAssets(ch) {
   const masterUnit = lk.masterUnit != null
     ? (window.JEE_MASTER_NOTES?.units || []).find((u) => u.subject === "Chemistry" && u.unit === lk.masterUnit) || null
     : null;
+  if ((lk.chemPyqSlugs || []).length && !window.CHEM_PYQ_NOTES) {
+    ensureChemPyqNotes(() => {
+      if (activeView === "vault") renderVault();
+    });
+  }
   const chemPyqAll = window.CHEM_PYQ_NOTES?.chapters || [];
   const chemPyqChs = (lk.chemPyqSlugs || []).map((sl) => chemPyqAll.find((x) => x.slug === sl)).filter(Boolean);
   const guideIdx = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
