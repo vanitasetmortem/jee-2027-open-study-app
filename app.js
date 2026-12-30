@@ -9963,8 +9963,10 @@ function renderDaily129() {
     let inputHtml = "";
     if (q.type === "MCQ") {
       const labels = ["A", "B", "C", "D"];
-      inputHtml = `<div class="d129-opts">` +
-        q.options.map((opt, oi) => {
+      const hasOpts = Array.isArray(q.options) && q.options.length > 0;
+      const optsList = hasOpts ? q.options : ["Option (A) / (1)", "Option (B) / (2)", "Option (C) / (3)", "Option (D) / (4)"];
+      inputHtml = `<div class="d129-opts ${hasOpts ? "" : "d129-opts-4"}">` +
+        optsList.map((opt, oi) => {
           const lbl = labels[oi];
           const picked = userAns === lbl;
           const rightAns = lbl === String(q.ans).trim().toUpperCase();
@@ -9975,22 +9977,31 @@ function renderDaily129() {
           }
           return `<button type="button" class="d129-opt ${stateCls}" data-qidx="${idx}" data-val="${lbl}">
             <span class="d129-radio">${lbl}</span>
-            <span>${formatDaily129Math(opt)}</span>
+            <span>${hasOpts ? formatDaily129Math(opt) : esc(opt)}</span>
           </button>`;
         }).join("") + `</div>`;
     } else {
       inputHtml = `<div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <label style="font-size:0.85rem;color:var(--text-muted);">Numerical Answer:</label>
+        <label style="font-size:0.85rem;color:var(--ink-muted);">Numerical Answer:</label>
         <input type="text" class="toc-search d129-num" data-qidx="${idx}" value="${esc(userAns)}" placeholder="Enter value…" style="max-width:150px;" />
         <button type="button" class="btn-subtle d129-num-check" data-qidx="${idx}">Check</button>
       </div>`;
     }
 
+    const qBodyHtml = q.img
+      ? `<div class="d129-img-wrap" data-d129-sub="${esc(q.sub)}" data-d129-img="${esc(q.img)}"><span class="an-muted-xs">Loading official PYQ…</span></div>`
+      : `<div style="font-size:0.97rem;line-height:1.55;">${formatDaily129Math(q.q)}</div>`;
+
     const showThisSol = Boolean(userAns) || daily129State.showSolutions;
     const solCls = !userAns ? "" : (isCorrect ? "is-correct" : "is-wrong");
+    const solImgHtml = (showThisSol && q.solImg)
+      ? `<div class="d129-img-wrap" style="margin-top:8px;" data-d129-sub="${esc(q.sub)}" data-d129-img="${esc(q.solImg)}"><span class="an-muted-xs">Loading official solution…</span></div>`
+      : "";
+    const solTextHtml = q.sol ? ` — ${formatDaily129Math(q.sol)}` : "";
     const solHtml = showThisSol ? `
       <div class="d129-sol-box ${solCls}">
-        <strong>${userAns ? (isCorrect ? "✓ Correct! " : "✗ Incorrect · ") : ""}Ans: ${esc(q.ans)}</strong> — ${formatDaily129Math(q.sol)}
+        <strong>${userAns ? (isCorrect ? "✓ Correct! " : "✗ Incorrect · ") : ""}Ans: ${esc(q.ans)}</strong>${solTextHtml}
+        ${solImgHtml}
       </div>` : "";
 
     return `
@@ -9998,11 +10009,11 @@ function renderDaily129() {
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:0.8rem;">
           <strong>Q${String(qNo).padStart(3, "0")}</strong>
           <span class="chip" style="padding:2px 8px;">${esc(q.subject)}</span>
-          <span style="color:var(--text-muted);">${esc(q.topic)} (${esc(q.share)})</span>
+          <span style="color:var(--ink-muted);">${esc(q.topic)} · ${esc(q.share)}</span>
           <span class="chip" style="padding:2px 8px;">${esc(q.type)}</span>
           ${statusBadge}
         </div>
-        <div style="font-size:0.97rem;line-height:1.55;">${formatDaily129Math(q.q)}</div>
+        ${qBodyHtml}
         ${inputHtml}
         ${solHtml}
       </div>`;
@@ -10100,13 +10111,30 @@ function renderDaily129() {
     const perm = await Notification.requestPermission();
     if (perm === "granted") {
       new Notification("JEE Main 2027 Daily 129 PYQs", {
-        body: "Today's 129-question mixed weightage sheet is ready!",
+        body: "Today's official JEE Main PYQ sheet is ready!",
       });
       showToast("Notifications enabled!");
     } else {
       showToast("Notification permission denied.");
     }
   });
+
+  // Hydrate official PYQ & solution images from bank/*.pk.json + q/*.bin
+  const imgEls = view.querySelectorAll("[data-d129-img]");
+  if (imgEls.length) {
+    Promise.all([qbLoadBank("p"), qbLoadBank("c"), qbLoadBank("m")]).then(() => {
+      imgEls.forEach((wrap) => {
+        const sub = wrap.dataset.d129Sub;
+        const rel = wrap.dataset.d129Img;
+        if (!sub || !rel) return;
+        qbLoadImgUrl(sub, rel).then((url) => {
+          if (url && document.body.contains(wrap)) {
+            wrap.innerHTML = `<img src="${url}" alt="Official JEE Main PYQ" class="d129-pyq-img" loading="lazy" />`;
+          }
+        }).catch(() => {});
+      });
+    }).catch(() => {});
+  }
 }
 
 // ==================== JEE MAIN 2026 SOLVED PAPERS & FORMULAS TAB ====================

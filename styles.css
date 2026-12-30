@@ -6255,3 +6255,23 @@ button, a, select, input, summary, .nav-tab, .chip, .prac-subtab, .plan-subtab, 
 }
 
 
+
+.d129-img-wrap {
+  margin: 8px 0 4px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  overflow-x: auto;
+}
+.d129-pyq-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.d129-opts-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 720px) {
+  .d129-opts-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
