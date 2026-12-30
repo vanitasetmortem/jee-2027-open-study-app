@@ -1648,7 +1648,7 @@ function renderHub() {
       <div class="hub-hero">
         <div class="card hero-main">
           <div>
-            <div class="hero-eyebrow">Free · Open · Offline-Ready · Zero Login</div>
+            <div class="hero-eyebrow">Google Synced · Chrome, Phone &amp; iPad</div>
             <h1 class="hero-title">JEE Main 2027 Study Studio</h1>
             <p class="hero-desc">
               Everything unified inside <strong>Study</strong> — 474-page Master Handbook, <strong>54 unit notes</strong>, <strong>77 NCERT chapter notes</strong>, <strong>25 Chem PYQ guides (1,721 items)</strong>, and <strong>93 illustrated visual guides</strong> — plus 83 Drive PDFs and 2024–2026 NTA weightage rankings.
@@ -3287,7 +3287,7 @@ function renderPlan() {
       <div class="plan-hero-card">
         <div class="plan-hero-top">
           <div>
-            <div class="hero-eyebrow">FREE · OPEN · OFFLINE-READY · ZERO LOGIN</div>
+            <div class="hero-eyebrow">GOOGLE SYNCED · CHROME, PHONE &amp; IPAD</div>
             <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin-top:2px">Weightage, 2027 Syllabus &amp; Study Plan</h1>
             <div class="section-sub">Combined NTA 2024–2026 weightage (${DATA.weightage.length} active ranks), official Oct 24, 2026 syllabus (${totalUnits} units), and ROI schedule in one workspace.</div>
           </div>
@@ -5517,7 +5517,7 @@ function renderPractice() {
           <div>
             <div class="hero-eyebrow">OPEN CBT · SCORES · MISTAKES · FLASHCARDS · STREAK</div>
             <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin-top:2px">Practice &amp; Performance Tracker</h1>
-            <div class="section-sub">100% free, zero-login, offline-ready — all scores, mistakes, flashcards &amp; logs back up in Saved → Export JSON.</div>
+            <div class="section-sub">Signed in with Google — all scores, mistakes, flashcards &amp; logs auto-sync across devices and back up in Saved → Export JSON.</div>
           </div>
           <div class="plan-hero-actions">
             <span class="prac-streak-chip">🔥 ${stStats.streak}d streak</span>
@@ -5709,7 +5709,7 @@ function renderSaved() {
       <div class="section-head" style="margin-top:0">
         <div>
           <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Account, Bookmarks, Notes &amp; Backup</h1>
-          <div class="section-sub">Everything works free offline in your browser — optionally sign in with Google to sync across Chrome, phone &amp; iPad.</div>
+          <div class="section-sub">Signed in with Google — all progress auto-syncs across Chrome, phone &amp; iPad.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn-subtle" id="exportDataBtn">Export Progress JSON</button>
@@ -5723,10 +5723,10 @@ function renderSaved() {
       <div class="card cloud-sync-card" id="cloudSyncCard">
         <div class="sync-card-row">
           <div>
-            <div class="sync-card-name">Google Cloud Sync (Optional)</div>
-            <div class="sync-card-email">Sign in with Gmail to keep all study &amp; test progress synced across Chrome, phone &amp; iPad.</div>
+            <div class="sync-card-name">Google Sign-In Required</div>
+            <div class="sync-card-email">Sign in with Gmail to keep all study &amp; test progress auto-synced across Chrome, phone &amp; iPad.</div>
           </div>
-          <span class="sync-pill">Local mode</span>
+          <span class="sync-pill warn">Signed out</span>
         </div>
         <div class="sync-card-actions">
           <button class="btn-primary auth-google-cta" id="cardGoogleSignInBtn" type="button">Continue with Google</button>
@@ -6260,6 +6260,7 @@ function init() {
 
   // Keyboard shortcuts
   window.addEventListener("keydown", (e) => {
+    if (document.documentElement.getAttribute("data-auth") !== "signed_in") return;
     const tag = (document.activeElement?.tagName || "").toLowerCase();
     const typing = tag === "input" || tag === "textarea" || tag === "select";
 

@@ -1,10 +1,11 @@
-// Optional Google Sign-In + cross-device Firestore progress sync.
-// Lazy-loaded after boot so iPad startup stays fast and offline mode works with zero login wall.
+// Mandatory Google Sign-In gate + continuous cross-device Firestore progress sync.
+// Initializes Firebase immediately so signed-in sessions unlock fast on reload.
 
 const FB_VER = "11.6.1";
 const FB_BASE = `https://www.gstatic.com/firebasejs/${FB_VER}`;
 const CONFIG_URL = "./firebase-applet-config.json?v=54";
 const SYNC_META_KEY = "jee2027_sync_meta_v1";
+const AUTH_UID_KEY = "jee2027_auth_uid_v1";
 const MAX_JSON_CHARS = 790000; // safely below 800,000 firestore.rules limit
 
 export const SYNC_SLOTS = [
@@ -192,7 +193,54 @@ function escapeAttr(s) {
   ));
 }
 
+function updateAuthGateUI() {
+  const html = document.documentElement;
+  const u = syncState.user;
+  const checking = syncState.status === "loading" && !u && !syncState.message && !syncState.fallbackUrl;
+  const mode = u ? "signed_in" : (checking ? "checking" : "signed_out");
+  html.setAttribute("data-auth", mode);
+  const shell = document.querySelector(".app-shell");
+  if (shell) shell.setAttribute("aria-hidden", u ? "false" : "true");
+
+  const btn = document.getElementById("authGateSignInBtn");
+  const label = document.getElementById("authGateBtnLabel");
+  if (btn && label) {
+    const busy = syncState.status === "loading";
+    btn.disabled = busy;
+    label.textContent = busy ? "Opening Google Sign-In…" : "Continue with Google";
+  }
+
+  const msgEl = document.getElementById("authGateMsg");
+  if (msgEl) {
+    if (syncState.message && !u) {
+      msgEl.style.display = "block";
+      msgEl.textContent = syncState.message;
+    } else {
+      msgEl.style.display = "none";
+      msgEl.textContent = "";
+    }
+  }
+
+  const retryBtn = document.getElementById("authGateRetryBtn");
+  if (retryBtn) {
+    const showRetry = !u && (syncState.status === "error" || syncState.status === "offline");
+    retryBtn.style.display = showRetry ? "inline-flex" : "none";
+  }
+
+  const fbEl = document.getElementById("authGateFallback");
+  if (fbEl) {
+    if (!u && syncState.fallbackUrl) {
+      fbEl.style.display = "flex";
+      fbEl.innerHTML = `<span>${escapeAttr(syncState.fallbackMsg || "Popup blocked or restricted inside this embedded frame.")}</span><a class="btn-subtle" href="${escapeAttr(syncState.fallbackUrl)}" target="_blank" rel="noopener noreferrer">Open in Browser to Sign In</a>`;
+    } else {
+      fbEl.style.display = "none";
+      fbEl.innerHTML = "";
+    }
+  }
+}
+
 function updateSyncUI() {
+  updateAuthGateUI();
   const btn = document.getElementById("authTopBtn");
   if (btn) {
     const u = syncState.user;
@@ -210,7 +258,7 @@ function updateSyncUI() {
       btn.innerHTML = `${avatar}<span class="auth-btn-label">${escapeAttr(label)}</span><span class="${dotClass}" aria-hidden="true"></span>`;
     } else {
       btn.classList.remove("signed-in");
-      btn.title = "Sign in with Google to sync study & test progress across Chrome, phone & iPad";
+      btn.title = "Sign in with Google to use JEE 2027 Study Studio";
       btn.innerHTML = `
         <svg class="auth-google-icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
           <path fill="#4285F4" d="M23.49 12.27c0-.82-.07-1.64-.22-2.43H12v4.61h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.79Z"/>
@@ -278,13 +326,13 @@ export function renderCloudSyncCard(hostEl) {
     host.innerHTML = `
       <div class="sync-card-row">
         <div>
-          <div class="sync-card-name">Google Cloud Sync (Optional)</div>
-          <div class="sync-card-email">Sign in with Gmail to keep all study &amp; test progress synced across Chrome, phone &amp; iPad.</div>
+          <div class="sync-card-name">Google Sign-In Required</div>
+          <div class="sync-card-email">Sign in with Gmail to use the app and keep all progress auto-synced across Chrome, phone &amp; iPad.</div>
         </div>
-        <span class="sync-pill">Local mode</span>
+        <span class="sync-pill warn">Signed out</span>
       </div>
       <div class="sync-card-meta">
-        Works 100% free and offline without signing in. When you sign in, your chapters, notes, mock scores, mistakes, Vault Chemistry, and Daily 129 sync privately to your Google account.
+        Your chapters, notes, mock scores, mistakes, Vault Chemistry, and Daily 129 sync privately under your Google account.
       </div>
       <div class="sync-card-actions">
         <button class="btn-primary auth-google-cta" id="cardGoogleSignInBtn" type="button">
@@ -340,6 +388,7 @@ async function ensureFirebase() {
       knownCloudSlots.clear();
 
       if (!user) {
+        try { localStorage.removeItem(AUTH_UID_KEY); } catch {}
         setStatus({
           status: "signed_out",
           user: null,
@@ -349,6 +398,7 @@ async function ensureFirebase() {
         return;
       }
 
+      try { localStorage.setItem(AUTH_UID_KEY, user.uid); } catch {}
       setStatus({
         status: "syncing",
         user: {
@@ -761,13 +811,14 @@ export async function signOutUser() {
       await flushDirty();
     }
     if (fb) await fb.authMod.signOut(fb.auth);
+    try { localStorage.removeItem(AUTH_UID_KEY); } catch {}
     currentUser = null;
     dirtySlots.clear();
     knownCloudSlots.clear();
     retryAttempt = 0;
     lastPullAt = 0;
     setStatus({ status: "signed_out", user: null, message: "", fallbackUrl: "", fallbackMsg: "" });
-    if (typeof window.jeeToast === "function") window.jeeToast("Signed out — local progress stays safe on this device");
+    if (typeof window.jeeToast === "function") window.jeeToast("Signed out — sign in with Google to continue");
   } catch (err) {
     console.warn("[Sync] Sign-out error:", err);
   }
@@ -777,9 +828,53 @@ export function getStatus() {
   return { ...syncState };
 }
 
+function startAuthCheck() {
+  const hasCached = (() => {
+    try { return Boolean(localStorage.getItem(AUTH_UID_KEY)); } catch { return false; }
+  })();
+  if (!navigator.onLine) {
+    setStatus({
+      status: "offline",
+      message: hasCached
+        ? "You appear offline — reconnect to verify your Google session, then tap Retry."
+        : "Connect to the internet once to sign in with Google.",
+    });
+    return;
+  }
+  if (hasCached) {
+    setStatus({ status: "loading", message: "", fallbackUrl: "", fallbackMsg: "" });
+  }
+  ensureFirebase().catch(() => {
+    setStatus({
+      status: "error",
+      message: navigator.onLine
+        ? "Could not reach Google Sign-In. Check your connection and tap Retry."
+        : "You appear offline — reconnect to sign in with Google.",
+    });
+  });
+}
+
 export function initSync() {
+  document.getElementById("authGateSignInBtn")?.addEventListener("click", () => signIn());
+  document.getElementById("authGateRetryBtn")?.addEventListener("click", () => startAuthCheck());
+  document.getElementById("authGateThemeBtn")?.addEventListener("click", () => {
+    const themeBtn = document.getElementById("themeToggleBtn");
+    if (themeBtn) {
+      themeBtn.click();
+    } else {
+      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    }
+  });
+
   updateSyncUI();
   window.addEventListener("storage", (e) => {
+    if (e.key === AUTH_UID_KEY && !e.newValue && currentUser) {
+      // Signed out in another tab
+      currentUser = null;
+      setStatus({ status: "signed_out", user: null, message: "" });
+      return;
+    }
     if (e.key && KEY_TO_SLOT.has(e.key)) {
       markDirty(e.key);
     }
@@ -802,6 +897,7 @@ export function initSync() {
   });
   window.addEventListener("online", () => {
     if (currentUser) syncNow();
+    else startAuthCheck();
   });
   // Silent heartbeat catches dropped WebSockets on mobile/iPad Safari.
   setInterval(() => {
@@ -809,17 +905,8 @@ export function initSync() {
       autoReconcileIfDue(55000);
     }
   }, 60000);
-  // Warm up Firebase auth listener silently in the background (never blocks boot).
-  if (navigator.onLine) {
-    const start = () => {
-      ensureFirebase().catch(() => {});
-    };
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(start, { timeout: 1500 });
-    } else {
-      setTimeout(start, 600);
-    }
-  }
+  // Start auth check right away so returning users unlock quickly.
+  startAuthCheck();
 }
 
 window.jeeCloudSync = {

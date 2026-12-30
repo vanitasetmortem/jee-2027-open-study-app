@@ -6492,3 +6492,145 @@ button, a, select, input, summary, .nav-tab, .chip, .prac-subtab, .plan-subtab, 
   }
 }
 
+/* ==================== MANDATORY GOOGLE SIGN-IN GATE (v57) ==================== */
+html[data-auth="signed_out"] body,
+html[data-auth="checking"] body {
+  overflow: hidden;
+}
+html[data-auth="signed_out"] .app-shell,
+html[data-auth="checking"] .app-shell {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+html[data-auth="signed_in"] .auth-gate {
+  display: none !important;
+}
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg);
+}
+.auth-gate-theme {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+.auth-gate-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 28px 26px 24px;
+  border-radius: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.auth-gate-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.auth-gate-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.auth-gate-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.auth-gate-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.auth-gate-sub {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+.auth-gate-checking {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+html[data-auth="checking"] .auth-gate-checking {
+  display: flex;
+}
+html[data-auth="checking"] .auth-gate-actions {
+  display: none;
+}
+.auth-gate-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.auth-gate-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 12px 16px;
+  font-size: 14.5px;
+  border-radius: 12px;
+}
+.auth-gate-retry {
+  width: 100%;
+  justify-content: center;
+  padding: 9px 14px;
+}
+.auth-gate-msg {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #c44b4b 10%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, #c44b4b 28%, var(--border));
+  color: #9e3131;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+[data-theme="dark"] .auth-gate-msg {
+  color: #f59c9c;
+}
+.auth-gate-fallback {
+  margin: 0;
+}
+.auth-gate-foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .auth-gate-card {
+    padding: 22px 18px 20px;
+  }
+  .auth-gate-title {
+    font-size: 21px;
+  }
+}
+
+

@@ -2,6 +2,15 @@
 // Supports both built-in FM-1 (75Q) and user-built Custom Tests (?pack=custom).
 // Free, open, zero-login, zero-lock runner with auto-sync to Open Study Studio localStorage.
 (() => {
+  try {
+    if (!localStorage.getItem("jee2027_auth_uid_v1")) {
+      window.location.replace("../");
+      return;
+    }
+  } catch {
+    window.location.replace("../");
+    return;
+  }
   const STUDIO_KEY = "jee2027_open_studio_v1";
   const CUSTOM_KEY = "jee2027_cbt_custom_v1";
   const SUB_NAMES = { p: "Physics", c: "Chemistry", m: "Maths" };
