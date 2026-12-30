@@ -9870,21 +9870,29 @@ function renderMarathon() {
 
 // ==================== DAILY 129 MIXED WEIGHTAGE PYQ TAB ====================
 let daily129State = {
+  selectedDate: null,
   subject: "All",
   qtype: "All",
   showKey: false,
   showSolutions: false,
-  answers: {},
+  answersByDate: {},
 };
 
 try {
-  const savedD129 = JSON.parse(localStorage.getItem("jee2027_daily129_answers_v1") || "{}");
-  if (savedD129 && typeof savedD129 === "object") daily129State.answers = savedD129;
+  const v2 = JSON.parse(localStorage.getItem("jee2027_daily129_answers_v2") || "null");
+  if (v2 && typeof v2 === "object") {
+    daily129State.answersByDate = v2;
+  } else {
+    const v1 = JSON.parse(localStorage.getItem("jee2027_daily129_answers_v1") || "{}");
+    if (v1 && typeof v1 === "object" && Object.keys(v1).length) {
+      daily129State.answersByDate = { "2026-12-29": v1 };
+    }
+  }
 } catch (_) {}
 
 function saveDaily129Answers() {
   try {
-    localStorage.setItem("jee2027_daily129_answers_v1", JSON.stringify(daily129State.answers));
+    localStorage.setItem("jee2027_daily129_answers_v2", JSON.stringify(daily129State.answersByDate));
   } catch (_) {}
 }
 
@@ -9903,16 +9911,25 @@ function formatDaily129Math(str) {
 
 function renderDaily129() {
   const view = document.getElementById("view-daily129");
-  const data = window.DAILY_129_DATA;
-  if (!view || !data || !Array.isArray(data.questions)) {
+  const sets = Array.isArray(window.DAILY_129_SETS) && window.DAILY_129_SETS.length
+    ? window.DAILY_129_SETS
+    : (window.DAILY_129_DATA ? [window.DAILY_129_DATA] : []);
+  if (!view || !sets.length) {
     if (view) view.innerHTML = `<div class="page-wrap"><div class="card"><h2>Daily 129 PYQs not loaded</h2></div></div>`;
     return;
   }
 
-  const allQs = data.questions;
+  if (!daily129State.selectedDate || !sets.some((s) => s.date === daily129State.selectedDate)) {
+    daily129State.selectedDate = sets[0].date;
+  }
+  const data = sets.find((s) => s.date === daily129State.selectedDate) || sets[0];
+  if (!daily129State.answersByDate[data.date]) daily129State.answersByDate[data.date] = {};
+  const dayAnswers = daily129State.answersByDate[data.date];
+
+  const allQs = data.questions || [];
   let score = 0, correct = 0, wrong = 0, attempted = 0;
   allQs.forEach((q, i) => {
-    const userAns = (daily129State.answers[i] ?? "").toString().trim();
+    const userAns = (dayAnswers[i] ?? "").toString().trim();
     if (!userAns) return;
     attempted++;
     if (userAns.toUpperCase() === String(q.ans).trim().toUpperCase()) {
@@ -9924,6 +9941,14 @@ function renderDaily129() {
     }
   });
 
+  const dayTabsHtml = sets.map((s, idx) => {
+    const sAns = daily129State.answersByDate[s.date] || {};
+    const sDone = Object.values(sAns).filter((v) => String(v || "").trim()).length;
+    const isAct = s.date === data.date;
+    const lbl = s.label || s.date;
+    return `<button type="button" class="chip ${isAct ? "active" : ""}" data-d129-date="${esc(s.date)}">${esc(lbl)}${sDone ? ` (${sDone}/${s.questions.length})` : ""}</button>`;
+  }).join("");
+
   const filtered = allQs
     .map((q, idx) => ({ q, idx }))
     .filter(({ q }) => (daily129State.subject === "All" || q.subject === daily129State.subject) &&
@@ -9931,7 +9956,7 @@ function renderDaily129() {
 
   const cards = filtered.map(({ q, idx }) => {
     const qNo = idx + 1;
-    const userAns = (daily129State.answers[idx] ?? "").toString().trim();
+    const userAns = (dayAnswers[idx] ?? "").toString().trim();
     const isCorrect = userAns && userAns.toUpperCase() === String(q.ans).trim().toUpperCase();
     const statusBadge = !userAns ? "" : isCorrect
       ? `<span style="color:#059669;font-weight:700;margin-left:auto;">✓ +4</span>`
@@ -9987,7 +10012,7 @@ function renderDaily129() {
 
   const keyHtml = daily129State.showKey ? `
     <div class="card" style="margin:16px 0;padding:16px;">
-      <h3 style="margin-top:0;">Complete Answer Key (Q001–Q129)</h3>
+      <h3 style="margin-top:0;">Complete Answer Key · ${esc(data.label || data.date)} (Q001–Q${allQs.length})</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;">
         ${allQs.map((q, i) => `<div style="display:flex;justify-content:space-between;padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:0.82rem;"><span>Q${String(i+1).padStart(3,"0")}</span><strong>${esc(q.ans)}</strong></div>`).join("")}
       </div>
@@ -9996,14 +10021,15 @@ function renderDaily129() {
   view.innerHTML = `
     <div class="page-wrap">
       <div class="card" style="margin-bottom:16px;padding:18px;">
-        <div class="hero-eyebrow">Updated Daily · Tier A Marks-Weightage Mix (${esc(data.date)})</div>
-        <h1 style="margin:4px 0 6px;">${esc(data.title)}</h1>
+        <div class="hero-eyebrow">Day-Wise Archive · ${sets.length} ${sets.length === 1 ? "Day" : "Days"} Available</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;">${dayTabsHtml}</div>
+        <h1 style="margin:4px 0 6px;">${esc(data.title)} (${esc(data.date)})</h1>
         <p style="margin:0 0 12px;color:var(--text-muted);">${esc(data.subtitle)}</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
-          <span class="chip">Attempted: <strong>${attempted}/129</strong></span>
-          <span class="chip">Score: <strong>${score} / 516</strong> (✓ ${correct} · ✗ ${wrong})</span>
+          <span class="chip">Attempted: <strong>${attempted}/${allQs.length}</strong></span>
+          <span class="chip">Score: <strong>${score} / ${allQs.length * 4}</strong> (✓ ${correct} · ✗ ${wrong})</span>
           <button class="btn-subtle" id="d129NotifyBtn">Enable Phone/Browser Reminder</button>
-          <button class="btn-subtle" id="d129ClearBtn">Reset Attempt</button>
+          <button class="btn-subtle" id="d129ClearBtn">Reset This Day</button>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           ${["All", "Physics", "Chemistry", "Mathematics"].map((s) =>
@@ -10022,6 +10048,9 @@ function renderDaily129() {
       <div id="d129List">${cards}</div>
     </div>`;
 
+  view.querySelectorAll("[data-d129-date]").forEach((b) => {
+    b.addEventListener("click", () => { daily129State.selectedDate = b.dataset.d129Date; renderDaily129(); });
+  });
   view.querySelectorAll("[data-d129-subj]").forEach((b) => {
     b.addEventListener("click", () => { daily129State.subject = b.dataset.d129Subj; renderDaily129(); });
   });
@@ -10031,14 +10060,14 @@ function renderDaily129() {
   view.querySelectorAll(".d129-opt").forEach((b) => {
     b.addEventListener("click", () => {
       const idx = Number(b.dataset.qidx);
-      daily129State.answers[idx] = daily129State.answers[idx] === b.dataset.val ? "" : b.dataset.val;
+      dayAnswers[idx] = dayAnswers[idx] === b.dataset.val ? "" : b.dataset.val;
       saveDaily129Answers();
       renderDaily129();
     });
   });
   view.querySelectorAll(".d129-num").forEach((inp) => {
     inp.addEventListener("change", () => {
-      daily129State.answers[Number(inp.dataset.qidx)] = inp.value.trim();
+      dayAnswers[Number(inp.dataset.qidx)] = inp.value.trim();
       saveDaily129Answers();
       renderDaily129();
     });
@@ -10047,7 +10076,7 @@ function renderDaily129() {
     btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.qidx);
       const inp = view.querySelector(`.d129-num[data-qidx="${idx}"]`);
-      daily129State.answers[idx] = (inp ? inp.value : "").trim();
+      dayAnswers[idx] = (inp ? inp.value : "").trim();
       saveDaily129Answers();
       renderDaily129();
     });
@@ -10061,7 +10090,7 @@ function renderDaily129() {
     renderDaily129();
   });
   document.getElementById("d129ClearBtn")?.addEventListener("click", () => {
-    daily129State.answers = {};
+    daily129State.answersByDate[data.date] = {};
     saveDaily129Answers();
     renderDaily129();
   });
