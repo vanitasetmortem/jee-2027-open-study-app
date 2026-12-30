@@ -4957,24 +4957,39 @@ html[data-theme="dark"] .mar-subj-tag.is-m { color: #FCD34D; }
 /* Daily 129 Interactive Options & Instant Feedback */
 .d129-opts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 10px;
   margin-top: 12px;
 }
 .d129-opt {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   width: 100%;
+  height: auto;
+  min-height: 44px;
   text-align: left;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border-radius: 10px;
   border: 1.5px solid var(--border);
   background: var(--bg-card, var(--bg));
-  color: var(--text);
+  color: var(--ink, var(--text));
   cursor: pointer;
-  font-size: 0.93rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
   transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.d129-opt > span:last-child {
+  flex: 1 1 0;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .d129-opts { grid-template-columns: 1fr; }
 }
 .d129-opt:hover {
   border-color: var(--accent);
