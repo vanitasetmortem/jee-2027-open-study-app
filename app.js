@@ -21,6 +21,28 @@ function ensureSearchIndex(onReady) {
   if (onReady) searchIdxPromise.then(onReady).catch(() => {});
   return searchIdxPromise;
 }
+let labsPromise = null;
+function ensureInteractiveLabs(onReady) {
+  if (window.JEE_LABS) {
+    if (onReady) onReady(window.JEE_LABS);
+    return Promise.resolve(window.JEE_LABS);
+  }
+  if (!labsPromise) {
+    labsPromise = loadScriptOnce("./interactive-labs.js?v=59").then(() => window.JEE_LABS);
+  }
+  if (onReady) labsPromise.then(onReady).catch(() => {});
+  return labsPromise;
+}
+const HB_LAB_COUNTS = {
+  P22: 2, // Wave Optics: YDSE + Malus's law
+  P21: 4, P20: 1,
+  P2: 2, P3: 3, P4: 2, P5: 1, P6: 1, P7: 2, P8: 1, P9: 4,
+  P10: 2, P11: 3, P12: 2, P13: 3, P14: 1, P15: 1, P16: 2,
+  P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 2,
+  M1: 3, M2: 2, M3: 1, M4: 1, M5: 1, M6: 2, M7: 1, M8: 2,
+  M9: 1, M10: 1, M11: 1, M12: 1, M13: 1, M14: 1, M15: 1,
+  M16: 1, M17: 2, M18: 1, M19: 4, M20: 1, M21: 2,
+};
 const DRIVE_DATA = window.JEE_DRIVE_SYLLABUS || { meta: {}, folders: [], units: {}, deletions2027: {} };
 const MASTER_NOTES = window.JEE_MASTER_NOTES || { meta: {}, units: [] };
 const HB_CARDS = window.JEE_HANDBOOK_CARDS || { total: 0, byChapter: {} };
@@ -988,9 +1010,10 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     groupedCards.get(sKey).push({ ...c, _gi: hbCards.indexOf(c) });
   }
 
-  // Aggregate NCERT formulas & traps count
+  // Aggregate NCERT formulas, traps & interactive models count
   const totalFormulas = ncertChapters.reduce((sum, x) => sum + (x.formulas?.length || 0), 0);
   const totalTraps = ncertChapters.reduce((sum, x) => sum + (x.traps?.length || 0), 0);
+  const labCount = HB_LAB_COUNTS[ch.id] || 0;
 
   const wrap = document.getElementById("chapterReaderWrap");
   wrap.innerHTML = `
@@ -1009,7 +1032,8 @@ function renderChapterReader(ch, scrollSecIdx = null) {
         </div>
         <div class="chr-hero-actions">
           <button class="btn-subtle" id="chrOpenPdfBtn">PDF p.${ch.startPage} ↗</button>
-          ${chapterGuides.length ? `<button class="btn-primary" id="chrOpenGuideBtn">Visual Guide &amp; Diagrams ↓</button>` : ""}
+          ${labCount ? `<button class="btn-primary" id="chrOpenLabsBtn">Interactive Models (${labCount}) ↓</button>` : ""}
+          ${chapterGuides.length ? `<button class="${labCount ? "btn-subtle" : "btn-primary"}" id="chrOpenGuideBtn">Visual Guide &amp; Diagrams ↓</button>` : ""}
         </div>
       </div>
 
@@ -1044,6 +1068,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     </div>
 
     <nav class="chr-jump-bar" aria-label="Jump within chapter">
+      ${labCount ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-labs">Interactive Models (${labCount})</button>` : ""}
       ${mnUnits.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-notes">Master Notes (${mnUnits.length})</button>` : ""}
       ${totalFormulas ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-formulas">Formulas (${totalFormulas})</button>` : ""}
       ${ncertChapters.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-concepts">Concepts &amp; Traps${totalTraps ? ` (${totalTraps})` : ""}</button>` : ""}
@@ -1146,6 +1171,8 @@ function renderChapterReader(ch, scrollSecIdx = null) {
         `).join("")}
       </section>
     ` : ""}
+
+    ${labCount ? `<div id="chrLabsHost"><section class="chr-section chr-labs-section" id="chr-sec-labs"><div class="vz-loading">Loading ${labCount} interactive model${labCount > 1 ? "s" : ""}…</div></section></div>` : ""}
 
     ${chapterGuides.length ? `
       <section class="chr-section" id="chr-sec-visualguide">
@@ -1258,6 +1285,23 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     activeSearchHighlight = "";
     renderPdfPage(ch.startPage, "handbook");
   });
+  document.getElementById("chrOpenLabsBtn")?.addEventListener("click", () => {
+    document.getElementById("chr-sec-labs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  if (labCount) {
+    ensureInteractiveLabs((labs) => {
+      if (activeView !== "reader" || readerMode !== "chapter" || getActiveReaderChapter()?.id !== ch.id) return;
+      const host = document.getElementById("chrLabsHost");
+      if (!host || !labs) return;
+      const html = labs.sectionHtml(ch.id, ch.title);
+      if (html) {
+        host.innerHTML = html;
+        labs.mount(host);
+      } else {
+        host.innerHTML = "";
+      }
+    });
+  }
   document.getElementById("chrOpenGuideBtn")?.addEventListener("click", () => {
     document.getElementById("chr-sec-visualguide")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
