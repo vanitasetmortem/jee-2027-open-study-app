@@ -1,0 +1,65 @@
+name: Daily 150 Official JEE Main PYQs
+
+on:
+  schedule:
+    # 02:00 UTC = 07:30 AM IST every day
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-daily-150:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate today's 150 Official PYQs
+        run: |
+          IST_DATE=$(TZ="Asia/Kolkata" date +"%Y-%m-%d")
+          IST_MON_DAY=$(TZ="Asia/Kolkata" date +"%b %-d")
+          NEXT_DAY=$(IST_DATE="$IST_DATE" python3 -c '
+          import json, os
+          p = "data/daily-129.js"
+          if not os.path.exists(p):
+              print(1)
+          else:
+              raw = open(p, encoding="utf-8").read()
+              sets = json.loads(raw.split("window.DAILY_129_SETS =", 1)[1].split(";\nwindow.DAILY_129_DATA", 1)[0].strip())
+              ist_date = os.environ["IST_DATE"]
+              existing = [s for s in sets if s.get("date") != ist_date]
+              print(len(existing) + 1)
+          ')
+          LABEL="Day ${NEXT_DAY} · ${IST_MON_DAY}"
+          echo "Generating ${LABEL} (${IST_DATE})..."
+          python3 scripts/gen_daily_pyq.py \
+            --date "${IST_DATE}" \
+            --label "${LABEL}" \
+            --per-subject 50 \
+            --num-per-subject 10
+          node --check data/daily-129.js
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/daily-129.js
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            IST_DATE=$(TZ="Asia/Kolkata" date +"%Y-%m-%d")
+            git commit -m "Auto-add ${IST_DATE} 150 official NTA JEE Main PYQs"
+            git push origin HEAD:main
+          fi
