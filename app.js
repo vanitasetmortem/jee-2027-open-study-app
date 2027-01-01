@@ -580,7 +580,7 @@ const marState = {
 };
 
 const RESUME_KEY = "jee2027_resume_v1";
-const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "chem100", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
+const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "chem100", "basics", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
 let resumeScrollTimer = 0;
 let resumeRestoringUntil = 0;
 let pendingReaderRestore = null; // { chId, y, mode }
@@ -717,6 +717,7 @@ function switchView(name, opts = {}) {
   if (name === "hub") renderHub();
   if (name === "labs") renderLabsExplorer();
   if (name === "chem100") renderChem100View(opts.chem100Tab || null);
+  if (name === "basics") renderBasicsView(opts.startDrill === true);
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
   if (name === "practice") renderPractice();
@@ -1837,6 +1838,7 @@ function renderHub() {
   const pad2 = (n) => String(n).padStart(2, "0");
   const liveFcCount = (() => { try { return buildFlashcardDeck().length; } catch { return 554; } })();
   const m175Banner = window.JEE_M175 ? window.JEE_M175.renderHubBanner(state.mockLogs, cd.days) : "";
+  const basicsCard = window.JEE_BASICS ? window.JEE_BASICS.renderHubCard() : "";
 
   const view = document.getElementById("view-hub");
   view.innerHTML = `
@@ -1856,6 +1858,7 @@ function renderHub() {
       </div>
 
       ${m175Banner}
+      ${basicsCard}
 
       <div class="hub-hero">
         <div class="card hero-main">
@@ -2092,6 +2095,8 @@ function renderHub() {
     planState.tab = "sprint175";
     switchView("plan");
   });
+  document.getElementById("hubOpenBasicsBtn")?.addEventListener("click", () => switchView("basics"));
+  document.getElementById("hubStartBasicsDrillBtn")?.addEventListener("click", () => switchView("basics", { startDrill: true }));
   document.getElementById("hubTodayActionBtn")?.addEventListener("click", (e) => {
     const b = e.currentTarget;
     if (b.dataset.m175Fav === "1" && typeof labsExplorerState !== "undefined") {
@@ -6347,7 +6352,7 @@ function applyHashRoute() {
       : (saved.scrollByView?.reader || 0);
     switchView("reader", { restoring: true, scrollY: readerY });
   }
-  else if (["labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129", "analysis"].includes(h)) {
+  else if (["basics", "chem100", "labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129", "analysis"].includes(h)) {
     if (h === "labs" && saved.labs && typeof labsExplorerState !== "undefined") Object.assign(labsExplorerState, saved.labs);
     if (h === "plan" && saved.planTab && typeof planState !== "undefined") planState.tab = saved.planTab;
     if (h === "daily129" && typeof daily129State !== "undefined") {
@@ -11489,6 +11494,31 @@ function renderChem100View(forceTab = null) {
     if (forceTab) C.openTab(forceTab, null, hooks);
     else C.render(hooks);
   });
+}
+
+function renderBasicsView(startDrill = false) {
+  const root = document.getElementById("view-basics");
+  if (!root || !window.JEE_BASICS) return;
+  window.JEE_BASICS.renderView(root, {
+    openLab: (key) => {
+      if (typeof labsExplorerState !== "undefined") {
+        labsExplorerState.subject = "all";
+        labsExplorerState.filter = "all";
+        labsExplorerState.query = "";
+        labsExplorerState.activeKey = key;
+      }
+      switchView("labs");
+    },
+    openStudy: (chId) => {
+      const target = chapterById.get(chId);
+      if (target) {
+        currentChapterId = target.id;
+        readerMode = "chapter";
+        switchView("reader");
+      }
+    },
+  });
+  if (startDrill) window.JEE_BASICS.startDrill();
 }
 
 init();

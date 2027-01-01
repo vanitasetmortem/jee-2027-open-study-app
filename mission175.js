@@ -131,6 +131,10 @@
             <span class="tabular">${st.best !== null ? `Best Mock: <strong>${st.best}/300</strong> (${st.gap > 0 ? `+${st.gap} to go` : "Hit!"})` : "No mocks logged yet — start Jan 1!"}</span>
           </div>
           <div class="prog-track"><div class="prog-fill" id="m175ProgFill" style="width:${pct}%;background:var(--accent)"></div></div>
+          <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;border-radius:10px;background:rgba(15,118,110,0.09);border:1px solid rgba(15,118,110,0.28);font-size:12.4px">
+            <span><strong>Don't know the basic formulas yet?</strong> Lock all <strong>46 core chapters &amp; 181 formulas</strong> first in 7 days.</span>
+            <button type="button" class="btn-xs" data-m175-jump="basics" style="color:#0f766e;border-color:rgba(15,118,110,0.45);font-weight:800">Open Basics Fast-Track →</button>
+          </div>
         </div>
 
         <div class="m175-grid-2">
