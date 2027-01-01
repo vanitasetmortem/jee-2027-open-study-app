@@ -400,8 +400,8 @@
 
   const CHAPTER_MAP = {
     // Physics (P1–P27)
-    P1: ["vernier"],
-    P2: ["projectile", "circular"],
+    P1: ["vernier", "errorbench"],
+    P2: ["projectile", "circular", "relmotion"],
     P3: ["incline", "atwood", "vcircle"],
     P4: ["vcircle", "spring"],
     P5: ["collision"],
@@ -409,10 +409,10 @@
     P7: ["gfield", "orbit"],
     P8: ["stressstrain"],
     P9: ["buoyancy", "bernoulli", "terminal", "capillary"],
-    P10: ["cooling", "radiation"],
+    P10: ["cooling", "radiation", "heatrod"],
     P11: ["ktg", "pv", "carnot"],
     P12: ["spring", "pendulum"],
-    P13: ["waves", "string", "doppler"],
+    P13: ["waves", "string", "doppler", "organpipe"],
     P14: ["efield", "gaussshell"],
     P15: ["rc", "capdielec"],
     P16: ["wheatstone", "galvconv", "rc"],
@@ -426,7 +426,7 @@
     P24: ["bohr"],
     P25: ["decay"],
     P26: ["pn", "zener", "gates"],
-    P27: ["vernier"],
+    P27: ["vernier", "errorbench"],
     // Chemistry (C1–C26)
     C1: ["stoich"],
     C2: ["orbital", "bohr"],

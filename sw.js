@@ -1,5 +1,5 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v75";
+const CACHE_NAME = "jee-2027-studio-v76";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -10,11 +10,13 @@ const PRECACHE_URLS = [
   "./basics.js?v=72",
   "./mission175.js?v=72",
   "./analysis.js?v=56",
-  "./app.js?v=75",
+  "./app.js?v=76",
+  "./phy100.js?v=76",
   "./chem100.js?v=75",
-  "./labs/engine.js?v=66",
+  "./labs/engine.js?v=76",
   "./labs/challenges.js?v=66",
   "./labs/physics.js?v=66",
+  "./labs/phy-drive.js?v=76",
   "./labs/chemistry.js?v=66",
   "./labs/inorganic.js?v=66",
   "./labs/chem-drive.js?v=75",
@@ -39,6 +41,7 @@ const PRECACHE_URLS = [
   "./data/solved-2026-index.js?v=41",
   "./vault/index.json",
   "./vault/chem-hq-reference.json",
+  "./vault/phy-hq-reference.json",
   "./bank/qtop.json",
   "./bank/solutions.json",
   "./cbt/index.html",
@@ -71,7 +74,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|basics\.js|basics-core\.js|mission175\.js|chem100\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
+  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|basics\.js|basics-core\.js|mission175\.js|phy100\.js|chem100\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
   if (isShell) {
     event.respondWith(
       fetch(event.request, { cache: "no-cache" }).then((resp) => {

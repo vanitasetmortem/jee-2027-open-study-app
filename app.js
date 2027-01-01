@@ -28,10 +28,11 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=66")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=76")
       .then(() => Promise.all([
         loadScriptOnce("./labs/challenges.js?v=66"),
         loadScriptOnce("./labs/physics.js?v=66"),
+        loadScriptOnce("./labs/phy-drive.js?v=76"),
         loadScriptOnce("./labs/chemistry.js?v=66"),
         loadScriptOnce("./labs/inorganic.js?v=66"),
         loadScriptOnce("./labs/chem-drive.js?v=75"),
@@ -42,6 +43,18 @@ function ensureInteractiveLabs(onReady) {
   }
   if (onReady) labsPromise.then(onReady).catch(() => {});
   return labsPromise;
+}
+let phy100Promise = null;
+function ensurePhy100(onReady) {
+  if (window.JEE_PHY100) {
+    if (onReady) onReady(window.JEE_PHY100);
+    return Promise.resolve(window.JEE_PHY100);
+  }
+  if (!phy100Promise) {
+    phy100Promise = loadScriptOnce("./phy100.js?v=76").then(() => window.JEE_PHY100);
+  }
+  if (onReady) phy100Promise.then(onReady).catch(() => {});
+  return phy100Promise;
 }
 let chem100Promise = null;
 function ensureChem100(onReady) {
@@ -56,11 +69,11 @@ function ensureChem100(onReady) {
   return chem100Promise;
 }
 const HB_LAB_COUNTS = {
-  P1: 1, P22: 3, // Wave Optics: YDSE + Diffraction + Malus's law
+  P1: 2, P22: 3, // Wave Optics: YDSE + Diffraction + Malus's law
   P21: 4, P20: 1,
-  P2: 2, P3: 3, P4: 2, P5: 1, P6: 2, P7: 2, P8: 1, P9: 4,
-  P10: 2, P11: 3, P12: 2, P13: 3, P14: 2, P15: 2, P16: 3,
-  P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 3, P27: 1,
+  P2: 3, P3: 3, P4: 2, P5: 1, P6: 2, P7: 2, P8: 1, P9: 4,
+  P10: 3, P11: 3, P12: 2, P13: 4, P14: 2, P15: 2, P16: 3,
+  P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 3, P27: 2,
   C1: 1, C2: 2, C3: 2, C4: 1, C5: 1, C6: 2, C7: 2, C8: 1,
   C9: 2, C10: 3, C11: 5, C12: 5, C13: 3, C14: 2, C15: 3, C16: 1,
   C17: 1, C18: 2, C19: 1, C20: 3, C21: 1, C22: 4, C23: 3, C24: 4,
@@ -581,7 +594,7 @@ const marState = {
 };
 
 const RESUME_KEY = "jee2027_resume_v1";
-const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "chem100", "basics", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
+const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "phy100", "chem100", "basics", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
 let resumeScrollTimer = 0;
 let resumeRestoringUntil = 0;
 let pendingReaderRestore = null; // { chId, y, mode }
@@ -717,6 +730,7 @@ function switchView(name, opts = {}) {
   });
   if (name === "hub") renderHub();
   if (name === "labs") renderLabsExplorer();
+  if (name === "phy100") renderPhy100View(opts.phy100Tab || null);
   if (name === "chem100") renderChem100View(opts.chem100Tab || null);
   if (name === "basics") renderBasicsView(opts.startDrill === true);
   if (name === "library") renderLibrary();
@@ -1874,13 +1888,14 @@ function renderHub() {
             <button class="btn-primary" id="hubResumeBtn">
               <span>Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500;white-space:nowrap">· p.${state.lastPage || 3}</span> →</span>
             </button>
+            <button class="btn-subtle" data-go="phy100">Physics HQ (6 SVGs)</button>
             <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
             <button class="btn-subtle" data-go="plan">Plan &amp; Weightage</button>
             <button class="btn-subtle" data-go="library">Theory PDFs (${DRIVE_DATA.meta.driveFiles || 83})</button>
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>74</strong> Unified Chapters</span>
-            <span><strong>117</strong> Interactive Labs</span>
+            <span><strong>121</strong> Interactive Labs</span>
             <span><strong>7,652</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
@@ -1943,10 +1958,10 @@ function renderHub() {
       <div class="subject-grid" style="margin:12px 0 10px">
         <div class="card subject-card" id="hubOpenLabsFavBtn" role="button" tabindex="0">
           <div class="subject-card-head">
-            <h3 style="color:var(--phy)">117 Studio Labs</h3>
-            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--phy)">★ 44 Favs</span>
+            <h3 style="color:var(--phy)">121 Studio Labs</h3>
+            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--phy)">★ 49 Favs</span>
           </div>
-          <p class="section-sub" style="margin:4px 0 8px">50 Physics · 32 Chemistry · 35 Maths · 66 Quick Checks · Live formulas, drag &amp; presets.</p>
+          <p class="section-sub" style="margin:4px 0 8px">54 Physics · 32 Chemistry · 35 Maths · 66 Quick Checks · Live formulas, drag &amp; presets.</p>
           <div style="font-size:12px;color:var(--phy);font-weight:600">Launch ★ JEE Favs →</div>
         </div>
         <div class="card subject-card" id="hubOpenChemHqBtn" role="button" tabindex="0">
@@ -1954,7 +1969,7 @@ function renderHub() {
             <h3 style="color:var(--chem)">Chem &amp; Vault HQ</h3>
             <span class="tabular" style="font-weight:700;font-size:12px;color:var(--chem)">All-in-One</span>
           </div>
-          <p class="section-sub" style="margin:4px 0 8px">26 chapters, 185 KaTeX formulas, 31 WebP + 559 SVGs, 6 atlases, 780 Qs &amp; 58 shift papers.</p>
+          <p class="section-sub" style="margin:4px 0 8px">26 chapters, 185 KaTeX formulas, 31 WebP + 563 SVGs, 6 atlases, 780 Qs &amp; 58 shift papers.</p>
           <div style="font-size:12px;color:var(--chem);font-weight:600">Open Chem &amp; Vault →</div>
         </div>
         <div class="card subject-card" id="hubOpenSprintBtn" role="button" tabindex="0">
@@ -6355,7 +6370,7 @@ function applyHashRoute() {
       : (saved.scrollByView?.reader || 0);
     switchView("reader", { restoring: true, scrollY: readerY });
   }
-  else if (["basics", "chem100", "labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129", "analysis"].includes(h)) {
+  else if (["basics", "phy100", "chem100", "labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129", "analysis"].includes(h)) {
     if (h === "labs" && saved.labs && typeof labsExplorerState !== "undefined") Object.assign(labsExplorerState, saved.labs);
     if (h === "plan" && saved.planTab && typeof planState !== "undefined") planState.tab = saved.planTab;
     if (h === "daily129" && typeof daily129State !== "undefined") {
@@ -11451,6 +11466,33 @@ function renderLabsExplorer() {
       }
     });
   }
+}
+
+function renderPhy100View(forceTab = null) {
+  const root = document.getElementById("view-phy100");
+  if (!root) return;
+  if (!window.JEE_PHY100) {
+    root.innerHTML = `<div class="c100-wrap"><div class="c100-loading">Loading Physics Master HQ…</div></div>`;
+  }
+  ensurePhy100((P) => {
+    if (!P) return;
+    P.render({
+      ensureLabs: ensureInteractiveLabs,
+      openStudyChapter: (chId) => {
+        const target = chapterById.get(chId);
+        if (target) { currentChapterId = target.id; readerMode = "chapter"; switchView("reader"); }
+      },
+      openLabInExplorer: (key) => {
+        if (typeof labsExplorerState !== "undefined") {
+          labsExplorerState.subject = "physics";
+          labsExplorerState.filter = "all";
+          labsExplorerState.query = "";
+          labsExplorerState.activeKey = key;
+        }
+        switchView("labs");
+      },
+    }, forceTab);
+  });
 }
 
 function renderChem100View(forceTab = null) {

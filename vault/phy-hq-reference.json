@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "title": "Physics Master HQ Reference (JEE Main 2027)",
+    "sourceNote": "Original synthesis of universal JEE Main Physics laws, formulas, special cases, graph rules, NTA Unit-20 experimental skills & traps covering all 27 in-syllabus chapters (Communication Systems excluded).",
+    "updated": "2027-01-01"
+  },
+  "chapters": [
+    { "id": "P1", "title": "Units, Dimensions & Errors", "branch": "Mechanics & Errors", "weight": "High", "formula": "$\\frac{\\Delta Z}{Z} = |a|\\frac{\\Delta A}{A} + |b|\\frac{\\Delta B}{B} + |c|\\frac{\\Delta C}{C}$", "mustKnow": "Least count = 1 MSD − 1 VSD (Vernier) or Pitch / N (Screw Gauge); always subtract zero error with sign.", "trap": "Fractional errors ADD even for division/negative powers; never subtract them!" },
+    { "id": "P2", "title": "Kinematics 1D, 2D & Vectors", "branch": "Mechanics & Errors", "weight": "High", "formula": "$R = \\frac{u^2\\sin 2\\theta}{g},\\; y = x\\tan\\theta\\left(1 - \\frac{x}{R}\\right)$", "mustKnow": "Complementary angles $\\theta$ and $90^\\circ-\\theta$ share equal range $R$; $T_1T_2 = 2R/g$ and $H_1/H_2 = \\tan^2\\theta$.", "trap": "For perpendicular landing on an incline, the velocity component along the incline hits zero." },
+    { "id": "P3", "title": "Laws of Motion & Friction", "branch": "Mechanics & Errors", "weight": "High", "formula": "$f_s \\le \\mu_s N,\\; a_{\\text{incline}} = g(\\sin\\theta - \\mu_k\\cos\\theta)$", "mustKnow": "Angle of repose $\\tan\\alpha = \\mu_s$; pseudo force $-m\\vec{a}_{\\text{frame}}$ applies only inside non-inertial frames.", "trap": "Static friction is self-adjusting (NOT always $\\mu_s N$) and can act in the direction of motion." },
+    { "id": "P4", "title": "Work, Energy & Power", "branch": "Mechanics & Errors", "weight": "High", "formula": "$W_{\\text{all}} = \\Delta K,\\; P = \\vec{F}\\cdot\\vec{v},\\; v_{\\text{bot}} = \\sqrt{5gR}$", "mustKnow": "For a vertical circle with a string, minimum speed at bottom is $\\sqrt{5gR}$ (rod: $\\sqrt{4gR}$).", "trap": "Tension does zero work on a pendulum bob; conservative force $F = -dU/dx$ points toward lower $U$." },
+    { "id": "P5", "title": "Centre of Mass & Collisions", "branch": "Mechanics & Errors", "weight": "High", "formula": "$e = \\frac{v_2 - v_1}{u_1 - u_2},\\; \\vec{r}_{\\text{cm}} = \\frac{\\sum m_i\\vec{r}_i}{\\sum m_i}$", "mustKnow": "Use negative mass for cavities; in 1D elastic collision of equal masses, velocities swap completely.", "trap": "Linear momentum is conserved when $F_{\\text{ext}} = 0$, even when kinetic energy drops ($e < 1$)." },
+    { "id": "P6", "title": "Rotational Dynamics (RBD)", "branch": "Mechanics & Errors", "weight": "Very High", "formula": "$a = \\frac{g\\sin\\theta}{1 + k^2/R^2},\\; L = I\\omega + m(\\vec{r}\\times\\vec{v}_{\\text{cm}})$", "mustKnow": "Parallel axis: $I = I_{\\text{cm}} + Md^2$. Pure rolling condition: $v_{\\text{cm}} = R\\omega$ and $a_{\\text{cm}} = R\\alpha$.", "trap": "Rolling race order: Solid Sphere finishes FIRST ($k^2/R^2 = 2/5$), Ring finishes LAST ($1$)." },
+    { "id": "P7", "title": "Gravitation", "branch": "Mechanics & Errors", "weight": "High", "formula": "$v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2}v_o,\\; T^2 \\propto r^3$", "mustKnow": "Inside uniform solid sphere $g \\propto r$; inside hollow shell $g = 0$ and $V = -GM/R$ is constant.", "trap": "Near-surface depth formula $g(1 - d/R)$ is exact; height $g(1 - 2h/R)$ works only for $h \\ll R$." },
+    { "id": "P8", "title": "Mechanical Properties of Solids", "branch": "Solids, Fluids & Heat", "weight": "Medium", "formula": "$Y = \\frac{FL}{A\\Delta L},\\; u = \\frac{1}{2}\\times\\text{Stress}\\times\\text{Strain}$", "mustKnow": "Thermal stress $= Y\\alpha\\Delta T$ (independent of length $L$); Poisson's ratio $-1 \\le \\sigma \\le 0.5$.", "trap": "Area under Stress–Strain is energy PER UNIT VOLUME ($\\text{J/m}^3$), not total elastic energy." },
+    { "id": "P9", "title": "Mechanical Properties of Fluids", "branch": "Solids, Fluids & Heat", "weight": "High", "formula": "$P + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{const},\\; h = \\frac{2S\\cos\\theta}{\\rho g r}$", "mustKnow": "Soap bubble excess pressure $4S/R$ (drop: $2S/R$); terminal speed $v_t \\propto r^2(\\rho - \\sigma)/\\eta$.", "trap": "A capillary tube shorter than $h$ never overflows — the liquid rises to the rim and increases radius $R$." },
+    { "id": "P10", "title": "Thermal Properties & Heat Transfer", "branch": "Solids, Fluids & Heat", "weight": "High", "formula": "$H = \\frac{kA\\Delta T}{L} = \\frac{\\Delta T}{R_{\\text{th}}},\\; \\lambda_m T = b$", "mustKnow": "Series rods share equal $H$ ($R_{\\text{eq}} = R_1 + R_2$); Stefan's law $P = e\\sigma A T^4$.", "trap": "Wien's law uses Kelvin $T$ only; Newton's cooling $\\frac{dT}{dt} = -k(T-T_0)$ requires small $(T-T_0)$." },
+    { "id": "P11", "title": "KTG & Thermodynamics", "branch": "Solids, Fluids & Heat", "weight": "Very High", "formula": "$PV^\\gamma = \\text{const},\\; \\eta = 1 - \\frac{T_C}{T_H},\\; v_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$", "mustKnow": "Speeds: $v_{\\text{rms}} : v_{\\text{avg}} : v_{\\text{mp}} = \\sqrt{3} : \\sqrt{8/\\pi} : \\sqrt{2}$. Adiabatic slope $= \\gamma \\times$ isothermal slope.", "trap": "Carnot efficiency needs Kelvin; $C_p - C_v = R$ holds for 1 mol of ideal gas regardless of process." },
+    { "id": "P12", "title": "Simple Harmonic Motion", "branch": "Waves & SHM", "weight": "High", "formula": "$a = -\\omega^2 x,\\; T = 2\\pi\\sqrt{\\frac{m}{k}},\\; v = \\omega\\sqrt{A^2 - x^2}$", "mustKnow": "Cutting a spring to length $L/n$ multiplies spring constant to $nk$; time from $0$ to $A/2$ is $T/12$.", "trap": "Total time from $A/2$ to $A$ is $T/6$ (NOT $T/12$!) — always read phase angles on the circle." },
+    { "id": "P13", "title": "Waves on String & Sound", "branch": "Waves & SHM", "weight": "High", "formula": "$v = \\sqrt{\\frac{T}{\\mu}},\\; v_{\\text{sound}} = \\sqrt{\\frac{\\gamma RT}{M}},\\; f_{\\text{obs}} = f\\frac{v \\pm v_o}{v \\mp v_s}$", "mustKnow": "Closed pipe gives ODD harmonics only ($v/4L, 3v/4L, \\dots$); open pipe gives ALL ($nv/2L$); beats $= |f_1 - f_2|$.", "trap": "Speed of sound in an ideal gas is independent of pressure $P$ at constant temperature $T$." },
+    { "id": "P14", "title": "Electrostatics & Gauss's Law", "branch": "Electricity & Magnetism", "weight": "Very High", "formula": "$\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{in}}}{\\varepsilon_0},\\; E_{\\text{dipole,axial}} = \\frac{2kp}{r^3}$", "mustKnow": "Uniform charged sphere: $E_{\\text{in}} \\propto r$, $E_{\\text{out}} \\propto 1/r^2$; conductor surface $E = \\sigma/\\varepsilon_0$.", "trap": "Flux uses $q_{\\text{enclosed}}$ only, while $\\vec{E}$ at any point on the Gaussian surface includes ALL charges." },
+    { "id": "P15", "title": "Capacitance", "branch": "Electricity & Magnetism", "weight": "High", "formula": "$C = \\frac{K\\varepsilon_0 A}{d},\\; U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}$", "mustKnow": "Inserting dielectric $K$: battery connected ($V$ const) $\\Rightarrow Q, C, U$ scale $\\times K$; disconnected ($Q$ const) $\\Rightarrow V, E, U$ divide by $K$.", "trap": "Connecting two capacitors dissipates heat $\\Delta H = \\frac{1}{2}\\frac{C_1 C_2}{C_1+C_2}(V_1 - V_2)^2$ — energy is NOT conserved!" },
+    { "id": "P16", "title": "Current Electricity", "branch": "Electricity & Magnetism", "weight": "Very High", "formula": "$I = n e A v_d,\\; R = \\frac{mL}{ne^2\\tau A},\\; P_{\\max} \\text{ at } r = R$", "mustKnow": "Ammeter shunt $S = \\frac{I_g G}{I - I_g}$; voltmeter multiplier $R = \\frac{V}{I_g} - G$; fuse $I^2 \\propto r^3$ (length-independent!).", "trap": "Heating a conductor lowers relaxation time $\\tau$ (raising $R$), whereas semiconductors decrease $R$." },
+    { "id": "P17", "title": "Moving Charges & Magnetism", "branch": "Electricity & Magnetism", "weight": "Very High", "formula": "$\\vec{F} = q(\\vec{v}\\times\\vec{B}),\\; r = \\frac{mv\\sin\\theta}{qB},\\; p = \\frac{2\\pi m v\\cos\\theta}{qB}$", "mustKnow": "Ring axis field peaks at $x = \\pm R/\\sqrt{2}$; long solenoid $B = \\mu_0 n I$ (ends: $\\mu_0 n I / 2$).", "trap": "Magnetic field inside a hollow cylindrical conductor is zero; it does zero work on moving charges." },
+    { "id": "P18", "title": "Electromagnetic Induction", "branch": "Electricity & Magnetism", "weight": "High", "formula": "$\\varepsilon = -N\\frac{d\\Phi_B}{dt},\\; \\varepsilon_{\\text{rod}} = Bv\\ell,\\; U = \\frac{1}{2}LI^2$", "mustKnow": "Rotating rod about one end: $\\varepsilon = \\frac{1}{2}B\\omega\\ell^2$; RL growth $I = I_0(1 - e^{-t/\\tau})$, $\\tau = L/R$.", "trap": "Initial rate of current growth $(dI/dt)_0 = V/L$ does NOT depend on resistance $R$." },
+    { "id": "P19", "title": "Alternating Current", "branch": "Electricity & Magnetism", "weight": "High", "formula": "$Z = \\sqrt{R^2 + (X_L - X_C)^2},\\; \\omega_0 = \\frac{1}{\\sqrt{LC}},\\; P = V_{\\text{rms}}I_{\\text{rms}}\\cos\\phi$", "mustKnow": "Resonance makes $Z = R$ (min), $I$ max, $\\cos\\phi = 1$; quality factor $Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$.", "trap": "Pure inductor or capacitor draws wattless current ($\\cos\\phi = 0$, average power = 0 over full cycle)." },
+    { "id": "P20", "title": "Electromagnetic Waves", "branch": "Optics, Modern & Semi", "weight": "High", "formula": "$c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\frac{E_0}{B_0},\\; I = \\frac{1}{2}\\varepsilon_0 c E_0^2$", "mustKnow": "Radiation pressure: $I/c$ (absorbed), $2I/c$ (reflected); $\\vec{E}\\times\\vec{B}$ gives propagation direction.", "trap": "Order of $\\lambda$: Radio > Micro > IR > Visible > UV > X-ray > Gamma (energy increases opposite!)." },
+    { "id": "P21", "title": "Ray Optics & Instruments", "branch": "Optics, Modern & Semi", "weight": "Very High", "formula": "$\\frac{1}{f} = (\\mu - 1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right),\\; \\mu = \\frac{\\sin[(A+\\delta_m)/2]}{\\sin(A/2)}$", "mustKnow": "Thin prism $\\delta = (\\mu-1)A$; silvered lens $1/f_{\\text{eq}} = 2/f_L + 1/f_m$ (magnitude convention).", "trap": "Frequency NEVER changes on refraction; dipping a lens with $\\mu_g$ into liquid $\\mu_L > \\mu_g$ flips its nature!" },
+    { "id": "P22", "title": "Wave Optics", "branch": "Optics, Modern & Semi", "weight": "Very High", "formula": "$\\beta = \\frac{\\lambda D}{d},\\; I = I_0\\cos^2\\theta,\\; I_{\\max}/I_{\\min} = \\left(\\frac{\\sqrt{I_1}+\\sqrt{I_2}}{\\sqrt{I_1}-\\sqrt{I_2}}\\right)^2$", "mustKnow": "Single-slit central maxima width $= 2\\lambda D/a$; slab shift $= (\\mu - 1)tD/d$; Brewster $\\tan i_p = \\mu$.", "trap": "In single-slit diffraction, $a\\sin\\theta = \\lambda$ gives the FIRST MINIMA (opposite to YDSE maxima!)." },
+    { "id": "P23", "title": "Dual Nature (Photoelectric & de Broglie)", "branch": "Optics, Modern & Semi", "weight": "Very High", "formula": "$eV_0 = \\frac{hc}{\\lambda} - \\phi_0,\\; E(\\text{eV}) = \\frac{12400}{\\lambda(\\text{\\AA})},\\; \\lambda_e = \\frac{12.27}{\\sqrt{V}}\\text{ \\AA}$", "mustKnow": "Slope of $V_0$ vs $\\nu$ is $h/e$ (universal for ALL metals); saturation current $\\propto$ intensity.", "trap": "Stopping potential $V_0$ and $K_{\\max}$ are COMPLETELY independent of light intensity & source distance!" },
+    { "id": "P24", "title": "Atoms (Rutherford & Bohr)", "branch": "Optics, Modern & Semi", "weight": "High", "formula": "$E_n = -13.6\\frac{Z^2}{n^2}\\text{ eV},\\; r_n = 0.529\\frac{n^2}{Z}\\text{ \\AA}$", "mustKnow": "Scaling: $r \\propto n^2/Z$, $v \\propto Z/n$, $E \\propto Z^2/n^2$, $T \\propto n^3/Z^2$; spectral lines $= n(n-1)/2$.", "trap": "First excitation potential of H is $10.2\\text{ V}$, while ionisation potential is $13.6\\text{ V}$." },
+    { "id": "P25", "title": "Nuclei & Radioactivity", "branch": "Optics, Modern & Semi", "weight": "High", "formula": "$R = R_0 A^{1/3},\\; N = N_0 e^{-\\lambda t},\\; Q = \\Delta m \\times 931.5\\text{ MeV}$", "mustKnow": "Nuclear density ($\\sim 2.3\\times 10^{17}\\text{ kg/m}^3$) is independent of $A$; $Q = \\text{BE}_{\\text{prod}} - \\text{BE}_{\\text{react}}$.", "trap": "Don't flip $Q$: positive $Q$ means exothermic (mass decreases, product binding energy increases!)." },
+    { "id": "P26", "title": "Semiconductors & Logic Gates", "branch": "Optics, Modern & Semi", "weight": "Very High", "formula": "$n_e n_h = n_i^2,\\; \\overline{A\\cdot B} = \\bar{A} + \\bar{B},\\; \\overline{A + B} = \\bar{A}\\cdot\\bar{B}$", "mustKnow": "Si $E_g \\approx 1.1\\text{ eV}$, Ge $\\approx 0.7\\text{ eV}$; NAND & NOR are universal gates; Zener regulates in reverse breakdown.", "trap": "In reverse bias, depletion width & barrier potential INCREASE; full-wave rectifier doubles ripple frequency to $2f$." },
+    { "id": "P27", "title": "Experimental Skills (Unit 20)", "branch": "Optics, Modern & Semi", "weight": "Guaranteed", "formula": "$\\text{Reading} = \\text{MSR} + (\\text{CSD}\\times\\text{LC}) - \\text{Zero Error}$", "mustKnow": "Metre bridge minimizes % error at $l = 50\\text{ cm}$; resonance column $v = 2f(l_2 - l_1)$, $e = (l_2 - 3l_1)/2$.", "trap": "Negative zero error is subtracted, which ADDS its magnitude to the observed reading!" }
+  ],
+  "formulaGroups": [
+    {
+      "group": "Units, Errors & Mechanics",
+      "items": [
+        { "name": "Vernier / Screw Gauge LC", "tex": "$\\text{LC}_{\\text{VC}} = 1\\,\\text{MSD} - 1\\,\\text{VSD},\\quad \\text{LC}_{\\text{SG}} = \\frac{\\text{Pitch}}{N}$", "note": "True = Observed − (±Zero Error)" },
+        { "name": "Max Percentage Error", "tex": "$Z = \\frac{A^a B^b}{C^c} \\Rightarrow \\%\\Delta Z = |a|\\%\\Delta A + |b|\\%\\Delta B + |c|\\%\\Delta C$", "note": "Every term adds positively" },
+        { "name": "Projectile Equation & Max Height", "tex": "$y = x\\tan\\theta\\left(1-\\frac{x}{R}\\right),\\; H = \\frac{u^2\\sin^2\\theta}{2g},\\; T = \\frac{2u\\sin\\theta}{g}$", "note": "R max at 45°; R = 4H cot θ" },
+        { "name": "Projectile on Incline (α)", "tex": "$T = \\frac{2u\\sin(\\theta-\\alpha)}{g\\cos\\alpha},\\; R_{\\max} = \\frac{u^2}{g(1 + \\sin\\alpha)}$", "note": "Perpendicular hit ⇒ v_∥ = 0" },
+        { "name": "River–Boat Shortest Time / Path", "tex": "$t_{\\min} = \\frac{d}{v_{br}},\\quad \\text{drift} = v_r t_{\\min};\\quad \\sin\\theta_{\\text{zero drift}} = \\frac{v_r}{v_{br}}$", "note": "Zero drift only if v_br > v_r" },
+        { "name": "Banking of Roads (with μ)", "tex": "$v_{\\max} = \\sqrt{Rg\\frac{\\tan\\theta + \\mu}{1 - \\mu\\tan\\theta}},\\; v_{\\text{ideal}} = \\sqrt{Rg\\tan\\theta}$", "note": "Min speed flips ± signs" },
+        { "name": "Vertical Circle Thresholds", "tex": "$v_{\\text{bot}} = \\sqrt{5gR}\\;(\\text{string}),\\quad \\sqrt{4gR}\\;(\\text{light rod})$", "note": "T_bot − T_top = 6mg (string)" },
+        { "name": "1D Collision Final Speeds", "tex": "$v_1 = \\frac{(m_1-em_2)u_1 + m_2(1+e)u_2}{m_1+m_2},\\; \\Delta K = -\\frac{1}{2}\\mu(1-e^2)(u_1-u_2)^2$", "note": "μ = m₁m₂/(m₁+m₂)" },
+        { "name": "MOI Key Bodies (through CM)", "tex": "$I_{\\text{ring}} = MR^2,\\; I_{\\text{disc}} = \\frac{1}{2}MR^2,\\; I_{\\text{HS}} = \\frac{2}{3}MR^2,\\; I_{\\text{SS}} = \\frac{2}{5}MR^2$", "note": "Rod: ML²/12 (CM), ML²/3 (end)" },
+        { "name": "Rolling Down Incline", "tex": "$a = \\frac{g\\sin\\theta}{1 + \\beta},\\; v = \\sqrt{\\frac{2gh}{1+\\beta}},\\; \\mu_{\\min} = \\frac{\\beta\\tan\\theta}{1+\\beta}$", "note": "β = I/(MR²) = k²/R²" },
+        { "name": "Gravitation Shell & Tunnel", "tex": "$g_{\\text{in}} = g\\frac{r}{R},\\; V_{\\text{in}} = -\\frac{GM}{2R^3}(3R^2 - r^2),\\; T_{\\text{tunnel}} = 2\\pi\\sqrt{\\frac{R}{g}} \\approx 84.6\\text{ min}$", "note": "U_orbit = −GMm/r, K = +GMm/2r" }
+      ]
+    },
+    {
+      "group": "Solids, Fluids, Thermal & KTG",
+      "items": [
+        { "name": "Young's, Bulk & Energy Density", "tex": "$\\Delta L = \\frac{FL}{AY},\\; B = -V\\frac{\\Delta P}{\\Delta V},\\; u = \\frac{\\sigma^2}{2Y} = \\frac{1}{2}Y\\varepsilon^2$", "note": "Isothermal B = P; Adiabatic B = γP" },
+        { "name": "Bernoulli & Efflux (Torricelli)", "tex": "$P + \\frac{1}{2}\\rho v^2 + \\rho gh = C,\\; v_e = \\sqrt{2gh},\\; R_{\\max} = H\\text{ at } h = H/2$", "note": "Range R = 2√(h(H−h))" },
+        { "name": "Stokes Drag & Terminal Speed", "tex": "$F_v = 6\\pi\\eta r v,\\quad v_t = \\frac{2r^2(\\rho - \\sigma)g}{9\\eta}$", "note": "v_t scales as r²" },
+        { "name": "Surface Tension & Capillary", "tex": "$\\Delta P_{\\text{drop}} = \\frac{2S}{R},\\; \\Delta P_{\\text{bubble}} = \\frac{4S}{R},\\; h = \\frac{2S\\cos\\theta}{\\rho g r}$", "note": "Work = S·ΔA (×2 for soap film!)" },
+        { "name": "Thermal Expansion & Pendulum", "tex": "$\\beta = 2\\alpha,\\; \\gamma = 3\\alpha,\\; \\frac{\\Delta T}{T} = \\frac{1}{2}\\alpha\\Delta\\theta,\\; \\gamma_{\\text{app}} = \\gamma_L - \\gamma_c$", "note": "Loss/day = 43200 α Δθ s" },
+        { "name": "Heat Conduction Rods", "tex": "$H = \\frac{T_H - T_C}{R_{\\text{th}}},\\; R_{\\text{th}} = \\frac{L}{kA},\\; T_j = \\frac{k_1 T_1/L_1 + k_2 T_2/L_2}{k_1/L_1 + k_2/L_2}$", "note": "Series: R₁+R₂; Parallel: k_eq = (k₁A₁+k₂A₂)/(A₁+A₂)" },
+        { "name": "Stefan, Wien & Cooling", "tex": "$P = e\\sigma A(T^4 - T_0^4),\\; \\lambda_m T = b \\approx 2.898\\times 10^{-3}\\text{ m K}$", "note": "σ = 5.67×10⁻⁸ W m⁻² K⁻⁴" },
+        { "name": "Gas DoF & Polytropic Heat", "tex": "$\\gamma = 1 + \\frac{2}{f},\\; C_v = \\frac{fR}{2},\\; C_{\\text{poly}} = C_v + \\frac{R}{1 - x}$", "note": "f: 3 (mono), 5 (dia), 6 (non-linear poly)" },
+        { "name": "Work in Processes", "tex": "$W_{\\text{iso}} = nRT\\ln\\frac{V_2}{V_1},\\; W_{\\text{adia}} = \\frac{nR(T_1 - T_2)}{\\gamma - 1}$", "note": "T V^(γ−1) = const; T^γ P^(1−γ) = const" }
+      ]
+    },
+    {
+      "group": "SHM, String Waves & Sound",
+      "items": [
+        { "name": "SHM Energy & Pendulum", "tex": "$U = \\frac{1}{2}kA^2\\sin^2(\\omega t),\\; K = \\frac{1}{2}kA^2\\cos^2(\\omega t),\\; T_{\\text{eff}} = 2\\pi\\sqrt{\\frac{L}{g_{\\text{eff}}}}$", "note": "K = U at x = ±A/√2" },
+        { "name": "Spring Combinations & Cuts", "tex": "$k_{\\text{par}} = k_1 + k_2,\\; \\frac{1}{k_{\\text{ser}}} = \\frac{1}{k_1} + \\frac{1}{k_2},\\; kL = \\text{const}$", "note": "Reduced mass μ for 2-block spring" },
+        { "name": "String Wave Speed & Power", "tex": "$v = \\sqrt{\\frac{T}{\\mu}} = \\frac{\\omega}{k},\\; P_{\\text{avg}} = \\frac{1}{2}\\mu\\omega^2 A^2 v$", "note": "v_particle,max = ωA ≠ wave speed v" },
+        { "name": "Organ Pipes & Resonance Column", "tex": "$f_{\\text{open}} = \\frac{nv}{2(L+2e)},\\; f_{\\text{closed}} = \\frac{(2m-1)v}{4(L+e)},\\; e = 0.6r$", "note": "v = 2f(l₂ − l₁) cancels end correction!" },
+        { "name": "Doppler & Sound Intensity", "tex": "$f' = f\\frac{v \\pm v_o}{v \\mp v_s},\\; \\beta = 10\\log_{10}\\left(\\frac{I}{I_0}\\right)\\text{ dB}$", "note": "I ∝ A² and 1/r² (point source)" }
+      ]
+    },
+    {
+      "group": "Electrostatics, Capacitance & Current",
+      "items": [
+        { "name": "Dipole Field, Torque & Energy", "tex": "$E_{\\text{axial}} = 2E_{\\text{eq}} = \\frac{2kp}{r^3},\\; \\vec{\\tau} = \\vec{p}\\times\\vec{E},\\; U = -\\vec{p}\\cdot\\vec{E}$", "note": "Stable eq: θ=0°; Unstable: θ=180°" },
+        { "name": "Ring & Infinite Sheet / Line", "tex": "$E_{\\text{ring}} = \\frac{kQx}{(R^2+x^2)^{3/2}},\\; E_{\\text{sheet}} = \\frac{\\sigma}{2\\varepsilon_0},\\; E_{\\text{line}} = \\frac{2k\\lambda}{r}$", "note": "Ring E peaks at x = ±R/√2" },
+        { "name": "RC Charging / Discharging", "tex": "$q = CV(1 - e^{-t/RC}),\\; I = \\frac{V}{R}e^{-t/RC},\\; \\tau = RC$", "note": "At t=0 cap is short; at t→∞ cap is open" },
+        { "name": "Capacitor with Slab (t, K)", "tex": "$C = \\frac{\\varepsilon_0 A}{d - t + t/K},\\; F_{\\text{plate}} = \\frac{Q^2}{2\\varepsilon_0 A}$", "note": "Metal slab: K → ∞" },
+        { "name": "Drift, Mobility & Cells", "tex": "$v_d = \\frac{eE\\tau}{m},\\; \\mu = \\frac{v_d}{E},\\; E_{\\text{eq}} = \\frac{\\sum E_i/r_i}{\\sum 1/r_i},\\; \\frac{1}{r_{\\text{eq}}} = \\sum \\frac{1}{r_i}$", "note": "Metre bridge balance: R/S = l/(100−l)" },
+        { "name": "Galvanometer Conversions", "tex": "$S = \\frac{I_g G}{I - I_g}\\;(\\text{Ammeter}),\\quad R = \\frac{V}{I_g} - G\\;(\\text{Voltmeter})$", "note": "Ideal A: R=0; Ideal V: R=∞" }
+      ]
+    },
+    {
+      "group": "Magnetism, EMI, AC & EM Waves",
+      "items": [
+        { "name": "Biot–Savart Key Results", "tex": "$B_{\\text{wire}} = \\frac{\\mu_0 I}{4\\pi d}(\\sin\\theta_1 + \\sin\\theta_2),\\; B_{\\text{arc}} = \\frac{\\mu_0 I \\theta}{4\\pi R}$", "note": "Ring axis: μ₀IR² / 2(R²+x²)^(3/2)" },
+        { "name": "Solenoid, Wire Force & Dipole", "tex": "$B_{\\text{sol}} = \\mu_0 n I,\\; \\frac{F}{L} = \\frac{\\mu_0 I_1 I_2}{2\\pi d},\\; \\mu_B = \\frac{e\\hbar}{2m_e}$", "note": "Same currents attract; opposite repel" },
+        { "name": "Self / Mutual Inductance", "tex": "$L_{\\text{sol}} = \\mu_0 n^2 A \\ell,\\; M = k\\sqrt{L_1 L_2},\\; L_{\\text{eq}} = L_1 + L_2 \\pm 2M$", "note": "Eddy loss ∝ f² B²" },
+        { "name": "AC RMS, LCR & Transformer", "tex": "$I_{\\text{rms}} = \\frac{I_0}{\\sqrt{2}},\\; I_{\\text{avg}} = \\frac{2I_0}{\\pi},\\; \\tan\\phi = \\frac{X_L - X_C}{R},\\; \\frac{V_s}{V_p} = \\frac{N_s}{N_p}$", "note": "Half-wave RMS = I₀/2, avg = I₀/π" },
+        { "name": "EM Wave Energy & Poynting", "tex": "$u_E = u_B = \\frac{1}{4}\\varepsilon_0 E_0^2 = \\frac{B_0^2}{4\\mu_0},\\; P_{\\text{rad}} = \\frac{I}{c}\\;(\\text{abs}),\\; \\frac{2I}{c}\\;(\\text{refl})$", "note": "Displacement current I_d = ε₀ dΦ_E/dt" }
+      ]
+    },
+    {
+      "group": "Optics, Modern Physics & Semiconductors",
+      "items": [
+        { "name": "Mirror, Lens & Power", "tex": "$\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f}\\;(\\text{mirror}),\\quad \\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}\\;(\\text{lens}),\\quad P = \\frac{100}{f(\\text{cm})}\\text{ D}$", "note": "Curved refraction: μ₂/v − μ₁/u = (μ₂−μ₁)/R" },
+        { "name": "Prism, TIR & Instruments", "tex": "$\\sin i_c = \\frac{\\mu_r}{\\mu_d},\\; M_{\\text{micro}} = \\frac{L}{f_o}\\left(1 + \\frac{D}{f_e}\\right),\\; M_{\\text{tele}} = \\frac{f_o}{f_e}$", "note": "Apparent depth d' = d/μ" },
+        { "name": "YDSE, Diffraction & Polaroids", "tex": "$\\Delta x_{\\text{YDSE}} = \\frac{d y}{D},\\; I = 4I_0\\cos^2(\\phi/2),\\; I_{\\text{unpol}} \\to \\frac{I_0}{2}\\cos^2\\theta$", "note": "Half-wave shift Δx = λ/2; N = β_dark" },
+        { "name": "de Broglie Shortcut Wavelengths", "tex": "$\\lambda_e = \\frac{12.27}{\\sqrt{V}},\\; \\lambda_p = \\frac{0.286}{\\sqrt{V}},\\; \\lambda_\\alpha = \\frac{0.101}{\\sqrt{V}}\\text{ (\\AA)}$", "note": "Also λ = h/√(2mK); X-ray λ_min = 12400/V Å" },
+        { "name": "Radioactivity & Half/Mean Life", "tex": "$T_{1/2} = \\frac{\\ln 2}{\\lambda},\\; \\tau_{\\text{avg}} = \\frac{1}{\\lambda} = 1.44\\,T_{1/2},\\; \\lambda_{\\text{eff}} = \\lambda_1 + \\lambda_2$", "note": "After n half-lives: N = N₀ / 2ⁿ" },
+        { "name": "Semiconductor Mass Action & Rectifiers", "tex": "$n_e n_h = n_i^2,\\; \\eta_{\\text{HW}} = 40.6\\%,\\; \\eta_{\\text{FW}} = 81.2\\%$", "note": "Ripples: f (half-wave), 2f (full-wave)" }
+      ]
+    }
+  ],
+  "experimentsSheet": [
+    { "name": "Vernier Callipers", "formula": "$\\text{LC} = 1\\,\\text{MSD} - 1\\,\\text{VSD} = \\frac{1\\,\\text{MSD}}{N}$", "trap": "True = MSR + (VSD × LC) − Zero Error. Positive ZE subtracts; negative ZE adds!" },
+    { "name": "Screw Gauge / Spherometer", "formula": "$\\text{LC} = \\frac{\\text{Pitch}}{N},\\; R_{\\text{sphero}} = \\frac{\\ell^2}{6h} + \\frac{h}{2}$", "trap": "Backlash error occurs from worn threads — always turn the screw in ONE direction only." },
+    { "name": "Simple Pendulum ($g$)", "formula": "$g = \\frac{4\\pi^2 L}{T^2},\\; \\frac{\\Delta g}{g} = \\frac{\\Delta L}{L} + 2\\frac{\\Delta T}{T}$", "trap": "Keep angular amplitude $\\le 5^\\circ$; factor of **2** multiplies $\\Delta T/T$!" },
+    { "name": "Metre Bridge", "formula": "$\\frac{R}{S} = \\frac{l}{100 - l},\\; \\left(\\frac{\\Delta S}{S}\\right)_{\\min} \\text{ at } l = 50\\text{ cm}$", "trap": "Swap $R$ and $S$ to eliminate end-resistance error; avoid null points near $0$ or $100\\text{ cm}$." },
+    { "name": "Galvanometer Half-Deflection", "formula": "$G = \\frac{RS}{R - S}\\;(\\approx S \\text{ if } R \\gg S),\\; k = \\frac{E}{(R+G)\\theta}$", "trap": "Figure of merit $k$ = current per division ($\\text{A/div}$); keep $R$ very high to protect coil." },
+    { "name": "Searle's Young's Modulus", "formula": "$Y = \\frac{mgL}{\\pi r^2 \\Delta L}$", "trap": "Reference wire cancels thermal expansion & ceiling sag; $\\Delta r/r$ gets multiplied by **2**!" },
+    { "name": "Capillary Rise ($S$)", "formula": "$S = \\frac{\\rho g r (h + r/3)}{2\\cos\\theta}$", "trap": "The $+r/3$ term corrects for liquid trapped in the hemispherical meniscus." },
+    { "name": "Calorimetry Specific Heat", "formula": "$(m_1 c_1 + w)\\Delta T_{\\text{gain}} = m_2 c_2 \\Delta T_{\\text{loss}}$", "trap": "Water equivalent $w = m_{\\text{cal}}c_{\\text{cal}}/c_w$; stir continuously and cover lid to stop evaporation loss." },
+    { "name": "Glass Slab $\\mu$ (Travelling Micro.)", "formula": "$\\mu = \\frac{R_3 - R_1}{R_3 - R_2}$", "trap": "$R_1$=mark, $R_2$=mark through slab, $R_3$=lycopodium powder on top of slab!" },
+    { "name": "Optical Bench ($u$–$v$ Graph)", "formula": "$\\frac{1}{v} \\mp \\frac{1}{u} = \\frac{1}{f};\\; \\text{intercept} = \\frac{1}{f}$", "trap": "Plot $1/v$ vs $1/u$ (straight line!) — eliminate parallax error by moving eye side-to-side." },
+    { "name": "Resonance Column ($v_{\\text{sound}}$)", "formula": "$l_2 - l_1 = \\frac{\\lambda}{2},\\; v = 2f(l_2 - l_1),\\; e = \\frac{l_2 - 3l_1}{2}$", "trap": "End correction $e \\approx 0.3d = 0.6r$; subtracting $l_2 - l_1$ removes $e$ automatically!" }
+  ],
+  "graphMatrix": [
+    { "axes": "$v$ vs $t$", "shape": "Line / curve", "meaning": "Slope = $a$; signed area = displacement; $|$area$|$ = distance." },
+    { "axes": "$a$ vs $x$", "shape": "Any curve", "meaning": "Area $= \\int a\\,dx = \\frac{1}{2}(v_f^2 - v_i^2)$ (NOT $\\Delta v$!)." },
+    { "axes": "$v$ vs $x$", "shape": "Any curve", "meaning": "Acceleration $a = v\\,(dv/dx) =$ value × slope." },
+    { "axes": "$F$ vs $x$", "shape": "Line / curve", "meaning": "Area = work $W = \\Delta K$; for spring $U = \\frac{1}{2}kx^2$." },
+    { "axes": "$P$ vs $V$", "shape": "Curves / loop", "meaning": "CW loop = positive work ($W>0$); adiabatic steeper than isothermal by $\\gamma$." },
+    { "axes": "$E$ vs $r$ (Shell)", "shape": "$0$, jump, $1/r^2$", "meaning": "Zero inside $r<R$, jumps to $\\sigma/\\varepsilon_0$ at $R$, decays as $1/r^2$." },
+    { "axes": "$E$ vs $r$ (Solid Sphere)", "shape": "Linear then $1/r^2$", "meaning": "Peaks at surface $r = R$; $E_{\\text{in}} \\propto r$, $E_{\\text{out}} \\propto 1/r^2$." },
+    { "axes": "$B$ vs $r$ (Solid Wire)", "shape": "Linear then $1/r$", "meaning": "Inside $B \\propto r$; outside $B \\propto 1/r$; peaks on surface $r = R$." },
+    { "axes": "$1/v$ vs $1/u$ (Mirror)", "shape": "Line, slope $-1$", "meaning": "Both $x$- and $y$-intercepts equal $1/f$ (negative for concave)." },
+    { "axes": "$K_{\\max}$ vs $\\nu$ (Photo.)", "shape": "Straight line", "meaning": "Slope $= h$ (same for all metals!); $y$-intercept $= -\\phi_0$; $x$-intercept $= \\nu_0$." },
+    { "axes": "$V_0$ vs $1/\\lambda$", "shape": "Straight line", "meaning": "Slope $= hc/e$; $x$-intercept $= 1/\\lambda_0$." },
+    { "axes": "$I$ vs $\\omega$ (Series LCR)", "shape": "Resonance peak", "meaning": "Peaks at $\\omega_0 = 1/\\sqrt{LC}$; smaller $R$ makes peak taller & sharper (higher $Q$)." },
+    { "axes": "$T^2$ vs $L$ (Pendulum)", "shape": "Line through origin", "meaning": "Slope $= 4\\pi^2/g$; never use $T$ vs $L$ (parabola)." },
+    { "axes": "$\\ln N$ vs $t$ (Decay)", "shape": "Line, slope $-\\lambda$", "meaning": "Negative slope directly gives decay constant $\\lambda = \\ln 2 / T_{1/2}$." }
+  ],
+  "dimensionalPairs": [
+    { "pair": "Work · Torque · Energy · Heat", "dim": "$[ML^2T^{-2}]$", "note": "Torque is pseudo-vector (N m), energy is scalar (J)." },
+    { "pair": "Planck's $h$ · Angular Momentum $L$", "dim": "$[ML^2T^{-1}]$", "note": "Classic Bohr quantization $L = nh/2\\pi$!" },
+    { "pair": "Pressure · Stress · $Y, B, \\eta$ · Energy Density", "dim": "$[ML^{-1}T^{-2}]$", "note": "$u = \\frac{1}{2}\\varepsilon_0 E^2 = B^2/2\\mu_0$ too!" },
+    { "pair": "Surface Tension · Spring Constant $k$", "dim": "$[MT^{-2}]$", "note": "Energy/Area = Force/Length." },
+    { "pair": "$RC$ · $L/R$ · $\\sqrt{LC}$ · Time", "dim": "$[T]$", "note": "Favorite NTA multi-match trio!" },
+    { "pair": "$1/\\sqrt{\\mu_0\\varepsilon_0}$ · $E/B$ · $\\sqrt{P/\\rho}$", "dim": "$[LT^{-1}]$", "note": "All represent speed!" },
+    { "pair": "Gravitational Potential · $v^2$ · $RT/M$", "dim": "$[L^2T^{-2}]$", "note": "Specific latent heat $L_f$ shares this too!" },
+    { "pair": "Impulse · Linear Momentum", "dim": "$[MLT^{-1}]$", "note": "Area of $F–t$ graph." },
+    { "pair": "Angle · Strain · $\\mu$ · Solid Angle", "dim": "$[M^0L^0T^0]$", "note": "Dimensionless — angles still carry radian/sr units." },
+    { "pair": "Coefficient of Viscosity $\\eta$", "dim": "$[ML^{-1}T^{-1}]$", "note": "Stress / velocity gradient (Poise = 0.1 Pa s)." }
+  ],
+  "sigFigRules": [
+    { "rule": "All non-zero digits & trapped zeros", "ex": "$2.0040 \\to 5$ SF", "note": "Trailing zeros AFTER a decimal point count!" },
+    { "rule": "Leading zeros NEVER count", "ex": "$0.00170 \\to 3$ SF", "note": "Zeros before first non-zero digit only locate decimal." },
+    { "rule": "Powers of 10 & unit conversion", "ex": "$3.50\\text{ m} = 3.50\\times 10^2\\text{ cm} \\to 3$ SF", "note": "Switching units NEVER changes sig figs." },
+    { "rule": "Add / Subtract", "ex": "$160.45 + 6.732 \\to 167.18$", "note": "Match fewest **decimal places**, NOT sig figs." },
+    { "rule": "Multiply / Divide", "ex": "$3.0 \\times 800.0 \\to 2.4\\times 10^3$", "note": "Match fewest **significant figures**." },
+    { "rule": "Rounding off exact 5", "ex": "$4.565 \\to 4.56,\\; 4.575 \\to 4.58$", "note": "Even-digit rule: keep preceding digit even!" }
+  ],
+  "trapsAndExceptions": [
+    { "topic": "Zero Error Sign", "trap": "Adding positive zero error by mistake.", "fix": "ALWAYS compute $\\text{True} = \\text{Observed} - (\\pm \\text{ZE})$." },
+    { "topic": "Power-Law Error", "trap": "Subtracting $\\Delta C/C$ for denominator $C^c$.", "fix": "All relative errors ADD with $|\\text{exponent}|$." },
+    { "topic": "Projectile Compl.", "trap": "Assuming $H_1 = H_2$ when $R_1 = R_2$.", "fix": "$R_1 = R_2$ for $\\theta, 90^\\circ-\\theta$, while $H_1/H_2 = \\tan^2\\theta$." },
+    { "topic": "Friction Direction", "trap": "Thinking friction always opposes motion.", "fix": "It opposes **relative slipping** — friction drives car wheels & upper blocks forward!" },
+    { "topic": "Work–Energy", "trap": "Using $\\Delta U = mgh$ with variable forces or assuming $W_f = 0$ on rolling.", "fix": "Static friction does **zero work** only in pure rolling on a fixed ground." },
+    { "topic": "SHM Half-Amplitude", "trap": "Assuming time $0\\to A/2$ equals $A/2\\to A$.", "fix": "$0\\to A/2$ takes $T/12$; $A/2\\to A$ takes $T/6$ (slower near extreme!)." },
+    { "topic": "Sound vs Pressure", "trap": "Doubling gas pressure to raise speed of sound.", "fix": "$v = \\sqrt{\\gamma RT/M}$ — $P$ and $\\rho$ scale together at constant $T$." },
+    { "topic": "String Wave Speed", "trap": "Confusing $v_{\\text{wave}}$ with particle speed $\\omega A$.", "fix": "$v_{\\text{wave}} = \\sqrt{T/\\mu}$ depends on medium; $v_p = -v(\\partial y/\\partial x)$." },
+    { "topic": "Adiabatic vs Iso. B", "trap": "Using $B = P$ for fast sound vibrations.", "fix": "Sound is adiabatic: $B_{\\text{adia}} = \\gamma P$, giving Laplace's factor $\\sqrt{\\gamma}$." },
+    { "topic": "Gauss Law Flux", "trap": "Setting $E=0$ everywhere if $q_{\\text{in}}=0$.", "fix": "Only the **net flux** is zero; outside charges still shape local $\\vec{E}$." },
+    { "topic": "Dielectric Insertion", "trap": "Forgetting whether battery stays connected.", "fix": "Connected: $V$ const ($Q, C, U \\times K$). Disconnected: $Q$ const ($V, E, U \\div K$)." },
+    { "topic": "Hollow Wire B-Field", "trap": "Assuming $B$ varies linearly inside a thin pipe.", "fix": "By Ampère's law $I_{\\text{in}} = 0 \\Rightarrow B = 0$ everywhere inside hollow tube!" },
+    { "topic": "RL Initial Rate", "trap": "Dividing initial $(dI/dt)_0$ by $R$.", "fix": "At $t=0$, $I=0 \\Rightarrow (dI/dt)_0 = V/L$ (independent of $R$!)." },
+    { "topic": "Lens in Liquid", "trap": "Thinking convex lens always converges.", "fix": "If $\\mu_{\\text{liquid}} > \\mu_{\\text{lens}}$, a convex lens behaves as **diverging**!" },
+    { "topic": "Diffraction vs YDSE", "trap": "Using $a\\sin\\theta = n\\lambda$ for diffraction maxima.", "fix": "In single-slit diffraction, $n\\lambda$ gives **MINIMA** (dark fringes)!" },
+    { "topic": "Photoelectric Int.", "trap": "Raising light intensity to eject faster electrons.", "fix": "Higher intensity raises $I_{\\text{sat}}$ (more $e^-/\\text{s}$), NOT $K_{\\max}$ or $V_0$!" },
+    { "topic": "Reverse Bias Diode", "trap": "Saying depletion width shrinks in reverse bias.", "fix": "Reverse bias **WIDENS** the depletion layer and raises barrier potential." },
+    { "topic": "Nuclear $Q$-Value", "trap": "Computing $\\text{BE}_{\\text{react}} - \\text{BE}_{\\text{prod}}$.", "fix": "$Q = (m_R - m_P)c^2 = \\mathbf{\\text{BE}_P - \\text{BE}_R}$!" }
+  ],
+  "seriesParallelTable": [
+    { "qty": "Resistors ($R$)", "series": "$R_1 + R_2$", "parallel": "$\\frac{R_1 R_2}{R_1 + R_2}$" },
+    { "qty": "Capacitors ($C$)", "series": "$\\frac{C_1 C_2}{C_1 + C_2}$", "parallel": "$C_1 + C_2$" },
+    { "qty": "Inductors ($L$, no $M$)", "series": "$L_1 + L_2$", "parallel": "$\\frac{L_1 L_2}{L_1 + L_2}$" },
+    { "qty": "Springs ($k$)", "series": "$\\frac{k_1 k_2}{k_1 + k_2}$", "parallel": "$k_1 + k_2$" },
+    { "qty": "Thermal Rods ($R_{\\text{th}} = L/kA$)", "series": "$R_{\\text{th},1} + R_{\\text{th},2}$", "parallel": "$\\frac{R_{\\text{th},1} R_{\\text{th},2}}{R_{\\text{th},1} + R_{\\text{th},2}}$" },
+    { "qty": "Radioactive Decay ($\\lambda$)", "series": "Chain (Bateman)", "parallel": "$\\lambda_1 + \\lambda_2$ ($\\frac{1}{T} = \\frac{1}{T_1} + \\frac{1}{T_2}$)" },
+    { "qty": "Thin Lenses in Contact ($P$)", "series": "$P_1 + P_2 - dP_1 P_2$ ($d=0 \\Rightarrow P_1+P_2$)", "parallel": "Same $u$ per half-aperture" }
+  ],
+  "magMaterials": [
+    { "type": "Diamagnetic", "chi": "Small negative ($-10^{-5}$)", "mu": "$\\mu_r < 1$", "temp": "Independent of $T$", "ex": "Bi, Cu, Water, Au, NaCl" },
+    { "type": "Paramagnetic", "chi": "Small positive ($+10^{-5}$ to $10^{-3}$)", "mu": "$\\mu_r > 1$", "temp": "Curie law $\\chi \\propto 1/T$", "ex": "Al, Na, O₂, Pt, CuCl₂" },
+    { "type": "Ferromagnetic", "chi": "Very large positive ($>10^3$)", "mu": "$\\mu_r \\gg 1$", "temp": "$\\chi = C/(T - T_C)$ above Curie", "ex": "Fe, Co, Ni, Gd, Alnico" }
+  ]
+}
