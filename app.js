@@ -1932,6 +1932,33 @@ function renderHub() {
         </div>
       </div>
 
+      <div class="subject-grid" style="margin:12px 0 10px">
+        <div class="card subject-card" id="hubOpenLabsFavBtn" role="button" tabindex="0">
+          <div class="subject-card-head">
+            <h3 style="color:var(--phy)">114 Studio Labs</h3>
+            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--phy)">★ 44 Favs</span>
+          </div>
+          <p class="section-sub" style="margin:4px 0 8px">50 Physics · 29 Chemistry · 35 Maths · 66 Quick Checks · Live formulas, drag &amp; presets.</p>
+          <div style="font-size:12px;color:var(--phy);font-weight:600">Launch ★ JEE Favs →</div>
+        </div>
+        <div class="card subject-card" id="hubOpenChemHqBtn" role="button" tabindex="0">
+          <div class="subject-card-head">
+            <h3 style="color:var(--chem)">Chem &amp; Vault HQ</h3>
+            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--chem)">All-in-One</span>
+          </div>
+          <p class="section-sub" style="margin:4px 0 8px">26 chapters, 185 KaTeX formulas, 31 WebP + 559 SVGs, 6 atlases, 780 Qs &amp; 58 shift papers.</p>
+          <div style="font-size:12px;color:var(--chem);font-weight:600">Open Chem &amp; Vault →</div>
+        </div>
+        <div class="card subject-card" id="hubOpenSprintBtn" role="button" tabindex="0">
+          <div class="subject-card-head">
+            <h3 style="color:var(--math)">120+ Sprint</h3>
+            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--math)">Practice</span>
+          </div>
+          <p class="section-sub" style="margin:4px 0 8px">299 interleaved P·C·M formula &amp; trap blitz cards, mixed PYQ drill &amp; 34-chapter roadmap.</p>
+          <div style="font-size:12px;color:var(--math);font-weight:600">Start 120+ Sprint →</div>
+        </div>
+      </div>
+
       <div class="section-head">
         <h2 class="section-title">Subject Coverage & Class XI / XII Split</h2>
         <span class="section-sub">Based on 2024–2026 NTA shifts (25 Qs per subject per paper)</span>
@@ -2041,6 +2068,22 @@ function renderHub() {
     solved2026State.subTab = "formulas";
     switchView("solved2026");
   });
+  const bindCard = (id, fn) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", fn);
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } });
+  };
+  bindCard("hubOpenLabsFavBtn", () => {
+    if (typeof labsExplorerState !== "undefined") {
+      labsExplorerState.subject = "all";
+      labsExplorerState.filter = "fav";
+      labsExplorerState.query = "";
+    }
+    switchView("labs");
+  });
+  bindCard("hubOpenChemHqBtn", () => switchView("chem100"));
+  bindCard("hubOpenSprintBtn", () => { pracState.tab = "sprint"; switchView("practice"); });
   view.querySelectorAll("[data-go]").forEach((b) => {
     b.addEventListener("click", () => switchView(b.dataset.go));
   });
