@@ -566,7 +566,103 @@ const marState = {
   timerId: null,
 };
 
-function switchView(name) {
+const RESUME_KEY = "jee2027_resume_v1";
+const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
+let resumeScrollTimer = 0;
+let resumeRestoringUntil = 0;
+let pendingReaderRestore = null; // { chId, y, mode }
+
+function loadResumeState() {
+  try {
+    return JSON.parse(localStorage.getItem(RESUME_KEY) || "null") || {};
+  } catch {
+    return {};
+  }
+}
+
+function getCurrentScrollForView(viewName) {
+  if (viewName === "reader") {
+    const stage = document.getElementById("readerStage");
+    if (stage && stage.scrollHeight > stage.clientHeight + 2) {
+      return Math.round(stage.scrollTop || 0);
+    }
+    if (stage && stage.scrollTop > 0) {
+      return Math.round(stage.scrollTop);
+    }
+  }
+  return Math.round(window.scrollY || document.documentElement.scrollTop || 0);
+}
+
+function saveResumeState(patch = {}) {
+  try {
+    const prev = loadResumeState();
+    const scrollByView = { ...(prev.scrollByView || {}) };
+    const readerScrollByChapter = { ...(prev.readerScrollByChapter || {}) };
+    if (patch.saveScroll !== false && activeView && VALID_RESUME_VIEWS.has(activeView)) {
+      const y = getCurrentScrollForView(activeView);
+      const isClobberZero = y === 0 && Date.now() < resumeRestoringUntil && (scrollByView[activeView] || 0) > 0;
+      if (!isClobberZero) {
+        scrollByView[activeView] = y;
+        if (activeView === "reader" && readerMode === "chapter" && currentChapterId) {
+          readerScrollByChapter[currentChapterId] = y;
+        }
+      }
+    }
+    const next = {
+      ...prev,
+      view: VALID_RESUME_VIEWS.has(patch.view || activeView) ? (patch.view || activeView) : (prev.view || "hub"),
+      chapterId: patch.chapterId ?? currentChapterId ?? prev.chapterId ?? null,
+      readerMode: patch.readerMode ?? readerMode ?? prev.readerMode ?? "chapter",
+      pdfPage: patch.pdfPage ?? (typeof currentPage !== "undefined" ? currentPage : prev.pdfPage ?? null),
+      pdfDoc: patch.pdfDoc ?? (typeof currentDocName !== "undefined" ? currentDocName : prev.pdfDoc ?? "handbook"),
+      labs: typeof labsExplorerState !== "undefined" ? { ...labsExplorerState } : prev.labs,
+      planTab: typeof planState !== "undefined" ? planState.tab : prev.planTab,
+      pracTab: typeof pracState !== "undefined" ? pracState.tab : prev.pracTab,
+      dailyDate: typeof daily129State !== "undefined" ? daily129State.selectedDate : prev.dailyDate,
+      dailySubj: typeof daily129State !== "undefined" ? daily129State.subject : prev.dailySubj,
+      s26SubTab: typeof solved2026State !== "undefined" ? solved2026State.subTab : prev.s26SubTab,
+      s26Shift: typeof solved2026State !== "undefined" ? solved2026State.shiftId : prev.s26Shift,
+      s26Subj: typeof solved2026State !== "undefined" ? solved2026State.subject : prev.s26Subj,
+      scrollByView,
+      readerScrollByChapter,
+      updatedAt: Date.now(),
+    };
+    localStorage.setItem(RESUME_KEY, JSON.stringify(next));
+  } catch {}
+}
+
+function applyScrollForView(viewName, targetY) {
+  if (activeView !== viewName || !Number.isFinite(targetY) || targetY <= 0) return;
+  if (viewName === "reader") {
+    const stage = document.getElementById("readerStage");
+    if (stage && stage.scrollHeight > stage.clientHeight + 2) {
+      stage.scrollTop = targetY;
+      return;
+    }
+  }
+  window.scrollTo({ top: targetY, behavior: "instant" });
+}
+
+function restoreScrollForView(viewName, targetY) {
+  if (!Number.isFinite(targetY) || targetY <= 0) return;
+  resumeRestoringUntil = Date.now() + 1200;
+  if (viewName === "reader") {
+    pendingReaderRestore = { chId: currentChapterId, y: targetY, mode: readerMode };
+  }
+  const apply = () => applyScrollForView(viewName, targetY);
+  apply();
+  requestAnimationFrame(apply);
+  setTimeout(apply, 180);
+  setTimeout(apply, 550);
+  setTimeout(() => {
+    apply();
+    if (pendingReaderRestore && pendingReaderRestore.y === targetY) {
+      pendingReaderRestore = null;
+    }
+  }, 1100);
+}
+
+function switchView(name, opts = {}) {
   if (name === "weightage") { planState.tab = "weightage"; name = "plan"; }
   else if (name === "syllabus") { planState.tab = "syllabus"; name = "plan"; }
   else if (name === "planner") { planState.tab = "roadmap"; name = "plan"; }
@@ -586,7 +682,13 @@ function switchView(name) {
     if (ch) currentChapterId = ch.id;
   }
 
+  // Save scroll position of the view we are leaving
+  if (!opts.restoring && activeView && activeView !== name) {
+    saveResumeState({ saveScroll: true });
+  }
+
   activeView = name;
+  if (!opts.restoring) pendingReaderRestore = null;
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById(`view-${name}`)?.classList.add("active");
   document.querySelectorAll(".nav-tab").forEach((b) => {
@@ -608,15 +710,40 @@ function switchView(name) {
   if (name === "saved") renderSaved();
   if (name === "vault") renderVault();
   if (name === "reader") {
-    ensureReaderInitialized();
+    if (opts.restoring && Number.isFinite(opts.scrollY) && opts.scrollY > 0) {
+      pendingReaderRestore = { chId: currentChapterId, y: opts.scrollY, mode: readerMode };
+      resumeRestoringUntil = Date.now() + 1200;
+    }
+    ensureReaderInitialized(true);
     renderToc();
     if (readerMode === "chapter") {
       renderChapterReader(getActiveReaderChapter());
     } else {
       syncReaderToolbarUI();
+      if (opts.restoring || !document.getElementById("pdfCanvas")?.width) {
+        renderPdfPage(currentPage || state.lastPage || 1, currentDocName || "handbook");
+      }
     }
   }
-  window.scrollTo({ top: 0, behavior: "instant" });
+  if (!opts.skipHash && VALID_RESUME_VIEWS.has(name)) {
+    try {
+      const nextHash = name === "hub" ? "#hub" : `#${name}`;
+      if (location.hash !== nextHash) {
+        history.replaceState(null, "", nextHash);
+      }
+    } catch {}
+  }
+  if (opts.restoring && Number.isFinite(opts.scrollY) && opts.scrollY > 0) {
+    saveResumeState({ view: name, saveScroll: false });
+    restoreScrollForView(name, opts.scrollY);
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (name === "reader") {
+      const stage = document.getElementById("readerStage");
+      if (stage) stage.scrollTop = 0;
+    }
+    if (!opts.restoring) saveResumeState({ view: name, saveScroll: true });
+  }
 }
 
 // ==================== PDF READER ENGINE ====================
@@ -741,6 +868,7 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
     }
 
     updateBookmarkBtn();
+    saveResumeState({ readerMode: "pdf", pdfPage: clamped, pdfDoc: docName, saveScroll: false });
 
     const banner = document.getElementById("pdfSearchBanner");
     const skipAlert = docName === "handbook" ? (DATA.meta?.skipPageAlerts?.[String(clamped)] || "") : "";
@@ -970,6 +1098,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     ...state.recentPages.filter((r) => r.chapterId !== ch.id),
   ].slice(0, 8);
   saveState();
+  saveResumeState({ chapterId: ch.id, readerMode: "chapter", saveScroll: false });
   syncReaderToolbarUI();
   updateBookmarkBtn();
   highlightActiveToc(ch.id, ch.startPage);
@@ -1310,6 +1439,9 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       if (html) {
         host.innerHTML = html;
         labs.mount(host);
+        if (pendingReaderRestore && pendingReaderRestore.chId === ch.id) {
+          applyScrollForView("reader", pendingReaderRestore.y);
+        }
       } else {
         host.innerHTML = "";
       }
@@ -1364,6 +1496,8 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     } else {
       stage.scrollTop = 0;
     }
+  } else if (pendingReaderRestore && pendingReaderRestore.chId === ch.id) {
+    stage.scrollTop = pendingReaderRestore.y;
   } else {
     stage.scrollTop = 0;
   }
@@ -6039,23 +6173,82 @@ function updateTimerUI() {
 }
 
 // ==================== WIRE UP EVENTS ====================
+function restoreFromResumeState() {
+  const saved = loadResumeState();
+  const targetView = saved.view && VALID_RESUME_VIEWS.has(saved.view) ? saved.view : null;
+  if (!targetView) {
+    renderHub();
+    return;
+  }
+  if (saved.chapterId && chapterById.has(saved.chapterId)) {
+    currentChapterId = saved.chapterId;
+  }
+  if (saved.readerMode === "chapter" || saved.readerMode === "pdf") {
+    readerMode = saved.readerMode;
+  }
+  if (saved.pdfPage && Number.isFinite(Number(saved.pdfPage))) {
+    currentPage = Number(saved.pdfPage);
+  }
+  if (saved.pdfDoc === "handbook" || saved.pdfDoc === "weightage") {
+    currentDocName = saved.pdfDoc;
+  }
+  if (saved.labs && typeof labsExplorerState !== "undefined") {
+    Object.assign(labsExplorerState, saved.labs);
+  }
+  if (saved.planTab && typeof planState !== "undefined") planState.tab = saved.planTab;
+  if (saved.pracTab && typeof pracState !== "undefined") pracState.tab = saved.pracTab;
+  if (saved.dailyDate && typeof daily129State !== "undefined") daily129State.selectedDate = saved.dailyDate;
+  if (saved.dailySubj && typeof daily129State !== "undefined") daily129State.subject = saved.dailySubj;
+  if (saved.s26SubTab && typeof solved2026State !== "undefined") solved2026State.subTab = saved.s26SubTab;
+  if (saved.s26Shift && typeof solved2026State !== "undefined") solved2026State.shiftId = saved.s26Shift;
+  if (saved.s26Subj && typeof solved2026State !== "undefined") solved2026State.subject = saved.s26Subj;
+
+  const scrollY = (targetView === "reader" && readerMode === "chapter" && currentChapterId && Number.isFinite(saved.readerScrollByChapter?.[currentChapterId]))
+    ? saved.readerScrollByChapter[currentChapterId]
+    : (saved.scrollByView?.[targetView] || 0);
+  switchView(targetView, { restoring: true, scrollY });
+}
+
 function applyHashRoute() {
   const rawHash = (location.hash || "").replace(/^#/, "");
   const h = rawHash.toLowerCase();
+  const saved = loadResumeState();
   if (h.startsWith("guide:")) {
     const parts = rawHash.split(":");
     const gid = decodeURIComponent(parts[1] || "");
     const sid = parts[2] ? decodeURIComponent(parts[2]) : "";
     openStudyGuidesMode(gid || null, sid);
   }
-  else if (h === "practice" || h === "series") { pracState.tab = "series"; switchView("practice"); }
+  else if (h === "practice" || h === "series") { pracState.tab = saved.pracTab || "series"; switchView("practice", { restoring: true, scrollY: saved.scrollByView?.practice }); }
   else if (h === "build") { pracState.tab = "build"; switchView("practice"); }
   else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
   else if (h === "guides" || h === "notes") { openStudyGuidesMode(); }
-  else if (h === "study" || h === "reader") { switchView("reader"); }
-  else if (["labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129"].includes(h)) switchView(h);
-  else if (h === "hub") switchView("hub");
-  else renderHub();
+  else if (h === "study" || h === "reader") {
+    if (saved.chapterId && chapterById.has(saved.chapterId)) currentChapterId = saved.chapterId;
+    if (saved.readerMode === "chapter" || saved.readerMode === "pdf") readerMode = saved.readerMode;
+    if (saved.pdfPage && Number.isFinite(Number(saved.pdfPage))) currentPage = Number(saved.pdfPage);
+    if (saved.pdfDoc === "handbook" || saved.pdfDoc === "weightage") currentDocName = saved.pdfDoc;
+    const readerY = (readerMode === "chapter" && currentChapterId && Number.isFinite(saved.readerScrollByChapter?.[currentChapterId]))
+      ? saved.readerScrollByChapter[currentChapterId]
+      : (saved.scrollByView?.reader || 0);
+    switchView("reader", { restoring: true, scrollY: readerY });
+  }
+  else if (["labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129", "analysis"].includes(h)) {
+    if (h === "labs" && saved.labs && typeof labsExplorerState !== "undefined") Object.assign(labsExplorerState, saved.labs);
+    if (h === "plan" && saved.planTab && typeof planState !== "undefined") planState.tab = saved.planTab;
+    if (h === "daily129" && typeof daily129State !== "undefined") {
+      if (saved.dailyDate) daily129State.selectedDate = saved.dailyDate;
+      if (saved.dailySubj) daily129State.subject = saved.dailySubj;
+    }
+    if (h === "solved2026" && typeof solved2026State !== "undefined") {
+      if (saved.s26SubTab) solved2026State.subTab = saved.s26SubTab;
+      if (saved.s26Shift) solved2026State.shiftId = saved.s26Shift;
+      if (saved.s26Subj) solved2026State.subject = saved.s26Subj;
+    }
+    switchView(h, { restoring: true, scrollY: saved.scrollByView?.[h] });
+  }
+  else if (h === "hub") switchView("hub", { restoring: true, scrollY: saved.scrollByView?.hub });
+  else restoreFromResumeState();
 }
 
 function init() {
@@ -6064,6 +6257,17 @@ function init() {
     updateTimerUI();
     applyHashRoute();
     window.addEventListener("hashchange", applyHashRoute);
+    const scheduleResumeScrollSave = () => {
+      clearTimeout(resumeScrollTimer);
+      resumeScrollTimer = setTimeout(() => saveResumeState({ saveScroll: true }), 180);
+    };
+    window.addEventListener("scroll", scheduleResumeScrollSave, { passive: true });
+    document.getElementById("readerStage")?.addEventListener("scroll", scheduleResumeScrollSave, { passive: true });
+    window.addEventListener("pagehide", () => saveResumeState({ saveScroll: true }));
+    window.addEventListener("beforeunload", () => saveResumeState({ saveScroll: true }));
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) saveResumeState({ saveScroll: true });
+    });
   } catch (err) {
     const view = document.getElementById("view-hub");
     if (view) {
@@ -11078,18 +11282,21 @@ function renderLabsExplorer() {
   root.querySelectorAll("[data-slx-subj]").forEach((b) => {
     b.addEventListener("click", () => {
       labsExplorerState.subject = b.dataset.slxSubj;
+      saveResumeState({ view: "labs", saveScroll: false });
       renderLabsExplorer();
     });
   });
   root.querySelectorAll("[data-slx-flt]").forEach((b) => {
     b.addEventListener("click", () => {
       labsExplorerState.filter = labsExplorerState.filter === b.dataset.slxFlt ? "all" : b.dataset.slxFlt;
+      saveResumeState({ view: "labs", saveScroll: false });
       renderLabsExplorer();
     });
   });
   root.querySelectorAll("[data-slx-pick]").forEach((b) => {
     b.addEventListener("click", () => {
       labsExplorerState.activeKey = b.dataset.slxPick;
+      saveResumeState({ view: "labs", saveScroll: false });
       renderLabsExplorer();
       document.getElementById("slxSpotlight")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -11108,6 +11315,7 @@ function renderLabsExplorer() {
   if (srch) {
     srch.addEventListener("input", () => {
       labsExplorerState.query = srch.value;
+      saveResumeState({ view: "labs", saveScroll: false });
       const caret = srch.selectionStart;
       renderLabsExplorer();
       const next = document.getElementById("slxSearchInp");
