@@ -28,12 +28,13 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=63")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=64")
       .then(() => Promise.all([
-        loadScriptOnce("./labs/challenges.js?v=63"),
-        loadScriptOnce("./labs/physics.js?v=63"),
-        loadScriptOnce("./labs/chemistry.js?v=63"),
-        loadScriptOnce("./labs/maths.js?v=63"),
+        loadScriptOnce("./labs/challenges.js?v=64"),
+        loadScriptOnce("./labs/physics.js?v=64"),
+        loadScriptOnce("./labs/chemistry.js?v=64"),
+        loadScriptOnce("./labs/inorganic.js?v=64"),
+        loadScriptOnce("./labs/maths.js?v=64"),
       ]))
       .then(() => window.JEE_LABS);
   }
@@ -47,8 +48,8 @@ const HB_LAB_COUNTS = {
   P10: 2, P11: 3, P12: 2, P13: 3, P14: 1, P15: 1, P16: 2,
   P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 2, P27: 1,
   C1: 1, C2: 2, C3: 2, C4: 1, C5: 1, C6: 1, C7: 1, C8: 1,
-  C9: 1, C10: 1, C11: 2, C12: 2, C13: 1, C14: 1, C15: 2, C16: 1,
-  C17: 1, C18: 2, C19: 1, C20: 2, C21: 1, C22: 2, C23: 2, C24: 2,
+  C9: 2, C10: 3, C11: 5, C12: 4, C13: 2, C14: 1, C15: 2, C16: 1,
+  C17: 1, C18: 2, C19: 1, C20: 2, C21: 1, C22: 3, C23: 2, C24: 3,
   C25: 2, C26: 1,
   M1: 3, M2: 2, M3: 1, M4: 1, M5: 1, M6: 2, M7: 1, M8: 2,
   M9: 1, M10: 1, M11: 1, M12: 1, M13: 1, M14: 1, M15: 1,
@@ -10966,7 +10967,7 @@ function renderLabsExplorer() {
   const root = document.getElementById("view-labs");
   if (!root) return;
   if (!window.JEE_LABS || !window.JEE_LABS.PHYSICS_KEYS.length || !window.JEE_LABS.CHEMISTRY_KEYS.length || !window.JEE_LABS.MATHS_KEYS.length) {
-    root.innerHTML = `<div class="slx-wrap"><div class="sl-loading">Loading all 88 interactive Studio Labs &amp; 40 Quick JEE Checks…</div></div>`;
+    root.innerHTML = `<div class="slx-wrap"><div class="sl-loading">Loading all 96 interactive Studio Labs &amp; 48 Quick JEE Checks…</div></div>`;
     ensureInteractiveLabs(() => {
       if (activeView === "labs") renderLabsExplorer();
     });
@@ -11009,7 +11010,7 @@ function renderLabsExplorer() {
       <div class="slx-hero">
         <div>
           <div class="slx-eyebrow">INTERACTIVE SANDBOX · STUDIO LAB ENGINE v2</div>
-          <h1 class="slx-h1">88 Live JEE Studio Labs</h1>
+          <h1 class="slx-h1">${allEntries.length} Live JEE Studio Labs</h1>
           <p class="slx-lead">Explore every Physics, Chemistry &amp; Maths model with substituted formulas, 1-tap exam presets, pointer drag, PNG snapshots &amp; ${totalChal} active-recall Quick Checks.</p>
         </div>
         <div class="slx-stats">

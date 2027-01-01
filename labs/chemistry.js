@@ -760,7 +760,7 @@
         const [swCol, swLbl] = isStrong && dn === 6 ? ["#eab308", "Yellow (low-spin d⁶)"] : colorMap[dn];
         draw.circle(ctx, 85, y0 + 54, 16, swCol, P.axis, 1.6);
         draw.label(ctx, swLbl, 85, y0 + 82, P.muted, 9.8, "center", "600");
-        draw.pill(ctx, unp === 0 ? "Diamagnetic" : `Paramagnetic (${unp} unpaired)`, 85, 28, P, unp === 0 ? P.green : P.amber, "center");
+        draw.pill(ctx, unp === 0 ? "Diamagnetic" : `Paramagnetic (${unp} unpaired)`, 85, 28, P, unp === 0 ? P.green : P.accent, "center");
         st.memo = { dn, nT, nE, unp, cfse, mu: Math.sqrt(unp * (unp + 2)) };
       },
       readout(st) {

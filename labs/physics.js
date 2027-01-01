@@ -1673,7 +1673,7 @@
         draw.rect(ctx, cx, cy, dep, 98, P.bgAlt, P.axis, 2);
         draw.label(ctx, "p-type", cx - 105, cy + 4, P.rose, 13, "center", "700");
         draw.label(ctx, "n-type", cx + 105, cy + 4, P.primary, 13, "center", "700");
-        draw.pill(ctx, V >= 0.7 ? "FORWARD CONDUCTING" : V >= 0 ? "BARRIER BLOCKING" : "REVERSE BIASED", cx, 28, P, V >= 0.7 ? P.green : P.amber, "center");
+        draw.pill(ctx, V >= 0.7 ? "FORWARD CONDUCTING" : V >= 0 ? "BARRIER BLOCKING" : "REVERSE BIASED", cx, 28, P, V >= 0.7 ? P.green : P.accent, "center");
         st.memo = { V, dep, conducting: V >= 0.7 };
       },
       readout(st) {

@@ -256,6 +256,64 @@
       verify: { sub: "acid", reg: "lialh4" },
     },
 
+    // ---- Inorganic Chemistry ----
+    mot: {
+      q: "Which pair of diatomic molecules are BOTH paramagnetic according to MOT?",
+      opts: ["N₂ and O₂", "B₂ and O₂", "C₂ and N₂", "F₂ and O₂²⁻"],
+      ans: 1,
+      why: "Due to s–p mixing, <b>B₂ (10 e⁻)</b> has 2 unpaired e⁻ in π2p; <b>O₂ (16 e⁻)</b> has 2 unpaired e⁻ in π*2p!",
+      verify: { sp: "b2" },
+    },
+    fajans: {
+      q: "Which halide has the HIGHEST covalent character (by Fajans' rules)?",
+      opts: ["KF", "NaCl", "LiF", "AlI₃"],
+      ans: 3,
+      why: "Tiny, highly charged <b>Al³⁺</b> + giant polarisable <b>I⁻</b> pulls the electron cloud into a strongly covalent bond!",
+      verify: { cat: "al", an: "i" },
+    },
+    oxides: {
+      q: "Which set contains ONLY neutral oxides (neither acidic nor basic)?",
+      opts: ["CO, NO, N₂O", "CO₂, NO₂, SO₂", "ZnO, Al₂O₃, PbO", "Na₂O, MgO, CaO"],
+      ans: 0,
+      why: "The classic 3 neutral oxides for JEE Main are <b>CO, NO, and N₂O</b>. ZnO/Al₂O₃/PbO are amphoteric!",
+      verify: { ox: "co" },
+    },
+    pblock: {
+      q: "Which oxidation state of lead (Pb) is MOST stable due to the inert pair effect?",
+      opts: ["+4", "+2", "+3", "0"],
+      ans: 1,
+      why: "Poorly shielding 4f¹⁴ and 5d¹⁰ electrons hold 6s² tightly, making <b>Pb²⁺</b> far more stable than Pb⁴⁺ (so PbO₂ is a strong oxidiser!).",
+      verify: { grp: "14" },
+    },
+    oxacids: {
+      q: "What is the exact basicity of hypophosphorous acid (H₃PO₂) and oxidation state of S in Marshall's acid (H₂S₂O₈)?",
+      opts: ["Basicity 3, S = +7", "Basicity 1, S = +6", "Basicity 2, S = +6", "Basicity 1, S = +8"],
+      ans: 1,
+      why: "H₃PO₂ has only <b>1 P–OH</b> bond (and 2 reducing P–H bonds). H₂S₂O₈ has 1 peroxide O–O bond, so each S is <b>+6</b>!",
+      verify: { acid: "h3po2" },
+    },
+    lanthanide: {
+      q: "Why do Zirconium (Zr, 4d) and Hafnium (Hf, 5d) have nearly identical atomic radii (160 vs 159 pm)?",
+      opts: ["Diagonal relationship", "Lanthanide contraction (poor 4f shielding)", "Inert pair effect", "Jahn–Teller distortion"],
+      ans: 1,
+      why: "The 14 intervening <b>4f elements</b> shield poorly, contracting 5d radii right onto the 4d row!",
+      verify: { view: "twin" },
+    },
+    coordisomer: {
+      q: "How many moles of AgCl precipitate when 1 mol of [Co(NH₃)₅Cl]Cl₂ reacts with excess AgNO₃?",
+      opts: ["0 mol", "1 mol", "2 mol", "3 mol"],
+      ans: 2,
+      why: "Only the <b>2 Cl⁻ counter-ions OUTSIDE [ ]</b> are ionisable and react with AgNO₃ → <b>2 mol AgCl</b>!",
+      verify: { cmp: "c2" },
+    },
+    saltanalysis: {
+      q: "Which alkaline earth metal ions give NO visible colour in the Bunsen flame test?",
+      opts: ["Ca²⁺ and Sr²⁺", "Be²⁺ and Mg²⁺", "Ba²⁺ and Ca²⁺", "Li⁺ and Na⁺"],
+      ans: 1,
+      why: "Be²⁺ and Mg²⁺ have very high IE₁, so the Bunsen flame cannot excite their electrons into the visible range!",
+      verify: { mode: "flame", ion: "ba" },
+    },
+
     // ---- Maths ----
     quad: {
       q: "If ax² + bx + c &gt; 0 for ALL real x, which pair of conditions must hold?",
