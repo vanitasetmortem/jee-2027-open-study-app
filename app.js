@@ -693,6 +693,9 @@ function switchView(name, opts = {}) {
   } else if (name === "vault") {
     name = "chem100";
     opts = { ...opts, chem100Tab: "vault" };
+  } else if (name === "marathon") {
+    pracState.tab = "sprint";
+    name = "practice";
   }
 
   // Save scroll position of the view we are leaving
@@ -5349,6 +5352,8 @@ function renderPractice() {
     bodyHtml = `<div id="qbMount"></div>`;
   } else if (pracState.tab === "build") {
     bodyHtml = `<div id="ctMount"></div>`;
+  } else if (pracState.tab === "sprint") {
+    bodyHtml = `<div id="view-marathon" class="mar-embedded active"></div>`;
   } else if (pracState.tab === "cbt") {
     const cbtRuns = mocks.filter((m) => m.source === "cbt");
     bodyHtml = `
@@ -5757,6 +5762,7 @@ function renderPractice() {
         <button class="plan-subtab ${pracState.tab === "series" ? "active" : ""}" data-prac-tab="series">Test Series (20)</button>
         <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,652)</button>
         <button class="plan-subtab ${pracState.tab === "build" ? "active" : ""}" data-prac-tab="build">Build Test</button>
+        <button class="plan-subtab ${pracState.tab === "sprint" ? "active" : ""}" data-prac-tab="sprint">120+ Sprint</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
         <button class="plan-subtab ${pracState.tab === "mocks" ? "active" : ""}" data-prac-tab="mocks">Mock Log (${mocks.length})</button>
         <button class="plan-subtab ${pracState.tab === "mistakes" ? "active" : ""}" data-prac-tab="mistakes">Mistakes (${openMistakes})</button>
@@ -5777,10 +5783,13 @@ function renderPractice() {
   if (pracState.tab === "build") {
     renderCustomTestBuilderInto(document.getElementById("ctMount"));
   }
+  if (pracState.tab === "sprint") {
+    renderMarathon();
+  }
 
   // Wire Practice navigation
   view.querySelector(".plan-subtab.active")?.scrollIntoView?.({ inline: "center", block: "nearest" });
-  view.querySelectorAll("[data-prac-tab]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracTab; renderPractice(); }));
+  view.querySelectorAll("[data-prac-tab]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracTab; saveResumeState({ view: "practice", saveScroll: false }); renderPractice(); }));
   view.querySelectorAll("[data-prac-jump]").forEach((b) => b.addEventListener("click", () => { pracState.tab = b.dataset.pracJump; renderPractice(); }));
   view.querySelectorAll("[data-open-page]").forEach((b) => b.addEventListener("click", () => openInReader(Number(b.dataset.openPage), "handbook")));
 
