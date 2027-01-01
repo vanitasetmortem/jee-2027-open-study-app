@@ -114,20 +114,16 @@ def pick_subject_pyqs(bank, sub_code, subj_name, solutions, total_n, num_n, used
     return out
 
 def main():
+    default_repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", default="/home/antigravity/vanitasetmortem/jee-2027-open-study-app")
-    ap.add_argument("--date", required=True)
-    ap.add_argument("--label", required=True)
+    ap.add_argument("--repo", default=default_repo)
+    ap.add_argument("--date", default=None)
+    ap.add_argument("--label", default=None)
+    ap.add_argument("--auto-ist", action="store_true")
     ap.add_argument("--per-subject", type=int, default=50)
     ap.add_argument("--num-per-subject", type=int, default=10)
     ap.add_argument("--seed", type=int, default=None)
     args = ap.parse_args()
-
-    rng = random.Random(args.seed if args.seed is not None else args.date)
-    sols = json.load(open(os.path.join(args.repo, "bank/solutions.json"), encoding="utf-8"))["solutions"]
-    p_bank = json.load(open(os.path.join(args.repo, "bank/p.json"), encoding="utf-8"))
-    c_bank = json.load(open(os.path.join(args.repo, "bank/c.json"), encoding="utf-8"))
-    m_bank = json.load(open(os.path.join(args.repo, "bank/m.json"), encoding="utf-8"))
 
     js_path = os.path.join(args.repo, "data/daily-129.js")
     existing_sets = []
@@ -136,6 +132,22 @@ def main():
         if "window.DAILY_129_SETS =" in raw:
             sets_part = raw.split("window.DAILY_129_SETS =", 1)[1].split(";\nwindow.DAILY_129_DATA", 1)[0].strip()
             existing_sets = json.loads(sets_part)
+
+    if args.auto_ist:
+        from datetime import datetime, timezone, timedelta
+        now_ist = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+        args.date = args.date or now_ist.strftime("%Y-%m-%d")
+        other_sets = [s for s in existing_sets if s.get("date") != args.date]
+        args.label = args.label or f"Day {len(other_sets) + 1} · {now_ist.strftime('%b')} {now_ist.day}"
+
+    if not args.date or not args.label:
+        ap.error("--date and --label are required unless --auto-ist is set")
+
+    rng = random.Random(args.seed if args.seed is not None else args.date)
+    sols = json.load(open(os.path.join(args.repo, "bank/solutions.json"), encoding="utf-8"))["solutions"]
+    p_bank = json.load(open(os.path.join(args.repo, "bank/p.json"), encoding="utf-8"))
+    c_bank = json.load(open(os.path.join(args.repo, "bank/c.json"), encoding="utf-8"))
+    m_bank = json.load(open(os.path.join(args.repo, "bank/m.json"), encoding="utf-8"))
 
     existing_sets = [s for s in existing_sets if s.get("date") != args.date]
     used_ids = {q.get("id") for s in existing_sets for q in s.get("questions", []) if q.get("id")}
