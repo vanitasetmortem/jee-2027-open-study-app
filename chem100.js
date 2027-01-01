@@ -531,6 +531,10 @@
           <b>Full Visual Gallery</b>
           <span>31 HD WebP Diagrams + 29 Vault SVGs + ${totalGuideFigs} Study Guide Figs (Zoomable!)</span>
         </button>
+        <button type="button" class="c100-qcard is-inorg" data-c100-jump="vault">
+          <b>One-Shot Vault &amp; CBT Papers</b>
+          <span>780 Original Qs · 2,391 NTA PYQs · 58 Shift Papers · Pattern Matrix · Error Log &amp; Retest</span>
+        </button>
       </div>
 
       ${svgWeightageChart()}
@@ -1071,6 +1075,10 @@
     `;
   }
 
+  function renderVaultHost() {
+    return `<div id="view-vault" class="c100-vault-mount active"><div class="c100-loading">Loading One-Shot Vault (780 Original Qs · 2,391 NTA PYQs · 58 Shift Papers · Pattern Matrix)…</div></div>`;
+  }
+
   function renderPyqHost() {
     return `<div id="view-chem-pyq" class="c100-pyq-mount"><div class="c100-loading">Loading 25-chapter KaTeX + mhchem PYQ Notes (1,721 items)…</div></div>`;
   }
@@ -1115,6 +1123,7 @@
   const TABS = [
     ["overview", "Overview & Atlases"],
     ["chapters", "All 26 Chapters"],
+    ["vault", "Vault Practice (780 Qs + Papers)"],
     ["formulas", "Formula Sheet"],
     ["gallery", "Diagrams & Images (60+530)"],
     ["labs", "Interactive Labs (29)"],
@@ -1129,13 +1138,14 @@
     const view = document.getElementById("view-chem100");
     if (!view) return;
     if (!vaultIndex || !hqRef) {
-      view.innerHTML = `<div class="c100-wrap"><div class="c100-loading">Loading Chem 100% Master Hub…</div></div>`;
+      view.innerHTML = `<div class="c100-wrap"><div class="c100-loading">Loading Chem &amp; Vault HQ…</div></div>`;
       await ensureCoreData();
     }
 
     let bodyHtml = "";
     if (state.tab === "overview") bodyHtml = renderOverview();
     else if (state.tab === "chapters") bodyHtml = renderChaptersShell();
+    else if (state.tab === "vault") bodyHtml = renderVaultHost();
     else if (state.tab === "formulas") bodyHtml = renderFormulasShell();
     else if (state.tab === "gallery") bodyHtml = renderGalleryShell();
     else if (state.tab === "labs") bodyHtml = renderLabsShell();
@@ -1149,17 +1159,18 @@
       <div class="c100-wrap">
         <header class="c100-hero">
           <div>
-            <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · EVERYTHING UNIFIED</div>
-            <h1>Chemistry Master Studio</h1>
-            <p class="c100-lead">Every note, formula, concept map, HD WebP/RDKit diagram, vector SVG, graph, reagent, named reaction, exception, lab test &amp; interactive simulation in one offline hub.</p>
+            <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · ONE-SHOT VAULT UNIFIED</div>
+            <h1>Chemistry &amp; Vault HQ</h1>
+            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP/RDKit images, 559 vector SVGs, 29 interactive labs, 17 reagents, 26 named reactions, 21 tests, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
           </div>
           <div class="c100-hero-btns">
-            <button type="button" class="c100-btn is-primary" data-c100-tab="gallery">Visual Wall (60+)</button>
+            <button type="button" class="c100-btn is-primary" data-c100-tab="vault">Vault Practice</button>
+            <button type="button" class="c100-btn" data-c100-tab="gallery">Visual Wall</button>
             <button type="button" class="c100-btn" data-c100-tab="print">Print / PDF</button>
           </div>
         </header>
 
-        <nav class="c100-tabs" aria-label="Chemistry Master Hub sections">
+        <nav class="c100-tabs" aria-label="Chemistry & Vault HQ sections">
           ${TABS.map(([id, lbl]) => `<button type="button" class="c100-tab ${state.tab === id ? "is-active" : ""}" data-c100-tab="${id}">${lbl}</button>`).join("")}
         </nav>
 
@@ -1182,6 +1193,7 @@
         if (b.dataset.br) state.chBranch = b.dataset.br;
         saveState();
         renderShell();
+        window.scrollTo({ top: 0, behavior: "instant" });
       });
     });
     view.querySelectorAll("[data-c100-chbr]").forEach((b) => {
@@ -1237,6 +1249,7 @@
 
     // Async tab content loaders
     if (state.tab === "chapters") populateChapterBody(state.chId);
+    if (state.tab === "vault" && hooks?.mountVault) hooks.mountVault();
     if (state.tab === "formulas") populateFormulasBody();
     if (state.tab === "gallery") populateGalleryBody();
     if (state.tab === "labs") populateLabsBody();
@@ -1266,7 +1279,8 @@
       loadState();
       renderShell();
     },
-    openTab(tab, chId) {
+    openTab(tab, chId, h) {
+      if (h) hooks = h;
       loadState();
       if (tab) state.tab = tab;
       if (chId) state.chId = chId;

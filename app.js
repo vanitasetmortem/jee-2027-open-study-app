@@ -49,7 +49,7 @@ function ensureChem100(onReady) {
     return Promise.resolve(window.JEE_CHEM100);
   }
   if (!chem100Promise) {
-    chem100Promise = loadScriptOnce("./chem100.js?v=67").then(() => window.JEE_CHEM100);
+    chem100Promise = loadScriptOnce("./chem100.js?v=68").then(() => window.JEE_CHEM100);
   }
   if (onReady) chem100Promise.then(onReady).catch(() => {});
   return chem100Promise;
@@ -690,6 +690,9 @@ function switchView(name, opts = {}) {
   } else if (name === "chem-pyq") {
     name = "chem100";
     opts = { ...opts, chem100Tab: "pyq" };
+  } else if (name === "vault") {
+    name = "chem100";
+    opts = { ...opts, chem100Tab: "vault" };
   }
 
   // Save scroll position of the view we are leaving
@@ -6337,7 +6340,7 @@ function init() {
       } catch {}
     }
     const active = document.querySelector(".view.active")?.id?.replace("view-", "") || "hub";
-    if (active === "hub" || active === "plan" || active === "practice" || active === "marathon" || active === "vault" || active === "daily129" || active === "saved") {
+    if (active === "hub" || active === "plan" || active === "practice" || active === "marathon" || active === "vault" || active === "chem100" || active === "daily129" || active === "saved") {
       switchView(active);
     } else if (active === "reader" && slots.includes("studio")) {
       const sel = document.getElementById("chapterStatusSelect");
@@ -11374,15 +11377,17 @@ function renderChem100View(forceTab = null) {
         chemPyqState.mode = "ref";
         chemPyqState.selectedRef = "formula-sheet";
       },
+      mountVault: () => {
+        if (document.getElementById("view-vault")) renderVault();
+      },
       mountPyqNotes: () => {
         ensureChemPyqNotes(() => {
           if (document.getElementById("view-chem-pyq")) renderChemPyqNotes();
         });
       },
     };
-    if (forceTab) C.openTab(forceTab);
+    if (forceTab) C.openTab(forceTab, null, hooks);
     else C.render(hooks);
-    if (forceTab) C.render(hooks);
   });
 }
 
