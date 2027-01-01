@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "title": "Maths Master HQ Reference (JEE Main 2027)",
+    "sourceNote": "Original synthesis of universal JEE Main Mathematics theorems, formulas, shortcuts, graphs, matrix/ITF/conic/integral rules & NTA traps covering all 21 in-syllabus chapters (Induction, SOT & Heights/Distances excluded).",
+    "updated": "2027-01-01"
+  },
+  "chapters": [
+    { "id": "M1", "title": "Sets, Relations & Functions", "branch": "Algebra", "weight": "High", "formula": "$n(A\\cup B)=n(A)+n(B)-n(A\\cap B),\\; f(x+T)=f(x)$", "mustKnow": "Number of reflexive relations on $n$ elements: $2^{n^2-n}$; symmetric: $2^{n(n+1)/2}$; bijection needs 1-1 & onto.", "trap": "Check domain BEFORE cancelling factors like $(x-1)/(x-1)$!" },
+    { "id": "M2", "title": "Trigonometry & Inverse Trig (ITF)", "branch": "Trig & Complex", "weight": "High", "formula": "$\\sin^{-1}x + \\cos^{-1}x = \\frac{\\pi}{2},\\; \\tan^{-1}x+\\cot^{-1}x=\\frac{\\pi}{2}$", "mustKnow": "Principal range: $\\sin^{-1}, \\tan^{-1} \\in [-\\pi/2, \\pi/2]$ (open for tan); $\\cos^{-1}, \\cot^{-1} \\in [0, \\pi]$ (open for cot).", "trap": "$\\sin^{-1}(\\sin x)$ is NOT $x$ outside $[-\\pi/2,\\pi/2]$ — read the sawtooth branch!" },
+    { "id": "M3", "title": "Complex Numbers", "branch": "Trig & Complex", "weight": "High", "formula": "$z = r e^{i\\theta},\\; 1+\\omega+\\omega^2=0,\\; \\omega^3=1$", "mustKnow": "Multiplying by $e^{i\\alpha}$ rotates counter-clockwise by $\\alpha$; $|z-z_1|=|z-z_2|$ is the perpendicular bisector.", "trap": "$\\sqrt{a}\\sqrt{b} = \\sqrt{ab}$ fails when BOTH $a, b < 0$ (gives $-\\sqrt{|ab|}$)." },
+    { "id": "M4", "title": "Quadratic Equations & Inequalities", "branch": "Algebra", "weight": "High", "formula": "$\\alpha+\\beta = -\\frac{b}{a},\\; \\alpha\\beta = \\frac{c}{a},\\; D=b^2-4ac$", "mustKnow": "Location of roots: both $>k$ needs $D\\ge 0$, $a f(k)>0$, $-b/2a > k$; $k$ between roots needs only $a f(k)<0$!", "trap": "Conjugate roots $p\\pm\\sqrt{q}$ require RATIONAL coefficients; $p\\pm iq$ require REAL coefficients." },
+    { "id": "M5", "title": "Sequences & Series", "branch": "Algebra", "weight": "Very High", "formula": "$S_n = \\frac{n}{2}[2a+(n-1)d],\\; S_\\infty = \\frac{a}{1-r}\\;(|r|<1)$", "mustKnow": "Use $\\text{AM} \\ge \\text{GM} \\ge \\text{HM}$ for positive reals only; telescoping $V_n-V_{n-1}$ kills tricky sums.", "trap": "Never apply AM-GM when variables can be negative or zero!" },
+    { "id": "M6", "title": "Binomial Theorem", "branch": "Algebra", "weight": "Very High", "formula": "$T_{r+1} = \\binom{n}{r}x^{n-r}y^r,\\; \\sum_{r=0}^n \\binom{n}{r}^2 = \\binom{2n}{n}$", "mustKnow": "For independent term, set exponent of $x$ to $0$; remainder mod $m$: rewrite base as $km\\pm 1$.", "trap": "Don't forget negative sign $(-1)^r$ when finding coefficients in $(a - bx)^n$!" },
+    { "id": "M7", "title": "Permutations & Combinations", "branch": "Algebra", "weight": "High", "formula": "$\\binom{n}{r} = \\frac{n!}{r!(n-r)!},\\; D_n = n!\\sum_{k=0}^n \\frac{(-1)^k}{k!}$", "mustKnow": "Stars & bars (non-negative): $\\binom{n+r-1}{r-1}$; derangements: $D_3=2,\\, D_4=9,\\, D_5=44$.", "trap": "Identical vs distinct objects — always check if order matters before dividing by $r!$." },
+    { "id": "M8", "title": "Matrices & Determinants", "branch": "Algebra", "weight": "Very High", "formula": "$|\\text{adj }A| = |A|^{n-1},\\; |kA| = k^n|A|,\\; A(\\text{adj }A) = |A|I$", "mustKnow": "By Cayley-Hamilton, every square matrix satisfies its own characteristic polynomial; $\\text{tr}(AB)=\\text{tr}(BA)$.", "trap": "Skew-symmetric matrix of ODD order ALWAYS has $\\det(A) = 0$!" },
+    { "id": "M9", "title": "Statistics & Probability", "branch": "Algebra", "weight": "Very High", "formula": "$\\sigma^2 = \\frac{\\sum x_i^2}{n} - \\bar{x}^2,\\; P(A_i|E) = \\frac{P(A_i)P(E|A_i)}{\\sum P(A_j)P(E|A_j)}$", "mustKnow": "If $y_i = ax_i + b$: mean shifts to $a\\bar{x}+b$, variance scales to $a^2\\sigma^2$ (shift $b$ has NO effect on $\\sigma$!).", "trap": "Mutually exclusive ($A\\cap B=\\emptyset$) is NOT independent ($P(A\\cap B)=P(A)P(B)$)!" },
+    { "id": "M10", "title": "Limits, Continuity & Differentiability", "branch": "Calculus", "weight": "Very High", "formula": "$1^\\infty:\\; \\lim f^g = e^{\\lim g(f-1)}$", "mustKnow": "Check LHL = RHL = $f(a)$ for continuity; sharp corners like $|x|$ fail differentiability even when continuous.", "trap": "Check whether the form is truly $0/0$ or $\\infty/\\infty$ before applying L'Hôpital's rule!" },
+    { "id": "M11", "title": "Methods of Differentiation", "branch": "Calculus", "weight": "Medium", "formula": "$\\frac{d}{dx}[f(x)^{g(x)}] = f^g\\left(g'\\ln f + \\frac{g f'}{f}\\right)$", "mustKnow": "Use parametric $dy/dx = (dy/dt)/(dx/dt)$ and simplify inverse trig before differentiating.", "trap": "Second derivative of parametric curve is $\\frac{d}{dt}(dy/dx) \\div (dx/dt)$, NOT $\\frac{d^2y/dt^2}{d^2x/dt^2}$!" },
+    { "id": "M12", "title": "Applications of Derivatives", "branch": "Calculus", "weight": "Very High", "formula": "$\\text{MVT: } f'(c) = \\frac{f(b)-f(a)}{b-a}$", "mustKnow": "Local extrema occur at critical points ($f'=0$ or undefined); inflection flips sign of $f''(x)$.", "trap": "A stationary point ($f'=0$) like $x^3$ at $0$ can be a saddle/inflection point, NOT an extremum!" },
+    { "id": "M13", "title": "Indefinite Integration", "branch": "Calculus", "weight": "High", "formula": "$\\int e^x[f(x)+f'(x)]\\,dx = e^x f(x) + C$", "mustKnow": "For $\\frac{dx}{a+b\\cos x}$ substitute $t = \\tan(x/2)$; partial fractions need proper degree (deg num < deg den).", "trap": "Don't miss $+C$ or absolute value in $\\int \\frac{dx}{x} = \\ln|x| + C$." },
+    { "id": "M14", "title": "Definite Integration", "branch": "Calculus", "weight": "Very High", "formula": "$\\int_a^b f(x)\\,dx = \\int_a^b f(a+b-x)\\,dx$", "mustKnow": "Hit King's rule first, check even/odd on $[-a,a]$, apply Wallis on $[0,\\pi/2]$, Leibniz for variable limits.", "trap": "Leibniz rule: $\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)\\,dt = f(v)v' - f(u)u'$ — don't drop chain factors $v', u'$!" },
+    { "id": "M15", "title": "Area Under Curves (AUC)", "branch": "Calculus", "weight": "High", "formula": "$A = \\int_a^b |f(x) - g(x)|\\,dx$", "mustKnow": "Parabola $y^2=4ax$ & line $y=mx$: $\\frac{8a^2}{3m^3}$; two parabolas $y^2=4ax,\\, x^2=4by$: $\\frac{16ab}{3}$.", "trap": "Split the integral whenever curves cross — signed area cancels out!" },
+    { "id": "M16", "title": "Differential Equations", "branch": "Calculus", "weight": "Very High", "formula": "$\\frac{dy}{dx} + Py = Q \\Rightarrow y\\cdot\\text{IF} = \\int Q\\cdot\\text{IF}\\,dx,\\; \\text{IF}=e^{\\int P\\,dx}$", "mustKnow": "Bernoulli $y'+Py=Qy^n$: divide by $y^n$ and substitute $v = y^{1-n}$; homogeneous: put $y = vx$.", "trap": "Degree requires polynomial form in ALL derivatives (no $\\sin(dy/dx)$ or radicals!)." },
+    { "id": "M17", "title": "Straight Lines & Pair of Lines", "branch": "Coordinate Geometry", "weight": "High", "formula": "$d = \\frac{|ax_1+by_1+c|}{\\sqrt{a^2+b^2}},\\; \\tan\\theta = \\left|\\frac{m_1-m_2}{1+m_1m_2}\\right|$", "mustKnow": "Orthogonal lines satisfy $m_1m_2=-1$; foot/image formula divides by $a^2+b^2$ (factor $-1$ for foot, $-2$ for image!).", "trap": "Parallel-line distance $|c_1-c_2|/\\sqrt{a^2+b^2}$ requires identical $(a, b)$ coefficients first!" },
+    { "id": "M18", "title": "Circles", "branch": "Coordinate Geometry", "weight": "High", "formula": "$S_1 = 0,\\; T = 0,\\; r_1^2 + r_2^2 = d^2\\;(\\text{orthogonal})$", "mustKnow": "Radical axis $S_1 - S_2 = 0$; director circle of $x^2+y^2=r^2$ is $x^2+y^2=2r^2$; orthogonal cond. $2g_1g_2+2f_1f_2=c_1+c_2$.", "trap": "Number of common tangents: $4$ (apart), $3$ (ext. touch), $2$ (cut), $1$ (int. touch), $0$ (inside)." },
+    { "id": "M19", "title": "Conic Sections", "branch": "Coordinate Geometry", "weight": "Very High", "formula": "$\\frac{x^2}{a^2} \\pm \\frac{y^2}{b^2} = 1,\\; b^2 = a^2(1-e^2)\\;\\text{or}\\;a^2(e^2-1)$", "mustKnow": "Focal chord of parabola: $t_1 t_2 = -1$; ellipse sum of focal radii $= 2a$; hyperbola $|r_1 - r_2| = 2a$.", "trap": "Conjugate hyperbola shares eccentricity relation $\\frac{1}{e_1^2} + \\frac{1}{e_2^2} = 1$!" },
+    { "id": "M20", "title": "Vector Algebra", "branch": "Vectors & 3D", "weight": "Very High", "formula": "$\\vec{a}\\times(\\vec{b}\\times\\vec{c}) = (\\vec{a}\\cdot\\vec{c})\\vec{b} - (\\vec{a}\\cdot\\vec{b})\\vec{c}$", "mustKnow": "Scalar triple product $[\\vec{a}\\,\\vec{b}\\,\\vec{c}]$ = parallelepiped volume (tetrahedron = $\\frac{1}{6}|[\\vec{a}\\,\\vec{b}\\,\\vec{c}]|$); coplanar $\\Leftrightarrow [\\vec{a}\\,\\vec{b}\\,\\vec{c}]=0$.", "trap": "Two vectors are ALWAYS coplanar; vector cross product is NOT associative!" },
+    { "id": "M21", "title": "3D Geometry", "branch": "Vectors & 3D", "weight": "Very High", "formula": "$d_{\\text{skew}} = \\frac{|(\\vec{a}_2 - \\vec{a}_1)\\cdot(\\vec{b}_1\\times\\vec{b}_2)|}{|\\vec{b}_1\\times\\vec{b}_2|}$", "mustKnow": "Direction cosines obey $l^2+m^2+n^2=1$; lines intersect/coplanar iff numerator of $d_{\\text{skew}} = 0$ (non-parallel).", "trap": "Check if $\\vec{b}_1 \\parallel \\vec{b}_2$ FIRST — parallel lines use $|(\\vec{a}_2-\\vec{a}_1)\\times\\vec{b}|/|\\vec{b}|$!" }
+  ],
+  "formulaGroups": [
+    {
+      "group": "Algebra (Functions, Complex, Quadratic, Series, Binomial, PnC)",
+      "items": [
+        { "name": "Relations Count (set of $n$)", "tex": "\\text{Reflexive}=2^{n^2-n},\\; \\text{Symmetric}=2^{n(n+1)/2}", "note": "Equivalence relations = Bell numbers (B₃=5, B₄=15)" },
+        { "name": "Cube Roots of Unity", "tex": "1+\\omega+\\omega^2=0,\\; \\omega^3=1,\\; \\omega = e^{2\\pi i/3}", "note": "Vertices form an equilateral triangle on unit circle" },
+        { "name": "Newton's Sum (Quadratic)", "tex": "S_n = \\alpha^n+\\beta^n \\Rightarrow aS_n + bS_{n-1} + cS_{n-2} = 0", "note": "Blazingly fast for high-power root sums!" },
+        { "name": "Common Root of 2 Quadratics", "tex": "(ca'-c'a)^2 = (ab'-a'b)(bc'-b'c)", "note": "Both common ⇒ proportional coefficients" },
+        { "name": "Power Sums & AGP", "tex": "\\sum k^2 = \\frac{n(n+1)(2n+1)}{6},\\; \\sum k^3 = \\left[\\frac{n(n+1)}{2}\\right]^2", "note": "AGP: multiply S by r and subtract" },
+        { "name": "Multinomial & Binomial Sums", "tex": "\\sum_{r=0}^n r\\binom{n}{r} = n2^{n-1},\\; \\sum \\frac{\\binom{n}{r}}{r+1} = \\frac{2^{n+1}-1}{n+1}", "note": "Alternating sum ∑(−1)ʳ C(n,r) = 0" },
+        { "name": "Derangements $D_n$", "tex": "D_n = n!\\left(1-\\frac{1}{1!}+\\frac{1}{2!}-\\dots+\\frac{(-1)^n}{n!}\\right)", "note": "Memorize: D₂=1, D₃=2, D₄=9, D₅=44" }
+      ]
+    },
+    {
+      "group": "Matrices, Determinants, Statistics & Probability",
+      "items": [
+        { "name": "Determinant Scaling Rules", "tex": "|kA| = k^n|A|,\\; |\\text{adj }A| = |A|^{n-1},\\; |\\text{adj}(\\text{adj }A)| = |A|^{(n-1)^2}", "note": "n = order of square matrix A" },
+        { "name": "Adjoint Algebra", "tex": "\\text{adj}(AB)=(\\text{adj }B)(\\text{adj }A),\\; \\text{adj}(kA)=k^{n-1}\\text{adj }A", "note": "adj(Aᵀ) = (adj A)ᵀ; adj(A⁻¹) = (adj A)⁻¹" },
+        { "name": "Cramer's Rule Consistency", "tex": "\\Delta\\ne 0:\\text{ unique};\\; \\Delta=\\Delta_i=0:\\text{ check planes}", "note": "Δ = 0 & any Δᵢ ≠ 0 ⇒ NO solution" },
+        { "name": "Variance Shortcut & Shift", "tex": "\\text{Var}(aX+b)=a^2\\text{Var}(X),\\; \\text{MD}(\\bar{x})=\\frac{\\sum|x_i-\\bar{x}|}{n}", "note": "Adding constant b leaves SD unchanged" },
+        { "name": "Combined Variance (2 groups)", "tex": "\\sigma^2 = \\frac{n_1(\\sigma_1^2+d_1^2)+n_2(\\sigma_2^2+d_2^2)}{n_1+n_2},\\; d_i=\\bar{x}_i-\\bar{x}", "note": "Don't drop dᵢ²!" },
+        { "name": "Bayes & Conditional Prob.", "tex": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B),\\; P(A|B)=\\frac{P(A\\cap B)}{P(B)}", "note": "Independent ⇒ P(A∩B)=P(A)P(B)" }
+      ]
+    },
+    {
+      "group": "Trigonometry & Inverse Trig (ITF)",
+      "items": [
+        { "name": "Range of $a\\sin x + b\\cos x$", "tex": "-\\sqrt{a^2+b^2} \\le a\\sin x + b\\cos x \\le \\sqrt{a^2+b^2}", "note": "Used everywhere in domain/range & extrema" },
+        { "name": "Triple-Angle & Product Trick", "tex": "\\sin\\theta\\sin(60^\\circ-\\theta)\\sin(60^\\circ+\\theta)=\\frac{1}{4}\\sin 3\\theta", "note": "Same for cos (¼ cos 3θ); tan gives tan 3θ" },
+        { "name": "Complementary ITF Identities", "tex": "\\sin^{-1}x+\\cos^{-1}x=\\tan^{-1}x+\\cot^{-1}x=\\sec^{-1}x+\\csc^{-1}x=\\frac{\\pi}{2}", "note": "Exact on each function's valid domain" },
+        { "name": "$\\tan^{-1}x + \\tan^{-1}y$ Cases", "tex": "\\tan^{-1}\\frac{x+y}{1-xy}\\;(xy<1);\\quad +\\pi\\;(x,y>0,xy>1)", "note": "Subtract π if x,y < 0 and xy > 1!" }
+      ]
+    },
+    {
+      "group": "Limits, Continuity, Differentiability & AOD",
+      "items": [
+        { "name": "Standard Trig / Exp Limits", "tex": "\\lim_{x\\to 0}\\frac{\\sin x}{x}=\\frac{\\tan x}{x}=\\frac{e^x-1}{x}=\\frac{\\ln(1+x)}{x}=1", "note": "Also (1 − cos x)/x² → ½" },
+        { "name": "Exact $1^\\infty$ Indeterminate", "tex": "\\lim f(x)^{g(x)} = e^{\\lim g(x)(f(x)-1)}", "note": "Only when f → 1 AND g → ∞!" },
+        { "name": "Tangent & Subtangent", "tex": "T = \\left|\\frac{y\\sqrt{1+m^2}}{m}\\right|,\\; N = |y\\sqrt{1+m^2}|,\\; ST = \\left|\\frac{y}{m}\\right|", "note": "Subnormal SN = |y · m|" },
+        { "name": "Rolle's & Lagrange MVT", "tex": "\\text{Rolle: } f(a)=f(b)\\Rightarrow f'(c)=0;\\; \\text{LMVT: } f'(c)=\\frac{f(b)-f(a)}{b-a}", "note": "Needs cont. on [a,b] & diff. on (a,b)" },
+        { "name": "AM-GM / Jensen Extrema", "tex": "x + \\frac{k}{x} \\ge 2\\sqrt{k}\\;(x>0)", "note": "Equality at x = √k" }
+      ]
+    },
+    {
+      "group": "Integration, Area Under Curves & Differential Eqs",
+      "items": [
+        { "name": "Classic Indefinite Cancellation", "tex": "\\int e^x[f(x)+f'(x)]dx = e^x f(x)+C,\\; \\int [xf'(x)+f(x)]dx = xf(x)+C", "note": "Spot derivative pairs immediately!" },
+        { "name": "Special Quadratic Forms", "tex": "\\int\\frac{dx}{x^2+a^2}=\\frac{1}{a}\\tan^{-1}\\frac{x}{a},\\; \\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\sin^{-1}\\frac{x}{a}", "note": "Also sin⁻¹(x/a) + cos⁻¹(x/a) = π/2" },
+        { "name": "Wallis Formula $[0,\\pi/2]$", "tex": "\\int_0^{\\pi/2}\\sin^m x\\cos^n x\\,dx = \\frac{(m-1)!!(n-1)!!}{(m+n)!!}\\cdot\\frac{\\pi}{2}", "note": "Factor π/2 ONLY if both m, n are even!" },
+        { "name": "Limit of Riemann Sum", "tex": "\\lim_{n\\to\\infty}\\frac{1}{n}\\sum_{r=1}^{kn} f\\left(\\frac{r}{n}\\right) = \\int_0^k f(x)\\,dx", "note": "Replace r/n → x, 1/n → dx" },
+        { "name": "Linear & Exact DE Forms", "tex": "d(xy)=xdy+ydx,\\; d\\left(\\frac{y}{x}\\right)=\\frac{xdy-ydx}{x^2},\\; d\\left(\\tan^{-1}\\frac{y}{x}\\right)=\\frac{xdy-ydx}{x^2+y^2}", "note": "Exact-differential recognition saves 2 mins!" }
+      ]
+    },
+    {
+      "group": "Coordinate Geometry, Conics, Vectors & 3D",
+      "items": [
+        { "name": "Foot & Image of Point in Line", "tex": "\\frac{x-x_1}{a}=\\frac{y-y_1}{b}=-k\\frac{ax_1+by_1+c}{a^2+b^2}", "note": "k = 1 for foot, k = 2 for image!" },
+        { "name": "Pair of Lines Angle", "tex": "\\tan\\theta = \\frac{2\\sqrt{h^2-ab}}{a+b};\\; \\perp \\Leftrightarrow a+b=0", "note": "Parallel iff h² = ab" },
+        { "name": "Tangent in Slope Form", "tex": "y=mx+\\frac{a}{m}\\;(P),\\quad y=mx\\pm\\sqrt{a^2m^2\\pm b^2}\\;(E/H)", "note": "+b² for Ellipse, −b² for Hyperbola" },
+        { "name": "Parabola Reflection & Focal", "tex": "t_1t_2=-1,\\; L_{\\text{focal chord}} = a\\left(t+\\frac{1}{t}\\right)^2 = 4a\\csc^2\\theta", "note": "Min focal chord = LR = 4a" },
+        { "name": "Vector Identities & Projection", "tex": "|\\vec{a}\\times\\vec{b}|^2 + (\\vec{a}\\cdot\\vec{b})^2 = |\\vec{a}|^2|\\vec{b}|^2,\\; \\text{proj}_{\\vec{b}}\\vec{a}=\\frac{\\vec{a}\\cdot\\vec{b}}{|\\vec{b}|}", "note": "Lagrange's identity!" },
+        { "name": "Tetrahedron & Coplanarity", "tex": "V = \\frac{1}{6}|[\\vec{a}\\,\\vec{b}\\,\\vec{c}]|,\\; [\\vec{a}+\\vec{b}\\;\\vec{b}+\\vec{c}\\;\\vec{c}+\\vec{a}]=2[\\vec{a}\\,\\vec{b}\\,\\vec{c}]", "note": "Classic determinant shortcut!" },
+        { "name": "Image of Point in Plane", "tex": "\\frac{x-x_1}{a}=\\frac{y-y_1}{b}=\\frac{z-z_1}{c}=-k\\frac{ax_1+by_1+cz_1+d}{a^2+b^2+c^2}", "note": "k = 1 foot, k = 2 reflection!" }
+      ]
+    }
+  ],
+  "matrixTypesTable": [
+    { "type": "Symmetric", "def": "$A^T = A$", "det": "Any real", "note": "Diagonal real; $(A+A^T)/2$ is always symmetric." },
+    { "type": "Skew-Symmetric", "def": "$A^T = -A$", "det": "$0$ if odd $n$ (always!)", "note": "Diagonal entries MUST be $0$; even order det is a perfect square." },
+    { "type": "Orthogonal", "def": "$AA^T = I$ ($A^{-1}=A^T$)", "det": "$\\pm 1$", "note": "Preserves vector lengths & dot products; rotations live here!" },
+    { "type": "Idempotent", "def": "$A^2 = A$", "det": "$0$ or $1$", "note": "$A^k = A$ for all $k\\ge 1$; $(I-A)$ is also idempotent." },
+    { "type": "Involutory", "def": "$A^2 = I$ ($A^{-1}=A$)", "det": "$\\pm 1$", "note": "Reflections! $(I+A)(I-A) = 0$." },
+    { "type": "Nilpotent (index $m$)", "def": "$A^m = O,\\; A^{m-1}\\ne O$", "det": "$0$", "note": "All eigenvalues = $0$; $\\text{tr}(A) = 0$." },
+    { "type": "Hermitian", "def": "$A^\\theta = A$", "det": "Real", "note": "Diagonal entries purely real; complex generalization of symmetric." },
+    { "type": "Skew-Hermitian", "def": "$A^\\theta = -A$", "det": "Real (even) / imag (odd)", "note": "Diagonal entries purely imaginary or zero." },
+    { "type": "Unitary", "def": "$AA^\\theta = I$", "det": "$|\\det(A)| = 1$", "note": "Complex analogue of orthogonal matrices." }
+  ],
+  "itfTable": [
+    { "fn": "$\\sin^{-1}x$", "dom": "$[-1, 1]$", "range": "$[-\\pi/2, \\pi/2]$", "sym": "Odd: $\\sin^{-1}(-x) = -\\sin^{-1}x$" },
+    { "fn": "$\\cos^{-1}x$", "dom": "$[-1, 1]$", "range": "$[0, \\pi]$", "sym": "$\\cos^{-1}(-x) = \\pi - \\cos^{-1}x$" },
+    { "fn": "$\\tan^{-1}x$", "dom": "$\\mathbb{R}$", "range": "$(-\\pi/2, \\pi/2)$", "sym": "Odd: $\\tan^{-1}(-x) = -\\tan^{-1}x$" },
+    { "fn": "$\\cot^{-1}x$", "dom": "$\\mathbb{R}$", "range": "$(0, \\pi)$", "sym": "$\\cot^{-1}(-x) = \\pi - \\cot^{-1}x$" },
+    { "fn": "$\\sec^{-1}x$", "dom": "$(-\\infty,-1]\\cup[1,\\infty)$", "range": "$[0,\\pi]-\\{\\pi/2\\}$", "sym": "$\\sec^{-1}(-x) = \\pi - \\sec^{-1}x$" },
+    { "fn": "$\\csc^{-1}x$", "dom": "$(-\\infty,-1]\\cup[1,\\infty)$", "range": "$[-\\pi/2,\\pi/2]-\\{0\\}$", "sym": "Odd: $\\csc^{-1}(-x) = -\\csc^{-1}x$" }
+  ],
+  "conicsTable": [
+    { "conic": "Circle", "eq": "$x^2+y^2=r^2$", "ecc": "$e = 0$", "lr": "$2r$", "dc": "$x^2+y^2=2r^2$" },
+    { "conic": "Parabola", "eq": "$y^2=4ax$", "ecc": "$e = 1$", "lr": "$4a$", "dc": "Directrix $x = -a$" },
+    { "conic": "Ellipse ($a>b$)", "eq": "$\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$", "ecc": "$0<e<1$", "lr": "$\\frac{2b^2}{a}$", "dc": "$x^2+y^2=a^2+b^2$" },
+    { "conic": "Hyperbola", "eq": "$\\frac{x^2}{a^2}-\\frac{y^2}{b^2}=1$", "ecc": "$e>1$", "lr": "$\\frac{2b^2}{a}$", "dc": "$x^2+y^2=a^2-b^2$ (real if $a>b$)" },
+    { "conic": "Rect. Hyperbola", "eq": "$x^2-y^2=a^2$ ($xy=c^2$)", "ecc": "$e=\\sqrt{2}$", "lr": "$2a$", "dc": "$x^2+y^2=0$ (origin)" }
+  ],
+  "areaShortcuts": [
+    { "curves": "$y^2=4ax$ and $y=mx$", "area": "$\\frac{8a^2}{3m^3}$", "note": "Instant hit whenever line passes through origin!" },
+    { "curves": "$y^2=4ax$ and $x^2=4by$", "area": "$\\frac{16ab}{3}$", "note": "Symmetric two-parabola leaf." },
+    { "curves": "$y^2=4ax$ and Latus Rectum $x=a$", "area": "$\\frac{8a^2}{3}$", "note": "Bounded symmetrically by focus line $x=a$." },
+    { "curves": "$y^2=4ax$ and $y=mx+c$", "area": "$\\frac{\\Delta^{3/2}}{6a^2}$ or $\\frac{8a^2}{3m^3}$ ($c=0$)", "note": "Any chord: $\\frac{1}{6}|a_1-a_2|(\\beta-\\alpha)^3$." },
+    { "curves": "Ellipse $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1$", "area": "$\\pi ab$", "note": "One quadrant = $\\frac{\\pi ab}{4}$." },
+    { "curves": "One arch of $|\\sin x|$ or $|\\cos x|$", "area": "$2$", "note": "Total on $[0, n\\pi]$ is simply $2n$!" },
+    { "curves": "$|x|+|y|=a$ (diamond)", "area": "$2a^2$", "note": "Diagonal $= 2a$, square rotated $45^\\circ$." },
+    { "curves": "Quadratic $ax^2+bx+c$ & $x$-axis", "area": "$\\frac{|a|(\\beta-\\alpha)^3}{6}$", "note": "Uses root gap $(\\beta-\\alpha) = \\sqrt{D}/|a|$!" }
+  ],
+  "limitsAndExpansions": [
+    { "fn": "$\\sin x$", "exp": "$x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots$" },
+    { "fn": "$\\cos x$", "exp": "$1 - \\frac{x^2}{2!} + \\frac{x^4}{4!} - \\dots$" },
+    { "fn": "$\\tan x$", "exp": "$x + \\frac{x^3}{3} + \\frac{2x^5}{15} + \\dots$" },
+    { "fn": "$e^x$", "exp": "$1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\dots$" },
+    { "fn": "$\\ln(1+x)$", "exp": "$x - \\frac{x^2}{2} + \\frac{x^3}{3} - \\dots$" },
+    { "fn": "$(1+x)^n$", "exp": "$1 + nx + \\frac{n(n-1)}{2!}x^2 + \\dots$" },
+    { "fn": "$\\sin^{-1}x$", "exp": "$x + \\frac{x^3}{6} + \\frac{3x^5}{40} + \\dots$" },
+    { "fn": "$\\tan^{-1}x$", "exp": "$x - \\frac{x^3}{3} + \\frac{x^5}{5} - \\dots$" }
+  ],
+  "defIntProperties": [
+    { "name": "King's Rule", "rule": "$\\int_a^b f(x)dx = \\int_a^b f(a+b-x)dx$", "use": "#1 killer for trig/rational integrals — add $I+I$!" },
+    { "name": "Queen's Rule", "rule": "$\\int_0^{2a} f(x)dx = \\int_0^a [f(x)+f(2a-x)]dx$", "use": "$2\\int_0^a f$ if $f(2a-x)=f(x)$; **0** if $-f(x)$!" },
+    { "name": "Even / Odd Symmetry", "rule": "$\\int_{-a}^a f(x)dx$", "use": "$0$ if odd; $2\\int_0^a f$ if even." },
+    { "name": "Periodic Pull-Out", "rule": "$\\int_0^{nT} f(x)dx = n\\int_0^T f(x)dx$", "use": "Also $\\int_a^{a+T} f = \\int_0^T f$ (shift-invariant!)." },
+    { "name": "Newton-Leibniz Rule", "rule": "$\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)dt = f(v)v' - f(u)u'$", "use": "Pairs directly with L'Hôpital on $0/0$ limits!" },
+    { "name": "Wallis Shortcut", "rule": "$\\int_0^{\\pi/2} \\sin^m x\\cos^n x\\,dx$", "use": "Fast numeric value without integration by parts." },
+    { "name": "Limit of Sum", "rule": "$\\lim_{n\\to\\infty}\\frac{1}{n}\\sum f(r/n) = \\int_0^1 f(x)dx$", "use": "Lower/upper limits come from $\\lim r/n$." },
+    { "name": "Gamma (Quick)", "rule": "$\\int_0^\\infty x^n e^{-x}dx = n!$", "use": "Works for all integers $n \\ge 0$." }
+  ],
+  "trapsAndShortcuts": [
+    { "topic": "ITF Sawtooth", "trap": "Writing $\\sin^{-1}(\\sin 4) = 4$.", "fix": "$4 \\in (\\pi/2, 3\\pi/2)$ so answer is $\\pi - 4$!" },
+    { "topic": "$\\tan^{-1}x + \\tan^{-1}y$", "trap": "Ignoring $xy > 1$ sign shift.", "fix": "Add $+\\pi$ when $x>0, y>0, xy>1$!" },
+    { "topic": "Complex Sqrt", "trap": "$\\sqrt{-4}\\sqrt{-9} = \\sqrt{36} = 6$.", "fix": "Write $(2i)(3i) = -6$!" },
+    { "topic": "Matrix Det Scale", "trap": "$|3A| = 3|A|$.", "fix": "For $n\\times n$ matrix, $|kA| = k^n|A|$!" },
+    { "topic": "Odd Skew-Sym", "trap": "Computing $3\\times 3$ skew-sym determinant by hand.", "fix": "Always **0** instantly!" },
+    { "topic": "Adjoint Power", "trap": "$|\\text{adj }A| = |A|$.", "fix": "$|\\text{adj }A| = |A|^{n-1}$ and $|\\text{adj}(\\text{adj }A)| = |A|^{(n-1)^2}$." },
+    { "topic": "Variance Shift", "trap": "Adding $b$ to variance for $y = ax+b$.", "fix": "Shift $b$ vanishes! $\\text{Var}(aX+b) = a^2\\text{Var}(X)$." },
+    { "topic": "Domain Cancel", "trap": "Cancelling $(x-2)$ in $\\frac{x^2-4}{x-2}$ blindly.", "fix": "Exclude $x=2$ from domain first!" },
+    { "topic": "$1^\\infty$ Limit", "trap": "Evaluating $\\lim f^g$ as $1$ whenever base $\\to 1$.", "fix": "Always compute $e^{\\lim g(f-1)}$!" },
+    { "topic": "Continuity vs Diff.", "trap": "Assuming continuous implies differentiable.", "fix": "$|x|$ is continuous at $0$ yet NOT differentiable (kink!)." },
+    { "topic": "Stationary Point", "trap": "Calling every $f'(c)=0$ a max/min.", "fix": "$f(x)=x^3$ has $f'(0)=0$ with NO extremum!" },
+    { "topic": "Parametric $y''$", "trap": "Writing $y'' = \\ddot{y}/\\ddot{x}$.", "fix": "Divide $\\frac{d}{dt}(dy/dx)$ by $\\frac{dx}{dt}$!" },
+    { "topic": "Leibniz Chain", "trap": "Forgetting $v'(x)$ and $u'(x)$ factors.", "fix": "$f(v)v' - f(u)u'$ every single time!" },
+    { "topic": "AUC Sign Cancel", "trap": "Integrating $\\sin x$ on $[0,2\\pi]$ and getting $0$.", "fix": "Take $\\int |f-g|\\,dx$ — area of $\\sin x$ on $[0,2\\pi]$ is **4**!" },
+    { "topic": "DE Degree", "trap": "Reading highest power inside $\\sin(y')$ as degree.", "fix": "Degree is **not defined** if derivatives aren't polynomial!" },
+    { "topic": "Parallel Lines Dist", "trap": "Applying $|c_1-c_2|/\\sqrt{a^2+b^2}$ to $2x+4y=1$ & $x+2y=3$.", "fix": "Match $a, b$ coefficients first!" },
+    { "topic": "Hyperbola Director", "trap": "Assuming real director circle for all hyperbolas.", "fix": "$x^2+y^2 = a^2-b^2$ is real ONLY when $a > b$!" },
+    { "topic": "3D Line Distance", "trap": "Using skew formula on parallel lines ($\\vec{b}_1\\times\\vec{b}_2=0$).", "fix": "Parallel lines use $|(\\vec{a}_2-\\vec{a}_1)\\times\\vec{b}| / |\\vec{b}|$!" }
+  ]
+}

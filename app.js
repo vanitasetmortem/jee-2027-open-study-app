@@ -28,7 +28,7 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=76")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=77")
       .then(() => Promise.all([
         loadScriptOnce("./labs/challenges.js?v=66"),
         loadScriptOnce("./labs/physics.js?v=66"),
@@ -37,12 +37,25 @@ function ensureInteractiveLabs(onReady) {
         loadScriptOnce("./labs/inorganic.js?v=66"),
         loadScriptOnce("./labs/chem-drive.js?v=75"),
         loadScriptOnce("./labs/maths.js?v=66"),
+        loadScriptOnce("./labs/math-drive.js?v=77"),
         loadScriptOnce("./labs/favorites.js?v=66"),
       ]))
       .then(() => window.JEE_LABS);
   }
   if (onReady) labsPromise.then(onReady).catch(() => {});
   return labsPromise;
+}
+let math100Promise = null;
+function ensureMath100(onReady) {
+  if (window.JEE_MATH100) {
+    if (onReady) onReady(window.JEE_MATH100);
+    return Promise.resolve(window.JEE_MATH100);
+  }
+  if (!math100Promise) {
+    math100Promise = loadScriptOnce("./math100.js?v=77").then(() => window.JEE_MATH100);
+  }
+  if (onReady) math100Promise.then(onReady).catch(() => {});
+  return math100Promise;
 }
 let phy100Promise = null;
 function ensurePhy100(onReady) {
@@ -78,8 +91,8 @@ const HB_LAB_COUNTS = {
   C9: 2, C10: 3, C11: 5, C12: 5, C13: 3, C14: 2, C15: 3, C16: 1,
   C17: 1, C18: 2, C19: 1, C20: 3, C21: 1, C22: 4, C23: 3, C24: 4,
   C25: 2, C26: 1,
-  M1: 3, M2: 2, M3: 2, M4: 1, M5: 2, M6: 3, M7: 1, M8: 2,
-  M9: 1, M10: 2, M11: 2, M12: 1, M13: 1, M14: 2, M15: 1,
+  M1: 3, M2: 3, M3: 2, M4: 2, M5: 2, M6: 3, M7: 1, M8: 3,
+  M9: 1, M10: 2, M11: 2, M12: 1, M13: 1, M14: 2, M15: 2,
   M16: 1, M17: 2, M18: 1, M19: 4, M20: 1, M21: 3,
 };
 const DRIVE_DATA = window.JEE_DRIVE_SYLLABUS || { meta: {}, folders: [], units: {}, deletions2027: {} };
@@ -594,7 +607,7 @@ const marState = {
 };
 
 const RESUME_KEY = "jee2027_resume_v1";
-const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "phy100", "chem100", "basics", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
+const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "phy100", "chem100", "math100", "basics", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
 let resumeScrollTimer = 0;
 let resumeRestoringUntil = 0;
 let pendingReaderRestore = null; // { chId, y, mode }
@@ -732,6 +745,7 @@ function switchView(name, opts = {}) {
   if (name === "labs") renderLabsExplorer();
   if (name === "phy100") renderPhy100View(opts.phy100Tab || null);
   if (name === "chem100") renderChem100View(opts.chem100Tab || null);
+  if (name === "math100") renderMath100View(opts.math100Tab || null);
   if (name === "basics") renderBasicsView(opts.startDrill === true);
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
@@ -1889,13 +1903,14 @@ function renderHub() {
               <span>Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500;white-space:nowrap">· p.${state.lastPage || 3}</span> →</span>
             </button>
             <button class="btn-subtle" data-go="phy100">Physics HQ (6 SVGs)</button>
+            <button class="btn-subtle" data-go="math100">Maths HQ (6 SVGs)</button>
             <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
             <button class="btn-subtle" data-go="plan">Plan &amp; Weightage</button>
             <button class="btn-subtle" data-go="library">Theory PDFs (${DRIVE_DATA.meta.driveFiles || 83})</button>
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>74</strong> Unified Chapters</span>
-            <span><strong>121</strong> Interactive Labs</span>
+            <span><strong>125</strong> Interactive Labs</span>
             <span><strong>7,652</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
@@ -1958,10 +1973,10 @@ function renderHub() {
       <div class="subject-grid" style="margin:12px 0 10px">
         <div class="card subject-card" id="hubOpenLabsFavBtn" role="button" tabindex="0">
           <div class="subject-card-head">
-            <h3 style="color:var(--phy)">121 Studio Labs</h3>
-            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--phy)">★ 49 Favs</span>
+            <h3 style="color:var(--phy)">125 Studio Labs</h3>
+            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--phy)">★ 52 Favs</span>
           </div>
-          <p class="section-sub" style="margin:4px 0 8px">54 Physics · 32 Chemistry · 35 Maths · 66 Quick Checks · Live formulas, drag &amp; presets.</p>
+          <p class="section-sub" style="margin:4px 0 8px">54 Physics · 32 Chemistry · 39 Maths · 66 Quick Checks · Live formulas, drag &amp; presets.</p>
           <div style="font-size:12px;color:var(--phy);font-weight:600">Launch ★ JEE Favs →</div>
         </div>
         <div class="card subject-card" id="hubOpenChemHqBtn" role="button" tabindex="0">
@@ -6370,7 +6385,7 @@ function applyHashRoute() {
       : (saved.scrollByView?.reader || 0);
     switchView("reader", { restoring: true, scrollY: readerY });
   }
-  else if (["basics", "phy100", "chem100", "labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129", "analysis"].includes(h)) {
+  else if (["basics", "phy100", "chem100", "math100", "labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129", "analysis"].includes(h)) {
     if (h === "labs" && saved.labs && typeof labsExplorerState !== "undefined") Object.assign(labsExplorerState, saved.labs);
     if (h === "plan" && saved.planTab && typeof planState !== "undefined") planState.tab = saved.planTab;
     if (h === "daily129" && typeof daily129State !== "undefined") {
@@ -11466,6 +11481,33 @@ function renderLabsExplorer() {
       }
     });
   }
+}
+
+function renderMath100View(forceTab = null) {
+  const root = document.getElementById("view-math100");
+  if (!root) return;
+  if (!window.JEE_MATH100) {
+    root.innerHTML = `<div class="c100-wrap"><div class="c100-loading">Loading Maths Master HQ…</div></div>`;
+  }
+  ensureMath100((M) => {
+    if (!M) return;
+    M.render({
+      ensureLabs: ensureInteractiveLabs,
+      openStudyChapter: (chId) => {
+        const target = chapterById.get(chId);
+        if (target) { currentChapterId = target.id; readerMode = "chapter"; switchView("reader"); }
+      },
+      openLabInExplorer: (key) => {
+        if (typeof labsExplorerState !== "undefined") {
+          labsExplorerState.subject = "maths";
+          labsExplorerState.filter = "all";
+          labsExplorerState.query = "";
+          labsExplorerState.activeKey = key;
+        }
+        switchView("labs");
+      },
+    }, forceTab);
+  });
 }
 
 function renderPhy100View(forceTab = null) {
