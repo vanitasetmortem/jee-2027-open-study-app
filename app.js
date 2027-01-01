@@ -28,12 +28,12 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=62")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=63")
       .then(() => Promise.all([
-        loadScriptOnce("./labs/challenges.js?v=62"),
-        loadScriptOnce("./labs/physics.js?v=62"),
-        loadScriptOnce("./labs/chemistry.js?v=62"),
-        loadScriptOnce("./labs/maths.js?v=62"),
+        loadScriptOnce("./labs/challenges.js?v=63"),
+        loadScriptOnce("./labs/physics.js?v=63"),
+        loadScriptOnce("./labs/chemistry.js?v=63"),
+        loadScriptOnce("./labs/maths.js?v=63"),
       ]))
       .then(() => window.JEE_LABS);
   }
