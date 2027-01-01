@@ -2228,12 +2228,14 @@ function sgHydrate(root) {
 function sgRenderFig(fid, figs) {
   const f = figs?.[fid];
   if (!f) return "";
-  const dk = f.dk === 0 ? "" : "sg-dk-inv";
+  const isDarkNative = f.dk === 1 || Boolean(f.svg);
+  const dk = isDarkNative ? "sg-dk-native" : (f.dk === 0 ? "" : "sg-dk-inv");
   if (f.svg) return `<div class="sg-fig ${dk}">${f.svg}</div>`;
   if (f.f) {
     const rel = String(f.f).replace(/^study\//, "");
     const wStyle = f.w ? `max-width:${Math.min(Math.round(f.w * 1.15), 760)}px` : "";
-    return `<div class="sg-fig ${dk}"><img data-sg-fig="${esc(rel)}" alt="Diagram ${esc(fid)}" style="${wStyle}" loading="lazy" /></div>`;
+    const pngCls = isDarkNative ? "sg-dk-png" : "";
+    return `<div class="sg-fig ${dk} ${pngCls}"><img data-sg-fig="${esc(rel)}" alt="Diagram ${esc(fid)}" style="${wStyle}" loading="lazy" /></div>`;
   }
   return "";
 }

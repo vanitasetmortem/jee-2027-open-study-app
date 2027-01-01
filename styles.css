@@ -3958,6 +3958,30 @@ details.unit-card summary:hover { background: var(--bg-subtle); }
 [data-theme="dark"] .sg-fig.sg-dk-inv {
   background: #1f1c18;
 }
+/* Physics, Maths & study/pm diagrams (dk:1) are authored for a dark canvas.
+   Keep them on a crisp dark stage in BOTH themes so pale yellows/creams/cyans pop cleanly. */
+.sg-fig.sg-dk-native {
+  background: #141923;
+  border-color: #2b3446;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+.sg-fig.sg-dk-native.sg-dk-png {
+  background: #000;
+  border-color: #262c38;
+  padding: 12px;
+}
+.sg-fig.sg-dk-native svg,
+.sg-fig.sg-dk-native img {
+  filter: none !important;
+}
+[data-theme="dark"] .sg-fig.sg-dk-native {
+  background: #10141c;
+  border-color: rgba(255, 248, 236, 0.14);
+}
+[data-theme="dark"] .sg-fig.sg-dk-native.sg-dk-png {
+  background: #000;
+  border-color: rgba(255, 248, 236, 0.14);
+}
 
 .sg-mcq, .sg-solved {
   background: var(--bg);
