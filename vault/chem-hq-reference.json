@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2027-01-01",
   "organicReagents": [
     {
       "group": "Reduction",
@@ -400,6 +400,48 @@
       "detects": "Ti³⁺ to Zn²⁺",
       "result": "Sc³⁺/Ti⁴⁺/Cu⁺/Zn²⁺ colourless · Ti³⁺ purple · V³⁺ green · Cr³⁺ violet · Mn²⁺ pale pink · Fe²⁺ green · Fe³⁺ yellow · Co²⁺ pink · Ni²⁺ green · Cu²⁺ blue",
       "trap": "KMnO₄ (purple) & K₂Cr₂O₇ (orange) coloured via LMCT (charge transfer), NOT d–d!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Victor–Meyer Test (1°/2°/3° Alcohol)",
+      "detects": "Distinguishes 1°, 2° and 3° alcohols via nitroalkane + HNO₂",
+      "result": "1° → blood-red (nitrolic acid salt) · 2° → blue (pseudonitrol) · 3° → colourless",
+      "trap": "Easy mnemonic: R–B–C (Red, Blue, Colourless) for 1°–2°–3°!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Schiff's Reagent",
+      "detects": "Aldehydes (vs ketones)",
+      "result": "p-Rosaniline HCl decolorised by SO₂ restores magenta/pink colour with RCHO",
+      "trap": "Ketones do NOT restore pink colour; both give 2,4-DNP!"
+    },
+    {
+      "cat": "Organic",
+      "test": "Mulliken–Baker Test (Nitro)",
+      "detects": "Aromatic / aliphatic nitro compounds (RNO₂)",
+      "result": "Zn + NH₄Cl reduces RNO₂ → RNHOH, which gives Ag mirror/grey ppt with Tollens'",
+      "trap": "Nitroso, hydroxylamines & alkyl nitrates also respond positively!"
+    },
+    {
+      "cat": "Organic",
+      "test": "HgCl₂ / Hg₂Cl₂ Test (Aldehydes)",
+      "detects": "Reducing aldehydes (RCHO, HCOOH)",
+      "result": "HgCl₂ → white Hg₂Cl₂ ppt → further reduced to greyish-black Hg metal",
+      "trap": "Ketones give negative; confirms reducing nature alongside Tollens'!"
+    },
+    {
+      "cat": "Inorganic — Grp III/V",
+      "test": "1,5-Diphenylcarbazide (Cr) & Cobalt Blue Complex",
+      "detects": "Cr³⁺ (oxidised to CrO₄²⁻) and Co²⁺ / Hg²⁺",
+      "result": "CrO₄²⁻ + diphenylcarbazide → violet colour · Co²⁺ + Hg²⁺ + 4SCN⁻ → deep blue Co[Hg(SCN)₄]↓",
+      "trap": "Cr³⁺ also gives green soluble [Cr(OH)₄]⁻ in excess NaOH; Fe³⁺ stays insoluble!"
+    },
+    {
+      "cat": "Organic — Halogens",
+      "test": "Lassaigne HNO₃ Boil Trap (AgX)",
+      "detects": "Cl⁻, Br⁻, I⁻ in presence of N or S",
+      "result": "Boil extract with conc. HNO₃ first, then AgNO₃: AgCl (white, NH₃ sol.) · AgBr (pale yellow) · AgI (yellow, NH₃ insol.)",
+      "trap": "Skipping the HNO₃ boil causes NaCN / Na₂S to precipitate interfering AgCN / Ag₂S!"
     }
   ],
   "exceptions": [
@@ -474,6 +516,60 @@
       "title": "Boiling Point of Hydrides",
       "rule": "Gr 15: $\\text{BiH}_3 > \\text{SbH}_3 > \\mathbf{\\text{NH}_3} > \\text{AsH}_3 > \\text{PH}_3$ · Gr 16: $\\mathbf{\\text{H}_2\\text{O}} \\gg \\text{H}_2\\text{Te} > \\text{H}_2\\text{Se} > \\text{H}_2\\text{S}$",
       "why": "Intermolecular H-bonding boosts NH₃, HF, and H₂O sharply above their heavier congeners!"
+    },
+    {
+      "area": "Halogens / Redox",
+      "title": "F₂ Never Disproportionates",
+      "rule": "$2\\text{F}_2 + 2\\text{NaOH (dil.)} \\to 2\\text{NaF} + \\text{OF}_2 + \\text{H}_2\\text{O}$ · conc.: $4\\text{NaF} + \\text{O}_2 + 2\\text{H}_2\\text{O}$",
+      "why": "Fluorine is the most electronegative element — it can only take $-1$, never a positive oxidation state!"
+    },
+    {
+      "area": "p-Block (Gr 13)",
+      "title": "H₃BO₃ Is Monobasic (Not Tribasic)",
+      "rule": "$\\text{B(OH)}_3 + 2\\text{H}_2\\text{O} \\rightleftharpoons [\\text{B(OH)}_4]^- + \\text{H}_3\\text{O}^+$",
+      "why": "All 3 H atoms are bonded to O, yet it acts as a weak Lewis acid accepting OH⁻ instead of releasing H⁺!"
+    },
+    {
+      "area": "Oxoacids",
+      "title": "H₂S₂O₅ Linkage Exception",
+      "rule": "Pyrosulphurous acid ($\\text{H}_2\\text{S}_2\\text{O}_5$) has a direct $\\text{S–S}$ bond — NO $\\text{S–O–S}$ bridge!",
+      "why": "Classic match-the-column trap alongside $\\text{H}_2\\text{S}_2\\text{O}_8$ (peroxy $\\text{O–O}$) and $\\text{H}_4\\text{P}_2\\text{O}_6$ ($\\text{P–P}$)!"
+    },
+    {
+      "area": "p-Block (Gr 14/15)",
+      "title": "Ultra-Pure N₂ & PbI₄ Non-Existence",
+      "rule": "$\\text{Ba(N}_3)_2 \\xrightarrow{\\Delta} \\text{Ba} + 3\\text{N}_2$ (purest) · $\\text{PbI}_4$ does NOT exist · $\\text{SnF}_4, \\text{PbF}_4$ are ionic",
+      "why": "Pb–I bond energy is too weak to oxidise I⁻ to I₂ (Pb⁴⁺ reduces to Pb²⁺ + I₂)!"
+    },
+    {
+      "area": "Hydrolysis Traps",
+      "title": "CCl₄, NF₃ & XeF₂/XeF₄ Hydrolysis",
+      "rule": "$\\text{CCl}_4$ inert cold (superheated steam $\\to \\text{COCl}_2 + 2\\text{HCl}$) · $\\text{XeF}_2 + \\text{H}_2\\text{O} \\to \\text{Xe} + 2\\text{HF} + \\frac{1}{2}\\text{O}_2$",
+      "why": "No vacant d-orbitals block cold CCl₄/NF₃; XeF₂ & XeF₄ undergo redox hydrolysis, whereas SF₆ is sterically blocked!"
+    },
+    {
+      "area": "Periodic / Metals",
+      "title": "Expand on Freezing & Carbogen",
+      "rule": "$\\text{Ga, Ge, Bi}$ expand on solidification · Carbogen = $95\\%\\ \\text{O}_2 + 5\\%\\ \\text{CO}_2$ · $\\text{Ga}$ (303 K) & $\\text{Cs}$ (302 K) low m.p.",
+      "why": "Carbogen is the emergency antidote for CO poisoning; SiC (carborundum) has diamond-like network!"
+    },
+    {
+      "area": "f-Block",
+      "title": "Diamagnetic & Top-Paramagnetic f-Ions",
+      "rule": "$\\text{Ce}^{4+}$ ($4f^0$), $\\text{Yb}^{2+}$ ($4f^{14}$), $\\text{La}^{3+}$, $\\text{Lu}^{3+}$ are diamagnetic · $\\text{Nd}^{3+}/\\text{Dy}^{3+}$ high paramagnetism",
+      "why": "Strong orbital contribution makes lanthanide moments exceed simple spin-only $\\sqrt{n(n+2)}$ values!"
+    },
+    {
+      "area": "p-Block (Gr 13/15)",
+      "title": "B₁₂ Icosahedron & PCl₅ Bond Lengths",
+      "rule": "All boron allotropes contain $\\text{B}_{12}$ icosahedral cages · $\\text{PCl}_5$ gas/liq: axial $>$ equatorial",
+      "why": "Axial bonds face three 90° bp–bp repulsions vs only two 90° for equatorial bonds!"
+    },
+    {
+      "area": "Solutions / Thermo",
+      "title": "Graphite Zero & Azeotrope Rule",
+      "rule": "Stability: Graphite ($0$) $>$ Diamond ($+1.9$) $>$ $\\text{C}_{60}$ ($+38.1\\text{ kJ/mol}$) · Ideal solutions NEVER form azeotropes",
+      "why": "Also Raoult's law is a special case of Henry's law where $K_H = P^\\circ$!"
     }
   ],
   "constants": [
@@ -659,6 +755,55 @@
       "oi": "15 pairs",
       "total": "30",
       "trap": "Highest-value exam recall number — 15 GI, 30 total stereoisomers!"
+    },
+    {
+      "type": "Octahedral $\\text{Ma}_2\\text{bcde}$",
+      "gi": "9",
+      "oi": "6 pairs",
+      "total": "15",
+      "trap": "6 chiral pairs (12 active) + 3 inactive = 15 stereoisomers!"
+    },
+    {
+      "type": "Octahedral $\\text{Ma}_2\\text{b}_2\\text{cd}$",
+      "gi": "6",
+      "oi": "2 pairs",
+      "total": "8",
+      "trap": "4 inactive GI + 2 chiral pairs (4 active) = 8 stereoisomers!"
+    },
+    {
+      "type": "Octahedral $\\text{Ma}_3\\text{bcd}$",
+      "gi": "4",
+      "oi": "1 pair",
+      "total": "5",
+      "trap": "3 inactive + 1 chiral pair (2 active) = 5!"
+    },
+    {
+      "type": "Octahedral $\\text{Ma}_3\\text{b}_2\\text{c}$",
+      "gi": "3",
+      "oi": "0",
+      "total": "3",
+      "trap": "Every isomer has a plane of symmetry — zero optical activity!"
+    },
+    {
+      "type": "Octahedral $\\text{M(AA)(BC)de}$",
+      "gi": "5",
+      "oi": "5 pairs",
+      "total": "10",
+      "trap": "Upper case = bidentate chelate; symmetric AA + unsymmetric BC!"
+    },
+    {
+      "type": "Octahedral $\\text{M(AB)(AB)cd}$",
+      "gi": "6",
+      "oi": "5 pairs",
+      "total": "11",
+      "trap": "Only 1 symmetric trans isomer is optically inactive (6 − 1 = 5 pairs)!"
+    },
+    {
+      "type": "Octahedral $\\text{M(AB)(CD)ef}$",
+      "gi": "10",
+      "oi": "10 pairs",
+      "total": "20",
+      "trap": "All 10 GI lack symmetry → every single one has an enantiomer (20 total)!"
     }
   ],
   "biomoleculesSheet": [
@@ -711,6 +856,16 @@
       "topic": "2024+ Hormones (NCERT)",
       "fact": "Steroids: estrogens, androgens · Polypeptides: insulin, glucagon · Amino acid deriv.: thyroxine (contains <strong>I</strong>!), epinephrine",
       "trap": "Newly emphasized in 2024–2026 shifts (check Vitamin B₁₂ = Co, thyroxine = I!)."
+    },
+    {
+      "topic": "Invert Sugar & Reducing Rule",
+      "fact": "Sucrose ($[\\alpha]=+66.5^\\circ$) $\\xrightarrow{\\text{H}^+/\\text{invertase}}$ $\\alpha$-D-Glucose ($+52.5^\\circ$) + $\\beta$-D-Fructose ($-92.4^\\circ$) $\\to$ laevorotatory mixture",
+      "trap": "Sucrose has NO free hemiacetal (acetal lock) → negative Tollens'/Fehling/Benedict/osazone/mutarotation!"
+    },
+    {
+      "topic": "Semi-Essential Amino Acids & pH=7",
+      "fact": "At pH 7: Asp/Glu carry net $-$ charge (acidic); Lys/Arg carry net $+$ charge (basic); His/Arg are semi-essential",
+      "trap": "All amino acids except Glycine are optically active (chiral $\\alpha$-C)!"
     }
   ],
   "oxoacidsAndAlloys": [
@@ -753,6 +908,329 @@
       "name": "Paramagnetic Oxides / Ions",
       "formula": "Odd-$e^-$ oxides: $\\text{NO}(15e^-), \\text{NO}_2(23e^-), \\text{ClO}_2(33e^-)$ · Colourless: $\\text{Zn}^{2+}, \\text{Cd}^{2+}, \\text{Sc}^{3+}, \\text{Ti}^{4+}$",
       "note": "$\\text{NO}_2$ dimerises to diamagnetic $\\text{N}_2\\text{O}_4$; $\\text{V}_2\\text{O}_5$ is amphoteric & $\\text{CrO}_3/\\text{Mn}_2\\text{O}_7$ acidic!"
+    },
+    {
+      "name": "Metal Carbonyls & Zeise's Salt",
+      "formula": "$\\text{C–O}$: $1.128\\ \\text{\\AA}$ (free) $\\to \\sim 1.15\\ \\text{\\AA}$ (bound) · $\\text{K}[\\text{PtCl}_3(\\eta^2\\text{-C}_2\\text{H}_4)]$",
+      "note": "$d\\pi\\text{–}\\pi^*$ back-bonding weakens C–O & strengthens M–C; $\\text{PF}_3/\\text{PPh}_3$ accept into vacant d-orbitals!"
+    },
+    {
+      "name": "Square Planar Splitting ($\\Delta_{sp}$)",
+      "formula": "$\\Delta_{sp} \\approx 1.3\\,\\Delta_o$ · Order: $d_{x^2-y^2} > d_{xy} > d_{z^2} > d_{xz}, d_{yz}$",
+      "note": "CN=5 trap: $[\\text{Fe(CO)}_5]$ is TBP ($d_{z^2}$), while $[\\text{Ni(CN)}_5]^{3-}$ is square pyramidal ($d_{x^2-y^2}$)!"
+    },
+    {
+      "name": "Perfect vs Imperfect Complexes",
+      "formula": "$\\text{K}_4[\\text{Fe(CN)}_6]$ (perfect) vs $\\text{K}_2[\\text{Cd(CN)}_4]$ (imperfect)",
+      "note": "Perfect complexes keep identity (no free $\\text{Fe}^{2+}/\\text{CN}^-$ test); imperfect ones dissociate to give $\\text{Cd}^{2+}/\\text{CN}^-$ tests!"
+    },
+    {
+      "name": "Hydrate & Linkage Isomer Colours",
+      "formula": "$\\text{CrCl}_3\\cdot 6\\text{H}_2\\text{O}$: $[\\text{Cr(H}_2\\text{O)}_6]\\text{Cl}_3$ violet · $5\\text{H}_2\\text{O}$ green · $4\\text{H}_2\\text{O}$ dark green",
+      "note": "$[\\text{Co(NH}_3)_5\\text{NO}_2]\\text{Cl}_2$ (nitro, yellow, acid-stable) vs $[\\text{Co(NH}_3)_5\\text{ONO}]\\text{Cl}_2$ (nitrito, red, acid-decomposed)!"
+    }
+  ],
+  "heatingEffects": [
+    {
+      "cls": "Carbonates",
+      "rule": "$\\text{Na, K, Rb, Cs}$ carbonates melt ONLY (do NOT decompose) · $\\text{Li}_2\\text{CO}_3$ & Group 2 $\\to \\text{MO} + \\text{CO}_2$",
+      "trap": "$\\text{Ag}_2\\text{CO}_3 \\to 2\\text{Ag} + \\text{CO}_2 + \\frac{1}{2}\\text{O}_2$; $\\text{HgCO}_3 \\to \\text{Hg} + \\text{CO}_2 + \\frac{1}{2}\\text{O}_2$; $\\text{ZnCO}_3$ (white) $\\to \\text{ZnO}$ (yellow hot, white cold)!"
+    },
+    {
+      "cls": "Bicarbonates",
+      "rule": "$2\\text{HCO}_3^- \\xrightarrow{\\Delta} \\text{CO}_3^{2-} + \\text{H}_2\\text{O} + \\text{CO}_2$",
+      "trap": "$\\text{NaHCO}_3$ stops at $\\text{Na}_2\\text{CO}_3$; $\\text{Mg(HCO}_3)_2$ continues on strong heat to $\\text{MgO} + 2\\text{CO}_2 + \\text{H}_2\\text{O}$!"
+    },
+    {
+      "cls": "Blue Vitriol",
+      "rule": "$\\text{CuSO}_4\\cdot 5\\text{H}_2\\text{O} \\xrightarrow{100^\\circ} \\text{CuSO}_4\\cdot\\text{H}_2\\text{O} \\xrightarrow{220^\\circ} \\text{CuSO}_4\\text{ (white)} \\xrightarrow{750^\\circ} \\text{CuO} + \\text{SO}_3$",
+      "trap": "Above $800^\\circ\\text{C}$, $\\text{SO}_3$ breaks into $\\text{SO}_2 + \\frac{1}{2}\\text{O}_2$; at $1100^\\circ\\text{C}$, $\\text{CuO} \\to \\frac{1}{2}\\text{Cu}_2\\text{O} + \\frac{1}{2}\\text{O}_2$!"
+    },
+    {
+      "cls": "Green Vitriol (#1 NTA)",
+      "rule": "$2\\text{FeSO}_4\\cdot 7\\text{H}_2\\text{O} \\xrightarrow{300^\\circ} 2\\text{FeSO}_4 \\xrightarrow{\\Delta} \\text{Fe}_2\\text{O}_3 + \\text{SO}_2 + \\text{SO}_3$",
+      "trap": "ONLY common sulphate giving BOTH $\\text{SO}_2$ AND $\\text{SO}_3$ directly (red-brown $\\text{Fe}_2\\text{O}_3$ residue)!"
+    },
+    {
+      "cls": "Gypsum & POP",
+      "rule": "$\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O} \\xrightarrow{120\\text{–}150^\\circ\\text{C}} \\text{CaSO}_4\\cdot\\frac{1}{2}\\text{H}_2\\text{O (POP)} \\xrightarrow{\\text{strong}} \\text{CaSO}_4\\text{ (dead burnt)}$",
+      "trap": "At $1100^\\circ\\text{C}$ dead-burnt plaster gives $\\text{CaO} + \\text{SO}_3$; $\\text{Na}_2\\text{S}_2\\text{O}_3\\cdot 5\\text{H}_2\\text{O} \\to 3\\text{Na}_2\\text{SO}_4 + \\text{Na}_2\\text{S}_5$!"
+    },
+    {
+      "cls": "Nitrates",
+      "rule": "$\\text{Na/K/Rb/Cs NO}_3 \\xrightarrow{500^\\circ} \\text{MNO}_2 + \\frac{1}{2}\\text{O}_2$ · $\\text{Li/M}^{2+} \\to \\text{MO} + \\text{NO}_2 + \\text{O}_2$",
+      "trap": "Heavy metals ($\\text{Ag, Hg}$) yield Metal + $\\text{NO}_2 + \\text{O}_2$; $\\text{Be(NO}_3)_2 \\xrightarrow{125^\\circ} [\\text{Be}_4\\text{O(NO}_3)_6]$!"
+    },
+    {
+      "cls": "Ammonium Salts (1-Line Rule!)",
+      "rule": "Oxidising anion $\\to \\mathbf{N_2}$ (or $\\mathbf{N_2O}$) · Non-oxidising anion $\\to \\mathbf{NH_3}$",
+      "trap": "$(\\text{NH}_4)_2\\text{Cr}_2\\text{O}_7$ (orange) $\\to \\text{N}_2 + \\text{Cr}_2\\text{O}_3$ (green volcano)! $\\text{NH}_4\\text{NO}_2 \\to \\text{N}_2$, $\\text{NH}_4\\text{NO}_3 \\to \\text{N}_2\\text{O}$!"
+    },
+    {
+      "cls": "Phosphates",
+      "rule": "$1^\\circ\\ \\text{NaH}_2\\text{PO}_4 \\to \\text{NaPO}_3$ (meta) · $2^\\circ\\ 2\\text{Na}_2\\text{HPO}_4 \\to \\text{Na}_4\\text{P}_2\\text{O}_7$ (pyro)",
+      "trap": "$3^\\circ\\ \\text{Na}_3\\text{PO}_4$ has NO heating effect! Microcosmic salt $\\to \\text{NaPO}_3 + \\text{NH}_3 + \\text{H}_2\\text{O}$!"
+    },
+    {
+      "cls": "Hydrated Chlorides",
+      "rule": "$\\text{MgCl}_2/\\text{FeCl}_3/\\text{AlCl}_3\\cdot 6\\text{H}_2\\text{O} \\xrightarrow{\\Delta} \\text{Oxide} + \\text{HCl} + \\text{H}_2\\text{O}$",
+      "trap": "Hydrolysis prevents forming anhydrous salt! $\\text{CoCl}_2\\cdot 6\\text{H}_2\\text{O}$ (pink) $\\xrightarrow{140^\\circ} \\text{CoCl}_2$ (blue)!"
+    },
+    {
+      "cls": "KMnO₄ & K₂Cr₂O₇",
+      "rule": "$2\\text{KMnO}_4 \\xrightarrow{513\\text{ K}} \\text{K}_2\\text{MnO}_4\\text{ (green)} + \\text{MnO}_2\\text{ (black)} + \\text{O}_2$",
+      "trap": "$2\\text{K}_2\\text{Cr}_2\\text{O}_7$ (orange) $\\to 2\\text{K}_2\\text{CrO}_4$ (yellow) + $\\text{Cr}_2\\text{O}_3$ (green) + $\\frac{3}{2}\\text{O}_2$!"
+    },
+    {
+      "cls": "Oxoacid Disprop.",
+      "rule": "$4\\text{H}_3\\text{PO}_3 \\to 3\\text{H}_3\\text{PO}_4 + \\text{PH}_3$ · $2\\text{H}_3\\text{PO}_2 \\to \\text{H}_3\\text{PO}_4 + \\text{PH}_3$ · $3\\text{H}_2\\text{SO}_3 \\to 2\\text{H}_2\\text{SO}_4 + \\text{S}\\downarrow + \\text{H}_2\\text{O}$",
+      "trap": "$\\text{H}_3\\text{BO}_3 \\xrightarrow{100^\\circ} \\text{HBO}_2 \\xrightarrow{140^\\circ} \\text{H}_2\\text{B}_4\\text{O}_7 \\xrightarrow{\\text{red hot}} \\text{B}_2\\text{O}_3$; $3\\text{HNO}_2 \\to \\text{HNO}_3 + 2\\text{NO} + \\text{H}_2\\text{O}$!"
+    },
+    {
+      "cls": "Acetates / Oxalates / Formates",
+      "rule": "$\\text{Ca(OAc)}_2 \\to \\text{CaCO}_3 + \\text{Me}_2\\text{CO}$ · $\\text{FeC}_2\\text{O}_4 \\to \\text{FeO} + \\text{CO} + \\text{CO}_2$",
+      "trap": "$\\text{Ag}_2\\text{C}_2\\text{O}_4 \\to 2\\text{Ag} + 2\\text{CO}_2$; $2\\text{HCOONa} \\xrightarrow{350^\\circ} \\text{Na}_2\\text{C}_2\\text{O}_4 + \\text{H}_2\\uparrow$ (oxalate prep!)"
+    },
+    {
+      "cls": "Halides & Oxides",
+      "rule": "$2\\text{FeCl}_3 \\to 2\\text{FeCl}_2 + \\text{Cl}_2$ · $\\text{PbCl}_4 \\to \\text{PbCl}_2 + \\text{Cl}_2$ · $\\text{Hg}_2\\text{Cl}_2 \\to \\text{HgCl}_2 + \\text{Hg}$",
+      "trap": "$\\text{HgI}_2$ scarlet red $\\xrightleftharpoons{127^\\circ\\text{C}}$ yellow; $\\text{Pb}_3\\text{O}_4$ (red lead) $\\xrightarrow{>500^\\circ} 6\\text{PbO}$ (litharge) + $\\text{O}_2$!"
+    }
+  ],
+  "saltMatrix": [
+    {
+      "grp": "Group I (dil. HCl)",
+      "ions": "$\\text{Pb}^{2+}, \\text{Hg}_2^{2+}, \\text{Ag}^+$",
+      "key": "Chlorides white: $\\text{PbCl}_2$ hot-H₂O soluble · $\\text{AgCl}$ $\\text{NH}_3$ sol. · $\\text{Hg}_2\\text{Cl}_2 + \\text{NH}_3 \\to$ black $\\text{Hg} + \\text{Hg(NH}_2)\\text{Cl}$",
+      "extra": "$\\text{K}_2\\text{CrO}_4$: $\\text{Pb}$ yellow, $\\text{Hg}_2$ red, $\\text{Ag}$ brick-red · Excess $\\text{KI}$: $[\\text{PbI}_4]^{2-}$ soluble!"
+    },
+    {
+      "grp": "Group II (H₂S + HCl)",
+      "ions": "$\\text{Pb}^{2+}, \\text{Cu}^{2+}, \\text{Hg}^{2+}, \\text{Cd}^{2+}, \\text{Bi}^{3+}$",
+      "key": "Sulphides: $\\text{PbS, CuS, HgS}$ black · $\\text{CdS}$ <b>yellow</b> · $\\text{Bi}_2\\text{S}_3$ brown-black",
+      "extra": "$\\text{BiI}_3$ (black) + excess $\\text{KI} \\to$ orange $[\\text{BiI}_4]^-$ $\\xrightarrow{\\text{dil.}}$ orange $\\text{BiOI}$ · $\\text{Hg}^{2+} + \\text{SnCl}_2 \\to$ white $\\to$ grey-black $\\text{Hg}$!"
+    },
+    {
+      "grp": "Group III (NH₄OH/NH₄Cl)",
+      "ions": "$\\text{Al}^{3+}, \\text{Cr}^{3+}, \\text{Fe}^{3+}, \\text{Fe}^{2+}$",
+      "key": "$\\text{Al(OH)}_3$ white gel. · $\\text{Cr(OH)}_3$ green · $\\text{Fe(OH)}_3$ red-brown · $\\text{Fe(OH)}_2$ dirty green",
+      "extra": "$\\text{Al/Cr}$ dissolve in excess $\\text{NaOH}$ · $\\text{Fe}^{3+} + \\text{KSCN} \\to$ blood-red · $\\text{Fe}^{3+} + \\text{K}_4\\text{[Fe(CN)}_6] \\to$ Prussian blue!"
+    },
+    {
+      "grp": "Group IV (H₂S + NH₄OH)",
+      "ions": "$\\text{Ni}^{2+}, \\text{Co}^{2+}, \\text{Mn}^{2+}, \\text{Zn}^{2+}$",
+      "key": "$\\text{NiS, CoS}$ black (insol. HCl; need aqua regia!) · $\\text{MnS}$ <b>pink/buff</b> · $\\text{ZnS}$ <b>white</b>",
+      "extra": "$\\text{Ni}^{2+}$ + DMG $\\to$ rosy-red · $\\text{Co}^{2+} + \\text{KNO}_2/\\text{AcOH} \\to$ yellow Fischer's salt $\\text{K}_3[\\text{Co(NO}_2)_6]$ · $[\\text{Co(SCN)}_4]^{2-}$ blue!"
+    },
+    {
+      "grp": "Group V ((NH₄)₂CO₃)",
+      "ions": "$\\text{Ba}^{2+}, \\text{Sr}^{2+}, \\text{Ca}^{2+}$",
+      "key": "White carbonates · $\\text{BaCrO}_4$ insol. in $\\text{CH}_3\\text{COOH}$ ($\\text{Sr/Ca}$ sol.)",
+      "extra": "$\\text{CaC}_2\\text{O}_4$ insol. in $\\text{CH}_3\\text{COOH}$ ($\\text{BaC}_2\\text{O}_4$ sol. in hot dil.) · $\\text{CaSO}_4$ sol. in excess $(\\text{NH}_4)_2\\text{SO}_4$!"
+    },
+    {
+      "grp": "K₄[Fe(CN)₆] Master",
+      "ions": "Multi-cation colour bar",
+      "key": "$\\text{Fe}^{3+}$ Prussian blue · $\\text{Fe}^{2+}$ white$\\to$blue · $\\text{Cu}^{2+}$ <b>chocolate brown</b>",
+      "extra": "$\\text{Ag}^+/\\text{Zn}^{2+}/\\text{Ca}^{2+}/\\text{Mn}^{2+}$ white · $\\text{Cd}^{2+}$ bluish-white · $\\text{Co}^{2+}$ green · $\\text{Ni}^{2+}$ light green!"
+    }
+  ],
+  "reductantMatrix": [
+    {
+      "grp": "Aldehyde ($-\\text{CHO}$)",
+      "prod": "$-\\text{CH}_2\\text{OH}$",
+      "lah": 1,
+      "nabh4": 1,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Ketone ($>\\text{C=O}$)",
+      "prod": "$>\\text{CH–OH}$",
+      "lah": 1,
+      "nabh4": 1,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Acid ($-\\text{CO}_2\\text{H}$)",
+      "prod": "$-\\text{CH}_2\\text{OH}$",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 1,
+      "h2": 0
+    },
+    {
+      "grp": "Ester ($-\\text{CO}_2\\text{R}$)",
+      "prod": "$-\\text{CH}_2\\text{OH}$",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Acyl Chloride ($-\\text{COCl}$)",
+      "prod": "$-\\text{CH}_2\\text{OH}$",
+      "lah": 1,
+      "nabh4": 1,
+      "b2h6": 0,
+      "h2": 1
+    },
+    {
+      "grp": "Amide ($-\\text{CONH}_2$)",
+      "prod": "$-\\text{CH}_2\\text{NH}_2$",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Anhydride ($(\\text{RCO})_2\\text{O}$)",
+      "prod": "$\\text{RCH}_2\\text{OH}$",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Nitrile ($-\\text{CN}$)",
+      "prod": "$-\\text{CH}_2\\text{NH}_2$",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Oxime ($>\\text{C=NOH}$)",
+      "prod": "$-\\text{CH}_2\\text{NH}_2$",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 0,
+      "h2": 1
+    },
+    {
+      "grp": "Alkene ($\\text{C=C}$)",
+      "prod": "$-\\text{CH–CH}-$",
+      "lah": 0,
+      "nabh4": 0,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Alkyne ($\\text{C}\\equiv\\text{C}$)",
+      "prod": "$-\\text{CH=CH}-$",
+      "lah": 0,
+      "nabh4": 0,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "$1^\\circ$ Alkyl Halide ($\\text{RX}$)",
+      "prod": "$\\text{RH}$",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 0,
+      "h2": 1
+    }
+  ],
+  "oxidationTricks": [
+    {
+      "name": "SeO₂ (Riley / Allylic)",
+      "rule": "$\\text{–CO–CH}_2\\text{–} \\to \\text{–CO–CO–}$ · $\\text{–CO–CH}_3 \\to \\text{–CO–CHO}$",
+      "note": "Allylic hydroxylation order: $\\text{CH}_2 > \\text{CH}_3 > \\text{CH}$ (2° > 1° > 3° C–H)!"
+    },
+    {
+      "name": "Baeyer–Villiger (RCO₃H)",
+      "rule": "$\\text{R–CO–R}' \\to \\text{R–CO–OR}'$ (O inserts on better migrating group)",
+      "note": "Migratory aptitude: $-\\text{H} > 3^\\circ > 2^\\circ > -\\text{Ph} > 1^\\circ > -\\text{Me}$!"
+    },
+    {
+      "name": "Popoff's Rule (Ketone [O])",
+      "rule": "Unsymmetrical ketone: $\\text{C=O}$ stays with the <b>smaller</b> alkyl group (bond to larger side breaks)",
+      "note": "Cyclic ketones give dibasic acid with the <b>same</b> carbon count (e.g. cyclohexanone $\\to$ adipic acid)!"
+    },
+    {
+      "name": "Oppenauer Oxidation",
+      "rule": "$2^\\circ$ alcohol + acetone + $\\text{Al(O}^t\\text{Bu)}_3 \\to$ ketone",
+      "note": "Mild, spares $\\text{C=C}$ bonds — exact reverse of MPV reduction!"
+    },
+    {
+      "name": "Periodic Cleavage (HIO₄)",
+      "rule": "Splits vic-diols, $\\alpha$-OH ketones, $\\alpha$-diketones; consumes 1 mol $\\text{HIO}_4$ per bond cut",
+      "note": "Glucose consumes <b>5 mol</b> $\\text{HIO}_4 \\to 5\\text{ HCOOH} + 1\\text{ HCHO}$!"
+    },
+    {
+      "name": "Collins / Sarett / PDC",
+      "rule": "$\\text{CrO}_3\\cdot 2\\text{py}$ (Collins) or $\\text{PDC}$ in $\\text{CH}_2\\text{Cl}_2$: $1^\\circ$ alcohol $\\to$ aldehyde",
+      "note": "Anhydrous media prevent over-oxidation to acid & spare $\\text{C=C/C}\\equiv\\text{C}$!"
+    },
+    {
+      "name": "Koch & Oxo Hydroformylation",
+      "rule": "Alkene + $\\text{CO/H}_2 \\to$ aldehyde (Oxo) · Alkene + $\\text{CO/H}_2\\text{O} \\to$ acid (Koch)",
+      "note": "High T/P Lewis-acid industrial chain-extension (+1 carbon)!"
+    },
+    {
+      "name": "V₂O₅ / Air Aromatic [O]",
+      "rule": "Benzene $\\xrightarrow{500^\\circ\\text{C}}$ maleic anhydride · Naphthalene $\\to$ phthalic anhydride",
+      "note": "Hot $\\text{KMnO}_4$ spares benzene ring, oxidises any alkyl side chain with $\\ge 1$ benzylic H to $-\\text{COOH}$!"
+    }
+  ],
+  "commonNames": [
+    {
+      "cat": "Dicarboxylic (OMSGAP)",
+      "items": "Oxalic ($C_2$), Malonic ($C_3$), Succinic ($C_4$), Glutaric ($C_5$), Adipic ($C_6$), Pimelic ($C_7$)"
+    },
+    {
+      "cat": "Hydroxy / Keto Acids",
+      "items": "Glycolic ($\\text{HOCH}_2\\text{COOH}$), Malic (hydroxysuccinic), Pyruvic ($\\text{CH}_3\\text{COCOOH}$), Mandelic ($\\text{PhCH(OH)COOH}$)"
+    },
+    {
+      "cat": "Aromatic Acids & Solvents",
+      "items": "Phthalic ($o$), Isophthalic ($m$), Terephthalic ($p$), Anthranilic ($o$-amino), Sulphanilic ($p$-amino-$\\text{SO}_3\\text{H}$), Oil of Mirbane ($\\text{PhNO}_2$)"
+    },
+    {
+      "cat": "Industrial / Common",
+      "items": "Westron ($\\text{CHCl}_2\\text{CHCl}_2$), Westrosol ($\\text{ClCH=CCl}_2$), Allene ($\\text{CH}_2\\text{=C=CH}_2$), Triptane, Urotropine ($(\\text{CH}_2)_6\\text{N}_4$), Mesityl oxide"
+    },
+    {
+      "cat": "Polar Aprotic & Groups",
+      "items": "DMSO, DMF, HMPA ($\\text{O=P(NMe}_2)_3$), Crown ethers · Leaving groups: Ts (tosyl), Ms (mesyl), Bs (brosyl), Tf (triflate)"
+    },
+    {
+      "cat": "Purification (In-Syllabus!)",
+      "items": "Sublimation: camphor, $\\text{I}_2$, naphthalene, anthracene, benzoic acid · Vacuum dist.: glycerol, $\\text{H}_2\\text{O}_2$, $\\text{HCHO}$ (spent lye!)"
+    }
+  ],
+  "pcSpeedTricks": [
+    {
+      "topic": "1st-Order Parallel Rxns",
+      "formula": "$k_{\\text{eff}} = k_1 + k_2,\\;t_{1/2} = \\frac{0.693}{k_1 + k_2},\\;\\%B = \\frac{k_1}{k_1+k_2}\\times 100$",
+      "note": "Effective activation energy: $E_{a,\\text{eff}} = \\frac{k_1 E_1 + k_2 E_2}{k_1 + k_2}$!"
+    },
+    {
+      "topic": "Temperature Coefficient",
+      "formula": "$\\frac{k_2}{k_1} = (\\text{TC})^{(T_2 - T_1)/10}$",
+      "note": "If TC = 2 and $\\Delta T = 30^\\circ\\text{C}$, rate multiplies by $2^3 = 8\\times$!"
+    },
+    {
+      "topic": "WA–WB Salt Hydrolysis",
+      "formula": "$\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a - \\text{p}K_b),\\quad h = \\sqrt{\\frac{K_w}{K_a K_b}}$",
+      "note": "Degree of hydrolysis $h$ and pH are both <b>independent of concentration $C$</b>!"
+    },
+    {
+      "topic": "Heat of Neutralisation",
+      "formula": "$\\text{SA} + \\text{SB} \\to \\Delta_{\\text{neut}} H = -57.1\\ \\text{kJ/eq}$",
+      "note": "Exception: $\\text{HF} + \\text{NaOH}$ gives $-68.6\\ \\text{kJ/eq}$ (high hydration energy of small $\\text{F}^-$)!"
+    },
+    {
+      "topic": "Henry vs Raoult & Azeotropes",
+      "formula": "$P = K_H x$ (Henry) $\\to K_H = P^\\circ$ gives Raoult!",
+      "note": "Positive dev. $\\to$ min-boiling azeotrope (ethanol+water); Negative $\\to$ max-boiling ($\\text{HNO}_3$+water)!"
+    },
+    {
+      "topic": "High-T Gibbs Rule",
+      "formula": "$\\Delta G = \\Delta H - T\\Delta S$",
+      "note": "At very high $T$, $-T\\Delta S$ dominates so $G_{\\text{solid}} > G_{\\text{liquid}} > G_{\\text{gas}}$ (gas wins)!"
     }
   ]
 }

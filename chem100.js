@@ -981,8 +981,27 @@
   function renderOrganicTab() {
     const reagents = hqRef?.organicReagents || [];
     const rxns = hqRef?.namedReactions || [];
+    const redM = hqRef?.reductantMatrix || [];
+    const oxiT = hqRef?.oxidationTricks || [];
+    const cNames = hqRef?.commonNames || [];
+    const tick = (v) => v ? `<span style="color:#16a34a;font-weight:900">✓</span>` : `<span style="color:var(--ink-muted);opacity:0.45">✗</span>`;
     return `
       ${svgOrganicFlowchart()}
+      ${redM.length ? `
+      <section class="c100-box">
+        <h3>🎯 Reducing Agent Chemoselectivity Matrix (${redM.length} Groups)</h3>
+        <p class="c100-muted" style="margin:0 0 8px"><strong>Shortcut:</strong> B₂H₆/THF reduces acids selectively over –COCl &amp; –NO₂ (spares cyclic esters too!). NaBH₄ only hits aldehydes, ketones &amp; acyl chlorides.</p>
+        <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Functional Group</th><th>Product</th><th style="text-align:center">LiAlH₄</th><th style="text-align:center">NaBH₄</th><th style="text-align:center">B₂H₆/THF</th><th style="text-align:center">H₂/Cat</th></tr></thead><tbody>
+          ${redM.map((r) => `<tr><td><b>${richMath(r.grp)}</b></td><td>${richMath(r.prod)}</td><td style="text-align:center">${tick(r.lah)}</td><td style="text-align:center">${tick(r.nabh4)}</td><td style="text-align:center">${tick(r.b2h6)}</td><td style="text-align:center">${tick(r.h2)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>` : ""}
+      ${oxiT.length ? `
+      <section class="c100-box">
+        <h3>⚡ Special Oxidation Rules &amp; Reagents (${oxiT.length})</h3>
+        <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Reagent / Rule</th><th>Transformation</th><th>Exam Shortcut / Order</th></tr></thead><tbody>
+          ${oxiT.map((o) => `<tr><td><b>${esc(o.name)}</b></td><td>${richMath(o.rule)}</td><td class="c100-trap-td">${richMath(o.note)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>` : ""}
       <section class="c100-box">
         <h3>🧪 Organic Reagents Master Matrix (${reagents.length})</h3>
         <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Group</th><th>Reagent</th><th>Transforms</th><th>Spares</th><th>JEE Trap</th></tr></thead><tbody>
@@ -995,6 +1014,13 @@
           ${rxns.map((r) => `<tr><td><b>${esc(r.name)}</b></td><td>${richMath(r.rxn)}</td><td>${richMath(r.note)}</td></tr>`).join("")}
         </tbody></table></div>
       </section>
+      ${cNames.length ? `
+      <section class="c100-box">
+        <h3>🏷️ Must-Know Common Names, Solvents &amp; Purification</h3>
+        <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Category</th><th>Key Names / Examples</th></tr></thead><tbody>
+          ${cNames.map((c) => `<tr><td><b>${esc(c.cat)}</b></td><td>${richMath(c.items)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>` : ""}
       <section class="c100-box">
         <h3>🎨 Full Illustrated Toolkits (85 Mechanism &amp; Reagent SVGs!)</h3>
         <div class="c100-pills">
@@ -1010,7 +1036,15 @@
 
   function renderTestsTab() {
     const tests = hqRef?.labTests || [];
+    const sMat = hqRef?.saltMatrix || [];
     return `
+      ${sMat.length ? `
+      <section class="c100-box">
+        <h3>🎨 Salt Analysis Group I–V &amp; K₄[Fe(CN)₆] Master Colour Matrix</h3>
+        <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Group / Reagent</th><th>Cations</th><th>Primary Precipitate Colours &amp; Solubility</th><th>Confirmatory / Distinction Traps</th></tr></thead><tbody>
+          ${sMat.map((s) => `<tr><td><b>${esc(s.grp)}</b></td><td>${richMath(s.ions)}</td><td>${richMath(s.key)}</td><td class="c100-trap-td">${richMath(s.extra)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>` : ""}
       <section class="c100-box">
         <h3>🔬 All Qualitative Lab Tests — Organic &amp; Inorganic (${tests.length})</h3>
         <div class="c100-pills" style="margin-bottom:12px">
@@ -1030,6 +1064,8 @@
     const ci = hqRef?.coordIsomerism || [];
     const bm = hqRef?.biomoleculesSheet || [];
     const ox = hqRef?.oxoacidsAndAlloys || [];
+    const ht = hqRef?.heatingEffects || [];
+    const pcT = hqRef?.pcSpeedTricks || [];
     return `
       <section class="c100-box">
         <h3>🔥 Inorganic Master Orders &amp; Traps (12 High-Frequency Strips)</h3>
@@ -1044,6 +1080,14 @@
           `).join("")}
         </div>
       </section>
+      ${ht.length ? `
+      <section class="c100-box">
+        <h3>🌡️ Heating Effects Master Kill-Sheet (${ht.length} Salt &amp; Acid Classes)</h3>
+        <p class="c100-muted" style="margin:0 0 8px"><strong>Ammonium salt 1-line rule:</strong> Oxidising anion → <b>N₂ / N₂O</b>; non-oxidising anion → <b>NH₃</b>.</p>
+        <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Class</th><th>Thermal Decomposition Rule</th><th>Colours &amp; #1 Exam Trap</th></tr></thead><tbody>
+          ${ht.map((h) => `<tr><td><b>${esc(h.cls)}</b></td><td>${richMath(h.rule)}</td><td class="c100-trap-td">${richMath(h.trap)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>` : ""}
       ${svgSpectrochemicalSeries()}
       <section class="c100-box">
         <h3>⚠️ Top JEE Exceptions (${ex.length})</h3>
@@ -1051,6 +1095,13 @@
           ${ex.map((x) => `<tr><td><span class="c100-badge is-inorganic">${esc(x.area)}</span></td><td><b>${esc(x.title)}</b></td><td>${richMath(x.rule)}</td><td>${richMath(x.why)}</td></tr>`).join("")}
         </tbody></table></div>
       </section>
+      ${pcT.length ? `
+      <section class="c100-box">
+        <h3>🚀 Physical Chemistry Speed Tricks (${pcT.length})</h3>
+        <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Topic</th><th>Formula</th><th>Shortcut / Trap</th></tr></thead><tbody>
+          ${pcT.map((p) => `<tr><td><b>${esc(p.topic)}</b></td><td>${richMath(p.formula)}</td><td>${richMath(p.note)}</td></tr>`).join("")}
+        </tbody></table></div>
+      </section>` : ""}
       <section class="c100-box">
         <h3>💎 VSEPR Geometries Table (${vs.length})</h3>
         <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Steric No.</th><th>Hyb.</th><th>Shape</th><th>Angle</th><th>Examples</th></tr></thead><tbody>
@@ -1058,7 +1109,7 @@
         </tbody></table></div>
       </section>
       <section class="c100-box">
-        <h3>🧬 Coordination Isomerism (${ci.length}) &amp; Oxoacids / Alloys (${ox.length})</h3>
+        <h3>🧬 Coordination Isomerism (${ci.length}) &amp; Oxoacids / Complexes (${ox.length})</h3>
         <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Type</th><th>GI</th><th>OI</th><th>Total</th><th>Trap</th></tr></thead><tbody>
           ${ci.map((c) => `<tr><td><b>${richMath(c.type)}</b></td><td>${esc(c.gi)}</td><td>${esc(c.oi)}</td><td><b>${esc(c.total)}</b></td><td class="c100-trap-td">${richMath(c.trap)}</td></tr>`).join("")}
         </tbody></table></div>
@@ -1161,7 +1212,7 @@
           <div>
             <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · ONE-SHOT VAULT UNIFIED</div>
             <h1>Chemistry &amp; Vault HQ</h1>
-            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP/RDKit images, 559 vector SVGs, 29 interactive labs, 17 reagents, 26 named reactions, 21 tests, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
+            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP/RDKit images, 559 vector SVGs, 29 interactive labs, 17 reagents, 26 named reactions, 27 tests, 21 exceptions, 13 heating-effect rules, reductant &amp; salt matrices, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
           </div>
           <div class="c100-hero-btns">
             <button type="button" class="c100-btn is-primary" data-c100-tab="vault">Vault Practice</button>

@@ -49,7 +49,7 @@ function ensureChem100(onReady) {
     return Promise.resolve(window.JEE_CHEM100);
   }
   if (!chem100Promise) {
-    chem100Promise = loadScriptOnce("./chem100.js?v=68").then(() => window.JEE_CHEM100);
+    chem100Promise = loadScriptOnce("./chem100.js?v=74").then(() => window.JEE_CHEM100);
   }
   if (onReady) chem100Promise.then(onReady).catch(() => {});
   return chem100Promise;
