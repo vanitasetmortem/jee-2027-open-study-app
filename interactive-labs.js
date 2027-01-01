@@ -801,11 +801,460 @@ VZ.inverse = { t: 'f and f⁻¹ are mirror images in y = x', d: 'Reflect the gra
     const t = dom[0] + (dom[1] - dom[0]) * (.5 + .5 * Math.sin(st.t * .6)); const P = [t, F(t)]; vLine(c.x, m.X(P[0]), m.Y(P[1]), m.X(P[1]), m.Y(P[0]), VC.b, 1.4, [4, 3]); m.pt(P[0], P[1], VC.a, 5); m.pt(P[1], P[0], VC.c, 5); if (st.run) st.dirty = 1; },
   read: st => ({ exp: 'Principal values aren\'t needed here — eˣ is one-one on ℝ; ln x has domain (0, ∞)', sin: 'sin⁻¹: domain [−1, 1], range [−π/2, π/2] (principal branch)', tan: 'tan⁻¹: domain ℝ, range (−π/2, π/2); horizontal asymptotes y = ±π/2', cube: 'x³ is one-one and onto ℝ, so its inverse ∛x exists everywhere' })[st.p.f] };
 
-  const GUIDE_VIZ = {"p_units": [], "p_kin": [{"k": "projectile", "sec": "projectile"}, {"k": "circular", "sec": "circular|relative"}], "p_nlm": [{"k": "incline", "sec": "friction"}, {"k": "atwood", "sec": "set-ups|standard|pulley"}, {"k": "vcircle", "sec": "circular"}], "p_wep": [{"k": "vcircle", "sec": "vertical"}, {"k": "spring", "sec": "spring"}], "p_com": [{"k": "collision", "sec": "collision"}], "p_rot": [{"k": "rolling", "sec": "rolling"}], "p_grav": [{"k": "gfield", "sec": "acceleration|variation"}, {"k": "orbit", "sec": "escape|satellite"}], "p_shm": [{"k": "spring", "sec": "spring|SHM|simple"}, {"k": "pendulum", "sec": "pendulum"}], "p_wave": [{"k": "waves", "sec": "superposition|standing|wave"}, {"k": "string", "sec": "string|pipe|organ|stationary"}, {"k": "doppler", "sec": "doppler"}], "p_solid": [{"k": "stressstrain", "sec": "stress|hooke"}], "p_fluid": [{"k": "buoyancy", "sec": "buoyan|archimedes|floatation"}, {"k": "bernoulli", "sec": "bernoulli|continuity|flow"}, {"k": "terminal", "sec": "viscos|stokes|terminal"}, {"k": "capillary", "sec": "capillar|surface tension"}], "p_thermal": [{"k": "cooling", "sec": "calorimetry|phase|cooling"}, {"k": "radiation", "sec": "radiation|black|wien"}], "p_ktg": [{"k": "ktg", "sec": "pressure|speed|kinetic|ideal"}], "p_thermo": [{"k": "pv", "sec": "process"}, {"k": "carnot", "sec": "carnot|engine|second"}], "p_es": [{"k": "efield", "sec": "field|lines|charge"}], "p_cap": [{"k": "rc", "sec": "RC|charging|energy|capacitor"}], "p_cur": [{"k": "wheatstone", "sec": "wheatstone|bridge|kirchhoff"}, {"k": "rc", "sec": "RC|capacitor"}], "p_mag": [{"k": "lorentz", "sec": "force|motion|charged|cyclotron"}], "p_emi": [{"k": "emirod", "sec": "motional|faraday|rod|emf"}], "p_ac": [{"k": "lcr", "sec": "LCR|resonance|series|phasor|impedance"}, {"k": "transformer", "sec": "transformer"}], "p_ray": [{"k": "mirror", "sec": "mirror"}, {"k": "lens", "sec": "lens"}, {"k": "snell", "sec": "refraction|total internal|TIR"}, {"k": "prism", "sec": "prism|dispersion"}], "p_wopt": [{"k": "ydse", "sec": "young|double|interference|YDSE"}, {"k": "malus", "sec": "polari"}], "p_emw": [{"k": "emwave", "sec": "wave|spectrum|properties"}], "p_dual": [{"k": "photo", "sec": "photo|einstein|emission"}], "p_atom": [{"k": "bohr", "sec": "bohr|spectr|hydrogen|energy level"}], "p_nuc": [{"k": "decay", "sec": "decay|radioactiv|half"}], "p_semi": [{"k": "pn", "sec": "junction|diode|p-n|pn"}, {"k": "gates", "sec": "logic|gate"}], "p_emgrand": [{"k": "efield", "sec": ""}, {"k": "lcr", "sec": ""}], "p_optgrand": [{"k": "lens", "sec": ""}, {"k": "ydse", "sec": ""}], "p_modgrand": [{"k": "photo", "sec": ""}, {"k": "bohr", "sec": ""}], "m_sets": [{"k": "venn", "sec": "set|venn"}, {"k": "grapher", "sec": "function"}, {"k": "inverse", "sec": "inverse|bijection|one-one"}], "m_trig": [{"k": "unitcircle", "sec": "trig|ratio|identit|graph"}, {"k": "inverse", "sec": "inverse"}], "m_cplx": [{"k": "complex", "sec": "argand|polar|modulus|rotation|complex"}], "m_quad": [{"k": "quad", "sec": "root|discriminant|quadratic|nature"}], "m_seq": [{"k": "apgp", "sec": "progression|AP|GP|series"}], "m_bin": [{"k": "pascal", "sec": "term|coefficient|binomial|general"}], "m_pnc": [{"k": "pascal", "sec": "combination"}], "m_stat": [{"k": "stats", "sec": "mean|variance|statistic|dispersion"}, {"k": "binom", "sec": "binomial|distribution|probability"}], "m_mat": [{"k": "matrix2", "sec": "multipl|algebra|special|basics"}], "m_det": [{"k": "matrix2", "sec": "evaluat|propert|area"}], "m_inv": [{"k": "matrix2", "sec": "inverse"}], "m_sys": [{"k": "linsys", "sec": "consisten|cramer|decision|system"}], "m_lim": [{"k": "limit", "sec": "limit"}, {"k": "grapher", "sec": "continu"}], "m_diff": [{"k": "tangent", "sec": "deriv|differentia|chain"}], "m_aod": [{"k": "extrema", "sec": "maxim|minim|monoton|increas"}, {"k": "tangent", "sec": "tangent"}], "m_indef": [{"k": "antideriv", "sec": "meaning|basic|standard"}], "m_def": [{"k": "riemann", "sec": "limit of a sum|riemann|newton|properties"}], "m_area": [{"k": "area", "sec": "area|standard"}], "m_de": [{"k": "slope", "sec": "separable|formation|linear|order|homogeneous"}], "m_intgrand": [{"k": "riemann", "sec": ""}, {"k": "slope", "sec": ""}], "m_line": [{"k": "sline", "sec": "line|distance|slope"}], "m_pair": [{"k": "pairlines", "sec": "pair|angle|homogeneous"}], "m_circle": [{"k": "circle", "sec": "tangent|circle|chord"}], "m_para": [{"k": "parabola", "sec": "parabola|focus|standard"}, {"k": "conics", "sec": "conic"}], "m_ell": [{"k": "ellipse", "sec": "ellipse|standard|focus"}], "m_hyp": [{"k": "hyperbola", "sec": "hyperbola|asymptot|standard"}], "m_coogrand": [{"k": "conics", "sec": ""}], "m_vec": [{"k": "vec2", "sec": "addition|dot|scalar|vector|component"}, {"k": "vec3", "sec": "cross|vector product|triple"}], "m_3d": [{"k": "plane3", "sec": "plane|line|angle|distance"}, {"k": "vec3", "sec": ""}], "m_vecgrand": [{"k": "vec3", "sec": ""}]};
-  const HB_VIZ = {"P22": ["ydse", "malus"], "P21": ["lens", "mirror", "snell", "prism"], "P20": ["emwave"], "P2": ["projectile", "circular"], "P3": ["incline", "atwood", "vcircle"], "P4": ["vcircle", "spring"], "P5": ["collision"], "P6": ["rolling"], "P7": ["gfield", "orbit"], "P8": ["stressstrain"], "P9": ["buoyancy", "bernoulli", "terminal", "capillary"], "P10": ["cooling", "radiation"], "P11": ["ktg", "pv", "carnot"], "P12": ["spring", "pendulum"], "P13": ["waves", "string", "doppler"], "P14": ["efield"], "P15": ["rc"], "P16": ["wheatstone", "rc"], "P17": ["lorentz"], "P18": ["emirod"], "P19": ["lcr", "transformer"], "P23": ["photo"], "P24": ["bohr"], "P25": ["decay"], "P26": ["pn", "gates"], "M1": ["venn", "grapher", "inverse"], "M2": ["unitcircle", "inverse"], "M3": ["complex"], "M4": ["quad"], "M5": ["apgp"], "M6": ["pascal", "binom"], "M7": ["pascal"], "M8": ["matrix2", "linsys"], "M9": ["stats"], "M10": ["limit"], "M11": ["tangent"], "M12": ["extrema"], "M13": ["antideriv"], "M14": ["riemann"], "M15": ["area"], "M16": ["slope"], "M17": ["sline", "pairlines"], "M18": ["circle"], "M19": ["parabola", "ellipse", "hyperbola", "conics"], "M20": ["vec2"], "M21": ["vec3", "plane3"]};
+/* ===== Experimental Physics ===== */
+VZ.vernier = { t: 'Vernier calipers & screw gauge', d: 'Main scale + coinciding division − zero error → exact reading', still: true,
+  o: [{ id: 'tool', v: 'vc', c: [['vc', 'Vernier (LC 0.1 mm)'], ['sg', 'Screw gauge (LC 0.01 mm)']] }],
+  p: [{ id: 'L', l: 'True length', min: 1.0, max: 24.5, v: 12.4, s: 0.05, u: 'mm' }, { id: 'ze', l: 'Zero error', min: -0.3, max: 0.3, v: 0.0, s: 0.02, u: 'mm' }],
+  draw(c, st) {
+    const x = c.x, w = c.w, h = c.h, { tool, L, ze } = st.p;
+    const raw = L + ze;
+    if (tool === 'vc') {
+      const lc = 0.1, msr = Math.floor(raw + 1e-6), vsd = Math.round(((raw - msr) / lc) + 1e-6) % 10;
+      const start = Math.max(0, msr - 4), pxPerMm = Math.min(24, (w - 80) / 18), ox = 40, yM = h * 0.42;
+      x.fillStyle = 'rgba(255,255,255,0.06)'; x.fillRect(ox - 10, yM - 42, w - 60, 42);
+      vLine(x, ox - 10, yM, w - 30, yM, VC.t, 1.5);
+      for (let mm = start; mm <= start + 18; mm++) {
+        const px = ox + (mm - start) * pxPerMm, big = mm % 10 === 0, mid = mm % 5 === 0;
+        vLine(x, px, yM, px, yM - (big ? 22 : mid ? 16 : 10), VC.t, big ? 1.8 : 1.1);
+        if (big || mm % 5 === 0) vText(x, String(mm), px, yM - 26, VC.m, 10, 'center');
+      }
+      const vOx = ox + (raw - start) * pxPerMm;
+      x.fillStyle = 'rgba(34,211,238,0.12)'; x.fillRect(vOx - 4, yM + 2, 9 * pxPerMm + 18, 44);
+      vLine(x, vOx - 4, yM + 2, vOx + 9 * pxPerMm + 14, yM + 2, VC.a, 1.5);
+      for (let v = 0; v <= 10; v++) {
+        const px = vOx + v * 0.9 * pxPerMm, hit = v === vsd;
+        vLine(x, px, yM + 2, px, yM + (hit ? 26 : 16), hit ? VC.b : VC.a, hit ? 2.4 : 1.2);
+        if (v % 2 === 0 || hit) vText(x, String(v), px, yM + 36, hit ? VC.b : VC.m, 10, 'center', hit ? '700' : '');
+      }
+      vArrow(x, ox, yM + 64, vOx, yM + 64, VC.d, 1.8); vText(x, `Measured = ${fx(raw, 2)} mm`, (ox + vOx) / 2, yM + 80, VC.d, 11, 'center');
+      vText(x, `Coinciding VSD = ${vsd}`, vOx + 4.5 * pxPerMm, yM + 58, VC.b, 11, 'center');
+      st._r = { tool: 'vc', msr, vsd, lc, raw, ze, corr: L };
+    } else {
+      const pitch = 0.5, lc = 0.01, psr = Math.floor(raw / pitch + 1e-6) * pitch;
+      const csd = Math.round(((raw - psr) / lc) + 1e-6) % 50;
+      const ox = 46, cy = h * 0.48, pxPerMm = 14;
+      x.fillStyle = 'rgba(255,255,255,0.06)'; x.fillRect(ox, cy - 26, w * 0.45, 52);
+      vLine(x, ox, cy, ox + w * 0.45, cy, VC.t, 1.6);
+      for (let k = 0; k <= 30; k++) {
+        const mm = k * 0.5, px = ox + mm * pxPerMm;
+        if (px > ox + w * 0.43) break;
+        const up = k % 2 === 0;
+        vLine(x, px, cy, px, cy + (up ? -14 : 12), VC.m, 1.2);
+        if (up && mm % 5 === 0) vText(x, String(mm), px, cy - 19, VC.m, 10, 'center');
+      }
+      const thX = ox + Math.min(raw, 20) * pxPerMm;
+      x.fillStyle = 'rgba(34,211,238,0.14)'; x.fillRect(thX, cy - 42, 74, 84);
+      vLine(x, thX, cy - 42, thX, cy + 42, VC.a, 2);
+      for (let d = -8; d <= 8; d++) {
+        const val = (csd + d + 50) % 50, py = cy - d * 4.5, hit = d === 0;
+        vLine(x, thX, py, thX + (hit ? 28 : 16), py, hit ? VC.b : VC.a, hit ? 2.2 : 1.1);
+        if (val % 5 === 0 || hit) vText(x, String(val), thX + 34, py + 4, hit ? VC.b : VC.m, 10, 'left');
+      }
+      vText(x, `Reference line → ${csd}`, thX + 82, cy + 4, VC.b, 11, 'left');
+      st._r = { tool: 'sg', msr: psr, vsd: csd, lc, raw, ze, corr: L };
+    }
+  },
+  read: st => { const r = st._r || { tool: 'vc', msr: 12, vsd: 4, lc: 0.1, raw: 12.4, ze: 0, corr: 12.4 };
+    const lbl = r.tool === 'vc' ? 'MSR + VSD×LC' : 'PSR + CSD×LC';
+    return `${lbl} = <b>${fx(r.msr, 2)} + ${r.vsd}×${r.lc} = ${fx(r.raw, 2)} mm</b> | True = ${fx(r.raw, 2)} − (${fx(r.ze, 2)}) = <b>${fx(r.corr, 2)} mm</b>`; } };
+
+/* ===== Chemistry ===== */
+VZ.stoich = { t: 'Stoichiometry & limiting reagent', d: 'Reactant moles → limiting reagent, excess remaining & product yield',
+  o: [{ id: 'rxn', v: 'nh3', c: [['nh3', 'N₂ + 3H₂ → 2NH₃'], ['h2o', '2H₂ + O₂ → 2H₂O'], ['ch4', 'CH₄ + 2O₂ → CO₂ + 2H₂O']] }],
+  p: [{ id: 'na', l: 'Moles A', min: 0.5, max: 8, v: 3, s: 0.5, u: 'mol' }, { id: 'nb', l: 'Moles B', min: 0.5, max: 12, v: 6, s: 0.5, u: 'mol' }],
+  draw(c, st) {
+    const cfg = {
+      nh3: { A: 'N₂', B: 'H₂', P: 'NH₃', a: 1, b: 3, p: 2 },
+      h2o: { A: 'H₂', B: 'O₂', P: 'H₂O', a: 2, b: 1, p: 2 },
+      ch4: { A: 'CH₄', B: 'O₂', P: 'CO₂', a: 1, b: 2, p: 1 },
+    }[st.p.rxn];
+    const { na, nb } = st.p;
+    const ext = Math.min(na / cfg.a, nb / cfg.b);
+    const prog = st.run ? Math.min(1, (st.t % 4) / 2.6) : 1;
+    const usedA = ext * cfg.a * prog, usedB = ext * cfg.b * prog, madeP = ext * cfg.p * prog;
+    const maxM = Math.max(na, nb, ext * cfg.p, 1);
+    const x = c.x, w = c.w, h = c.h;
+    vBars(x, [
+      { l: `${cfg.A} left (${fx(na - usedA, 2)})`, v: (na - usedA) / maxM, c: na / cfg.a <= nb / cfg.b ? VC.r : VC.a },
+      { l: `${cfg.B} left (${fx(nb - usedB, 2)})`, v: (nb - usedB) / maxM, c: nb / cfg.b < na / cfg.a ? VC.r : VC.b },
+      { l: `${cfg.P} formed (${fx(madeP, 2)})`, v: madeP / maxM, c: VC.d },
+    ], 48, h - 38, w - 96, h - 84);
+    const lr = na / cfg.a < nb / cfg.b ? cfg.A : nb / cfg.b < na / cfg.a ? cfg.B : 'Stoichiometric';
+    vText(x, `Limiting reagent: ${lr}  |  Extent ξ = ${fx(ext, 2)} mol`, w / 2, 24, VC.t, 13, 'center', '700');
+    st._r = { lr, ext, remA: na - ext * cfg.a, remB: nb - ext * cfg.b, prod: ext * cfg.p, cfg };
+  },
+  read: st => { const r = st._r; if (!r) return '';
+    return `LR: <b>${r.lr}</b> | ${r.cfg.P} = <b>${fx(r.prod, 2)} mol</b> | Excess: ${r.cfg.A}=${fx(r.remA, 2)}, ${r.cfg.B}=${fx(r.remB, 2)} mol`; } };
+
+VZ.orbital = { t: 'Hydrogen orbitals & radial nodes', d: 'Radial probability 4πr²R²(r) & nodal planes for 1s, 2s, 2p, 3s, 3p, 3d', still: true,
+  o: [{ id: 'orb', v: '2s', c: [['1s', '1s'], ['2s', '2s'], ['2p', '2p'], ['3s', '3s'], ['3p', '3p'], ['3d', '3d']] }],
+  draw(c, st) {
+    const o = st.p.orb, n = +o[0], l = { s: 0, p: 1, d: 2 }[o[1]];
+    const radNodes = n - l - 1, angNodes = l;
+    const R = r => {
+      if (o === '1s') return 2 * Math.exp(-r);
+      if (o === '2s') return (1 / Math.sqrt(8)) * (2 - r) * Math.exp(-r / 2);
+      if (o === '2p') return (1 / Math.sqrt(24)) * r * Math.exp(-r / 2);
+      if (o === '3s') return (2 / (81 * Math.sqrt(3))) * (27 - 18 * r + 2 * r * r) * Math.exp(-r / 3);
+      if (o === '3p') return (4 / (81 * Math.sqrt(6))) * (6 - r) * r * Math.exp(-r / 3);
+      return (4 / (81 * Math.sqrt(30))) * r * r * Math.exp(-r / 3);
+    };
+    const rMax = n === 1 ? 8 : n === 2 ? 16 : 26;
+    let peak = 0; for (let r = 0; r <= rMax; r += 0.2) peak = Math.max(peak, r * r * R(r) ** 2);
+    const m = vMap(c, 0, rMax, 0, peak * 1.18, { pl: 40, pb: 26 }).grid(rMax / 6, peak / 4).axes('r / a₀', '4πr²R²');
+    m.plot(r => r * r * R(r) ** 2, VC.a, 2.6, 0, rMax, 240);
+    // Mark radial nodes
+    const nodes = { '1s': [], '2s': [2], '2p': [], '3s': [1.9, 7.1], '3p': [6], '3d': [] }[o];
+    nodes.forEach(rn => { m.pt(rn, 0, VC.r, 5, `node ${fx(rn, 1)}a₀`); });
+    vText(c.x, `${o}: n=${n}, l=${l} | Radial nodes=${radNodes}, Angular=${angNodes}`, c.w * 0.56, 22, VC.b, 12, 'center', '700');
+    st._r = { o, n, l, radNodes, angNodes, total: n - 1 };
+  },
+  read: st => { const r = st._r || { o: '2s', radNodes: 1, angNodes: 0, total: 1 };
+    return `<b>${r.o}</b>: Radial nodes (n−l−1) = <b>${r.radNodes}</b> | Angular nodes (l) = <b>${r.angNodes}</b> | Total (n−1) = <b>${r.total}</b>`; } };
+
+VZ.enthalpy = { t: 'Gibbs free energy & spontaneity', d: 'ΔG = ΔH − TΔS across temperature T', still: true,
+  p: [{ id: 'dH', l: 'ΔH', min: -120, max: 120, v: -60, s: 5, u: 'kJ' }, { id: 'dS', l: 'ΔS', min: -250, max: 250, v: -120, s: 10, u: 'J/K' }, { id: 'T', l: 'T', min: 100, max: 1000, v: 300, s: 25, u: 'K' }],
+  draw(c, st) {
+    const { dH, dS, T } = st.p, dG = dH - T * dS / 1000;
+    const m = vMap(c, 0, 1100, -250, 250, { pl: 46, pb: 26 }).grid(200, 100).axes('T (K)', 'ΔG (kJ)', 200);
+    m.plot(t => dH - t * dS / 1000, VC.a, 2.8, 0, 1050);
+    m.pt(T, dG, dG < 0 ? VC.d : VC.r, 6, `ΔG=${fx(dG, 1)}`);
+    if (Math.abs(dS) > 1e-6) {
+      const Tc = (dH * 1000) / dS;
+      if (Tc > 0 && Tc < 1050) m.pt(Tc, 0, VC.b, 5, `T_eq=${fx(Tc, 0)}K`);
+    }
+    vText(c.x, dG < 0 ? 'Spontaneous (ΔG < 0)' : dG > 0 ? 'Non-spontaneous (ΔG > 0)' : 'Equilibrium (ΔG = 0)', c.w * 0.65, 22, dG < 0 ? VC.d : VC.r, 12, 'center', '700');
+    st._r = { dH, dS, T, dG };
+  },
+  read: st => { const r = st._r || { dH: -60, dS: -120, T: 300, dG: -24 };
+    return `ΔG = ${r.dH} − ${r.T}×(${fx(r.dS / 1000, 3)}) = <b>${fx(r.dG, 2)} kJ/mol</b> (${r.dG < 0 ? 'Spontaneous' : 'Non-spontaneous'})`; } };
+
+VZ.lechatelier = { t: 'Le Chatelier’s principle & Q vs K', d: 'Shift direction when T, P, or reactant concentration changes',
+  o: [{ id: 'rxn', v: 'haber', c: [['haber', 'N₂+3H₂ ⇌ 2NH₃ (Exo)'], ['pcl5', 'PCl₅ ⇌ PCl₃+Cl₂ (Endo)']] }],
+  p: [{ id: 'T', l: 'Temp T', min: 300, max: 900, v: 500, s: 25, u: 'K' }, { id: 'P', l: 'Pressure', min: 1, max: 20, v: 5, s: 1, u: 'atm' }],
+  draw(c, st) {
+    const isH = st.p.rxn === 'haber', { T, P } = st.p;
+    // Haber: Δn = -2, exothermic -> high P & low T favor products
+    // PCl5: Δn = +1, endothermic -> low P & high T favor products
+    const K = isH ? Math.exp((500 - T) / 140) * 1.2 : Math.exp((T - 500) / 140) * 1.2;
+    const yieldFrac = isH ? clamp(0.15 + 0.72 * (K / (K + 1)) * Math.sqrt(P / 10), 0.08, 0.94)
+                          : clamp(0.15 + 0.72 * (K / (K + 1)) * Math.sqrt(5 / P), 0.08, 0.94);
+    const x = c.x, w = c.w, h = c.h;
+    const pulse = 1 + 0.03 * Math.sin(st.t * 3);
+    vBars(x, [
+      { l: `Reactants (${fx((1 - yieldFrac) * 100, 0)}%)`, v: (1 - yieldFrac) * pulse, c: VC.b },
+      { l: `Products (${fx(yieldFrac * 100, 0)}%)`, v: yieldFrac * pulse, c: VC.d },
+    ], 70, h - 42, w - 140, h - 92);
+    vText(x, isH ? 'ΔH < 0, Δn_g = −2 → ↑P, ↓T shifts Forward' : 'ΔH > 0, Δn_g = +1 → ↓P, ↑T shifts Forward', w / 2, 24, VC.a, 12, 'center', '700');
+    st._r = { yieldPct: yieldFrac * 100, K, isH };
+  },
+  read: st => { const r = st._r || { yieldPct: 50, K: 1.2, isH: true };
+    return `Equilibrium yield = <b>${fx(r.yieldPct, 1)}%</b> | K_eq(T) ≈ <b>${fx(r.K, 2)}</b>`; } };
+
+VZ.titration = { t: 'Acid–base titration & buffer pH', d: 'pH vs volume of base added — equivalence point & buffer zone', still: true,
+  o: [{ id: 'typ', v: 'wa', c: [['sa', 'Strong Acid + NaOH'], ['wa', 'Weak Acid (CH₃COOH) + NaOH']] }],
+  p: [{ id: 'V', l: 'Base V', min: 0, max: 50, v: 12.5, s: 0.5, u: 'mL' }, { id: 'pka', l: 'pK_a', min: 3.0, max: 6.5, v: 4.76, s: 0.1 }],
+  draw(c, st) {
+    const { typ, V, pka } = st.p, Va = 25, Ca = 0.1, Cb = 0.1;
+    const pHAt = v => {
+      if (typ === 'sa') {
+        if (v < Va - 0.05) return -Math.log10((Ca * Va - Cb * v) / (Va + v));
+        if (v > Va + 0.05) return 14 + Math.log10((Cb * v - Ca * Va) / (Va + v));
+        return 7;
+      } else {
+        if (v <= 0.05) return 0.5 * (pka - Math.log10(Ca));
+        if (v < Va - 0.05) return pka + Math.log10(v / (Va - v));
+        if (Math.abs(v - Va) <= 0.05) { const Cs = (Ca * Va) / (Va + v); return 7 + 0.5 * (pka + Math.log10(Cs)); }
+        return 14 + Math.log10((Cb * v - Ca * Va) / (Va + v));
+      }
+    };
+    const m = vMap(c, 0, 50, 0, 14, { pl: 38, pb: 26 }).grid(10, 2).axes('V (mL)', 'pH', 10);
+    m.plot(pHAt, VC.a, 2.8, 0, 50, 300);
+    const curPH = pHAt(V);
+    m.pt(V, curPH, VC.b, 6, `pH ${fx(curPH, 2)}`);
+    m.pt(25, pHAt(25), VC.r, 5, 'Eq');
+    if (typ === 'wa') m.pt(12.5, pka, VC.d, 5, 'Half-Eq (pH=pK_a)');
+    st._r = { V, curPH, eqPH: pHAt(25), typ, pka };
+  },
+  read: st => { const r = st._r || { V: 12.5, curPH: 4.76, eqPH: 8.72, typ: 'wa' };
+    return `At V = ${fx(r.V, 1)} mL: <b>pH = ${fx(r.curPH, 2)}</b> | Equivalence pH = <b>${fx(r.eqPH, 2)}</b>`; } };
+
+VZ.raoult = { t: 'Raoult’s law & vapour pressure', d: 'Ideal vs positive/negative deviation on P–x diagram', still: true,
+  o: [{ id: 'dev', v: 'ideal', c: [['ideal', 'Ideal'], ['pos', '+ Deviation'], ['neg', '− Deviation']] }],
+  p: [{ id: 'xA', l: 'Mole frac x_A', min: 0, max: 1, v: 0.4, s: 0.05 }, { id: 'pA0', l: 'P°_A', min: 200, max: 800, v: 600, s: 25, u: 'mmHg' }, { id: 'pB0', l: 'P°_B', min: 100, max: 600, v: 300, s: 25, u: 'mmHg' }],
+  draw(c, st) {
+    const { dev, xA, pA0, pB0 } = st.p;
+    const k = dev === 'pos' ? 0.35 : dev === 'neg' ? -0.35 : 0;
+    const pMax = Math.max(pA0, pB0) * 1.25;
+    const m = vMap(c, 0, 1, 0, pMax, { pl: 46, pb: 26 }).grid(0.2, pMax / 5).axes('x_A', 'P (mmHg)', 0.2);
+    const fA = x => x * pA0 * (1 + k * (1 - x));
+    const fB = x => (1 - x) * pB0 * (1 + k * x);
+    m.plot(x => x * pA0 + (1 - x) * pB0, 'rgba(255,255,255,0.22)', 1.4, 0, 1);
+    m.plot(fA, VC.a, 2, 0, 1); m.plot(fB, VC.c, 2, 0, 1); m.plot(x => fA(x) + fB(x), VC.b, 2.8, 0, 1);
+    const pt = fA(xA) + fB(xA);
+    m.pt(xA, pt, VC.d, 6, `P_tot=${fx(pt, 0)}`);
+    st._r = { pA: fA(xA), pB: fB(xA), pt, yA: fA(xA) / Math.max(pt, 1e-6) };
+  },
+  read: st => { const r = st._r || { pA: 240, pB: 180, pt: 420, yA: 0.57 };
+    return `P_A = ${fx(r.pA, 1)}, P_B = ${fx(r.pB, 1)} → <b>P_total = ${fx(r.pt, 1)} mmHg</b> | Vapour y_A = <b>${fx(r.yA, 2)}</b>`; } };
+
+VZ.galvanic = { t: 'Galvanic cell & Nernst equation', d: 'Electron flow, salt bridge & live E_cell = E° − (0.0591/n) log Q',
+  o: [{ id: 'cell', v: 'daniell', c: [['daniell', 'Zn | Zn²⁺ || Cu²⁺ | Cu (1.10 V)'], ['feag', 'Fe | Fe²⁺ || Ag⁺ | Ag (1.24 V)']] }],
+  p: [{ id: 'ca', l: '[Anode M²⁺]', min: 0.01, max: 2.0, v: 0.1, s: 0.05, u: 'M' }, { id: 'cc', l: '[Cathode]', min: 0.01, max: 2.0, v: 1.0, s: 0.05, u: 'M' }],
+  draw(c, st) {
+    const x = c.x, w = c.w, h = c.h, { cell, ca, cc } = st.p;
+    const isD = cell === 'daniell', E0 = isD ? 1.10 : 1.24, n = 2;
+    const Q = isD ? ca / cc : ca / (cc * cc);
+    const E = E0 - (0.0591 / n) * Math.log10(Math.max(Q, 1e-6));
+    const bW = w * 0.28, bH = h * 0.52, yB = h * 0.34, lx = w * 0.14, rx = w * 0.58;
+    // Beakers
+    [lx, rx].forEach((bx, idx) => {
+      x.fillStyle = idx ? 'rgba(34,211,238,0.14)' : 'rgba(251,191,36,0.10)';
+      x.fillRect(bx, yB + 16, bW, bH - 16);
+      x.strokeStyle = VC.m; x.lineWidth = 1.6; x.strokeRect(bx, yB, bW, bH);
+      vBox(x, bx + bW / 2, yB + bH * 0.45, 18, bH * 0.72, 0, idx ? '#f97316' : '#94a3b8', VC.t, idx ? (isD ? 'Cu' : 'Ag') : (isD ? 'Zn' : 'Fe'));
+    });
+    // Salt bridge + wire
+    x.strokeStyle = VC.e; x.lineWidth = 8; x.beginPath(); x.moveTo(lx + bW * 0.78, yB + 32); x.lineTo(lx + bW * 0.78, yB - 18); x.lineTo(rx + bW * 0.22, yB - 18); x.lineTo(rx + bW * 0.22, yB + 32); x.stroke();
+    vLine(x, lx + bW / 2, yB - 4, lx + bW / 2, 26, VC.a, 2); vLine(x, lx + bW / 2, 26, rx + bW / 2, 26, VC.a, 2); vLine(x, rx + bW / 2, 26, rx + bW / 2, yB - 4, VC.a, 2);
+    // Animated electrons
+    const ex = lx + bW / 2 + ((st.t * 0.55) % 1) * (rx - lx);
+    vGlow(x, VC.b, 10); vCirc(x, ex, 26, 5, null, VC.b); x.shadowBlur = 0;
+    vText(x, `e⁻ →  (E = ${fx(E, 3)} V)`, w / 2, 16, VC.b, 12, 'center', '700');
+    vText(x, `Anode (−)`, lx + bW / 2, yB + bH + 16, VC.m, 11, 'center');
+    vText(x, `Cathode (+)`, rx + bW / 2, yB + bH + 16, VC.m, 11, 'center');
+    st._r = { E, E0, Q, dG: -n * 96.485 * E };
+  },
+  read: st => { const r = st._r || { E: 1.13, E0: 1.10, Q: 0.1, dG: -218 };
+    return `E° = ${fx(r.E0, 2)} V | Q = ${fx(r.Q, 3)} | <b>E_cell = ${fx(r.E, 3)} V</b> | ΔG = <b>${fx(r.dG, 1)} kJ/mol</b>`; } };
+
+VZ.kinetics = { t: 'Reaction order & Arrhenius kinetics', d: 'Zero, 1st & 2nd order [A](t) decay + half-life t_{1/2}', still: true,
+  o: [{ id: 'ord', v: '1', c: [['0', '0th Order'], ['1', '1st Order'], ['2', '2nd Order']] }],
+  p: [{ id: 'A0', l: '[A]₀', min: 0.5, max: 2.0, v: 1.0, s: 0.1, u: 'M' }, { id: 'k', l: 'Rate k', min: 0.1, max: 1.5, v: 0.4, s: 0.05 }],
+  draw(c, st) {
+    const ord = +st.p.ord, { A0, k } = st.p;
+    const f = t => ord === 0 ? Math.max(0, A0 - k * t) : ord === 1 ? A0 * Math.exp(-k * t) : A0 / (1 + k * A0 * t);
+    const tHalf = ord === 0 ? A0 / (2 * k) : ord === 1 ? Math.LN2 / k : 1 / (k * A0);
+    const tMax = Math.max(6, tHalf * 3.2);
+    const m = vMap(c, 0, tMax, 0, A0 * 1.15, { pl: 40, pb: 26 }).grid(tMax / 6, A0 / 4).axes('t (s)', '[A] (M)');
+    m.plot(f, VC.a, 2.8, 0, tMax, 240);
+    m.pt(tHalf, A0 / 2, VC.b, 6, `t₁/₂ = ${fx(tHalf, 2)}s`);
+    vLine(c.x, m.X(tHalf), m.Y(0), m.X(tHalf), m.Y(A0 / 2), VC.b, 1.2, [4, 4]);
+    st._r = { ord, tHalf, r0: k * A0 ** ord };
+  },
+  read: st => { const r = st._r || { ord: 1, tHalf: 1.73, r0: 0.4 };
+    const eq = r.ord === 0 ? '[A]₀/(2k)' : r.ord === 1 ? '0.693/k' : '1/(k[A]₀)';
+    return `Order ${r.ord}: t₁/₂ = ${eq} = <b>${fx(r.tHalf, 2)} s</b> | Initial rate = <b>${fx(r.r0, 2)} M/s</b>`; } };
+
+VZ.periodic = { t: 'Periodic trends & JEE anomalies', d: 'Period 2 (Li → Ne) & Period 3 (Na → Ar) with Be/B and N/O dips', still: true,
+  o: [{ id: 'prop', v: 'ie', c: [['ie', 'Ionisation IE₁ (kJ/mol)'], ['rad', 'Covalent Radius (pm)'], ['en', 'Pauling EN']] },
+      { id: 'per', v: '2', c: [['2', 'Period 2'], ['3', 'Period 3']] }],
+  draw(c, st) {
+    const els = st.p.per === '2' ? ['Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'] : ['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar'];
+    const data = {
+      ie:  st.p.per === '2' ? [520, 899, 801, 1086, 1402, 1314, 1681, 2081] : [496, 738, 578, 786, 1012, 1000, 1251, 1521],
+      rad: st.p.per === '2' ? [128, 96, 84, 76, 71, 66, 57, 58] : [166, 141, 121, 111, 107, 105, 102, 106],
+      en:  st.p.per === '2' ? [0.98, 1.57, 2.04, 2.55, 3.04, 3.44, 3.98, 0] : [0.93, 1.31, 1.61, 1.90, 2.19, 2.58, 3.16, 0],
+    }[st.p.prop];
+    const yMax = Math.max(...data) * 1.18;
+    const m = vMap(c, -0.5, 7.5, 0, yMax, { pl: 46, pb: 26 }).grid(1, yMax / 4).axes('Group', st.p.prop.toUpperCase());
+    const x = c.x; x.save(); x.strokeStyle = VC.a; x.lineWidth = 2.4; x.beginPath();
+    data.forEach((v, i) => { i ? x.lineTo(m.X(i), m.Y(v)) : x.moveTo(m.X(i), m.Y(v)); });
+    x.stroke(); x.restore();
+    data.forEach((v, i) => {
+      const anom = st.p.prop === 'ie' && (i === 1 || i === 4);
+      m.pt(i, v, anom ? VC.b : VC.a, anom ? 6 : 4.5, els[i]);
+    });
+    st._r = { prop: st.p.prop, per: st.p.per };
+  },
+  read: st => { const r = st._r || { prop: 'ie', per: '2' };
+    if (r.prop === 'ie') return r.per === '2' ? 'Anomalies: <b>Be (899) > B (801)</b> (full 2s²) and <b>N (1402) > O (1314)</b> (half-filled 2p³)' : 'Anomalies: <b>Mg > Al</b> (3s²) and <b>P > S</b> (half-filled 3p³)';
+    return r.prop === 'rad' ? 'Radius shrinks across period (Z_eff ↑); Noble gas van der Waals jump at end' : 'Electronegativity rises left → right; F (3.98) is highest in the periodic table'; } };
+
+VZ.vsepr = { t: 'VSEPR 3D molecular geometry', d: 'Drag or watch rotation — hybridisation, bond angles & lone pairs',
+  o: [{ id: 'mol', v: 'ch4', c: [['becl2', 'BeCl₂ (sp)'], ['bf3', 'BF₃ (sp²)'], ['ch4', 'CH₄ (sp³)'], ['nh3', 'NH₃ (1 LP)'], ['h2o', 'H₂O (2 LP)'], ['pcl5', 'PCl₅ (sp³d)'], ['sf6', 'SF₆ (sp³d² )']] }],
+  draw(c, st) {
+    const cfg = {
+      becl2: { hyb: 'sp', ang: '180°', lp: 0, pts: [[1,0,0], [-1,0,0]] },
+      bf3:   { hyb: 'sp²', ang: '120°', lp: 0, pts: [[1,0,0], [-0.5,0.866,0], [-0.5,-0.866,0]] },
+      ch4:   { hyb: 'sp³', ang: '109.5°', lp: 0, pts: [[0,1,0], [0.94,-0.33,0], [-0.47,-0.33,0.816], [-0.47,-0.33,-0.816]] },
+      nh3:   { hyb: 'sp³', ang: '107°', lp: 1, pts: [[0.94,-0.33,0], [-0.47,-0.33,0.816], [-0.47,-0.33,-0.816]], lps: [[0,0.9,0]] },
+      h2o:   { hyb: 'sp³', ang: '104.5°', lp: 2, pts: [[0.9,-0.4,0], [-0.9,-0.4,0]], lps: [[0,0.7,0.6], [0,0.7,-0.6]] },
+      pcl5:  { hyb: 'sp³d', ang: '90° / 120°', lp: 0, pts: [[0,1,0], [0,-1,0], [1,0,0], [-0.5,0,0.866], [-0.5,0,-0.866]] },
+      sf6:   { hyb: 'sp³d²', ang: '90°', lp: 0, pts: [[1,0,0], [-1,0,0], [0,1,0], [0,-1,0], [0,0,1], [0,0,-1]] },
+    }[st.p.mol];
+    const x = c.x, cx = c.w / 2, cy = c.h / 2, sc = Math.min(c.w, c.h) * 0.34;
+    const ay = st.t * 0.7, ax = 0.35;
+    const proj = ([px, py, pz]) => {
+      const x1 = px * Math.cos(ay) - pz * Math.sin(ay), z1 = px * Math.sin(ay) + pz * Math.cos(ay);
+      const y2 = py * Math.cos(ax) - z1 * Math.sin(ax), z2 = py * Math.sin(ax) + z1 * Math.cos(ax);
+      return [cx + x1 * sc, cy - y2 * sc, z2];
+    };
+    const items = cfg.pts.map(p => ({ p: proj(p), lp: false })).concat((cfg.lps || []).map(p => ({ p: proj(p), lp: true })));
+    items.sort((a, b) => a.p[2] - b.p[2]);
+    items.forEach(it => {
+      const [px, py, pz] = it.p;
+      vLine(x, cx, cy, px, py, it.lp ? VC.b : VC.a, it.lp ? 1.5 : 3, it.lp ? [4, 4] : null);
+      vCirc(x, px, py, it.lp ? 9 : 11 + pz * 2, VC.t, it.lp ? 'rgba(251,191,36,0.35)' : VC.a, 1.4);
+      if (it.lp) vText(x, 'LP', px, py + 4, VC.b, 9, 'center', '700');
+    });
+    vCirc(x, cx, cy, 15, VC.t, VC.c, 1.8);
+    st._r = cfg;
+  },
+  read: st => { const r = st._r || { hyb: 'sp³', ang: '109.5°', lp: 0 };
+    return `Hybridisation: <b>${r.hyb}</b> | Bond angle: <b>${r.ang}</b> | Lone pairs: <b>${r.lp}</b>`; } };
+
+VZ.cft = { t: 'Crystal field splitting & spin state', d: 'Octahedral t_{2g}/e_g splitting, CFSE & magnetic moment μ', still: true,
+  o: [{ id: 'fld', v: 'weak', c: [['weak', 'Weak field (High spin)'], ['strong', 'Strong field (Low spin)']] }],
+  p: [{ id: 'dn', l: 'd-electrons', min: 1, max: 10, v: 6, s: 1 }],
+  draw(c, st) {
+    const x = c.x, w = c.w, h = c.h, { fld, dn } = st.p;
+    const isStrong = fld === 'strong';
+    // Fill t2g (3 orbitals, max 6) and eg (2 orbitals, max 4)
+    let t2g = [0, 0, 0], eg = [0, 0], rem = dn;
+    if (!isStrong) {
+      for (let i = 0; i < 3 && rem > 0; i++) { t2g[i]++; rem--; }
+      for (let i = 0; i < 2 && rem > 0; i++) { eg[i]++; rem--; }
+      for (let i = 0; i < 3 && rem > 0; i++) { t2g[i]++; rem--; }
+      for (let i = 0; i < 2 && rem > 0; i++) { eg[i]++; rem--; }
+    } else {
+      for (let i = 0; i < 3 && rem > 0; i++) { t2g[i]++; rem--; }
+      for (let i = 0; i < 3 && rem > 0; i++) { t2g[i]++; rem--; }
+      for (let i = 0; i < 2 && rem > 0; i++) { eg[i]++; rem--; }
+      for (let i = 0; i < 2 && rem > 0; i++) { eg[i]++; rem--; }
+    }
+    const nT = t2g.reduce((a, b) => a + b, 0), nE = eg.reduce((a, b) => a + b, 0);
+    const unp = t2g.filter(v => v === 1).length + eg.filter(v => v === 1).length;
+    const cfse = -0.4 * nT + 0.6 * nE;
+    const y0 = h * 0.52, yEg = y0 - (isStrong ? 74 : 46), yT2 = y0 + (isStrong ? 50 : 32);
+    vLine(x, 40, y0, 120, y0, VC.m, 1.5, [4, 3]); vText(x, 'd-orbitals', 80, y0 - 10, VC.m, 11, 'center');
+    const drawOrb = (ox, oy, occ, col) => {
+      vLine(x, ox - 20, oy, ox + 20, oy, col, 2.5);
+      if (occ >= 1) vArrow(x, ox - 6, oy + 12, ox - 6, oy - 12, VC.a, 2);
+      if (occ >= 2) vArrow(x, ox + 6, oy - 12, ox + 6, oy + 12, VC.b, 2);
+    };
+    [w * 0.48, w * 0.66].forEach((ox, i) => drawOrb(ox, yEg, eg[i], VC.c));
+    [w * 0.42, w * 0.57, w * 0.72].forEach((ox, i) => drawOrb(ox, yT2, t2g[i], VC.d));
+    vText(x, `e_g (+0.6Δ_o)`, w * 0.84, yEg + 4, VC.c, 12, 'left');
+    vText(x, `t_{2g} (−0.4Δ_o)`, w * 0.84, yT2 + 4, VC.d, 12, 'left');
+    st._r = { dn, unp, cfse, mu: Math.sqrt(unp * (unp + 2)) };
+  },
+  read: st => { const r = st._r || { dn: 6, unp: 4, cfse: -0.4, mu: 4.90 };
+    return `d^${r.dn}: CFSE = <b>${fx(r.cfse, 2)} Δ_o</b> | Unpaired n = <b>${r.unp}</b> | μ = <b>${fx(r.mu, 2)} BM</b>`; } };
+
+VZ.isomer = { t: 'Newman projection & conformational energy', d: 'Dihedral angle θ → staggered (anti/gauche) vs eclipsed energy', still: true,
+  p: [{ id: 'th', l: 'Dihedral θ', min: 0, max: 360, v: 60, s: 15, u: '°' }],
+  draw(c, st) {
+    const th = st.p.th, x = c.x, cx = c.w * 0.25, cy = c.h * 0.52, R = 52;
+    vCirc(x, cx, cy, 24, VC.m, 'rgba(255,255,255,0.06)', 2);
+    // Back carbon (3 bonds fixed at 60, 180, 300)
+    [60, 180, 300].forEach((a, i) => {
+      const rd = (a - 90) * D2R;
+      vLine(x, cx + 24 * Math.cos(rd), cy + 24 * Math.sin(rd), cx + R * Math.cos(rd), cy + R * Math.sin(rd), VC.m, 2.2);
+      vText(x, i === 0 ? 'CH₃' : 'H', cx + (R + 14) * Math.cos(rd), cy + (R + 14) * Math.sin(rd) + 4, VC.m, 11, 'center');
+    });
+    // Front carbon rotated by th
+    [0, 120, 240].forEach((a, i) => {
+      const rd = (a + th - 90) * D2R;
+      vLine(x, cx, cy, cx + R * 0.85 * Math.cos(rd), cy + R * 0.85 * Math.sin(rd), i === 0 ? VC.b : VC.a, 2.6);
+      vText(x, i === 0 ? 'CH₃' : 'H', cx + (R + 8) * Math.cos(rd), cy + (R + 8) * Math.sin(rd) + 4, i === 0 ? VC.b : VC.a, 11, 'center', '700');
+    });
+    // Energy curve on right
+    const E = deg => 9.5 * (1 + Math.cos(3 * deg * D2R)) + 1.9 * (1 + Math.cos(deg * D2R));
+    const m = vMap({ x, w: c.w * 0.54, h: c.h }, 0, 360, 0, 24, { pl: c.w * 0.46 + 24, pb: 26 }).grid(60, 6).axes('θ (°)', 'E (kJ)');
+    m.plot(E, VC.c, 2.5, 0, 360); m.pt(th, E(th), VC.b, 6);
+    st._r = { th, e: E(th), name: th % 120 === 0 ? 'Eclipsed' : th === 180 ? 'Anti (min E)' : th % 60 === 0 ? 'Gauche' : 'Skew' };
+  },
+  read: st => { const r = st._r || { th: 60, e: 3.8, name: 'Gauche' };
+    return `θ = ${r.th}° (<b>${r.name}</b>) | Relative energy = <b>${fx(r.e, 1)} kJ/mol</b>`; } };
+
+VZ.sn1sn2 = { t: 'SN1 vs SN2 mechanism & energy profile', d: 'Concerted backside inversion (SN2) vs 2-step carbocation (SN1)', still: true,
+  o: [{ id: 'mech', v: 'sn2', c: [['sn2', 'SN2 (1-step)'], ['sn1', 'SN1 (2-step)']] },
+      { id: 'sub', v: '1', c: [['0', 'CH₃X'], ['1', '1° R-X'], ['2', '2° R-X'], ['3', '3° R-X']] }],
+  draw(c, st) {
+    const is2 = st.p.mech === 'sn2', sub = +st.p.sub;
+    const f2 = t => 42 * Math.exp(-((t - 0.5) ** 2) / 0.03) + 12 * (1 - t);
+    const f1 = t => 52 * Math.exp(-((t - 0.3) ** 2) / 0.02) + 22 * Math.exp(-((t - 0.52) ** 2) / 0.015) + 32 * Math.exp(-((t - 0.76) ** 2) / 0.02) + 10 * (1 - t);
+    const m = vMap(c, 0, 1, 0, 75, { pl: 42, pb: 26 }).grid(0.2, 15).axes('Reaction coord', 'PE');
+    m.plot(is2 ? f2 : f1, is2 ? VC.a : VC.c, 2.8, 0, 1);
+    if (is2) {
+      m.pt(0.5, f2(0.5), VC.b, 6, 'TS (pentacoordinate)');
+    } else {
+      m.pt(0.3, f1(0.3), VC.b, 5, 'TS₁'); m.pt(0.52, f1(0.52), VC.d, 6, 'R⁺ carbocation'); m.pt(0.76, f1(0.76), VC.b, 5, 'TS₂');
+    }
+    const rate = is2 ? ['Fastest', 'Fast', 'Slow', 'No SN2'][sub] : ['No SN1', 'Very slow', 'Moderate', 'Fastest'][sub];
+    vText(c.x, `${is2 ? 'SN2: Inversion (Walden)' : 'SN1: Racemisation (planar R⁺)'} — ${rate}`, c.w * 0.56, 22, VC.t, 12, 'center', '700');
+    st._r = { is2, rate, sub };
+  },
+  read: st => { const r = st._r || { is2: true, rate: 'Fast', sub: 1 };
+    return r.is2 ? `SN2: <b>Rate = k[RX][Nu⁻]</b> | Reactivity: CH₃X > 1° > 2° >> 3° | Substrate status: <b>${r.rate}</b>`
+                 : `SN1: <b>Rate = k[RX]</b> | Reactivity: 3° > 2° > 1° > CH₃X | Substrate status: <b>${r.rate}</b>`; } };
+
+VZ.carbonyl = { t: 'Carbonyl & redox reagent ladder', d: 'Select substrate + reagent → product & hybridisation change', still: true,
+  o: [{ id: 'sub', v: 'ald', c: [['alc1', '1° RCH₂OH'], ['ald', 'RCHO'], ['ket', 'R₂C=O'], ['acid', 'RCOOH']] },
+      { id: 'reg', v: 'nabh4', c: [['nabh4', 'NaBH₄'], ['lialh4', 'LiAlH₄'], ['pcc', 'PCC'], ['kmno4', 'KMnO₄/H⁺']] }],
+  draw(c, st) {
+    const x = c.x, w = c.w, h = c.h, { sub, reg } = st.p;
+    const map = {
+      alc1:  { nabh4: 'No reaction', lialh4: 'No reaction', pcc: 'RCHO (Aldehyde)', kmno4: 'RCOOH (Acid)' },
+      ald:   { nabh4: 'RCH₂OH (1° Alcohol)', lialh4: 'RCH₂OH (1° Alcohol)', pcc: 'No reaction', kmno4: 'RCOOH (Acid)' },
+      ket:   { nabh4: 'R₂CHOH (2° Alcohol)', lialh4: 'R₂CHOH (2° Alcohol)', pcc: 'No reaction', kmno4: 'No reaction (mild)' },
+      acid:  { nabh4: 'No reaction', lialh4: 'RCH₂OH (1° Alcohol)', pcc: 'No reaction', kmno4: 'No reaction' },
+    };
+    const subLbl = { alc1: '1° Alcohol (sp³)', ald: 'Aldehyde (sp²)', ket: 'Ketone (sp²)', acid: 'Carboxylic Acid (sp²)' }[sub];
+    const prod = map[sub][reg];
+    vBox(x, w * 0.24, h * 0.5, 130, 56, 0, 'rgba(34,211,238,0.16)', VC.a);
+    vText(x, subLbl, w * 0.24, h * 0.5 + 4, VC.t, 12, 'center', '700');
+    vArrow(x, w * 0.37, h * 0.5, w * 0.61, h * 0.5, VC.b, 2.5);
+    vText(x, reg.toUpperCase(), w * 0.49, h * 0.5 - 12, VC.b, 12, 'center', '700');
+    vBox(x, w * 0.76, h * 0.5, 150, 56, 0, prod.startsWith('No') ? 'rgba(248,113,113,0.14)' : 'rgba(74,222,128,0.16)', prod.startsWith('No') ? VC.r : VC.d);
+    vText(x, prod, w * 0.76, h * 0.5 + 4, VC.t, 12, 'center', '700');
+    st._r = { subLbl, reg, prod };
+  },
+  read: st => { const r = st._r || { subLbl: 'Aldehyde', reg: 'nabh4', prod: 'RCH₂OH' };
+    return `${r.subLbl} + <b>${r.reg.toUpperCase()}</b> → <b>${r.prod}</b>`; } };
+
+VZ.redox = { t: 'Frost oxidation-state diagram', d: 'nE° vs oxidation state — valleys are stable, peaks disproportionate', still: true,
+  o: [{ id: 'el', v: 'mn', c: [['mn', 'Manganese (Mn)'], ['cl', 'Chlorine (Cl)']] }],
+  draw(c, st) {
+    const isMn = st.p.el === 'mn';
+    const pts = isMn ? [[0, 0], [2, -2.36], [3, -0.85], [4, 0.1], [6, 3.6], [7, 5.1]]
+                     : [[-1, -1.36], [0, 0], [1, 1.63], [3, 3.6], [5, 7.35], [7, 9.7]];
+    const m = vMap(c, isMn ? -0.5 : -1.5, 7.5, -3, isMn ? 6 : 10.5, { pl: 42, pb: 26 }).grid(1, 2).axes('Oxidation state N', 'nE° (V)');
+    const x = c.x; x.save(); x.strokeStyle = VC.a; x.lineWidth = 2.4; x.beginPath();
+    pts.forEach(([ox, ne], i) => { i ? x.lineTo(m.X(ox), m.Y(ne)) : x.moveTo(m.X(ox), m.Y(ne)); });
+    x.stroke(); x.restore();
+    pts.forEach(([ox, ne]) => { m.pt(ox, ne, ne < 0 ? VC.d : VC.b, 5.5, `+${ox}`.replace('+-', '−')); });
+    st._r = { isMn };
+  },
+  read: st => (st._r?.isMn ?? true)
+    ? 'Mn²⁺ sits at the lowest valley (most stable in acid); Mn³⁺ & MnO₄²⁻ lie above tie-lines → <b>disproportionate</b>'
+    : 'Cl⁻ (−1) is lowest (most stable); ClO⁻ (+1) & Cl₂ (0) disproportionate in basic medium' };
+
+  const GUIDE_VIZ = {"p_units": [{"k": "vernier", "sec": "vernier|screw|error"}], "p_kin": [{"k": "projectile", "sec": "projectile"}, {"k": "circular", "sec": "circular|relative"}], "p_nlm": [{"k": "incline", "sec": "friction"}, {"k": "atwood", "sec": "set-ups|standard|pulley"}, {"k": "vcircle", "sec": "circular"}], "p_wep": [{"k": "vcircle", "sec": "vertical"}, {"k": "spring", "sec": "spring"}], "p_com": [{"k": "collision", "sec": "collision"}], "p_rot": [{"k": "rolling", "sec": "rolling"}], "p_grav": [{"k": "gfield", "sec": "acceleration|variation"}, {"k": "orbit", "sec": "escape|satellite"}], "p_shm": [{"k": "spring", "sec": "spring|SHM|simple"}, {"k": "pendulum", "sec": "pendulum"}], "p_wave": [{"k": "waves", "sec": "superposition|standing|wave"}, {"k": "string", "sec": "string|pipe|organ|stationary"}, {"k": "doppler", "sec": "doppler"}], "p_solid": [{"k": "stressstrain", "sec": "stress|hooke"}], "p_fluid": [{"k": "buoyancy", "sec": "buoyan|archimedes|floatation"}, {"k": "bernoulli", "sec": "bernoulli|continuity|flow"}, {"k": "terminal", "sec": "viscos|stokes|terminal"}, {"k": "capillary", "sec": "capillar|surface tension"}], "p_thermal": [{"k": "cooling", "sec": "calorimetry|phase|cooling"}, {"k": "radiation", "sec": "radiation|black|wien"}], "p_ktg": [{"k": "ktg", "sec": "pressure|speed|kinetic|ideal"}], "p_thermo": [{"k": "pv", "sec": "process"}, {"k": "carnot", "sec": "carnot|engine|second"}], "p_es": [{"k": "efield", "sec": "field|lines|charge"}], "p_cap": [{"k": "rc", "sec": "RC|charging|energy|capacitor"}], "p_cur": [{"k": "wheatstone", "sec": "wheatstone|bridge|kirchhoff"}, {"k": "rc", "sec": "RC|capacitor"}], "p_mag": [{"k": "lorentz", "sec": "force|motion|charged|cyclotron"}], "p_emi": [{"k": "emirod", "sec": "motional|faraday|rod|emf"}], "p_ac": [{"k": "lcr", "sec": "LCR|resonance|series|phasor|impedance"}, {"k": "transformer", "sec": "transformer"}], "p_ray": [{"k": "mirror", "sec": "mirror"}, {"k": "lens", "sec": "lens"}, {"k": "snell", "sec": "refraction|total internal|TIR"}, {"k": "prism", "sec": "prism|dispersion"}], "p_wopt": [{"k": "ydse", "sec": "young|double|interference|YDSE"}, {"k": "malus", "sec": "polari"}], "p_emw": [{"k": "emwave", "sec": "wave|spectrum|properties"}], "p_dual": [{"k": "photo", "sec": "photo|einstein|emission"}], "p_atom": [{"k": "bohr", "sec": "bohr|spectr|hydrogen|energy level"}], "p_nuc": [{"k": "decay", "sec": "decay|radioactiv|half"}], "p_semi": [{"k": "pn", "sec": "junction|diode|p-n|pn"}, {"k": "gates", "sec": "logic|gate"}], "p_exp": [{"k": "vernier", "sec": ""}], "p_emgrand": [{"k": "efield", "sec": ""}, {"k": "lcr", "sec": ""}], "p_optgrand": [{"k": "lens", "sec": ""}, {"k": "ydse", "sec": ""}], "p_modgrand": [{"k": "photo", "sec": ""}, {"k": "bohr", "sec": ""}], "m_sets": [{"k": "venn", "sec": "set|venn"}, {"k": "grapher", "sec": "function"}, {"k": "inverse", "sec": "inverse|bijection|one-one"}], "m_trig": [{"k": "unitcircle", "sec": "trig|ratio|identit|graph"}, {"k": "inverse", "sec": "inverse"}], "m_cplx": [{"k": "complex", "sec": "argand|polar|modulus|rotation|complex"}], "m_quad": [{"k": "quad", "sec": "root|discriminant|quadratic|nature"}], "m_seq": [{"k": "apgp", "sec": "progression|AP|GP|series"}], "m_bin": [{"k": "pascal", "sec": "term|coefficient|binomial|general"}], "m_pnc": [{"k": "pascal", "sec": "combination"}], "m_stat": [{"k": "stats", "sec": "mean|variance|statistic|dispersion"}, {"k": "binom", "sec": "binomial|distribution|probability"}], "m_mat": [{"k": "matrix2", "sec": "multipl|algebra|special|basics"}], "m_det": [{"k": "matrix2", "sec": "evaluat|propert|area"}], "m_inv": [{"k": "matrix2", "sec": "inverse"}], "m_sys": [{"k": "linsys", "sec": "consisten|cramer|decision|system"}], "m_lim": [{"k": "limit", "sec": "limit"}, {"k": "grapher", "sec": "continu"}], "m_diff": [{"k": "tangent", "sec": "deriv|differentia|chain"}], "m_aod": [{"k": "extrema", "sec": "maxim|minim|monoton|increas"}, {"k": "tangent", "sec": "tangent"}], "m_indef": [{"k": "antideriv", "sec": "meaning|basic|standard"}], "m_def": [{"k": "riemann", "sec": "limit of a sum|riemann|newton|properties"}], "m_area": [{"k": "area", "sec": "area|standard"}], "m_de": [{"k": "slope", "sec": "separable|formation|linear|order|homogeneous"}], "m_intgrand": [{"k": "riemann", "sec": ""}, {"k": "slope", "sec": ""}], "m_line": [{"k": "sline", "sec": "line|distance|slope"}], "m_pair": [{"k": "pairlines", "sec": "pair|angle|homogeneous"}], "m_circle": [{"k": "circle", "sec": "tangent|circle|chord"}], "m_para": [{"k": "parabola", "sec": "parabola|focus|standard"}, {"k": "conics", "sec": "conic"}], "m_ell": [{"k": "ellipse", "sec": "ellipse|standard|focus"}], "m_hyp": [{"k": "hyperbola", "sec": "hyperbola|asymptot|standard"}], "m_coogrand": [{"k": "conics", "sec": ""}], "m_vec": [{"k": "vec2", "sec": "addition|dot|scalar|vector|component"}, {"k": "vec3", "sec": "cross|vector product|triple"}], "m_3d": [{"k": "plane3", "sec": "plane|line|angle|distance"}, {"k": "vec3", "sec": ""}], "m_vecgrand": [{"k": "vec3", "sec": ""}]};
+  const HB_VIZ = {
+    "P1": ["vernier"], "P22": ["ydse", "malus"], "P21": ["lens", "mirror", "snell", "prism"], "P20": ["emwave"],
+    "P2": ["projectile", "circular"], "P3": ["incline", "atwood", "vcircle"], "P4": ["vcircle", "spring"],
+    "P5": ["collision"], "P6": ["rolling"], "P7": ["gfield", "orbit"], "P8": ["stressstrain"],
+    "P9": ["buoyancy", "bernoulli", "terminal", "capillary"], "P10": ["cooling", "radiation"],
+    "P11": ["ktg", "pv", "carnot"], "P12": ["spring", "pendulum"], "P13": ["waves", "string", "doppler"],
+    "P14": ["efield"], "P15": ["rc"], "P16": ["wheatstone", "rc"], "P17": ["lorentz"], "P18": ["emirod"],
+    "P19": ["lcr", "transformer"], "P23": ["photo"], "P24": ["bohr"], "P25": ["decay"], "P26": ["pn", "gates"], "P27": ["vernier"],
+    "C1": ["stoich"], "C2": ["orbital", "bohr"], "C3": ["enthalpy", "pv"], "C4": ["lechatelier"],
+    "C5": ["titration"], "C6": ["raoult"], "C7": ["galvanic"], "C8": ["kinetics"],
+    "C9": ["periodic"], "C10": ["vsepr"], "C11": ["periodic", "redox"], "C12": ["cft", "redox"], "C13": ["cft"],
+    "C14": ["isomer"], "C15": ["isomer", "vsepr"], "C16": ["isomer"], "C17": ["sn1sn2"], "C18": ["sn1sn2", "carbonyl"],
+    "C19": ["carbonyl"], "C20": ["carbonyl", "titration"], "C21": ["isomer"], "C22": ["titration", "carbonyl"],
+    "C23": ["carbonyl", "sn1sn2"], "C24": ["redox", "carbonyl"], "C25": ["sn1sn2", "carbonyl"], "C26": ["sn1sn2"],
+    "M1": ["venn", "grapher", "inverse"], "M2": ["unitcircle", "inverse"], "M3": ["complex"], "M4": ["quad"],
+    "M5": ["apgp"], "M6": ["pascal", "binom"], "M7": ["pascal"], "M8": ["matrix2", "linsys"], "M9": ["stats"],
+    "M10": ["limit"], "M11": ["tangent"], "M12": ["extrema"], "M13": ["antideriv"], "M14": ["riemann"],
+    "M15": ["area"], "M16": ["slope"], "M17": ["sline", "pairlines"], "M18": ["circle"],
+    "M19": ["parabola", "ellipse", "hyperbola", "conics"], "M20": ["vec2"], "M21": ["vec3", "plane3"]
+  };
 
   const PHYSICS_KEYS = [
-    "ydse", "malus",
+    "ydse", "malus", "vernier",
     "lens", "mirror", "snell", "prism", "emwave",
     "projectile", "circular", "incline", "atwood", "vcircle", "spring",
     "collision", "rolling", "gfield", "orbit", "pendulum",
@@ -814,6 +1263,11 @@ VZ.inverse = { t: 'f and f⁻¹ are mirror images in y = x', d: 'Reflect the gra
     "cooling", "radiation", "ktg", "pv", "carnot",
     "efield", "rc", "wheatstone", "lorentz", "emirod", "lcr", "transformer",
     "photo", "bohr", "decay", "pn", "gates"
+  ];
+  const CHEMISTRY_KEYS = [
+    "stoich", "orbital", "enthalpy", "lechatelier", "titration",
+    "raoult", "galvanic", "kinetics", "periodic", "vsepr",
+    "cft", "isomer", "sn1sn2", "carbonyl", "redox"
   ];
 
   const VZRUN = new Set();
@@ -1049,6 +1503,7 @@ VZ.inverse = { t: 'f and f⁻¹ are mirror images in y = x', d: 'Reflect the gra
     VIZ: HB_VIZ,
     GUIDE_VIZ,
     PHYSICS_KEYS,
+    CHEMISTRY_KEYS,
     keysForChapter,
     vizBox,
     sectionHtml,

@@ -28,17 +28,21 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./interactive-labs.js?v=59").then(() => window.JEE_LABS);
+    labsPromise = loadScriptOnce("./interactive-labs.js?v=60").then(() => window.JEE_LABS);
   }
   if (onReady) labsPromise.then(onReady).catch(() => {});
   return labsPromise;
 }
 const HB_LAB_COUNTS = {
-  P22: 2, // Wave Optics: YDSE + Malus's law
+  P1: 1, P22: 2, // Wave Optics: YDSE + Malus's law
   P21: 4, P20: 1,
   P2: 2, P3: 3, P4: 2, P5: 1, P6: 1, P7: 2, P8: 1, P9: 4,
   P10: 2, P11: 3, P12: 2, P13: 3, P14: 1, P15: 1, P16: 2,
-  P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 2,
+  P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 2, P27: 1,
+  C1: 1, C2: 2, C3: 2, C4: 1, C5: 1, C6: 1, C7: 1, C8: 1,
+  C9: 1, C10: 1, C11: 2, C12: 2, C13: 1, C14: 1, C15: 2, C16: 1,
+  C17: 1, C18: 2, C19: 1, C20: 2, C21: 1, C22: 2, C23: 2, C24: 2,
+  C25: 2, C26: 1,
   M1: 3, M2: 2, M3: 1, M4: 1, M5: 1, M6: 2, M7: 1, M8: 2,
   M9: 1, M10: 1, M11: 1, M12: 1, M13: 1, M14: 1, M15: 1,
   M16: 1, M17: 2, M18: 1, M19: 4, M20: 1, M21: 2,
