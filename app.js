@@ -28,11 +28,12 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=61")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=62")
       .then(() => Promise.all([
-        loadScriptOnce("./labs/physics.js?v=61"),
-        loadScriptOnce("./labs/chemistry.js?v=61"),
-        loadScriptOnce("./labs/maths.js?v=61"),
+        loadScriptOnce("./labs/challenges.js?v=62"),
+        loadScriptOnce("./labs/physics.js?v=62"),
+        loadScriptOnce("./labs/chemistry.js?v=62"),
+        loadScriptOnce("./labs/maths.js?v=62"),
       ]))
       .then(() => window.JEE_LABS);
   }
@@ -595,6 +596,7 @@ function switchView(name) {
     }
   });
   if (name === "hub") renderHub();
+  if (name === "labs") renderLabsExplorer();
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
   if (name === "practice") renderPractice();
@@ -6050,7 +6052,7 @@ function applyHashRoute() {
   else if (h === "pyqbank") { pracState.tab = "pyqbank"; switchView("practice"); }
   else if (h === "guides" || h === "notes") { openStudyGuidesMode(); }
   else if (h === "study" || h === "reader") { switchView("reader"); }
-  else if (["ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129"].includes(h)) switchView(h);
+  else if (["labs", "ncert77", "chem-pyq", "library", "plan", "saved", "vault", "marathon", "solved2026", "daily129"].includes(h)) switchView(h);
   else if (h === "hub") switchView("hub");
   else renderHub();
 }
@@ -10955,6 +10957,164 @@ function renderSolved2026() {
         }
       });
     }
+  }
+}
+
+const labsExplorerState = { subject: "all", filter: "all", query: "", activeKey: "ydse" };
+
+function renderLabsExplorer() {
+  const root = document.getElementById("view-labs");
+  if (!root) return;
+  if (!window.JEE_LABS || !window.JEE_LABS.PHYSICS_KEYS.length || !window.JEE_LABS.CHEMISTRY_KEYS.length || !window.JEE_LABS.MATHS_KEYS.length) {
+    root.innerHTML = `<div class="slx-wrap"><div class="sl-loading">Loading all 88 interactive Studio Labs &amp; 40 Quick JEE Checks…</div></div>`;
+    ensureInteractiveLabs(() => {
+      if (activeView === "labs") renderLabsExplorer();
+    });
+    return;
+  }
+
+  const L = window.JEE_LABS;
+  const chals = window.JEE_LAB_CHALLENGES || {};
+  const allEntries = Object.values(L.CATALOG);
+  const reverseCh = {};
+  Object.entries(L.CHAPTER_MAP || {}).forEach(([chId, list]) => {
+    list.forEach((k) => { if (!reverseCh[k]) reverseCh[k] = []; reverseCh[k].push(chId); });
+  });
+
+  const q = labsExplorerState.query.trim().toLowerCase();
+  const filtered = allEntries.filter((spec) => {
+    if (labsExplorerState.subject !== "all" && spec.subject !== labsExplorerState.subject) return false;
+    if (labsExplorerState.filter === "challenge" && !chals[spec.key]) return false;
+    if (labsExplorerState.filter === "drag" && !spec.onDrag) return false;
+    if (labsExplorerState.filter === "animated" && spec.animated === false) return false;
+    if (q) {
+      const chCodes = (reverseCh[spec.key] || []).join(" ");
+      const hay = `${spec.key} ${spec.title} ${spec.summary || ""} ${spec.tip || ""} ${chCodes}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.some((e) => e.key === labsExplorerState.activeKey) && filtered.length) {
+    labsExplorerState.activeKey = filtered[0].key;
+  }
+  const activeSpec = L.CATALOG[labsExplorerState.activeKey] || filtered[0] || allEntries[0];
+  const activeChapters = (reverseCh[activeSpec?.key] || []);
+
+  const totalChal = Object.keys(chals).length;
+  const totalDrag = allEntries.filter((e) => Boolean(e.onDrag)).length;
+
+  root.innerHTML = `
+    <div class="slx-wrap">
+      <div class="slx-hero">
+        <div>
+          <div class="slx-eyebrow">INTERACTIVE SANDBOX · STUDIO LAB ENGINE v2</div>
+          <h1 class="slx-h1">88 Live JEE Studio Labs</h1>
+          <p class="slx-lead">Explore every Physics, Chemistry &amp; Maths model with substituted formulas, 1-tap exam presets, pointer drag, PNG snapshots &amp; ${totalChal} active-recall Quick Checks.</p>
+        </div>
+        <div class="slx-stats">
+          <div class="slx-stat"><strong>${L.PHYSICS_KEYS.length}</strong><span>Physics</span></div>
+          <div class="slx-stat"><strong>${L.CHEMISTRY_KEYS.length}</strong><span>Chemistry</span></div>
+          <div class="slx-stat"><strong>${L.MATHS_KEYS.length}</strong><span>Maths</span></div>
+          <div class="slx-stat"><strong>${totalChal}</strong><span>Checks</span></div>
+        </div>
+      </div>
+
+      <div class="slx-toolbar">
+        <div class="slx-pills" role="tablist">
+          ${[["all", `All (${allEntries.length})`], ["physics", `Physics (${L.PHYSICS_KEYS.length})`], ["chemistry", `Chemistry (${L.CHEMISTRY_KEYS.length})`], ["maths", `Maths (${L.MATHS_KEYS.length})`]].map(([id, lbl]) => `
+            <button type="button" class="slx-pill ${labsExplorerState.subject === id ? "is-on" : ""}" data-slx-subj="${id}">${lbl}</button>
+          `).join("")}
+        </div>
+        <div class="slx-filters">
+          <button type="button" class="slx-chip ${labsExplorerState.filter === "challenge" ? "is-on" : ""}" data-slx-flt="challenge">⚡ Quick Check (${totalChal})</button>
+          <button type="button" class="slx-chip ${labsExplorerState.filter === "drag" ? "is-on" : ""}" data-slx-flt="drag">✋ 3D / Drag (${totalDrag})</button>
+          <button type="button" class="slx-chip ${labsExplorerState.filter === "animated" ? "is-on" : ""}" data-slx-flt="animated">▶ Live Animated</button>
+          <input type="search" class="slx-search" id="slxSearchInp" placeholder="Search ydse, vsepr, nernst, conics…" value="${esc(labsExplorerState.query)}" />
+        </div>
+      </div>
+
+      <div class="slx-layout">
+        <aside class="slx-list" aria-label="Labs catalog">
+          ${filtered.length ? filtered.map((spec) => {
+            const hasC = Boolean(chals[spec.key]);
+            const chTag = (reverseCh[spec.key] || [])[0] || "";
+            return `
+              <button type="button" class="slx-item ${spec.key === activeSpec?.key ? "is-active" : ""}" data-slx-pick="${esc(spec.key)}">
+                <div class="slx-item-top">
+                  <span class="slx-dot is-${spec.subject}"></span>
+                  <strong>${esc(spec.title)}</strong>
+                </div>
+                <div class="slx-item-meta">
+                  ${chTag ? `<span>${esc(chTag)}</span>` : ""}
+                  ${hasC ? `<span>⚡ Check</span>` : ""}
+                  ${spec.onDrag ? `<span>✋ Drag</span>` : ""}
+                  ${spec.animated !== false ? `<span>▶ Live</span>` : ""}
+                </div>
+              </button>
+            `;
+          }).join("") : `<div class="slx-empty">No labs match “${esc(labsExplorerState.query)}”.</div>`}
+        </aside>
+
+        <div class="slx-stage-col">
+          ${activeSpec ? `
+            <div class="slx-stage-head">
+              <span class="slx-showing">Showing <b>${esc(activeSpec.title)}</b></span>
+              <div class="slx-ch-links">
+                ${activeChapters.slice(0, 4).map((cid) => `<button type="button" class="slx-ch-btn" data-slx-ch="${esc(cid)}">Open ${esc(cid)} →</button>`).join("")}
+              </div>
+            </div>
+            <div id="slxSpotlight">${L.vizBox(activeSpec.key, "exp-" + activeSpec.key)}</div>
+          ` : ""}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const spot = document.getElementById("slxSpotlight");
+  if (spot) L.mount(spot);
+
+  root.querySelectorAll("[data-slx-subj]").forEach((b) => {
+    b.addEventListener("click", () => {
+      labsExplorerState.subject = b.dataset.slxSubj;
+      renderLabsExplorer();
+    });
+  });
+  root.querySelectorAll("[data-slx-flt]").forEach((b) => {
+    b.addEventListener("click", () => {
+      labsExplorerState.filter = labsExplorerState.filter === b.dataset.slxFlt ? "all" : b.dataset.slxFlt;
+      renderLabsExplorer();
+    });
+  });
+  root.querySelectorAll("[data-slx-pick]").forEach((b) => {
+    b.addEventListener("click", () => {
+      labsExplorerState.activeKey = b.dataset.slxPick;
+      renderLabsExplorer();
+      document.getElementById("slxSpotlight")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+  root.querySelectorAll("[data-slx-ch]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const target = chapterById.get(b.dataset.slxCh);
+      if (target) {
+        currentChapterId = target.id;
+        readerMode = "chapter";
+        switchView("reader");
+      }
+    });
+  });
+  const srch = document.getElementById("slxSearchInp");
+  if (srch) {
+    srch.addEventListener("input", () => {
+      labsExplorerState.query = srch.value;
+      const caret = srch.selectionStart;
+      renderLabsExplorer();
+      const next = document.getElementById("slxSearchInp");
+      if (next) {
+        next.focus();
+        try { next.setSelectionRange(caret, caret); } catch {}
+      }
+    });
   }
 }
 

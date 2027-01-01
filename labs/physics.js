@@ -1299,6 +1299,14 @@
         { label: "Virtual Mag.", set: { typ: "cvx", u: 16, f: 25 } },
         { label: "Concave", set: { typ: "ccv", u: 50, f: 25 } },
       ],
+      hint: "Drag object O ↔",
+      onDrag(st, x, y, ph, vp, sync) {
+        if (ph === "up") return;
+        const cx = vp.w / 2, sc = 2.0;
+        const newU = clamp(Math.round((cx - x) / sc), 15, 120);
+        st.params.u = newU;
+        if (sync) sync();
+      },
       tip: "Sign convention: <b>1/v − 1/u = 1/f</b> with u < 0 always. Convex forms a virtual upright magnified image only when <b>|u| < f</b>.",
       render(ctx, { w, h, P }, st) {
         const f = st.params.typ === "cvx" ? st.params.f : -st.params.f;
@@ -1308,8 +1316,14 @@
         const cx = w / 2, cy = h / 2, sc = 2.0;
         draw.line(ctx, 20, cy, w - 20, cy, P.axis, 1.4);
         draw.line(ctx, cx, 26, cx, h - 26, P.primary, 4);
-        draw.circle(ctx, cx - Math.abs(f) * sc, cy, 4, P.accent);
-        draw.circle(ctx, cx + Math.abs(f) * sc, cy, 4, P.accent);
+        const fAbs = Math.abs(f) * sc;
+        [-2, -1, 1, 2].forEach((k) => {
+          const fx = cx + k * fAbs;
+          if (fx > 16 && fx < w - 16) {
+            draw.circle(ctx, fx, cy, Math.abs(k) === 1 ? 4.5 : 3.5, P.accent);
+            draw.label(ctx, `${k < 0 ? "" : ""}${Math.abs(k) === 1 ? "F" : "2F"}`, fx, cy + 16, P.muted, 9.5, "center", "600");
+          }
+        });
         const ox = cx + u * sc, oh = 44;
         draw.arrow(ctx, ox, cy, ox, cy - oh, P.green, 2.8, "O");
         if (Math.abs(v) < 250) {
@@ -1380,6 +1394,15 @@
         { label: "Glass → Air (TIR)", set: { n1: 1.5, n2: 1.0, ang: 48 } },
         { label: "Diamond (θ_c ≈ 24°)", set: { n1: 2.4, n2: 1.0, ang: 30 } },
       ],
+      hint: "Drag ray to sweep θ",
+      onDrag(st, x, y, ph, vp, sync) {
+        if (ph === "up") return;
+        const cx = vp.w / 2, cy = vp.h / 2;
+        const dx = cx - x, dy = Math.max(12, y - cy);
+        const deg = clamp(Math.round(Math.atan2(Math.abs(dx), dy) / DEG), 0, 85);
+        st.params.ang = deg;
+        if (sync) sync();
+      },
       tip: "TIR occurs <b>only</b> when travelling from denser → rarer medium (n₁ > n₂) with <b>i > θ_c</b>.",
       render(ctx, { w, h, P }, st) {
         const { ang, n1, n2 } = st.params;

@@ -503,6 +503,7 @@
     if (!spec) return "";
     const meta = SUBJ_META[spec.subject] || SUBJ_META.physics;
     const isAnim = spec.animated !== false;
+    const ch = spec.challenge || (window.JEE_LAB_CHALLENGES && window.JEE_LAB_CHALLENGES[key]);
     return `
       <article class="sl-card ${meta.cls}" data-lab="${escapeHtml(key)}" id="sl-${escapeHtml(uid)}">
         <header class="sl-head">
@@ -512,9 +513,10 @@
             <p class="sl-sub">${spec.summary || ""}</p>
           </div>
           <div class="sl-actions">
-            ${isAnim ? `<button type="button" class="sl-icon-btn" data-act="toggle" title="Pause / Resume" aria-label="Pause or resume simulation">❚❚</button>` : ""}
-            <button type="button" class="sl-icon-btn" data-act="reset" title="Reset defaults" aria-label="Reset simulation">↺</button>
-            <button type="button" class="sl-icon-btn" data-act="expand" title="Expand view" aria-label="Expand simulation">⤢</button>
+            ${isAnim ? `<button type="button" class="sl-icon-btn" data-act="toggle" title="Pause / Resume (Space)" aria-label="Pause or resume simulation">❚❚</button>` : ""}
+            <button type="button" class="sl-icon-btn" data-act="snap" title="Save snapshot as PNG" aria-label="Save snapshot PNG">📷</button>
+            <button type="button" class="sl-icon-btn" data-act="reset" title="Reset defaults (R)" aria-label="Reset simulation">↺</button>
+            <button type="button" class="sl-icon-btn" data-act="expand" title="Expand view (Esc to close)" aria-label="Expand simulation">⤢</button>
           </div>
         </header>
         ${Array.isArray(spec.presets) && spec.presets.length ? `
@@ -529,6 +531,21 @@
         </div>
         <div class="sl-readout"></div>
         <div class="sl-controls"></div>
+        ${ch ? `
+          <div class="sl-chal-wrap">
+            <button type="button" class="sl-chal-toggle" data-act="chal-toggle">
+              <span>⚡ Quick JEE Check</span>
+              <span class="sl-chal-chevron">▾</span>
+            </button>
+            <div class="sl-chal-body" hidden>
+              <p class="sl-chal-q">${ch.q}</p>
+              <div class="sl-chal-opts">
+                ${ch.opts.map((opt, idx) => `<button type="button" class="sl-chal-opt" data-opt="${idx}">${opt}</button>`).join("")}
+              </div>
+              <div class="sl-chal-fb" hidden></div>
+            </div>
+          </div>
+        ` : ""}
         ${spec.tip ? `<footer class="sl-tip"><strong>JEE Focus:</strong> ${spec.tip}</footer>` : ""}
       </article>
     `;
@@ -541,7 +558,7 @@
       <section class="chr-section chr-labs-section" id="chr-sec-labs">
         <div class="chr-sec-head">
           <h2 class="chr-sec-title">Interactive Studio Labs (${keys.length})</h2>
-          <span class="chr-sec-sub">Live simulations with substituted formulas, exam presets &amp; direct manipulation for ${escapeHtml(chTitle || "this chapter")}</span>
+          <span class="chr-sec-sub">Live simulations with substituted formulas, quick JEE checks, presets &amp; PNG snapshots for ${escapeHtml(chTitle || "this chapter")}</span>
         </div>
         <div class="sl-grid">${keys.map((k, i) => cardHtml(k, `${chId}-${k}-${i}`)).join("")}</div>
       </section>
@@ -550,17 +567,54 @@
 
   const ACTIVE = new Set();
   let themeObserverBound = false;
+  let expandedCard = null;
+  let backdropEl = null;
+
+  function ensureBackdrop() {
+    if (backdropEl) return backdropEl;
+    backdropEl = document.createElement("div");
+    backdropEl.className = "sl-backdrop";
+    backdropEl.hidden = true;
+    backdropEl.addEventListener("click", () => {
+      if (expandedCard) {
+        expandedCard.classList.remove("is-expanded");
+        const expBtn = qs('[data-act="expand"]', expandedCard);
+        if (expBtn) expBtn.textContent = "⤢";
+        expandedCard = null;
+        backdropEl.hidden = true;
+      }
+    });
+    document.body.appendChild(backdropEl);
+    return backdropEl;
+  }
 
   function bindThemeObserver() {
-    if (themeObserverBound || typeof MutationObserver === "undefined") return;
+    if (themeObserverBound) return;
     themeObserverBound = true;
-    const obs = new MutationObserver(() => {
-      ACTIVE.forEach((st) => {
-        st.dirty = true;
-        st.kick && st.kick();
+    if (typeof MutationObserver !== "undefined") {
+      const obs = new MutationObserver(() => {
+        ACTIVE.forEach((st) => {
+          st.dirty = true;
+          st.kick && st.kick();
+        });
       });
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    }
+    document.addEventListener("keydown", (ev) => {
+      if (!expandedCard) return;
+      if (ev.key === "Escape") {
+        expandedCard.classList.remove("is-expanded");
+        const expBtn = qs('[data-act="expand"]', expandedCard);
+        if (expBtn) expBtn.textContent = "⤢";
+        expandedCard = null;
+        ensureBackdrop().hidden = true;
+      } else if (ev.key === " " && !/INPUT|BUTTON|TEXTAREA/.test(document.activeElement?.tagName || "")) {
+        ev.preventDefault();
+        qs('[data-act="toggle"]', expandedCard)?.click();
+      } else if ((ev.key === "r" || ev.key === "R") && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")) {
+        qs('[data-act="reset"]', expandedCard)?.click();
+      }
     });
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 
   function mountCard(el) {
@@ -573,6 +627,11 @@
     const ctl = qs(".sl-controls", el);
     const readoutEl = qs(".sl-readout", el);
     const toggleBtn = qs('[data-act="toggle"]', el);
+    const snapBtn = qs('[data-act="snap"]', el);
+    const chalToggle = qs('[data-act="chal-toggle"]', el);
+    const chalBody = qs(".sl-chal-body", el);
+    const chalFb = qs(".sl-chal-fb", el);
+    const ch = spec.challenge || (window.JEE_LAB_CHALLENGES && window.JEE_LAB_CHALLENGES[spec.key]);
     const resetBtn = qs('[data-act="reset"]', el);
     const expandBtn = qs('[data-act="expand"]', el);
 
@@ -685,24 +744,69 @@
       markDirty();
     });
 
+    const applyParams = (obj) => {
+      Object.entries(obj).forEach(([k, v]) => { state.params[k] = v; });
+      state.t = 0;
+      renderControls();
+      if (spec.onChange) spec.onChange(state, "__preset__", vp);
+      else if (spec.setup) spec.setup(state, vp);
+      markDirty();
+    };
+
     qsa(".sl-preset-btn", el).forEach((btn) => {
       btn.addEventListener("click", () => {
         const pr = (spec.presets || [])[Number(btn.dataset.preset)];
         if (!pr || !pr.set) return;
-        Object.entries(pr.set).forEach(([k, v]) => { state.params[k] = v; });
-        state.t = 0;
-        renderControls();
-        if (spec.onChange) spec.onChange(state, "__preset__", vp);
-        else if (spec.setup) spec.setup(state, vp);
+        applyParams(pr.set);
         qsa(".sl-preset-btn", el).forEach((b) => b.classList.toggle("is-on", b === btn));
-        markDirty();
       });
     });
+
+    if (chalToggle && chalBody && ch) {
+      chalToggle.addEventListener("click", () => {
+        const opening = chalBody.hidden;
+        chalBody.hidden = !opening;
+        chalToggle.classList.toggle("is-open", opening);
+      });
+      qsa(".sl-chal-opt", chalBody).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.opt);
+          const ok = picked === ch.ans;
+          qsa(".sl-chal-opt", chalBody).forEach((b, i) => {
+            b.classList.toggle("is-correct", i === ch.ans);
+            b.classList.toggle("is-wrong", i === picked && !ok);
+          });
+          chalFb.hidden = false;
+          chalFb.className = `sl-chal-fb ${ok ? "is-ok" : "is-bad"}`;
+          chalFb.innerHTML = `<div><strong>${ok ? "Spot on!" : "Not quite."}</strong> ${ch.why}</div>`
+            + (ch.verify ? `<button type="button" class="sl-verify-btn">Verify in Simulation →</button>` : "");
+          if (ch.verify) {
+            qs(".sl-verify-btn", chalFb)?.addEventListener("click", () => {
+              applyParams(ch.verify);
+              el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            });
+          }
+        });
+      });
+    }
 
     toggleBtn?.addEventListener("click", () => {
       state.running = !state.running;
       toggleBtn.textContent = state.running ? "❚❚" : "▶";
       markDirty();
+    });
+
+    snapBtn?.addEventListener("click", () => {
+      try {
+        const a = document.createElement("a");
+        a.href = cv.toDataURL("image/png");
+        a.download = `jee-lab-${spec.key}.png`;
+        a.click();
+        snapBtn.textContent = "✓";
+        setTimeout(() => { snapBtn.textContent = "📷"; }, 1100);
+      } catch (e) {
+        console.warn("[StudioLab] Snapshot failed", e);
+      }
     });
 
     resetBtn?.addEventListener("click", () => {
@@ -716,8 +820,17 @@
     });
 
     expandBtn?.addEventListener("click", () => {
-      el.classList.toggle("is-expanded");
-      expandBtn.textContent = el.classList.contains("is-expanded") ? "⤡" : "⤢";
+      const opening = !el.classList.contains("is-expanded");
+      const bd = ensureBackdrop();
+      if (expandedCard && expandedCard !== el) {
+        expandedCard.classList.remove("is-expanded");
+        const prevBtn = qs('[data-act="expand"]', expandedCard);
+        if (prevBtn) prevBtn.textContent = "⤢";
+      }
+      el.classList.toggle("is-expanded", opening);
+      expandBtn.textContent = opening ? "⤡" : "⤢";
+      expandedCard = opening ? el : null;
+      bd.hidden = !opening;
       resize();
       markDirty();
     });
@@ -734,20 +847,20 @@
         dragging = true;
         cv.setPointerCapture(ev.pointerId);
         const [px, py] = pt(ev);
-        spec.onDrag(state, px, py, "down", vp);
+        spec.onDrag(state, px, py, "down", vp, renderControls);
         markDirty();
       });
       cv.addEventListener("pointermove", (ev) => {
         if (!dragging) return;
         const [px, py] = pt(ev);
-        spec.onDrag(state, px, py, "move", vp);
+        spec.onDrag(state, px, py, "move", vp, renderControls);
         markDirty();
         ev.preventDefault();
       });
       cv.addEventListener("pointerup", () => {
         if (!dragging) return;
         dragging = false;
-        spec.onDrag(state, 0, 0, "up", vp);
+        spec.onDrag(state, 0, 0, "up", vp, renderControls);
         markDirty();
       });
     }

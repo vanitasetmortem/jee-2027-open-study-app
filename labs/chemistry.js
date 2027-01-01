@@ -513,6 +513,18 @@
         [w * 0.42, w * 0.56, w * 0.70].forEach((ox, i) => orb(ox, yT2, t2g[i], P.green));
         draw.label(ctx, "e_g (+0.6 Δ_o)", w * 0.84, yEg + 4, P.rose, 11, "left", "700");
         draw.label(ctx, "t₂g (−0.4 Δ_o)", w * 0.84, yT2 + 4, P.green, 11, "left", "700");
+        // Visible crystal-field swatch
+        const colorMap = {
+          1: ["#9333ea", "Violet (Ti³⁺)"], 2: ["#22c55e", "Green (V³⁺)"],
+          3: ["#4338ca", "Blue-Violet (Cr³⁺)"], 4: ["#0284c7", "Sky Blue"],
+          5: ["#f472b6", "Pale Pink (Mn²⁺)"], 6: ["#4ade80", "Pale Green (Fe²⁺)"],
+          7: ["#fb7185", "Pink (Co²⁺)"], 8: ["#10b981", "Green (Ni²⁺)"],
+          9: ["#0ea5e9", "Deep Blue (Cu²⁺)"], 10: ["transparent", "Colourless (d¹⁰)"],
+        };
+        const [swCol, swLbl] = isStrong && dn === 6 ? ["#eab308", "Yellow (low-spin d⁶)"] : colorMap[dn];
+        draw.circle(ctx, 82, y0 + 54, 15, swCol, P.axis, 1.5);
+        draw.label(ctx, swLbl, 82, y0 + 82, P.muted, 10, "center", "600");
+        draw.pill(ctx, unp === 0 ? "Diamagnetic" : `Paramagnetic (${unp} unpaired)`, 82, 28, P, unp === 0 ? P.green : P.amber, "center");
         st.memo = { dn, nT, nE, unp, cfse, mu: Math.sqrt(unp * (unp + 2)) };
       },
       readout(st) {
