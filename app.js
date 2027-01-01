@@ -28,13 +28,14 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=64")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=66")
       .then(() => Promise.all([
-        loadScriptOnce("./labs/challenges.js?v=64"),
-        loadScriptOnce("./labs/physics.js?v=64"),
-        loadScriptOnce("./labs/chemistry.js?v=64"),
-        loadScriptOnce("./labs/inorganic.js?v=64"),
-        loadScriptOnce("./labs/maths.js?v=64"),
+        loadScriptOnce("./labs/challenges.js?v=66"),
+        loadScriptOnce("./labs/physics.js?v=66"),
+        loadScriptOnce("./labs/chemistry.js?v=66"),
+        loadScriptOnce("./labs/inorganic.js?v=66"),
+        loadScriptOnce("./labs/maths.js?v=66"),
+        loadScriptOnce("./labs/favorites.js?v=66"),
       ]))
       .then(() => window.JEE_LABS);
   }
@@ -42,18 +43,18 @@ function ensureInteractiveLabs(onReady) {
   return labsPromise;
 }
 const HB_LAB_COUNTS = {
-  P1: 1, P22: 2, // Wave Optics: YDSE + Malus's law
+  P1: 1, P22: 3, // Wave Optics: YDSE + Diffraction + Malus's law
   P21: 4, P20: 1,
-  P2: 2, P3: 3, P4: 2, P5: 1, P6: 1, P7: 2, P8: 1, P9: 4,
-  P10: 2, P11: 3, P12: 2, P13: 3, P14: 1, P15: 1, P16: 2,
-  P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 2, P27: 1,
-  C1: 1, C2: 2, C3: 2, C4: 1, C5: 1, C6: 1, C7: 1, C8: 1,
-  C9: 2, C10: 3, C11: 5, C12: 4, C13: 2, C14: 1, C15: 2, C16: 1,
-  C17: 1, C18: 2, C19: 1, C20: 2, C21: 1, C22: 3, C23: 2, C24: 3,
+  P2: 2, P3: 3, P4: 2, P5: 1, P6: 2, P7: 2, P8: 1, P9: 4,
+  P10: 2, P11: 3, P12: 2, P13: 3, P14: 2, P15: 2, P16: 3,
+  P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 3, P27: 1,
+  C1: 1, C2: 2, C3: 2, C4: 1, C5: 1, C6: 2, C7: 2, C8: 1,
+  C9: 2, C10: 3, C11: 5, C12: 5, C13: 3, C14: 2, C15: 3, C16: 1,
+  C17: 1, C18: 2, C19: 1, C20: 3, C21: 1, C22: 4, C23: 3, C24: 4,
   C25: 2, C26: 1,
-  M1: 3, M2: 2, M3: 1, M4: 1, M5: 1, M6: 2, M7: 1, M8: 2,
-  M9: 1, M10: 1, M11: 1, M12: 1, M13: 1, M14: 1, M15: 1,
-  M16: 1, M17: 2, M18: 1, M19: 4, M20: 1, M21: 2,
+  M1: 3, M2: 2, M3: 2, M4: 1, M5: 2, M6: 3, M7: 1, M8: 2,
+  M9: 1, M10: 2, M11: 2, M12: 1, M13: 1, M14: 2, M15: 1,
+  M16: 1, M17: 2, M18: 1, M19: 4, M20: 1, M21: 3,
 };
 const DRIVE_DATA = window.JEE_DRIVE_SYLLABUS || { meta: {}, folders: [], units: {}, deletions2027: {} };
 const MASTER_NOTES = window.JEE_MASTER_NOTES || { meta: {}, units: [] };
@@ -11189,6 +11190,7 @@ function renderLabsExplorer() {
   const q = labsExplorerState.query.trim().toLowerCase();
   const filtered = allEntries.filter((spec) => {
     if (labsExplorerState.subject !== "all" && spec.subject !== labsExplorerState.subject) return false;
+    if (labsExplorerState.filter === "fav" && !spec.fav) return false;
     if (labsExplorerState.filter === "challenge" && !chals[spec.key]) return false;
     if (labsExplorerState.filter === "drag" && !spec.onDrag) return false;
     if (labsExplorerState.filter === "animated" && spec.animated === false) return false;
@@ -11206,6 +11208,7 @@ function renderLabsExplorer() {
   const activeSpec = L.CATALOG[labsExplorerState.activeKey] || filtered[0] || allEntries[0];
   const activeChapters = (reverseCh[activeSpec?.key] || []);
 
+  const totalFav = allEntries.filter((e) => Boolean(e.fav)).length;
   const totalChal = Object.keys(chals).length;
   const totalDrag = allEntries.filter((e) => Boolean(e.onDrag)).length;
 
@@ -11232,10 +11235,11 @@ function renderLabsExplorer() {
           `).join("")}
         </div>
         <div class="slx-filters">
+          <button type="button" class="slx-chip ${labsExplorerState.filter === "fav" ? "is-on" : ""}" data-slx-flt="fav">★ JEE Favs (${totalFav})</button>
           <button type="button" class="slx-chip ${labsExplorerState.filter === "challenge" ? "is-on" : ""}" data-slx-flt="challenge">⚡ Quick Check (${totalChal})</button>
           <button type="button" class="slx-chip ${labsExplorerState.filter === "drag" ? "is-on" : ""}" data-slx-flt="drag">✋ 3D / Drag (${totalDrag})</button>
           <button type="button" class="slx-chip ${labsExplorerState.filter === "animated" ? "is-on" : ""}" data-slx-flt="animated">▶ Live Animated</button>
-          <input type="search" class="slx-search" id="slxSearchInp" placeholder="Search ydse, vsepr, nernst, conics…" value="${esc(labsExplorerState.query)}" />
+          <input type="search" class="slx-search" id="slxSearchInp" placeholder="Search ydse, vbt, kmno4, amgm, bayes…" value="${esc(labsExplorerState.query)}" />
         </div>
       </div>
 
@@ -11251,6 +11255,7 @@ function renderLabsExplorer() {
                   <strong>${esc(spec.title)}</strong>
                 </div>
                 <div class="slx-item-meta">
+                  ${spec.fav ? `<span>★ Fav</span>` : ""}
                   ${chTag ? `<span>${esc(chTag)}</span>` : ""}
                   ${hasC ? `<span>⚡ Check</span>` : ""}
                   ${spec.onDrag ? `<span>✋ Drag</span>` : ""}
