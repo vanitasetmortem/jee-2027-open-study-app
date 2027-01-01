@@ -247,7 +247,7 @@ const STATUS_WEIGHT = {
   mastered: 1,
 };
 
-const EXAM_TARGET_MS = new Date("2027-01-22T00:00:00+05:30").getTime();
+const EXAM_TARGET_MS = new Date("2027-01-23T09:00:00+05:30").getTime();
 
 function getCountdownParts() {
   const diff = Math.max(0, EXAM_TARGET_MS - Date.now());
@@ -1835,15 +1835,17 @@ function renderHub() {
 
   const cd = getCountdownParts();
   const pad2 = (n) => String(n).padStart(2, "0");
+  const liveFcCount = (() => { try { return buildFlashcardDeck().length; } catch { return 554; } })();
+  const m175Banner = window.JEE_M175 ? window.JEE_M175.renderHubBanner(state.mockLogs, cd.days) : "";
 
   const view = document.getElementById("view-hub");
   view.innerHTML = `
     <div class="page-wrap">
-      <div class="countdown-strip" id="examCountdownStrip" aria-label="Countdown to JEE Main 2027 January 22">
+      <div class="countdown-strip" id="examCountdownStrip" aria-label="Countdown to JEE Main 2027 January 23">
         <div class="cd-info">
           <span class="cd-kicker">JEE Main 2027 · Session 1 Countdown</span>
-          <span class="cd-title">${cd.done ? "Exam Day is Here — Best of Luck!" : "Target Date: 22 January 2027"}</span>
-          <span class="cd-sub">Live timer in IST · focus on Tier A &amp; high-ROI chapters first</span>
+          <span class="cd-title">${cd.done ? "Exam Day is Here — Best of Luck!" : "Target Date: 23 January 2027 (9:00 AM IST)"}</span>
+          <span class="cd-sub">Live timer in IST · Mission 175+ active (Chem 40m → Phy 65m → Math 60m → 15m buffer)</span>
         </div>
         <div class="cd-units tabular">
           <div class="cd-box"><span class="cd-num" id="cdDays">${pad2(cd.days)}</span><span class="cd-lbl">Days</span></div>
@@ -1852,6 +1854,8 @@ function renderHub() {
           <div class="cd-box"><span class="cd-num" id="cdSecs">${pad2(cd.secs)}</span><span class="cd-lbl">Sec</span></div>
         </div>
       </div>
+
+      ${m175Banner}
 
       <div class="hub-hero">
         <div class="card hero-main">
@@ -1872,7 +1876,7 @@ function renderHub() {
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>74</strong> Unified Chapters</span>
-            <span><strong>90</strong> Inline Visual Guides</span>
+            <span><strong>114</strong> Interactive Labs</span>
             <span><strong>7,652</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
@@ -1915,7 +1919,7 @@ function renderHub() {
           <div class="readiness-footer">
             <div class="readiness-mini"><strong>74</strong><span>Handbook Chs</span></div>
             <div class="readiness-mini"><strong>7,652</strong><span>PYQ Bank Qs</span></div>
-            <div class="readiness-mini"><strong>477</strong><span>Flashcards</span></div>
+            <div class="readiness-mini"><strong>${liveFcCount}</strong><span>Flashcards</span></div>
           </div>
         </div>
       </div>
@@ -2084,6 +2088,27 @@ function renderHub() {
   });
   bindCard("hubOpenChemHqBtn", () => switchView("chem100"));
   bindCard("hubOpenSprintBtn", () => { pracState.tab = "sprint"; switchView("practice"); });
+  document.getElementById("hubOpenM175Btn")?.addEventListener("click", () => {
+    planState.tab = "sprint175";
+    switchView("plan");
+  });
+  document.getElementById("hubTodayActionBtn")?.addEventListener("click", (e) => {
+    const b = e.currentTarget;
+    if (b.dataset.m175Fav === "1" && typeof labsExplorerState !== "undefined") {
+      labsExplorerState.subject = "all";
+      labsExplorerState.filter = "fav";
+      labsExplorerState.query = "";
+    }
+    if (b.dataset.m175Sprint === "1") pracState.tab = "sprint";
+    const chId = b.dataset.m175Ch;
+    if (chId && chapterById.get(chId)) {
+      currentChapterId = chId;
+      readerMode = "chapter";
+      switchView("reader");
+      return;
+    }
+    switchView(b.dataset.m175Jump || "plan");
+  });
   view.querySelectorAll("[data-go]").forEach((b) => {
     b.addEventListener("click", () => switchView(b.dataset.go));
   });
@@ -3035,7 +3060,11 @@ function renderPlan() {
   // Build sub-tab content
   let bodyHtml = "";
 
-  if (planState.tab === "roadmap") {
+  if (planState.tab === "sprint175") {
+    bodyHtml = window.JEE_M175
+      ? window.JEE_M175.renderTabHtml(state.mockLogs, countdown.days)
+      : `<div class="card empty-state">Mission 175+ module loading…</div>`;
+  } else if (planState.tab === "roadmap") {
     const qLower = planState.q.trim().toLowerCase();
     const rows = queue.filter((ch) => {
       if (planState.subject !== "All" && ch.subject !== planState.subject) return false;
@@ -3567,12 +3596,13 @@ function renderPlan() {
           <div class="plan-kpi">
             <span class="plan-kpi-lbl">Target Exam Date</span>
             <span class="plan-kpi-val">${countdown.days} days</span>
-            <span class="plan-kpi-sub">22 January 2027 (IST)</span>
+            <span class="plan-kpi-sub">23 January 2027 (9 AM IST)</span>
           </div>
         </div>
       </div>
 
       <nav class="plan-subnav" role="tablist" aria-label="Plan sections">
+        <button class="plan-subtab ${planState.tab === "sprint175" ? "active" : ""}" data-plan-tab="sprint175">175+ Mission (22d)</button>
         <button class="plan-subtab ${planState.tab === "roadmap" ? "active" : ""}" data-plan-tab="roadmap">Roadmap &amp; ROI</button>
         <button class="plan-subtab ${planState.tab === "weightage" ? "active" : ""}" data-plan-tab="weightage">Weightage (${DATA.weightage.length})</button>
         <button class="plan-subtab ${planState.tab === "syllabus" ? "active" : ""}" data-plan-tab="syllabus">2027 Syllabus (${totalUnits})</button>
@@ -3583,11 +3613,29 @@ function renderPlan() {
     </div>
   `;
 
+  if (planState.tab === "sprint175" && window.JEE_M175) {
+    window.JEE_M175.bindEvents(view, (dest, opts = {}) => {
+      if (opts.fav && typeof labsExplorerState !== "undefined") {
+        labsExplorerState.subject = "all";
+        labsExplorerState.filter = "fav";
+        labsExplorerState.query = "";
+      }
+      if (opts.sprint) pracState.tab = "sprint";
+      if (opts.ch && chapterById.get(opts.ch)) {
+        currentChapterId = opts.ch;
+        readerMode = "chapter";
+        switchView("reader");
+        return;
+      }
+      switchView(dest);
+    });
+  }
+
   // Shared listeners
   document.getElementById("viewOriginalWeightageBtn")?.addEventListener("click", () => openInReader(1, "weightage"));
   view.querySelector(".plan-subtab.active")?.scrollIntoView?.({ inline: "center", block: "nearest" });
   view.querySelectorAll("[data-plan-tab]").forEach((b) => {
-    b.addEventListener("click", () => { planState.tab = b.dataset.planTab; renderPlan(); });
+    b.addEventListener("click", () => { planState.tab = b.dataset.planTab; saveResumeState({ view: "plan", saveScroll: false }); renderPlan(); });
   });
   view.querySelectorAll("[data-jump-sy]").forEach((b) => {
     b.addEventListener("click", () => { syFilter.subject = b.dataset.jumpSy; planState.tab = "syllabus"; renderPlan(); });
@@ -5404,7 +5452,7 @@ function renderPractice() {
         <div>
           <div class="hero-eyebrow">OPEN JEE MAIN CBT SIMULATOR · NO LOGIN · NO LOCK</div>
           <h2 class="section-title" style="font-size:20px;margin:2px 0 4px">FM-1 · Full Syllabus Mock Test (75 Questions)</h2>
-          <div class="section-sub">Authentic NTA pattern (25 Phy + 25 Chem + 25 Maths · 60 MCQ + 15 Numerical · +4 / −1). No airplane-mode lock, no account needed. Scores auto-save straight to your Mock Log &amp; Heatmap.</div>
+          <div class="section-sub">Authentic NTA pattern (25 Phy + 25 Chem + 25 Maths · 60 MCQ + 15 Numerical · +4 / −1). <strong>175+ Clock:</strong> Chem 40m → Phy 65m → Math 60m → 15m Buffer (target 46+ ✓, ≤ 5 ✗). Scores auto-save to Mock Log &amp; Heatmap.</div>
         </div>
         <div class="prac-cbt-modes">
           <a class="prac-mode-card" href="./cbt/index.html">
@@ -6685,7 +6733,7 @@ function init() {
     resizeTimer = setTimeout(() => renderPdfPage(currentPage, currentDocName), 180);
   });
 
-  // Live countdown ticker to 22 January 2027 (00:00 IST)
+  // Live countdown ticker to 23 January 2027 (09:00 IST)
   const tickCountdown = () => {
     const dEl = document.getElementById("cdDays");
     if (!dEl) return;

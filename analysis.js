@@ -8,7 +8,7 @@
 
   var DB_NAME = "jee2027_private_analysis_db";
   var DB_VER = 1;
-  var EXAM_DATE_ISO = "2027-01-22T09:00:00+05:30";
+  var EXAM_DATE_ISO = "2027-01-23T09:00:00+05:30";
   var PAGE_SIZE = 20;
 
   var MISTAKE_TAGS = [
@@ -29,7 +29,7 @@
   var allQuestions = [];    // flat list
   var attempts = {};        // qId -> attempt record
   var retests = [];         // completed retest history
-  var settings = { slowThresholdSec: 120, examDate: "2027-01-22" };
+  var settings = { slowThresholdSec: 120, examDate: "2027-01-23" };
 
   // UI state
   var ui = {
@@ -124,13 +124,13 @@
   }
 
   function daysToExam() {
-    var target = new Date((settings.examDate || "2027-01-22") + "T09:00:00+05:30").getTime();
+    var target = new Date((settings.examDate || "2027-01-23") + "T09:00:00+05:30").getTime();
     if (isNaN(target)) target = new Date(EXAM_DATE_ISO).getTime();
     var diff = (target - Date.now()) / 86400000;
     return Math.max(0, Math.ceil(diff));
   }
 
-  // Spaced repetition schedule: 1 / 3 / 7 days, shortening automatically near 22 Jan
+  // Spaced repetition schedule: 1 / 3 / 7 days, shortening automatically near 23 Jan
   function getActiveSrGaps() {
     var d = daysToExam();
     if (d <= 2) return [0.25, 0.75, 1];
@@ -334,7 +334,7 @@
       if (res[2] && res[2].value) {
         settings = {
           slowThresholdSec: res[2].value.slowThresholdSec || 120,
-          examDate: res[2].value.examDate || "2027-01-22",
+          examDate: res[2].value.examDate || "2027-01-23",
         };
       }
       attempts = {};
@@ -933,7 +933,7 @@
       + '    </div>'
       + '    <div class="an-countdown">'
       + '      <strong class="tabular">' + daysToExam() + '</strong>'
-      + '      <span>days to 22 Jan</span>'
+      + '      <span>days to 23 Jan</span>'
       + '    </div>'
       + '  </div>'
       + (loadingErr ? '<div class="an-alert">' + esc(loadingErr) + '</div>' : '')
@@ -949,7 +949,7 @@
       + '  <div class="an-feature-grid">'
       + '    <div class="card"><h3>Score &amp; Weak Chapters</h3><p class="an-muted">Instant +4/−1 (per-test marking), accuracy, time per question, and weak chapters ranked by marks lost.</p></div>'
       + '    <div class="card"><h3>One-Tap Mistake Tags</h3><p class="an-muted">Tag every question as Concept, Formula, Calculation, Misread, Guess, or Time. Feeds “Revise Today”.</p></div>'
-      + '    <div class="card"><h3>Smart Retest &amp; SR</h3><p class="an-muted">Timed retests with solutions hidden until submit, 1/3/7-day spaced repetition (shortening near 22 Jan), and old vs new comparison.</p></div>'
+      + '    <div class="card"><h3>Smart Retest &amp; SR</h3><p class="an-muted">Timed retests with solutions hidden until submit, 1/3/7-day spaced repetition (shortening near 23 Jan), and old vs new comparison.</p></div>'
       + '  </div>'
       + '</div>';
     bindImportInputs(view);
@@ -965,7 +965,7 @@
       + '    <h1 class="an-title">Test Analysis &amp; Retest Studio</h1>'
       + '  </div>'
       + '  <div class="an-hero-right">'
-      + '    <div class="an-countdown"><strong class="tabular">' + d + '</strong><span>days to 22 Jan</span></div>'
+      + '    <div class="an-countdown"><strong class="tabular">' + d + '</strong><span>days to 23 Jan</span></div>'
       + '  </div>'
       + '</div>'
       + '<div class="an-subtabs" role="tablist">'
@@ -1079,7 +1079,7 @@
       + '    <div class="an-tag-grid">' + tagHtml + '</div>'
       + '    <div class="an-sr-box">'
       + '      <strong>Auto-shortening Spaced Repetition</strong>'
-      + '      <p class="an-muted-xs" style="margin:3px 0 0">With <strong>' + daysToExam() + ' days</strong> until 22 Jan 2027, missed/guessed questions return after <strong>' + getActiveSrGaps().map(formatGapLabel).join(" → ") + '</strong>.</p>'
+      + '      <p class="an-muted-xs" style="margin:3px 0 0">With <strong>' + daysToExam() + ' days</strong> until 23 Jan 2027, missed/guessed questions return after <strong>' + getActiveSrGaps().map(formatGapLabel).join(" → ") + '</strong>.</p>'
       + '    </div>'
       + '  </div>'
       + '</div>'
@@ -1411,7 +1411,7 @@
       + '  </div>'
       + '  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">'
       + '    <button type="button" class="btn-primary" id="anRtStartBtn">Start Retest (' + Math.min(pool.length, ui.rtLimit || pool.length) + ' Qs) →</button>'
-      + '    <span class="an-muted-xs">Active SR schedule: <strong>' + getActiveSrGaps().map(formatGapLabel).join(" → ") + '</strong> (' + daysToExam() + ' days to 22 Jan 2027)</span>'
+      + '    <span class="an-muted-xs">Active SR schedule: <strong>' + getActiveSrGaps().map(formatGapLabel).join(" → ") + '</strong> (' + daysToExam() + ' days to 23 Jan 2027)</span>'
       + '  </div>'
       + '</div>'
       + '<div class="card" style="margin-top:14px">'
@@ -1713,7 +1713,7 @@
       var ssBtn = document.getElementById("anSaveSettingsBtn");
       if (ssBtn) ssBtn.addEventListener("click", function () {
         var slow = Number((document.getElementById("anSlowSecInp") || {}).value) || 120;
-        var dt = (document.getElementById("anExamDateInp") || {}).value || "2027-01-22";
+        var dt = (document.getElementById("anExamDateInp") || {}).value || "2027-01-23";
         settings.slowThresholdSec = Math.max(15, slow);
         settings.examDate = dt;
         saveSettings().then(function () { toast("Settings saved!"); render(); });
