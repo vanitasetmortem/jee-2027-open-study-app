@@ -42,6 +42,18 @@ function ensureInteractiveLabs(onReady) {
   if (onReady) labsPromise.then(onReady).catch(() => {});
   return labsPromise;
 }
+let chem100Promise = null;
+function ensureChem100(onReady) {
+  if (window.JEE_CHEM100) {
+    if (onReady) onReady(window.JEE_CHEM100);
+    return Promise.resolve(window.JEE_CHEM100);
+  }
+  if (!chem100Promise) {
+    chem100Promise = loadScriptOnce("./chem100.js?v=67").then(() => window.JEE_CHEM100);
+  }
+  if (onReady) chem100Promise.then(onReady).catch(() => {});
+  return chem100Promise;
+}
 const HB_LAB_COUNTS = {
   P1: 1, P22: 3, // Wave Optics: YDSE + Diffraction + Malus's law
   P21: 4, P20: 1,
@@ -568,7 +580,7 @@ const marState = {
 };
 
 const RESUME_KEY = "jee2027_resume_v1";
-const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
+const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "chem100", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
 let resumeScrollTimer = 0;
 let resumeRestoringUntil = 0;
 let pendingReaderRestore = null; // { chId, y, mode }
@@ -676,11 +688,8 @@ function switchView(name, opts = {}) {
     readerMode = "chapter";
     if (ch) currentChapterId = ch.id;
   } else if (name === "chem-pyq") {
-    const cur = getActiveReaderChapter();
-    const ch = (cur && cur.subject === "Chemistry") ? cur : (chapterById.get("C1") || cur);
-    name = "reader";
-    readerMode = "chapter";
-    if (ch) currentChapterId = ch.id;
+    name = "chem100";
+    opts = { ...opts, chem100Tab: "pyq" };
   }
 
   // Save scroll position of the view we are leaving
@@ -701,6 +710,7 @@ function switchView(name, opts = {}) {
   });
   if (name === "hub") renderHub();
   if (name === "labs") renderLabsExplorer();
+  if (name === "chem100") renderChem100View(opts.chem100Tab || null);
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
   if (name === "practice") renderPractice();
@@ -11330,6 +11340,50 @@ function renderLabsExplorer() {
       }
     });
   }
+}
+
+function renderChem100View(forceTab = null) {
+  const root = document.getElementById("view-chem100");
+  if (!root) return;
+  if (!window.JEE_CHEM100) {
+    root.innerHTML = `<div class="c100-wrap"><div class="c100-loading">Loading 100% Chemistry Master Hub…</div></div>`;
+  }
+  ensureChem100((C) => {
+    if (!C) return;
+    const hooks = {
+      ensureLabs: ensureInteractiveLabs,
+      renderGuideInto: (mount, guideId, chId) => renderInlineStudyGuideInto(mount, guideId, chId),
+      openStudyChapter: (chId) => {
+        const target = chapterById.get(chId);
+        if (target) { currentChapterId = target.id; readerMode = "chapter"; switchView("reader"); }
+      },
+      openLabInExplorer: (key) => {
+        if (typeof labsExplorerState !== "undefined") {
+          labsExplorerState.subject = "chemistry";
+          labsExplorerState.filter = "all";
+          labsExplorerState.query = "";
+          labsExplorerState.activeKey = key;
+        }
+        switchView("labs");
+      },
+      setPyqSlug: (slug) => {
+        chemPyqState.mode = "chapter";
+        chemPyqState.selectedSlug = slug;
+      },
+      openPyqFormulaSheet: () => {
+        chemPyqState.mode = "ref";
+        chemPyqState.selectedRef = "formula-sheet";
+      },
+      mountPyqNotes: () => {
+        ensureChemPyqNotes(() => {
+          if (document.getElementById("view-chem-pyq")) renderChemPyqNotes();
+        });
+      },
+    };
+    if (forceTab) C.openTab(forceTab);
+    else C.render(hooks);
+    if (forceTab) C.render(hooks);
+  });
 }
 
 init();
