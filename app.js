@@ -23,12 +23,18 @@ function ensureSearchIndex(onReady) {
 }
 let labsPromise = null;
 function ensureInteractiveLabs(onReady) {
-  if (window.JEE_LABS) {
+  if (window.JEE_LABS && window.JEE_LABS.PHYSICS_KEYS.length && window.JEE_LABS.CHEMISTRY_KEYS.length && window.JEE_LABS.MATHS_KEYS.length) {
     if (onReady) onReady(window.JEE_LABS);
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./interactive-labs.js?v=60").then(() => window.JEE_LABS);
+    labsPromise = loadScriptOnce("./labs/engine.js?v=61")
+      .then(() => Promise.all([
+        loadScriptOnce("./labs/physics.js?v=61"),
+        loadScriptOnce("./labs/chemistry.js?v=61"),
+        loadScriptOnce("./labs/maths.js?v=61"),
+      ]))
+      .then(() => window.JEE_LABS);
   }
   if (onReady) labsPromise.then(onReady).catch(() => {});
   return labsPromise;
@@ -1176,7 +1182,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       </section>
     ` : ""}
 
-    ${labCount ? `<div id="chrLabsHost"><section class="chr-section chr-labs-section" id="chr-sec-labs"><div class="vz-loading">Loading ${labCount} interactive model${labCount > 1 ? "s" : ""}…</div></section></div>` : ""}
+    ${labCount ? `<div id="chrLabsHost"><section class="chr-section chr-labs-section" id="chr-sec-labs"><div class="sl-loading">Loading ${labCount} interactive Studio Lab${labCount > 1 ? "s" : ""}…</div></section></div>` : ""}
 
     ${chapterGuides.length ? `
       <section class="chr-section" id="chr-sec-visualguide">
