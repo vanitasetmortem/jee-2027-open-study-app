@@ -34,6 +34,7 @@ function ensureInteractiveLabs(onReady) {
         loadScriptOnce("./labs/physics.js?v=66"),
         loadScriptOnce("./labs/chemistry.js?v=66"),
         loadScriptOnce("./labs/inorganic.js?v=66"),
+        loadScriptOnce("./labs/chem-drive.js?v=75"),
         loadScriptOnce("./labs/maths.js?v=66"),
         loadScriptOnce("./labs/favorites.js?v=66"),
       ]))
@@ -49,7 +50,7 @@ function ensureChem100(onReady) {
     return Promise.resolve(window.JEE_CHEM100);
   }
   if (!chem100Promise) {
-    chem100Promise = loadScriptOnce("./chem100.js?v=74").then(() => window.JEE_CHEM100);
+    chem100Promise = loadScriptOnce("./chem100.js?v=75").then(() => window.JEE_CHEM100);
   }
   if (onReady) chem100Promise.then(onReady).catch(() => {});
   return chem100Promise;
@@ -1879,7 +1880,7 @@ function renderHub() {
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>74</strong> Unified Chapters</span>
-            <span><strong>114</strong> Interactive Labs</span>
+            <span><strong>117</strong> Interactive Labs</span>
             <span><strong>7,652</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
@@ -1942,10 +1943,10 @@ function renderHub() {
       <div class="subject-grid" style="margin:12px 0 10px">
         <div class="card subject-card" id="hubOpenLabsFavBtn" role="button" tabindex="0">
           <div class="subject-card-head">
-            <h3 style="color:var(--phy)">114 Studio Labs</h3>
+            <h3 style="color:var(--phy)">117 Studio Labs</h3>
             <span class="tabular" style="font-weight:700;font-size:12px;color:var(--phy)">★ 44 Favs</span>
           </div>
-          <p class="section-sub" style="margin:4px 0 8px">50 Physics · 29 Chemistry · 35 Maths · 66 Quick Checks · Live formulas, drag &amp; presets.</p>
+          <p class="section-sub" style="margin:4px 0 8px">50 Physics · 32 Chemistry · 35 Maths · 66 Quick Checks · Live formulas, drag &amp; presets.</p>
           <div style="font-size:12px;color:var(--phy);font-weight:600">Launch ★ JEE Favs →</div>
         </div>
         <div class="card subject-card" id="hubOpenChemHqBtn" role="button" tabindex="0">

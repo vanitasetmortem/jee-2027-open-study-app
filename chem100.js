@@ -498,7 +498,7 @@
     const totalCards = Object.entries(window.JEE_HANDBOOK_CARDS?.byChapter || {})
       .filter(([k]) => k.startsWith("C"))
       .reduce((s, [, arr]) => s + arr.length, 0);
-    const chemLabsCount = window.JEE_LABS?.CHEMISTRY_KEYS?.length || 29;
+    const chemLabsCount = window.JEE_LABS?.CHEMISTRY_KEYS?.length || 32;
     const mnChem = (window.JEE_MASTER_NOTES?.units || []).filter((u) => u.subject === "Chemistry").length;
     const ncertChem = (window.JEE_NCERT_77?.chapters || []).filter((c) => c.subject === "Chemistry").length;
 
@@ -950,12 +950,12 @@
     return `
       <div class="c100-toolbar-sub">
         <div class="c100-pills">
-          ${[["all", "All 29 Chem Labs"], ["fav", "★ High-Yield Favs"], ["phys", "Physical"], ["inorg", "Inorganic"], ["org", "Organic"]].map(([id, l]) =>
+          ${[["all", "All 32 Chem Labs"], ["fav", "★ High-Yield Favs"], ["phys", "Physical"], ["inorg", "Inorganic"], ["org", "Organic"]].map(([id, l]) =>
             `<button type="button" class="c100-pill ${state.labBranch === id ? "is-on" : ""}" data-c100-lbr="${id}">${l}</button>`
           ).join("")}
         </div>
       </div>
-      <div id="c100LabsHost" class="sl-grid"><div class="c100-loading">Loading all 29 interactive Chemistry Studio Labs…</div></div>
+      <div id="c100LabsHost" class="sl-grid"><div class="c100-loading">Loading all 32 interactive Chemistry Studio Labs…</div></div>
     `;
   }
 
@@ -964,8 +964,8 @@
     if (!host || !hooks?.ensureLabs) return;
     hooks.ensureLabs((L) => {
       if (state.tab !== "labs") return;
-      const inorgSet = new Set(["periodic", "oxides", "vsepr", "mot", "fajans", "pblock", "oxacids", "lanthanide", "cft", "vbtcoord", "coordisomer", "kmno4", "saltanalysis"]);
-      const orgSet = new Set(["isomer", "sn1sn2", "carbonyl", "goc", "orgtests"]);
+      const inorgSet = new Set(["periodic", "oxides", "vsepr", "mot", "fajans", "pblock", "oxacids", "lanthanide", "cft", "vbtcoord", "coordisomer", "kmno4", "saltanalysis", "heating"]);
+      const orgSet = new Set(["isomer", "sn1sn2", "carbonyl", "goc", "orgtests", "reductant"]);
       const keys = L.CHEMISTRY_KEYS.filter((k) => {
         if (state.labBranch === "fav") return Boolean(L.CATALOG[k]?.fav);
         if (state.labBranch === "inorg") return inorgSet.has(k);
@@ -978,6 +978,152 @@
     });
   }
 
+  function svgHeatingTimeline() {
+    const rows = [
+      { name: "CuSO₄·5H₂O", steps: [["25°", "#2563eb", "Blue"], ["100°", "#93c5fd", "CuSO₄·H₂O"], ["220°", "#e2e8f0", "White"], ["750°", "#1e293b", "CuO+SO₃"], [">800°", "#334155", "SO₂+O₂"], ["1100°", "#b91c1c", "Cu₂O Red"]] },
+      { name: "FeSO₄·7H₂O", steps: [["25°", "#4ade80", "Green"], ["300°", "#e2e8f0", "White"], ["600°+", "#991b1b", "Fe₂O₃+SO₂+SO₃"]] },
+      { name: "CaSO₄·2H₂O", steps: [["25°", "#e2e8f0", "Gypsum"], ["120–150°", "#f8fafc", "POP (½H₂O)"], [">200°", "#cbd5e1", "Dead Burnt"], ["1100°", "#94a3b8", "CaO+SO₃"]] },
+      { name: "CoCl₂·6H₂O", steps: [["25°", "#f472b6", "Pink"], ["50°", "#60a5fa", "4H₂O Blue"], ["58°", "#7c3aed", "2H₂O Violet"], ["140°", "#1d4ed8", "Anhy. Blue"]] },
+      { name: "(NH₄)₂Cr₂O₇", steps: [["25°", "#f97316", "Orange"], ["185°+", "#15803d", "Cr₂O₃ Green + N₂↑"]] },
+      { name: "H₃BO₃", steps: [["25°", "#e2e8f0", "Boric"], ["100°", "#cbd5e1", "HBO₂"], ["140°", "#94a3b8", "H₂B₄O₇"], ["Red hot", "#64748b", "B₂O₃"]] },
+    ];
+    const w = 820, h = 232;
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🌡️ Heating Effects — Colour &amp; Temperature Visual Timeline</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="heating">Open Live Crucible Lab →</button>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" class="c100-chart-svg" role="img" aria-label="Thermal decomposition colour changes by temperature">
+        ${rows.map((r, ri) => {
+          const y = 14 + ri * 35;
+          const xStart = 128, avail = w - xStart - 16;
+          const sw = avail / r.steps.length;
+          return `<g>
+            <text x="${xStart - 10}" y="${y + 18}" text-anchor="end" font-size="10.8" font-weight="800" fill="var(--ink)">${r.name}</text>
+            ${r.steps.map(([t, col, lbl], si) => {
+              const x = xStart + si * sw;
+              const isDark = ["#2563eb", "#1e293b", "#334155", "#b91c1c", "#991b1b", "#7c3aed", "#1d4ed8", "#15803d", "#64748b", "#f97316"].includes(col);
+              const txtCol = isDark ? "#ffffff" : "#0f172a";
+              return `<g>
+                <rect x="${x + 2}" y="${y}" width="${sw - 4}" height="26" rx="6" fill="${col}" stroke="var(--border-strong)" stroke-width="0.9"/>
+                <text x="${x + sw / 2}" y="${y + 11.5}" text-anchor="middle" font-size="8.4" font-weight="800" fill="${txtCol}" opacity="0.92">${t}</text>
+                <text x="${x + sw / 2}" y="${y + 21.5}" text-anchor="middle" font-size="8.6" font-weight="700" fill="${txtCol}">${lbl}</text>
+              </g>`;
+            }).join("")}
+          </g>`;
+        }).join("")}
+      </svg>
+    </div>`;
+  }
+
+  function svgSaltFlowTree() {
+    const grps = [
+      { g: "Grp I", rg: "dil. HCl", col: "#f1f5f9", str: "#64748b", ions: "Pb²⁺ · Hg₂²⁺ · Ag⁺", tip: "PbCl₂ hot sol." },
+      { g: "Grp II", rg: "H₂S + HCl", col: "#facc15", str: "#a16207", ions: "Cu²⁺ · Cd²⁺(Y) · Bi³⁺", tip: "Low [S²⁻]" },
+      { g: "Grp III", rg: "NH₄OH/Cl", col: "#b45309", str: "#78350f", ions: "Fe³⁺(Br) · Cr³⁺(G) · Al³⁺", tip: "Prussian Blue" },
+      { g: "Grp IV", rg: "H₂S + NH₄OH", col: "#f472b6", str: "#be185d", ions: "Mn²⁺(Pk) · Zn²⁺(W) · Ni/Co", tip: "Ni–DMG Rosy" },
+      { g: "Grp V", rg: "(NH₄)₂CO₃", col: "#e2e8f0", str: "#475569", ions: "Ba²⁺ · Sr²⁺ · Ca²⁺", tip: "BaCrO₄ insol." },
+    ];
+    const w = 820, h = 195;
+    const cw = (w - 32) / grps.length;
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🎨 Cation Group I–V Sequential Reagent Tree &amp; Precipitate Colours</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="saltanalysis">Open Salt &amp; Flame Lab →</button>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" class="c100-chart-svg" role="img" aria-label="Cation salt analysis reagent flow tree">
+        <line x1="90" y1="30" x2="${w - 90}" y2="30" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="5 4"/>
+        ${grps.map((gr, i) => {
+          const x = 16 + i * cw + cw / 2;
+          return `<g>
+            <circle cx="${x}" cy="30" r="14" fill="var(--accent)"/>
+            <text x="${x}" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${i + 1}</text>
+            <line x1="${x}" y1="44" x2="${x}" y2="62" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="${x - cw * 0.44}" y="62" width="${cw * 0.88}" height="106" rx="11" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+            <text x="${x}" y="80" text-anchor="middle" font-size="11.2" font-weight="800" fill="var(--ink)">${gr.g}</text>
+            <text x="${x}" y="94" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--accent)">${gr.rg}</text>
+            <circle cx="${x}" cy="116" r="13" fill="${gr.col}" stroke="${gr.str}" stroke-width="2"/>
+            <text x="${x}" y="142" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--ink-secondary)">${gr.ions}</text>
+            <text x="${x}" y="157" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--chem)">${gr.tip}</text>
+          </g>`;
+        }).join("")}
+        <text x="${w / 2}" y="185" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink-muted)">K₄[Fe(CN)₆] Quick Bar:  Fe³⁺ Prussian Blue  ·  Cu²⁺ Chocolate Brown  ·  Cd²⁺ Bluish-White  ·  Co²⁺ Green  ·  Zn²⁺/Ca²⁺/Mn²⁺/Ag⁺ White</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgOxidationLadder() {
+    const w = 820, h = 190;
+    const boxes = [
+      { x: 24,  y: 72, title: "Alkene / R–H", sub: "C=C · benzylic", col: "#64748b" },
+      { x: 220, y: 72, title: "1° / 2° Alcohol", sub: "–CH₂OH · >CHOH", col: "#0284c7" },
+      { x: 424, y: 72, title: "Aldehyde / Ketone", sub: "–CHO · >C=O", col: "#d97706" },
+      { x: 632, y: 72, title: "Acid / Ester", sub: "–COOH · –COOR", col: "#15803d" },
+    ];
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>⚡ Oxidation–Reduction Staircase &amp; Chemoselective Reagent Map</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="reductant">Open Reductant Board Lab →</button>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" class="c100-chart-svg" role="img" aria-label="Organic oxidation and reduction reagent ladder">
+        <defs>
+          <marker id="oxArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#d97706"/></marker>
+          <marker id="rdArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><polygon points="0 0,7 3.5,0 7" fill="#16a34a"/></marker>
+        </defs>
+        ${boxes.map((b) => `<g>
+          <rect x="${b.x}" y="${b.y}" width="160" height="52" rx="11" fill="${b.col}" opacity="0.13" stroke="${b.col}" stroke-width="1.6"/>
+          <text x="${b.x + 80}" y="${b.y + 23}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">${b.title}</text>
+          <text x="${b.x + 80}" y="${b.y + 40}" text-anchor="middle" font-size="9.6" font-weight="600" fill="var(--ink-secondary)">${b.sub}</text>
+        </g>`).join("")}
+        <line x1="184" y1="88" x2="218" y2="88" stroke="#d97706" stroke-width="2" marker-end="url(#oxArr)"/>
+        <text x="201" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#d97706">SeO₂ / OsO₄</text>
+        <line x1="380" y1="88" x2="422" y2="88" stroke="#d97706" stroke-width="2" marker-end="url(#oxArr)"/>
+        <text x="401" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#d97706">PCC · Collins · MnO₂</text>
+        <line x1="584" y1="88" x2="630" y2="88" stroke="#d97706" stroke-width="2" marker-end="url(#oxArr)"/>
+        <text x="607" y="64" text-anchor="middle" font-size="8.6" font-weight="800" fill="#d97706">RCO₃H (BV) · Tollens</text>
+        <path d="M 300 72 Q 506 8 712 72" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#oxArr)"/>
+        <text x="506" y="30" text-anchor="middle" font-size="9.4" font-weight="800" fill="#b91c1c">Strong [O]: Jones (CrO₃/H₂SO₄) · KMnO₄/H⁺ · K₂Cr₂O₇/H⁺</text>
+        <path d="M 712 124 Q 506 168 300 124" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#rdArr)"/>
+        <text x="506" y="160" text-anchor="middle" font-size="9.4" font-weight="800" fill="#15803d">LiAlH₄ / B₂H₆ (hits –COOH!)   ·   NaBH₄ stops at –CHO / >C=O only</text>
+        <text x="${w / 2}" y="182" text-anchor="middle" font-size="9.4" font-weight="700" fill="var(--ink-muted)">Baeyer–Villiger Migratory Order:  –H  &gt;  3°  &gt;  2°  &gt;  –Ph  &gt;  1°  &gt;  –Me</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgParallelKinetics() {
+    const w = 820, h = 190;
+    const pts = (fn) => Array.from({ length: 40 }, (_, i) => {
+      const f = i / 39, t = f * 5;
+      return `${(60 + f * 340).toFixed(1)},${(156 - fn(t) * 116).toFixed(1)}`;
+    }).join(" ");
+    const k1 = 0.6, k2 = 0.2, ke = k1 + k2;
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>📈 1st-Order Parallel Reaction Curves (A → B, C · k₁ : k₂ = 3 : 1)</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="parallelkin">Open Interactive Curves Lab →</button>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" class="c100-chart-svg" role="img" aria-label="First-order parallel reaction decay graph">
+        <line x1="60" y1="156" x2="412" y2="156" stroke="var(--ink-muted)" stroke-width="1.5"/>
+        <line x1="60" y1="156" x2="60" y2="30" stroke="var(--ink-muted)" stroke-width="1.5"/>
+        <polyline fill="none" stroke="#2563eb" stroke-width="2.6" points="${pts((t) => Math.exp(-ke * t))}"/>
+        <polyline fill="none" stroke="#16a34a" stroke-width="2.6" points="${pts((t) => (k1 / ke) * (1 - Math.exp(-ke * t)))}"/>
+        <polyline fill="none" stroke="#d97706" stroke-width="2.6" points="${pts((t) => (k2 / ke) * (1 - Math.exp(-ke * t)))}"/>
+        <line x1="119" y1="156" x2="119" y2="98" stroke="var(--ink-muted)" stroke-dasharray="3 3"/>
+        <text x="119" y="170" text-anchor="middle" font-size="9" font-weight="700" fill="#2563eb">t₁/₂</text>
+        <text x="418" y="156" font-size="9.5" font-weight="800" fill="#2563eb">[A]→0</text>
+        <text x="418" y="72" font-size="9.5" font-weight="800" fill="#16a34a">[B] = 75%</text>
+        <text x="418" y="130" font-size="9.5" font-weight="800" fill="#d97706">[C] = 25%</text>
+        <text x="24" y="96" font-size="9.5" font-weight="700" fill="var(--ink-muted)" transform="rotate(-90 24 96)">Conc./[A]₀</text>
+        <rect x="500" y="34" width="298" height="122" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="518" y="60" font-size="11.2" font-weight="800" fill="var(--ink)">3 Must-Know Parallel Formulas:</text>
+        <text x="518" y="84" font-size="10.8" font-weight="700" fill="#2563eb">• k<tspan font-size="7.8" dy="2.5">eff</tspan><tspan dy="-2.5"> = k₁ + k₂   ·   t₁/₂ = 0.693 / (k₁ + k₂)</tspan></text>
+        <text x="518" y="106" font-size="10.8" font-weight="700" fill="#16a34a">• [B] / [C] = k₁ / k₂   (constant at ALL t!)</text>
+        <text x="518" y="128" font-size="10.8" font-weight="700" fill="#d97706">• E<tspan font-size="7.8" dy="2.5">a,eff</tspan><tspan dy="-2.5"> = (k₁E₁ + k₂E₂) / (k₁ + k₂)</tspan></text>
+        <text x="518" y="146" font-size="9.2" fill="var(--ink-muted)">Weighted by k₁, k₂ — NOT a plain average!</text>
+      </svg>
+    </div>`;
+  }
+
   function renderOrganicTab() {
     const reagents = hqRef?.organicReagents || [];
     const rxns = hqRef?.namedReactions || [];
@@ -987,9 +1133,13 @@
     const tick = (v) => v ? `<span style="color:#16a34a;font-weight:900">✓</span>` : `<span style="color:var(--ink-muted);opacity:0.45">✗</span>`;
     return `
       ${svgOrganicFlowchart()}
+      ${svgOxidationLadder()}
       ${redM.length ? `
       <section class="c100-box">
-        <h3>🎯 Reducing Agent Chemoselectivity Matrix (${redM.length} Groups)</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <h3 style="margin:0">🎯 Reducing Agent Chemoselectivity Matrix (${redM.length} Groups)</h3>
+          <button type="button" class="c100-btn" data-c100-jump-lab="reductant">Try Interactive Board →</button>
+        </div>
         <p class="c100-muted" style="margin:0 0 8px"><strong>Shortcut:</strong> B₂H₆/THF reduces acids selectively over –COCl &amp; –NO₂ (spares cyclic esters too!). NaBH₄ only hits aldehydes, ketones &amp; acyl chlorides.</p>
         <div class="c100-table-wrap"><table class="c100-table"><thead><tr><th>Functional Group</th><th>Product</th><th style="text-align:center">LiAlH₄</th><th style="text-align:center">NaBH₄</th><th style="text-align:center">B₂H₆/THF</th><th style="text-align:center">H₂/Cat</th></tr></thead><tbody>
           ${redM.map((r) => `<tr><td><b>${richMath(r.grp)}</b></td><td>${richMath(r.prod)}</td><td style="text-align:center">${tick(r.lah)}</td><td style="text-align:center">${tick(r.nabh4)}</td><td style="text-align:center">${tick(r.b2h6)}</td><td style="text-align:center">${tick(r.h2)}</td></tr>`).join("")}
@@ -1038,6 +1188,7 @@
     const tests = hqRef?.labTests || [];
     const sMat = hqRef?.saltMatrix || [];
     return `
+      ${svgSaltFlowTree()}
       ${sMat.length ? `
       <section class="c100-box">
         <h3>🎨 Salt Analysis Group I–V &amp; K₄[Fe(CN)₆] Master Colour Matrix</h3>
@@ -1080,6 +1231,7 @@
           `).join("")}
         </div>
       </section>
+      ${svgHeatingTimeline()}
       ${ht.length ? `
       <section class="c100-box">
         <h3>🌡️ Heating Effects Master Kill-Sheet (${ht.length} Salt &amp; Acid Classes)</h3>
@@ -1095,6 +1247,7 @@
           ${ex.map((x) => `<tr><td><span class="c100-badge is-inorganic">${esc(x.area)}</span></td><td><b>${esc(x.title)}</b></td><td>${richMath(x.rule)}</td><td>${richMath(x.why)}</td></tr>`).join("")}
         </tbody></table></div>
       </section>
+      ${svgParallelKinetics()}
       ${pcT.length ? `
       <section class="c100-box">
         <h3>🚀 Physical Chemistry Speed Tricks (${pcT.length})</h3>
@@ -1138,7 +1291,7 @@
     return `
       <div class="c100-box">
         <h3>🖨️ Printable 100 Percentile Chemistry Master Pack</h3>
-        <p class="c100-muted">Loads all 26 Revision Cards, 92 Vault Formulas, 12 Inorganic Orders, 17 Reagents, 26 Named Reactions, 21 Lab Tests, 12 Exceptions, VSEPR, Coordination Isomerism, Oxoacids, Biomolecules, and all 6 SVG Atlases into one clean print layout.</p>
+        <p class="c100-muted">Loads all 26 Revision Cards, 92 Vault Formulas, 12 Inorganic Orders, 17 Reagents, 26 Named Reactions, 27 Lab Tests, 21 Exceptions, 13 Heating Effects, VSEPR, Coordination Isomerism, Oxoacids, Biomolecules, and all 6 SVG Atlases into one clean print layout.</p>
         <div class="c100-pills">
           <button type="button" class="c100-btn is-primary" id="c100BuildPrintBtn">Build Full Print Pack</button>
           <button type="button" class="c100-btn" onclick="window.print()">Print / Save PDF</button>
@@ -1155,7 +1308,7 @@
     const chs = await ensureAllVaultChapters();
     host.innerHTML = `
       <section class="c100-box"><h2>100 Percentile Chemistry — Complete Master Revision Pack (JEE Main 2027)</h2>
-      <p class="c100-muted">26 Chapters · 92 Vault Formulas · 29 Vector SVGs · 31 HD WebP Diagrams · 17 Reagents · 26 Named Reactions · 21 Lab Tests</p></section>
+      <p class="c100-muted">26 Chapters · 92 Vault Formulas · 563 Vector SVGs · 31 HD WebP Diagrams · 32 Interactive Labs · 17 Reagents · 26 Named Reactions · 27 Lab Tests · 21 Exceptions</p></section>
       ${chs.map((ch) => `
         <section class="c100-box c100-print-break">
           <h3>${esc(ch.handbookId || "")} · ${esc(ch.title)} <small class="c100-muted">(${esc(ch.branch)})</small></h3>
@@ -1177,7 +1330,7 @@
     ["vault", "Vault Practice (780 Qs + Papers)"],
     ["formulas", "Formula Sheet"],
     ["gallery", "Diagrams & Images (60+530)"],
-    ["labs", "Interactive Labs (29)"],
+    ["labs", "Interactive Labs (32)"],
     ["organic", "Reagents & Named Rxns"],
     ["tests", "Lab Tests"],
     ["hq", "Exceptions & Inorganic"],
@@ -1212,7 +1365,7 @@
           <div>
             <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · ONE-SHOT VAULT UNIFIED</div>
             <h1>Chemistry &amp; Vault HQ</h1>
-            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP/RDKit images, 559 vector SVGs, 29 interactive labs, 17 reagents, 26 named reactions, 27 tests, 21 exceptions, 13 heating-effect rules, reductant &amp; salt matrices, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
+            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP/RDKit images, 563 vector SVGs (+4 new!), 32 interactive labs, 17 reagents, 26 named reactions, 27 tests, 21 exceptions, 13 heating-effect rules, reductant &amp; salt matrices, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
           </div>
           <div class="c100-hero-btns">
             <button type="button" class="c100-btn is-primary" data-c100-tab="vault">Vault Practice</button>
