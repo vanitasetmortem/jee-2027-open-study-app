@@ -1046,17 +1046,83 @@
     M19: [svgConicMap],
   };
 
+  function svgAnionGroupTree() {
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🧫 Full Anion Analysis Flowchart — Group A (dil. H₂SO₄) · B (conc. H₂SO₄) · C (Independent)</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="saltanalysis">Open Salt &amp; Anion Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 198" class="c100-chart-svg" role="img" aria-label="Anion analysis flowchart showing Group A dilute H2SO4, Group B concentrated H2SO4, and Group C independent tests">
+        <rect x="14" y="14" width="256" height="170" rx="12" fill="#0284c7" opacity="0.11" stroke="#0284c7" stroke-width="1.8"/>
+        <text x="142" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#0284c7">Group A · dil. H₂SO₄</text>
+        <text x="26" y="58" font-size="9.2" font-weight="700" fill="var(--ink)">• CO₃²⁻ → CO₂ (lime milky)</text>
+        <text x="26" y="78" font-size="9.2" font-weight="700" fill="var(--ink)">• S²⁻ → H₂S (Pb-Ac black, violet)</text>
+        <text x="26" y="98" font-size="9.2" font-weight="700" fill="var(--ink)">• SO₃²⁻ → SO₂ (Cr₂O₇²⁻ GREEN!)</text>
+        <text x="26" y="118" font-size="9.2" font-weight="700" fill="var(--ink)">• NO₂⁻ → brown NO₂ (even dil.!)</text>
+        <text x="26" y="138" font-size="9.2" font-weight="700" fill="var(--ink)">• CH₃COO⁻ → vinegar / red Fe³⁺</text>
+        <text x="26" y="166" font-size="8.4" fill="var(--ink-secondary)">Trap: SO₂ &amp; CO₂ both turn lime milky!</text>
+
+        <rect x="282" y="14" width="256" height="170" rx="12" fill="#d97706" opacity="0.11" stroke="#d97706" stroke-width="1.8"/>
+        <text x="410" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#d97706">Group B · conc. H₂SO₄</text>
+        <text x="294" y="58" font-size="9.2" font-weight="700" fill="var(--ink)">• Cl⁻ → HCl · Chromyl CrO₂Cl₂ red</text>
+        <text x="294" y="78" font-size="9.2" font-weight="700" fill="var(--ink)">• Br⁻ → Br₂ orange layer (CCl₄)</text>
+        <text x="294" y="98" font-size="9.2" font-weight="700" fill="var(--ink)">• I⁻ → I₂ violet layer (starch blue)</text>
+        <text x="294" y="118" font-size="9.2" font-weight="700" fill="var(--ink)">• NO₃⁻ → Brown Ring (Fe in +1!)</text>
+        <text x="294" y="138" font-size="9.2" font-weight="700" fill="var(--ink)">• C₂O₄²⁻ → CO+CO₂ · KMnO₄ clear</text>
+        <text x="294" y="166" font-size="8.4" fill="var(--ink-secondary)">Covalent Ag/Pb/Hg/Sn Cl FAIL Chromyl!</text>
+
+        <rect x="550" y="14" width="256" height="170" rx="12" fill="#16a34a" opacity="0.11" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="678" y="34" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">Group C · Independent</text>
+        <text x="562" y="64" font-size="9.4" font-weight="700" fill="var(--ink)">• SO₄²⁻ + HCl + BaCl₂</text>
+        <text x="572" y="81" font-size="8.9" fill="var(--ink-secondary)">Thick white BaSO₄ (insol. conc. HCl)</text>
+        <text x="562" y="110" font-size="9.4" font-weight="700" fill="var(--ink)">• PO₄³⁻ + conc. HNO₃ + Molybdate</text>
+        <text x="572" y="127" font-size="8.9" fill="var(--ink-secondary)">Canary yellow (NH₄)₃PO₄·12MoO₃</text>
+        <text x="562" y="154" font-size="8.5" font-weight="700" fill="#dc2626">Always prep Soda Extract (1:3 Na₂CO₃)</text>
+        <text x="562" y="168" font-size="8.4" fill="var(--ink-secondary)">Remove PO₄³⁻/C₂O₄²⁻/BO₃³⁻/F⁻ pre-Grp III</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgLassaigneFlow() {
+    const branches = [
+      { x: 18, w: 150, t: "N (NaCN)", r: "FeSO₄ + FeCl₃", c: "Prussian Blue", col: "#2563eb" },
+      { x: 178, w: 150, t: "S (Na₂S)", r: "Na-Nitroprusside", c: "Purple / Violet", col: "#7c3aed" },
+      { x: 338, w: 150, t: "N + S (NaSCN)", r: "FeCl₃ (normal Na)", c: "Blood-Red Complex", col: "#dc2626" },
+      { x: 498, w: 150, t: "Cl / Br / I", r: "Boil HNO₃ + AgNO₃", c: "Wht / Pale / Yel", col: "#d97706" },
+      { x: 658, w: 148, t: "P (Na₃PO₄)", r: "HNO₃ + Molybdate", c: "Canary Yellow", col: "#16a34a" },
+    ];
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🧪 Organic Compound Elemental Analysis — Lassaigne's Sodium Fusion Map</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="orgtests">Open Organic Tests Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 186" class="c100-chart-svg" role="img" aria-label="Lassaigne sodium fusion extract tests for nitrogen, sulphur, N plus S, halogens, and phosphorus">
+        <rect x="230" y="12" width="360" height="32" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.6"/>
+        <text x="410" y="32" text-anchor="middle" font-size="10.4" font-weight="800" fill="var(--ink)">Organic Compound + Na (Δ, fuse) → Quench in H₂O → Filter (SFE)</text>
+        ${branches.map((b) => `
+          <line x1="410" y1="44" x2="${b.x + b.w / 2}" y2="62" stroke="var(--ink-muted)" stroke-width="1.4"/>
+          <rect x="${b.x}" y="62" width="${b.w}" height="74" rx="10" fill="${b.col}" opacity="0.14" stroke="${b.col}" stroke-width="1.8"/>
+          <text x="${b.x + b.w / 2}" y="83" text-anchor="middle" font-size="10.2" font-weight="800" fill="${b.col}">${b.t}</text>
+          <text x="${b.x + b.w / 2}" y="103" text-anchor="middle" font-size="8.7" font-weight="700" fill="var(--ink)">${b.r}</text>
+          <text x="${b.x + b.w / 2}" y="122" text-anchor="middle" font-size="8.8" font-weight="700" fill="${b.col}">${b.c}</text>
+        `).join("")}
+        <rect x="18" y="148" width="788" height="28" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="412" y="166" text-anchor="middle" font-size="9" font-weight="800" fill="var(--ink)">Traps: Excess Na breaks NaSCN → NaCN+Na₂S · Boil HNO₃ removes HCN/H₂S · Kjeldahl FAILS on −NO₂, azo &amp; pyridine · Beilstein false+ on urea/thiourea!</text>
+      </svg>
+    </div>`;
+  }
+
   const CHEM_SVGS = {
     C7: [svgElectrochemicalSeries],
     C8: [svgParallelKinetics, svgPhysicalGraphAtlas],
     C12: [svgHeatingTimeline],
     C13: [svgSpectrochemicalSeries],
-    C14: [svgOrgMechBridge],
+    C14: [svgOrgMechBridge, svgLassaigneFlow],
     C17: [svgOrgMechBridge],
     C18: [svgOrgMechBridge, svgOrganicFlowchart, svgOxidationLadder],
     C19: [svgOrganicFlowchart, svgOxidationLadder],
     C20: [svgOxidationLadder],
-    C22: [svgSaltFlowTree, svgHeatingTimeline],
+    C22: [svgAnionGroupTree, svgSaltFlowTree, svgLassaigneFlow, svgHeatingTimeline],
     C23: [svgOrganicFlowchart, svgOxidationLadder],
     C24: [svgElectrochemicalSeries],
   };
@@ -1223,8 +1289,24 @@
         "Ammonium salt 1-line rule: Oxidising anion → N₂ / N₂O; non-oxidising anion → NH₃.");
     }
     if (code === "C22") {
-      extra += tbl("🎨 Salt Analysis Group I–V &amp; K₄[Fe(CN)₆] Master Colour Matrix", ["Group / Reagent", "Cations", "Primary Precipitate Colours &amp; Solubility", "Confirmatory / Distinction Traps"],
+      extra += tbl("🔥 Preliminary &amp; Dry Tests, Borax Bead, Charcoal Cavity &amp; Separation Theory (9)", ["Test / Concept", "Procedure / Principle", "Observation &amp; #1 Rule"],
+        (data.saltDryTests || []).map((r) => `<tr><td><strong>${esc(r.test)}</strong></td><td>${richMath(r.procedure)}</td><td>${richMath(r.result)}</td></tr>`).join(""));
+      extra += tbl("🧫 Full 11th &amp; 12th CBSE Anion Analysis — Groups A, B &amp; C (12 Anions)", ["Group", "Anion", "Gas / Preliminary", "Confirmatory Test", "JEE / Viva Trap"],
+        (data.saltAnions || []).map((a) => `<tr><td><span class="c100-badge is-physical">${esc(a.grp)}</span></td><td><strong>${richMath(a.ion)}</strong></td><td>${richMath(a.gas)}</td><td>${richMath(a.confirm)}</td><td class="c100-trap-td">${richMath(a.trap)}</td></tr>`).join(""));
+      extra += tbl("🎨 Full Cation Analysis — Group 0 to VI &amp; K₄[Fe(CN)₆] Master Colour Matrix (8)", ["Group / Reagent", "Cations", "Primary Precipitate Colours &amp; Solubility", "Confirmatory / Distinction Traps"],
         (data.saltMatrix || []).map((s) => `<tr><td><strong>${esc(s.grp)}</strong></td><td>${richMath(s.ions)}</td><td>${richMath(s.key)}</td><td class="c100-trap-td">${richMath(s.extra)}</td></tr>`).join(""));
+      extra += tbl("⚔️ 8 Classic Salt Distinction Pairs (CBSE Viva &amp; JEE)", ["Pair", "Reagent / Test", "Decisive Observation"],
+        (data.saltDistinctions || []).map((d) => `<tr><td><strong>${richMath(d.pair)}</strong></td><td>${richMath(d.test)}</td><td class="c100-trap-td">${richMath(d.obs)}</td></tr>`).join(""));
+    }
+    if (code === "C14" || code === "C22") {
+      extra += tbl("🔬 Organic Elemental &amp; Quantitative Analysis — Lassaigne, Beilstein, Dumas, Kjeldahl &amp; Carius (9)", ["Method / Element", "Reagent / Procedure", "Result / Formula", "#1 Trap"],
+        (data.orgElementalTests || []).map((e) => `<tr><td><strong>${esc(e.method)}</strong></td><td>${richMath(e.reagent)}</td><td>${richMath(e.result)}</td><td class="c100-trap-td">${richMath(e.trap)}</td></tr>`).join(""));
+      extra += tbl("🧬 11th CBSE Organic Purification Methods (7)", ["Method", "When to Use", "Classic Examples"],
+        (data.orgPurification || []).map((u) => `<tr><td><strong>${esc(u.method)}</strong></td><td>${richMath(u.when)}</td><td>${richMath(u.ex)}</td></tr>`).join(""));
+    }
+    if (["C18", "C19", "C20", "C22", "C23", "C25"].includes(code)) {
+      extra += tbl("🧪 Full 11th &amp; 12th CBSE Organic Functional Group Detection (14 Groups)", ["Functional Group", "Tests", "Observation / Result", "Trap / Distinction"],
+        (data.orgFunctionalTests || []).map((g) => `<tr><td><strong>${richMath(g.group)}</strong></td><td>${richMath(g.test)}</td><td>${richMath(g.obs)}</td><td class="c100-trap-td">${richMath(g.trap)}</td></tr>`).join(""));
     }
     if (["C18", "C19", "C20", "C22", "C23"].includes(code)) {
       extra += tbl("🧪 Master Lab Tests &amp; Distinctions (27)", ["Category", "Test", "Detects", "Observation", "JEE Trap"],

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02 (merged Folfer: Sykes mechanism synthesis)",
+  "updatedAt": "2027-01-02 (full 11th & 12th CBSE Salt Analysis + Organic Qualitative/Quantitative)",
   "organicReagents": [
     {
       "group": "Reduction",
@@ -999,40 +999,52 @@
   ],
   "saltMatrix": [
     {
+      "grp": "Group 0 (NaOH + Δ)",
+      "ions": "$\\text{NH}_4^+$",
+      "key": "Pungent $\\text{NH}_3$ gas → white dense fumes with glass rod dipped in conc. $\\text{HCl}$ ($\\text{NH}_4\\text{Cl}$); turns red litmus blue.",
+      "extra": "Confirmatory: **Nessler's reagent** ($\\text{K}_2[\\text{HgI}_4]$ + $\\text{KOH}$) → brown ppt of Millon's base $\\text{H}_2\\text{N-Hg-O-HgI}$!"
+    },
+    {
       "grp": "Group I (dil. HCl)",
-      "ions": "$\\text{Pb}^{2+}, \\text{Hg}_2^{2+}, \\text{Ag}^+$",
-      "key": "Chlorides white: $\\text{PbCl}_2$ hot-H₂O soluble · $\\text{AgCl}$ $\\text{NH}_3$ sol. · $\\text{Hg}_2\\text{Cl}_2 + \\text{NH}_3 \\to$ black $\\text{Hg} + \\text{Hg(NH}_2)\\text{Cl}$",
-      "extra": "$\\text{K}_2\\text{CrO}_4$: $\\text{Pb}$ yellow, $\\text{Hg}_2$ red, $\\text{Ag}$ brick-red · Excess $\\text{KI}$: $[\\text{PbI}_4]^{2-}$ soluble!"
+      "ions": "$\\text{Pb}^{2+},\\ \\text{Hg}_2^{2+},\\ \\text{Ag}^+$",
+      "key": "White chlorides: $\\text{PbCl}_2$ (hot-$\\text{H}_2\\text{O}$ soluble!) · $\\text{AgCl}$ ($\\text{NH}_4\\text{OH}$ soluble as $[\\text{Ag(NH}_3)_2]^+$) · $\\text{Hg}_2\\text{Cl}_2 + \\text{NH}_3 \\to$ black $\\text{Hg} + \\text{Hg(NH}_2)\\text{Cl}$ (white).",
+      "extra": "$\\text{K}_2\\text{CrO}_4$: $\\text{PbCrO}_4$ yellow, $\\text{Hg}_2\\text{CrO}_4$ red, $\\text{Ag}_2\\text{CrO}_4$ brick-red · Excess $\\text{KI}$ dissolves $\\text{PbI}_2$ as $[\\text{PbI}_4]^{2-}$!"
     },
     {
-      "grp": "Group II (H₂S + HCl)",
-      "ions": "$\\text{Pb}^{2+}, \\text{Cu}^{2+}, \\text{Hg}^{2+}, \\text{Cd}^{2+}, \\text{Bi}^{3+}$",
-      "key": "Sulphides: $\\text{PbS, CuS, HgS}$ black · $\\text{CdS}$ <b>yellow</b> · $\\text{Bi}_2\\text{S}_3$ brown-black",
-      "extra": "$\\text{BiI}_3$ (black) + excess $\\text{KI} \\to$ orange $[\\text{BiI}_4]^-$ $\\xrightarrow{\\text{dil.}}$ orange $\\text{BiOI}$ · $\\text{Hg}^{2+} + \\text{SnCl}_2 \\to$ white $\\to$ grey-black $\\text{Hg}$!"
+      "grp": "Group II (H₂S + dil. HCl)",
+      "ions": "$\\text{Pb}^{2+},\\ \\text{Cu}^{2+},\\ \\text{Hg}^{2+},\\ \\text{Cd}^{2+},\\ \\text{Bi}^{3+},\\ \\text{As}^{3+},\\ \\text{Sb}^{3+},\\ \\text{Sn}^{2+/4+}$",
+      "key": "Low $[\\text{S}^{2-}]$ (common-ion effect). Sulphides: $\\text{PbS, CuS, HgS}$ **black** · $\\text{CdS, As}_2\\text{S}_3, \\text{SnS}_2$ **yellow** · $\\text{Bi}_2\\text{S}_3$ brown-black · $\\text{Sb}_2\\text{S}_3$ orange · $\\text{SnS}$ brown.",
+      "extra": "IIA ($\\text{Cu, Pb, Hg, Bi, Cd}$) insoluble in yellow $\\text{YAS}$; IIB ($\\text{As, Sb, Sn}$) **soluble** in YAS! $\\text{Cu}^{2+} + \\text{NH}_3 \\to$ deep blue $[\\text{Cu(NH}_3)_4]^{2+}$. $\\text{Hg}^{2+} + \\text{SnCl}_2 \\to$ white $\\to$ grey-black $\\text{Hg}$!"
     },
     {
-      "grp": "Group III (NH₄OH/NH₄Cl)",
-      "ions": "$\\text{Al}^{3+}, \\text{Cr}^{3+}, \\text{Fe}^{3+}, \\text{Fe}^{2+}$",
-      "key": "$\\text{Al(OH)}_3$ white gel. · $\\text{Cr(OH)}_3$ green · $\\text{Fe(OH)}_3$ red-brown · $\\text{Fe(OH)}_2$ dirty green",
-      "extra": "$\\text{Al/Cr}$ dissolve in excess $\\text{NaOH}$ · $\\text{Fe}^{3+} + \\text{KSCN} \\to$ blood-red · $\\text{Fe}^{3+} + \\text{K}_4\\text{[Fe(CN)}_6] \\to$ Prussian blue!"
+      "grp": "Group III (NH₄OH + NH₄Cl)",
+      "ions": "$\\text{Fe}^{3+},\\ \\text{Al}^{3+},\\ \\text{Cr}^{3+}$ *(boil off $\\text{H}_2\\text{S}$, oxidise $\\text{Fe}^{2+} \\to \\text{Fe}^{3+}$ w/ conc. $\\text{HNO}_3$)*",
+      "key": "Low $[\\text{OH}^-]$ (common-ion effect prevents Grp IV/Mg!). $\\text{Fe(OH)}_3$ **red-brown** · $\\text{Al(OH)}_3$ **white gelatinous** · $\\text{Cr(OH)}_3$ **grey-green**.",
+      "extra": "$\\text{Al/Cr}$ dissolve in excess $\\text{NaOH}$ ($\\text{Al(OH)}_4^-$, $\\text{CrO}_2^-$). $\\text{Fe}^{3+} + \\text{KSCN} \\to$ blood-red $[\\text{Fe(SCN)}]^{2+}$; $+\\text{K}_4[\\text{Fe(CN)}_6] \\to$ **Prussian blue**. **Remove interfering** $\\text{PO}_4^{3-}, \\text{C}_2\\text{O}_4^{2-}, \\text{BO}_3^{3-}, \\text{F}^-$ before Grp III!"
     },
     {
-      "grp": "Group IV (H₂S + NH₄OH)",
-      "ions": "$\\text{Ni}^{2+}, \\text{Co}^{2+}, \\text{Mn}^{2+}, \\text{Zn}^{2+}$",
-      "key": "$\\text{NiS, CoS}$ black (insol. HCl; need aqua regia!) · $\\text{MnS}$ <b>pink/buff</b> · $\\text{ZnS}$ <b>white</b>",
-      "extra": "$\\text{Ni}^{2+}$ + DMG $\\to$ rosy-red · $\\text{Co}^{2+} + \\text{KNO}_2/\\text{AcOH} \\to$ yellow Fischer's salt $\\text{K}_3[\\text{Co(NO}_2)_6]$ · $[\\text{Co(SCN)}_4]^{2-}$ blue!"
+      "grp": "Group IV (H₂S + NH₄OH/NH₄Cl)",
+      "ions": "$\\text{Ni}^{2+},\\ \\text{Co}^{2+},\\ \\text{Mn}^{2+},\\ \\text{Zn}^{2+}$",
+      "key": "High $[\\text{S}^{2-}]$ ($\\text{OH}^-$ removes $\\text{H}^+$!). $\\text{NiS, CoS}$ **black** (insol. HCl; need aqua regia!) · $\\text{MnS}$ **buff/flesh-pink** · $\\text{ZnS}$ **dirty white**.",
+      "extra": "$\\text{Ni}^{2+} +$ **DMG** $\\to$ rosy-red · $\\text{Co}^{2+} + \\text{KNO}_2/\\text{AcOH} \\to$ yellow $\\text{K}_3[\\text{Co(NO}_2)_6]$ (Fischer's salt) & $[\\text{Co(SCN)}_4]^{2-}$ blue · $\\text{Mn}^{2+} + \\text{PbO}_2/\\text{HNO}_3 \\to$ purple $\\text{HMnO}_4$ · $\\text{Zn}^{2+}$ dissolves in excess $\\text{NaOH}$ ($\\text{ZnO}_2^{2-}$)."
     },
     {
-      "grp": "Group V ((NH₄)₂CO₃)",
-      "ions": "$\\text{Ba}^{2+}, \\text{Sr}^{2+}, \\text{Ca}^{2+}$",
-      "key": "White carbonates · $\\text{BaCrO}_4$ insol. in $\\text{CH}_3\\text{COOH}$ ($\\text{Sr/Ca}$ sol.)",
-      "extra": "$\\text{CaC}_2\\text{O}_4$ insol. in $\\text{CH}_3\\text{COOH}$ ($\\text{BaC}_2\\text{O}_4$ sol. in hot dil.) · $\\text{CaSO}_4$ sol. in excess $(\\text{NH}_4)_2\\text{SO}_4$!"
+      "grp": "Group V ((NH₄)₂CO₃ + NH₄OH/Cl)",
+      "ions": "$\\text{Ba}^{2+},\\ \\text{Sr}^{2+},\\ \\text{Ca}^{2+}$",
+      "key": "All three give **white carbonate ppt** ($\\text{BaCO}_3, \\text{SrCO}_3, \\text{CaCO}_3$), soluble in hot dil. $\\text{CH}_3\\text{COOH}$. Test strictly in order **Ba → Sr → Ca**!",
+      "extra": "1. $\\text{Ba}^{2+} + \\text{K}_2\\text{CrO}_4 \\to$ yellow $\\text{BaCrO}_4$ (insol. AcOH). 2. $\\text{Sr}^{2+} + (\\text{NH}_4)_2\\text{SO}_4 \\to$ white $\\text{SrSO}_4$. 3. $\\text{Ca}^{2+} + (\\text{NH}_4)_2\\text{C}_2\\text{O}_4 \\to$ white $\\text{CaC}_2\\text{O}_4$ (confirms after removing Ba, Sr!)."
     },
     {
-      "grp": "K₄[Fe(CN)₆] Master",
-      "ions": "Multi-cation colour bar",
-      "key": "$\\text{Fe}^{3+}$ Prussian blue · $\\text{Fe}^{2+}$ white$\\to$blue · $\\text{Cu}^{2+}$ <b>chocolate brown</b>",
-      "extra": "$\\text{Ag}^+/\\text{Zn}^{2+}/\\text{Ca}^{2+}/\\text{Mn}^{2+}$ white · $\\text{Cd}^{2+}$ bluish-white · $\\text{Co}^{2+}$ green · $\\text{Ni}^{2+}$ light green!"
+      "grp": "Group VI (Na₂HPO₄ + NH₄OH/Cl)",
+      "ions": "$\\text{Mg}^{2+}$ *(also tested directly if Grp V absent)*",
+      "key": "Add $\\text{Na}_2\\text{HPO}_4$ (disodium hydrogen phosphate) + $\\text{NH}_4\\text{OH}$ + $\\text{NH}_4\\text{Cl}$ & scratch walls → **white crystalline ppt** of $\\text{Mg(NH}_4)\\text{PO}_4\\cdot 6\\text{H}_2\\text{O}$.",
+      "extra": "Confirmatory: **Magneson reagent** ($p$-nitrobenzeneazoresorcinol) + $\\text{NaOH}$ → **sky-blue lake**; Charcoal cavity + $\\text{Co(NO}_3)_2 \\to$ pink residue. **NO flame colour** (high $IE_1$)!"
+    },
+    {
+      "grp": "K₄[Fe(CN)₆] Master Bar",
+      "ions": "Multi-cation colour check",
+      "key": "$\\text{Fe}^{3+}$ **Prussian blue** · $\\text{Cu}^{2+}$ **chocolate brown** · $\\text{Cd}^{2+}$ bluish-white · $\\text{Zn}^{2+}, \\text{Ca}^{2+}, \\text{Mn}^{2+}, \\text{Ag}^+$ white · $\\text{Co}^{2+}$ green.",
+      "extra": "Reverse check with $\\text{K}_3[\\text{Fe(CN)}_6]$: $\\text{Fe}^{2+}$ gives **Turnbull's blue** (same crystal structure as Prussian blue: $\\text{Fe}^{\\text{III}}[\\text{Fe}^{\\text{II}}(\\text{CN})_6]^-$)!"
     }
   ],
   "reductantMatrix": [
@@ -1302,6 +1314,360 @@
       "topic": "EAS vs NAS Directing",
       "rule": "EAS: $+M/+I$ activate ($o/p$), $-M/-I$ deactivate ($m$, except halogens $o/p$!)",
       "note": "NAS ($S_NAr$): needs strong $-M$ ($-\\text{NO}_2$) at **$o/p$** to leaving group (F reacts fastest!)."
+    }
+  ],
+  "saltAnions": [
+    {
+      "grp": "A (dil. H₂SO₄)",
+      "ion": "$\\text{CO}_3^{2-}$ (Carbonate)",
+      "gas": "Colourless, odourless $\\text{CO}_2$ (brisk effervescence)",
+      "confirm": "Turns lime water **milky** ($\\text{CaCO}_3$); excess $\\text{CO}_2$ clears it ($\\text{Ca(HCO}_3)_2$). Does NOT turn $\\text{K}_2\\text{Cr}_2\\text{O}_7$ green.",
+      "trap": "$\\text{CO}_3^{2-}$ gives white ppt with $\\text{MgSO}_4$ in **cold**; $\\text{HCO}_3^-$ only on **boiling**!"
+    },
+    {
+      "grp": "A (dil. H₂SO₄)",
+      "ion": "$\\text{S}^{2-}$ (Sulphide)",
+      "gas": "Rotten-egg smell $\\text{H}_2\\text{S}$",
+      "confirm": "Lead acetate paper turns **black** ($\\text{PbS}$). Sodium nitroprusside ($\\text{Na}_2[\\text{Fe(CN)}_5\\text{NO}]$) + S.E. → **purple/violet** $[\\text{Fe(CN)}_5\\text{NOS}]^{4-}$!",
+      "trap": "Cadmium acetate turns **yellow** ($\\text{CdS}$); $\\text{H}_2\\text{S}$ also turns $\\text{K}_2\\text{Cr}_2\\text{O}_7$ green (w/ yellow S turbidity!)."
+    },
+    {
+      "grp": "A (dil. H₂SO₄)",
+      "ion": "$\\text{SO}_3^{2-}$ (Sulphite)",
+      "gas": "Pungent burning-sulphur smell $\\text{SO}_2$",
+      "confirm": "Turns acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ paper **green** ($\\text{Cr}^{3+}$) & decolourises $\\text{KMnO}_4$. $\\text{BaCl}_2 \\to$ white $\\text{BaSO}_3$ (**soluble in dil. HCl**!).",
+      "trap": "$\\text{SO}_2$ also turns lime water milky! Always test $\\text{K}_2\\text{Cr}_2\\text{O}_7$ paper **before** calling it $\\text{CO}_3^{2-}$!"
+    },
+    {
+      "grp": "A (dil. H₂SO₄)",
+      "ion": "$\\text{NO}_2^-$ (Nitrite)",
+      "gas": "Reddish-brown $\\text{NO}_2$ fumes (even w/ dil. acid!)",
+      "confirm": "Turns **starch-KI paper blue-black** ($\\text{I}_2$). **Griess–Ilosvay test** (sulphanilic acid + α-naphthylamine) → **pink/red azo dye**. Ring test works w/ dil. AcOH!",
+      "trap": "Key distinction from $\\text{NO}_3^-$: $\\text{NO}_2^-$ evolves brown fumes with **dil. $\\text{H}_2\\text{SO}_4$** & decolourises $\\text{KMnO}_4$!"
+    },
+    {
+      "grp": "A (dil. H₂SO₄)",
+      "ion": "$\\text{CH}_3\\text{COO}^-$ (Acetate)",
+      "gas": "Vinegar smell $\\text{CH}_3\\text{COOH}$ (warm w/ dil. acid)",
+      "confirm": "**Palm/rub test** w/ oxalic acid → vinegar smell. Neutral $\\text{FeCl}_3 \\to$ **blood-red** $[\\text{Fe}_3(\\text{OH})_2(\\text{AcO})_6]^+$ → brown ppt on boiling! Ester test w/ EtOH + conc. $\\text{H}_2\\text{SO}_4$ (fruity).",
+      "trap": "Do NOT confuse blood-red acetate $\\text{Fe}^{3+}$ complex with $\\text{Fe(SCN)}^{2+}$ (acetate gives brown ppt on boil; SCN⁻ doesn't!)."
+    },
+    {
+      "grp": "B (conc. H₂SO₄)",
+      "ion": "$\\text{Cl}^-$ (Chloride)",
+      "gas": "Pungent colourless $\\text{HCl}$ → dense white fumes w/ $\\text{NH}_3$",
+      "confirm": "$\\text{AgNO}_3 \\to$ curdy white $\\text{AgCl}$ (sol. in $\\text{NH}_4\\text{OH}$). **Chromyl Chloride**: salt + solid $\\text{K}_2\\text{Cr}_2\\text{O}_7$ + conc. $\\text{H}_2\\text{SO}_4 \\to$ red $\\text{CrO}_2\\text{Cl}_2$ vapours → NaOH yellow $\\text{Na}_2\\text{CrO}_4$ → Pb(OAc)₂ **yellow $\\text{PbCrO}_4$**!",
+      "trap": "**Covalent chlorides FAIL Chromyl Chloride**: $\\text{HgCl}_2, \\text{Hg}_2\\text{Cl}_2, \\text{AgCl}, \\text{PbCl}_2, \\text{SnCl}_4$!"
+    },
+    {
+      "grp": "B (conc. H₂SO₄)",
+      "ion": "$\\text{Br}^-$ (Bromide)",
+      "gas": "Red-brown $\\text{Br}_2$ fumes (intensifies w/ $\\text{MnO}_2$)",
+      "confirm": "$\\text{AgNO}_3 \\to$ pale-yellow $\\text{AgBr}$ (sparingly sol. in $\\text{NH}_4\\text{OH}$). **Layer test** ($\\text{Cl}_2$ water + $\\text{CHCl}_3/\\text{CCl}_4$) → **orange/red-brown** organic layer.",
+      "trap": "Avoid excess $\\text{Cl}_2$ water in layer test (can oxidise $\\text{Br}_2 \\to \\text{HBrO}_3$, colourless!)."
+    },
+    {
+      "grp": "B (conc. H₂SO₄)",
+      "ion": "$\\text{I}^-$ (Iodide)",
+      "gas": "Violet $\\text{I}_2$ vapours (turns starch paper blue-black)",
+      "confirm": "$\\text{AgNO}_3 \\to$ bright yellow $\\text{AgI}$ (**insoluble** in $\\text{NH}_4\\text{OH}$). **Layer test** ($\\text{Cl}_2$ water + $\\text{CHCl}_3/\\text{CCl}_4$) → **violet/purple** organic layer.",
+      "trap": "Excess $\\text{Cl}_2$ water oxidises $\\text{I}_2 \\to \\text{HIO}_3$ (colourless!), ruining the violet layer!"
+    },
+    {
+      "grp": "B (conc. H₂SO₄)",
+      "ion": "$\\text{NO}_3^-$ (Nitrate)",
+      "gas": "Brown $\\text{NO}_2$ fumes (stronger w/ Cu turnings → blue sol.)",
+      "confirm": "**Brown Ring Test**: S.E. + freshly prepared $\\text{FeSO}_4$ + side-wall conc. $\\text{H}_2\\text{SO}_4 \\to$ brown ring **$[\\text{Fe(H}_2\\text{O})_5(\\text{NO})]^{2+}$** (Fe oxidation state **+1**!).",
+      "trap": "$\\text{Br}^-$ & $\\text{I}^-$ interfere with brown ring; $\\text{FeSO}_4$ MUST be fresh (avoid $\\text{Fe}^{3+}$) and do NOT shake the tube!"
+    },
+    {
+      "grp": "B (conc. H₂SO₄)",
+      "ion": "$\\text{C}_2\\text{O}_4^{2-}$ (Oxalate)",
+      "gas": "$\\text{CO} + \\text{CO}_2$ (CO burns w/ blue flame; $\\text{CO}_2$ turns lime water milky)",
+      "confirm": "Warm + dil. $\\text{H}_2\\text{SO}_4$ + $\\text{KMnO}_4$ → **pink decolourises** (autocatalysed by $\\text{Mn}^{2+}$!). $\\text{CaCl}_2 \\to$ white $\\text{CaC}_2\\text{O}_4$ (insol. AcOH, sol. dil. HCl).",
+      "trap": "Oxalate is an **interfering radical** — destroy it before Group III (ignite w/ conc. $\\text{HNO}_3$ or evaporate)!"
+    },
+    {
+      "grp": "C (Independent)",
+      "ion": "$\\text{SO}_4^{2-}$ (Sulphate)",
+      "gas": "No gas w/ dil. or conc. $\\text{H}_2\\text{SO}_4$",
+      "confirm": "S.E. + dil. $\\text{HCl}$ + $\\text{BaCl}_2 \\to$ thick white **$\\text{BaSO}_4$** (**insoluble in conc. $\\text{HCl/HNO}_3$**). Lead acetate → white $\\text{PbSO}_4$ (sol. in $\\text{NH}_4\\text{OAc}$).",
+      "trap": "Acidify w/ HCl **first** so $\\text{CO}_3^{2-}/\\text{SO}_3^{2-}$ don't give false white $\\text{Ba}$ ppt!"
+    },
+    {
+      "grp": "C (Independent)",
+      "ion": "$\\text{PO}_4^{3-}$ (Phosphate)",
+      "gas": "No gas w/ dil. or conc. $\\text{H}_2\\text{SO}_4$",
+      "confirm": "Warm w/ conc. $\\text{HNO}_3$ + **ammonium molybdate** $((\\text{NH}_4)_2\\text{MoO}_4)$ → **canary yellow crystalline ppt** of $((\\text{NH}_4)_3\\text{PO}_4\\cdot 12\\text{MoO}_3)$.",
+      "trap": "$\\text{PO}_4^{3-}$ precipitates Grp IV/V/VI early in Grp III! Must remove w/ $\\text{Sn}$ + conc. $\\text{HNO}_3$ or $\\text{ZrOCl}_2$ if present!"
+    }
+  ],
+  "saltDryTests": [
+    {
+      "test": "Physical Colour & Appearance",
+      "procedure": "Check solid salt colour (dry)",
+      "result": "$\\text{Cu}^{2+}$ blue/green · $\\text{Ni}^{2+}$ bright green · $\\text{Fe}^{2+}$ pale green · $\\text{Fe}^{3+}$ brown-yellow · $\\text{Co}^{2+}$ pink/violet · $\\text{Mn}^{2+}$ pale pink · $\\text{Cr}^{3+}$ dark green · $\\text{Zn}^{2+}/\\text{Al}^{3+}/\\text{Ba}^{2+}/\\text{Ca}^{2+}/\\text{Mg}^{2+}$ white"
+    },
+    {
+      "test": "Dry Heating in Test Tube",
+      "procedure": "Heat small pinch gently → strongly",
+      "result": "Crackling = $\\text{Pb(NO}_3)_2/\\text{NaCl}$ · White sublimate = $\\text{NH}_4^+$ salts · Yellow hot / white cold = $\\text{ZnO}$ · Brown gas = $\\text{NO}_3^-/\\text{NO}_2^-$ · Green→black = $\\text{CuCO}_3$"
+    },
+    {
+      "test": "Flame Test (Pt wire + conc. HCl)",
+      "procedure": "Make paste w/ conc. HCl (volatile chlorides!) in non-luminous flame",
+      "result": "$\\text{Li}^+/\\text{Sr}^{2+}$ crimson · $\\text{Na}^+$ golden yellow · $\\text{K}^+$ lilac (blue cobalt glass!) · $\\text{Ca}^{2+}$ brick-red · $\\text{Ba}^{2+}$ apple-green · $\\text{Cu}^{2+}$ bluish-green · **$\\text{Be/Mg}$: NO colour!**"
+    },
+    {
+      "test": "Borax Bead Test — Oxidising (Cold / Hot)",
+      "procedure": "Heat $\\text{Na}_2\\text{B}_4\\text{O}_7\\cdot 10\\text{H}_2\\text{O}$ → glassy $\\text{NaBO}_2 + \\text{B}_2\\text{O}_3$ + salt",
+      "result": "**Cu**: sky-blue (green hot) · **Fe**: yellow (brown hot) · **Co**: deep blue · **Ni**: brown (violet hot) · **Mn**: amethyst/violet · **Cr**: green"
+    },
+    {
+      "test": "Borax Bead Test — Reducing (Cold)",
+      "procedure": "Inner luminous flame ($\\text{C/CO}$ reduces oxide)",
+      "result": "**Cu**: opaque red (Cu) · **Fe**: bottle-green ($\\text{Fe}^{2+}$) · **Co**: deep blue (unchanged!) · **Ni**: grey/opaque (Ni) · **Mn**: colourless · **Cr**: green"
+    },
+    {
+      "test": "Charcoal Cavity + Na₂CO₃",
+      "procedure": "Blowpipe reducing flame on charcoal block",
+      "result": "Beads: **Pb** soft grey (marks paper) · **Ag** bright white · **Cu** red flakes · **Sn** white malleable · Incrustation: **ZnO** yellow hot/white cold"
+    },
+    {
+      "test": "Cobalt Nitrate Test (Ash)",
+      "procedure": "Moisten white charcoal residue w/ $\\text{Co(NO}_3)_2$ & heat",
+      "result": "**$\\text{Al}^{3+}$** = blue (Thenard's blue $\\text{CoO}\\cdot\\text{Al}_2\\text{O}_3$) · **$\\text{Zn}^{2+}$** = green (Rinmann's green $\\text{CoO}\\cdot\\text{ZnO}$) · **$\\text{Mg}^{2+}$** = pink"
+    },
+    {
+      "test": "OS & Soda Extract Prep",
+      "procedure": "Strict solvent order for cations; $\\text{Na}_2\\text{CO}_3$ boil for anions",
+      "result": "Cations OS: **cold $\\text{H}_2\\text{O}$ → hot $\\text{H}_2\\text{O}$ → dil. $\\text{HCl}$ → conc. $\\text{HCl}$**. Anions: boil salt + **1:3 $\\text{Na}_2\\text{CO}_3$** in water → filter (keeps all anions soluble as $\\text{Na}^+$ salts, removes interfering cations!)."
+    },
+    {
+      "test": "Common-Ion & Kₛₚ Principle",
+      "procedure": "Why cations split cleanly into Grps II → III → IV → V",
+      "result": "Grp II ($\\text{HCl}$ suppresses $\\text{H}_2\\text{S} \\implies$ low $[\\text{S}^{2-}]$, only low-$K_{sp}$ sulphides ppt). Grp III ($\\text{NH}_4\\text{Cl}$ suppresses $\\text{NH}_4\\text{OH} \\implies$ low $[\\text{OH}^-]$, avoids $\\text{Mg(OH)}_2$!). Grp IV ($\\text{NH}_4\\text{OH}$ boosts $[\\text{S}^{2-}]$!)."
+    }
+  ],
+  "saltDistinctions": [
+    {
+      "pair": "$\\text{CO}_3^{2-}$ vs $\\text{HCO}_3^-$",
+      "test": "Cold $\\text{MgSO}_4$ or phenolphthalein",
+      "obs": "$\\text{CO}_3^{2-}$ gives **white ppt cold** (pink w/ phph); $\\text{HCO}_3^-$ gives ppt only on **boiling** (colourless w/ phph)!"
+    },
+    {
+      "pair": "$\\text{CO}_3^{2-}$ vs $\\text{SO}_3^{2-}$",
+      "test": "Acidified $\\text{K}_2\\text{Cr}_2\\text{O}_7$ paper",
+      "obs": "$\\text{SO}_3^{2-}$ turns dichromate **green** ($\\text{SO}_2$); $\\text{CO}_3^{2-}$ has **no effect** (both turn lime water milky!)."
+    },
+    {
+      "pair": "$\\text{SO}_3^{2-}$ vs $\\text{SO}_4^{2-}$",
+      "test": "$\\text{BaCl}_2$ + dil. $\\text{HCl}$",
+      "obs": "$\\text{BaSO}_3$ **dissolves** in dil. HCl (smell of $\\text{SO}_2$); $\\text{BaSO}_4$ stays **insoluble** even in conc. HCl!"
+    },
+    {
+      "pair": "$\\text{NO}_2^-$ vs $\\text{NO}_3^-$",
+      "test": "dil. $\\text{H}_2\\text{SO}_4$ & $\\text{KMnO}_4$",
+      "obs": "$\\text{NO}_2^-$ gives brown fumes with **dilute** acid & decolourises $\\text{KMnO}_4$; $\\text{NO}_3^-$ needs **conc.** acid (+ Cu)."
+    },
+    {
+      "pair": "$\\text{Cl}^-$ vs $\\text{Br}^-$ vs $\\text{I}^-$",
+      "test": "$\\text{AgNO}_3$ + $\\text{NH}_4\\text{OH}$ / Layer test",
+      "obs": "AgCl white (**sol.**), AgBr pale-yel (**partial**), AgI yellow (**insol.**). Layer ($\\text{CCl}_4$): $\\text{Br}_2$ orange-brown, $\\text{I}_2$ violet."
+    },
+    {
+      "pair": "$\\text{Fe}^{2+}$ vs $\\text{Fe}^{3+}$",
+      "test": "$\\text{KSCN}$ / $\\text{K}_4$ & $\\text{K}_3[\\text{Fe(CN)}_6]$",
+      "obs": "$\\text{Fe}^{3+}$: blood-red ($\\text{KSCN}$) & Prussian blue ($\\text{K}_4$); $\\text{Fe}^{2+}$: **no red** w/ KSCN, Turnbull's blue w/ $\\text{K}_3$."
+    },
+    {
+      "pair": "$\\text{AgCl}$ vs $\\text{PbCl}_2$ vs $\\text{Hg}_2\\text{Cl}_2$",
+      "test": "Hot $\\text{H}_2\\text{O}$ then $\\text{NH}_4\\text{OH}$",
+      "obs": "$\\text{PbCl}_2$ **sol. hot $\\text{H}_2\\text{O}$**; $\\text{AgCl}$ **sol. $\\text{NH}_4\\text{OH}$**; $\\text{Hg}_2\\text{Cl}_2$ turns **black** w/ $\\text{NH}_4\\text{OH}$!"
+    },
+    {
+      "pair": "$\\text{S}^{2-}$ vs $\\text{SO}_3^{2-}$",
+      "test": "Lead acetate paper / nitroprusside",
+      "obs": "$\\text{S}^{2-}$ turns Pb(OAc)₂ **black** & nitroprusside **violet**; $\\text{SO}_3^{2-}$ gives **no blackening**!"
+    }
+  ],
+  "orgElementalTests": [
+    {
+      "method": "Lassaigne — Nitrogen (N)",
+      "reagent": "SFE + $\\text{FeSO}_4$ (boil) + $\\text{FeCl}_3$ + conc. $\\text{HCl}$",
+      "result": "**Prussian blue** ppt $\\text{Fe}_4[\\text{Fe(CN)}_6]_3$",
+      "trap": "Fails for **hydrazine ($\\text{NH}_2\\text{NH}_2$)** & diazonium salts (no carbon → no $\\text{NaCN}$!)."
+    },
+    {
+      "method": "Lassaigne — Sulphur (S)",
+      "reagent": "SFE + $\\text{AcOH} + \\text{Pb(OAc)}_2$  OR  Na-nitroprusside",
+      "result": "**Black** $\\text{PbS}$ ppt  OR  **violet** $[\\text{Fe(CN)}_5\\text{NOS}]^{4-}$",
+      "trap": "Use freshly prepared nitroprusside; alkaline medium keeps violet stable."
+    },
+    {
+      "method": "Lassaigne — Both N + S",
+      "reagent": "SFE + $\\text{FeCl}_3$ (normal Na)",
+      "result": "**Blood-red** $[\\text{Fe(SCN)}]^{2+}$ (from $\\text{NaSCN}$!)",
+      "trap": "**Excess Na** breaks $\\text{NaSCN} \\to \\text{NaCN} + \\text{Na}_2\\text{S}$ (gives separate blue & violet, NOT red!)."
+    },
+    {
+      "method": "Lassaigne — Halogens (Cl, Br, I)",
+      "reagent": "SFE + **boil w/ conc. $\\text{HNO}_3$** + $\\text{AgNO}_3$",
+      "result": "AgCl white (sol. $\\text{NH}_3$) · AgBr pale-yel (partial) · AgI yel (insol.)",
+      "trap": "Must boil w/ $\\text{HNO}_3$ **first** to expel $\\text{HCN}$ & $\\text{H}_2\\text{S}$ (else false AgCN/Ag₂S ppt!)."
+    },
+    {
+      "method": "Lassaigne — Phosphorus (P)",
+      "reagent": "Fuse w/ $\\text{Na}_2\\text{O}_2$ → boil $\\text{HNO}_3$ + $((\\text{NH}_4)_2\\text{MoO}_4)$",
+      "result": "**Canary yellow** $((\\text{NH}_4)_3\\text{PO}_4\\cdot 12\\text{MoO}_3)$",
+      "trap": "Confirming $P$ uses oxidation to phosphate $\\text{PO}_4^{3-}$, same as inorganic Grp C!"
+    },
+    {
+      "method": "Beilstein Test (Halogens)",
+      "reagent": "Heat organic sample on clean Cu wire in flame",
+      "result": "**Green/bluish-green** flame (volatile $\\text{CuX}_2$)",
+      "trap": "False positive for **urea, thiourea & pyridine** (form volatile Cu-complexes!); fails for **F** ($\text{CuF}_2$ non-volatile)!"
+    },
+    {
+      "method": "Liebig's Method (%C, %H)",
+      "reagent": "Combust w/ $\\text{CuO}$ → weigh $\\text{CO}_2$ (KOH) & $\\text{H}_2\\text{O}$ (anhyd. $\\text{CaCl}_2$)",
+      "result": "$\\%C = \\frac{12}{44}\\frac{m_{\\text{CO}_2}}{m}\\times 100$ · $\\%H = \\frac{2}{18}\\frac{m_{\\text{H}_2\\text{O}}}{m}\\times 100$",
+      "trap": "If N/S/X present, pass gases over reduced Cu gauze / $\\text{PbCrO}_4$ to absorb $\\text{NO}_x$/$\\text{SO}_2$."
+    },
+    {
+      "method": "Dumas vs Kjeldahl (%N)",
+      "reagent": "Dumas: $\\text{CuO} \\to \\text{N}_2$ · Kjeldahl: $\\text{H}_2\\text{SO}_4 \\to (\\text{NH}_4)_2\\text{SO}_4 \\to \\text{NH}_3$",
+      "result": "Dumas: $\\frac{28}{22400}\\frac{V_{\\text{STP}}}{m}\\times 100$ · Kjeldahl: $\\frac{1.4\\times N\\times V}{m}$",
+      "trap": "**Kjeldahl FAILS** for **$-\\text{NO}_2$, azo ($-\\text{N=N}-$), & ring-N (pyridine/quinoline)**! Dumas works on ALL!"
+    },
+    {
+      "method": "Carius Method (%X, %S, %P)",
+      "reagent": "Fuming $\\text{HNO}_3$ in sealed tube (+ $\\text{AgNO}_3$ for X, $\\text{BaCl}_2$ for S)",
+      "result": "$\\%X = \\frac{M_X}{M_{\\text{AgX}}}\\frac{m_{\\text{AgX}}}{m}\\times 100$ · $\\%S = \\frac{32}{233}\\frac{m_{\\text{BaSO}_4}}{m}\\times 100$",
+      "trap": "For P, weigh $\\text{Mg}_2\\text{P}_2\\text{O}_7$ ($\\frac{62}{222}\\frac{m_2}{m}\\times 100$) or amm. phosphomolybdate."
+    }
+  ],
+  "orgFunctionalTests": [
+    {
+      "group": "Unsaturation ($C=C$, $C\\equiv C$)",
+      "test": "Baeyer's (cold dil. alk. $\\text{KMnO}_4$) · $\\text{Br}_2/\\text{CCl}_4$",
+      "obs": "Purple → colourless (+ brown $\\text{MnO}_2$) · Orange $\\text{Br}_2$ decolourises",
+      "trap": "Aldehydes also decolourise Baeyer's! Benzene fails both; terminal alkynes give white ppt w/ Tollens' & red w/ $\\text{Cu}_2\\text{Cl}_2$."
+    },
+    {
+      "group": "Alcoholic $-\\text{OH}$",
+      "test": "Na metal · **CAN** (ceric amm. nitrate) · **Lucas** · **Victor–Meyer**",
+      "obs": "Na: $\\text{H}_2$ bubbles · CAN: **red** · Lucas cloudiness: **$3^\\circ$ instant, $2^\\circ$ 5 min, $1^\\circ$ none/heat** · VM: $1^\\circ$ red, $2^\\circ$ blue, $3^\\circ$ colourless!",
+      "trap": "Allylic/benzylic $1^\\circ$ alcohols turn Lucas cloudy **instantly** (stable $C^+$!)."
+    },
+    {
+      "group": "Phenolic $-\\text{OH}$",
+      "test": "Neutral $\\text{FeCl}_3$ · **Liebermann's** · $\\text{Br}_2/\\text{H}_2\\text{O}$",
+      "obs": "$\\text{FeCl}_3$: **violet/blue/green** · Liebermann: red → blue on NaOH · $\\text{Br}_2/\\text{H}_2\\text{O}$: **white** 2,4,6-tribromophenol ppt",
+      "trap": "Does NOT react w/ $\\text{NaHCO}_3$ (distinguishes from $-\\text{COOH}$ — except **picric acid**!)."
+    },
+    {
+      "group": "Aldehyde vs Ketone (Both)",
+      "test": "**2,4-DNP** (Brady's) · **$\\text{NaHSO}_3$**",
+      "obs": "2,4-DNP: **yellow/orange/red** hydrazone ppt · $\\text{NaHSO}_3$: white crystalline adduct",
+      "trap": "Sterically hindered ketones ($\\text{Ph}_2\\text{CO}$, 3-pentanone) **fail** $\\text{NaHSO}_3$!"
+    },
+    {
+      "group": "Aldehyde ($-\\text{CHO}$)",
+      "test": "**Tollens'** · **Fehling's / Benedict's** · **Schiff's**",
+      "obs": "Tollens': **silver mirror** · Fehling's: **brick-red $\\text{Cu}_2\\text{O}$** · Schiff's: restores **pink/magenta**",
+      "trap": "**PhCHO** passes Tollens' & Schiff's (slow) but **FAILS Fehling's**! HCOOH & α-hydroxy ketones pass Tollens'!"
+    },
+    {
+      "group": "Methyl Ketone / $CH_3CH(OH)-$",
+      "test": "**Iodoform** ($\\text{I}_2 + \\text{NaOH}$) · **Sodium nitroprusside** (ketones)",
+      "obs": "Iodoform: **yellow $\\text{CHI}_3$** crystals · Ketones + Na-nitroprusside/NaOH → **wine-red**",
+      "trap": "Acetaldehyde, ethanol & 2-alkanols **PASS** iodoform; methanol, propanal & 3-pentanone **FAIL**!"
+    },
+    {
+      "group": "Carboxylic Acid ($-\\text{COOH}$)",
+      "test": "**$\\text{NaHCO}_3$** · Esterification (EtOH + conc. $\\text{H}_2\\text{SO}_4$)",
+      "obs": "Brisk $\\text{CO}_2$ effervescence (from $\\text{HCO}_3^-$, NOT $-\\text{COOH}$!) · Fruity ester smell",
+      "trap": "**Picric acid** (2,4,6-trinitrophenol) & $-\\text{SO}_3\\text{H}$ acids also pass $\\text{NaHCO}_3$!"
+    },
+    {
+      "group": "Ester ($-\\text{COOR}$)",
+      "test": "Hydroxamic acid ($\\text{NH}_2\\text{OH}/\\text{NaOH}$, then $\\text{FeCl}_3$)",
+      "obs": "Deep **wine-red / violet** ferric hydroxamate complex",
+      "trap": "Esters are neutral to litmus & $\\text{NaHCO}_3$; acid chlorides & anhydrides also give hydroxamic test."
+    },
+    {
+      "group": "$1^\\circ$ Amine ($-\\text{NH}_2$)",
+      "test": "**Carbylamine** ($\\text{CHCl}_3$ + alc. KOH) · **Azo dye** (aromatic only)",
+      "obs": "Foul isocyanide odour (both aliph. & arom.) · Aromatic: $\\text{NaNO}_2/\\text{HCl}$ (0–5°C) + β-naphthol → **scarlet-red dye**!",
+      "trap": "ONLY $1^\\circ$ amines pass Carbylamine; **ONLY aromatic $1^\\circ$** amines give stable diazo scarlet dye!"
+    },
+    {
+      "group": "$1^\\circ / 2^\\circ / 3^\\circ$ Amine Split",
+      "test": "**Hinsberg** ($\\text{PhSO}_2\\text{Cl}$ + KOH)",
+      "obs": "$1^\\circ$: ppt **SOLUBLE** in KOH · $2^\\circ$: ppt **INSOLUBLE** in KOH · $3^\\circ$: **no reaction** (dissolves in HCl)",
+      "trap": "$1^\\circ$ sulphonamide still has an acidic N–H, allowing KOH salt formation!"
+    },
+    {
+      "group": "Amide ($-\\text{CONH}_2$)",
+      "test": "Boil w/ **NaOH** · Hydroxamic acid",
+      "obs": "Evolves **$\\text{NH}_3$ gas** (turns red litmus blue; white fumes w/ HCl)",
+      "trap": "$\\text{NH}_4^+$ salts evolve $\\text{NH}_3$ even on **gentle warming**; amides need **vigorous boiling**!"
+    },
+    {
+      "group": "Nitro ($-\\text{NO}_2$)",
+      "test": "**Mulliken–Baker** (Zn + $\\text{NH}_4\\text{Cl}$ → $\\text{ArNHOH}$ + Tollens')",
+      "obs": "Grey/black **Ag mirror** (hydroxylamine reduces Tollens'!)",
+      "trap": "Be careful: don't confuse with aldehydes (nitro has NO $-\\text{CHO}$ & fails 2,4-DNP!)."
+    },
+    {
+      "group": "Carbohydrates (12th CBSE)",
+      "test": "**Molisch** · **Barfoed's** · **Seliwanoff's** · **Iodine**",
+      "obs": "Molisch: **violet ring** (all carbs) · Barfoed's: red **fast** for mono- vs slow di-saccharides · Seliwanoff: **cherry-red** ketose (fructose) · $\\text{I}_2$: blue (starch)",
+      "trap": "**Sucrose** is NON-reducing (fails Tollens'/Fehling's!); maltose & lactose are reducing!"
+    },
+    {
+      "group": "Proteins & Amino Acids (12th)",
+      "test": "**Biuret** ($\\text{CuSO}_4 + \\text{NaOH}$) · **Xanthoproteic** (conc. $\\text{HNO}_3$) · **Ninhydrin**",
+      "obs": "Biuret: **violet** (≥2 peptide bonds) · Xanthoproteic: **yellow** (Tyr/Trp/Phe aromatic ring) · Ninhydrin: **Ruhemann's purple**",
+      "trap": "Free amino acids (no peptide bond) & dipeptides (1 bond) **FAIL Biuret**! Proline gives yellow w/ ninhydrin."
+    }
+  ],
+  "orgPurification": [
+    {
+      "method": "Sublimation",
+      "when": "Volatile solid + non-volatile impurity",
+      "ex": "Camphor, naphthalene, benzoic acid, anthracene, $\\text{I}_2$"
+    },
+    {
+      "method": "Crystallisation",
+      "when": "Solubility difference in suitable solvent",
+      "ex": "Sugar + salt; benzoic acid from hot water"
+    },
+    {
+      "method": "Simple Distillation",
+      "when": "Liquids with $\\Delta T_b > 25\\text{–}30^\\circ\\text{C}$",
+      "ex": "Chloroform ($61^\\circ$) + aniline ($184^\\circ$)"
+    },
+    {
+      "method": "Fractional Distillation",
+      "when": "Close boiling liquids ($\\Delta T_b < 25^\\circ\\text{C}$)",
+      "ex": "Crude oil fractions, ethanol + methanol"
+    },
+    {
+      "method": "Reduced-Pressure Dist.",
+      "when": "Decomposes at or below normal BP",
+      "ex": "**Glycerol** from spent lye in soap industry"
+    },
+    {
+      "method": "Steam Distillation",
+      "when": "Steam-volatile & **water-immiscible**",
+      "ex": "**Aniline** + water, $o$-nitrophenol vs $p$-nitrophenol"
+    },
+    {
+      "method": "Chromatography",
+      "when": "Micro-mixtures / pigments ($R_f = d_{\\text{solute}}/d_{\\text{solvent}}$)",
+      "ex": "Column/TLC (adsorption) · Paper (partition)"
     }
   ]
 }

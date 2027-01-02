@@ -457,79 +457,195 @@
     },
 
     saltanalysis: {
-      title: "Salt Analysis: Group Precipitates & Flame Lab",
-      summary: "Switch between live Bunsen flame colors and exact Cation Group I–V precipitate colors in the test tube!",
+      title: "Salt Analysis: Flames, Cations 0–VI, Anions A–C & Borax Bead",
+      summary: "Complete 11th & 12th CBSE + JEE salt analysis lab: live Bunsen flames, Group 0–VI cation precipitates, Anion A–C reagents & Borax bead oxidising/reducing colours!",
       modes: [
-        { id: "mode", label: "Test", value: "flame", options: [["flame", "🔥 Flame Test"], ["group", "🧪 Group Reagents"]] },
+        { id: "mode", label: "Test", value: "flame", options: [
+          ["flame", "🔥 Flame"],
+          ["group", "🧪 Cations 0–VI"],
+          ["anion", "🧫 Anions A–C"],
+          ["bead", "💎 Borax Bead"],
+        ]},
         { id: "ion", label: "Sample", value: "cu", options: [
-          ["li", "Li⁺ / Sr²⁺"], ["na", "Na⁺"], ["k", "K⁺"], ["ca", "Ca²⁺"], ["ba", "Ba²⁺"], ["cu", "Cu²⁺"],
+          ["li", "Li⁺/Sr²⁺"], ["na", "Na⁺"], ["k", "K⁺"], ["ca", "Ca²⁺"], ["ba", "Ba²⁺"], ["cu", "Cu²⁺"],
         ]},
       ],
       presets: [
         { label: "Apple Green (Ba²⁺)", set: { mode: "flame", ion: "ba" } },
-        { label: "Golden Yellow (Na⁺)", set: { mode: "flame", ion: "na" } },
-        { label: "Lilac (K⁺)", set: { mode: "flame", ion: "k" } },
+        { label: "Cations 0–VI", set: { mode: "group" } },
+        { label: "Anions A–C", set: { mode: "anion" } },
+        { label: "Borax Bead", set: { mode: "bead" } },
       ],
-      tip: "<b>Classic Group Order:</b> I (dil. HCl) → II (H₂S + HCl) → III (NH₄OH + NH₄Cl) → IV (H₂S + NH₄OH) → V ((NH₄)₂CO₃). Remember <b>Pb²⁺</b> shows up in BOTH Group I (white PbCl₂) &amp; II (black PbS)!",
+      tip: "<b>Classic Separation:</b> 0 (NaOH/Nessler's) → I (dil. HCl) → II (H₂S+HCl) → III (NH₄OH+NH₄Cl) → IV (H₂S+NH₄OH) → V ((NH₄)₂CO₃) → VI (Na₂HPO₄ → Mg²⁺). Remove interfering PO₄³⁻, C₂O₄²⁻, BO₃³⁻, F⁻ before Group III!",
       render(ctx, { w, h, P }, st) {
-        if (st.params.mode === "flame") {
+        const mode = st.params.mode;
+        const compact = w < 480;
+        if (mode === "flame") {
           const flames = {
             li: { col: "#dc2626", glow: "#ef4444", name: "Crimson Red", nm: "671 nm (Li⁺ / Sr²⁺)" },
             na: { col: "#f59e0b", glow: "#fde047", name: "Golden Yellow", nm: "589 nm (Na⁺)" },
-            k:  { col: "#a855f7", glow: "#e9d5ff", name: "Lilac / Violet", nm: "766 nm (K⁺)" },
+            k:  { col: "#a855f7", glow: "#e9d5ff", name: "Lilac / Violet", nm: "766 nm (K⁺ · cobalt glass)" },
             ca: { col: "#ea580c", glow: "#fb923c", name: "Brick Red", nm: "622 nm (Ca²⁺)" },
             ba: { col: "#22c55e", glow: "#86efac", name: "Apple Green", nm: "524 nm (Ba²⁺)" },
             cu: { col: "#06b6d4", glow: "#2dd4bf", name: "Bluish Green", nm: "510 nm (Cu²⁺)" },
           };
-          const f = flames[st.params.ion];
-          const cx = w * 0.36, base = h - 38;
-          // Bunsen burner base
-          draw.rect(ctx, cx, base - 26, 22, 52, "#64748b", P.ink, 4);
-          draw.rect(ctx, cx, base, 76, 12, "#475569", P.ink, 4);
-          // Flickering coloured flame
-          const sway = Math.sin(st.t * 8) * 5;
-          draw.glow(ctx, cx, base - 108, 90, f.glow, 0.36);
+          const f = flames[st.params.ion] || flames.cu;
+          const cx = compact ? w * 0.27 : w * 0.34;
+          const base = h - (compact ? 32 : 38);
+          draw.rect(ctx, cx, base - 24, compact ? 18 : 22, compact ? 44 : 52, "#64748b", P.ink, 4);
+          draw.rect(ctx, cx, base, compact ? 58 : 76, 11, "#475569", P.ink, 4);
+          const sway = Math.sin(st.t * 8) * (compact ? 3.5 : 5);
+          const fh = compact ? 118 : 158;
+          draw.glow(ctx, cx, base - fh * 0.65, compact ? 62 : 90, f.glow, 0.36);
           ctx.save(); ctx.fillStyle = f.col; ctx.beginPath();
-          ctx.moveTo(cx - 28, base - 52);
-          ctx.quadraticCurveTo(cx - 34, base - 115, cx + sway, base - 178);
-          ctx.quadraticCurveTo(cx + 34, base - 115, cx + 28, base - 52);
+          ctx.moveTo(cx - (compact ? 21 : 28), base - 46);
+          ctx.quadraticCurveTo(cx - (compact ? 26 : 34), base - fh * 0.72, cx + sway, base - fh);
+          ctx.quadraticCurveTo(cx + (compact ? 26 : 34), base - fh * 0.72, cx + (compact ? 21 : 28), base - 46);
           ctx.closePath(); ctx.fill(); ctx.restore();
-          ctx.save(); ctx.fillStyle = f.glow; ctx.globalAlpha = 0.7; ctx.beginPath();
-          ctx.moveTo(cx - 14, base - 54);
-          ctx.quadraticCurveTo(cx - 16, base - 95, cx + sway * 0.6, base - 134);
-          ctx.quadraticCurveTo(cx + 16, base - 95, cx + 14, base - 54);
+          ctx.save(); ctx.fillStyle = f.glow; ctx.globalAlpha = 0.72; ctx.beginPath();
+          ctx.moveTo(cx - (compact ? 11 : 14), base - 48);
+          ctx.quadraticCurveTo(cx - (compact ? 12 : 16), base - fh * 0.56, cx + sway * 0.6, base - fh * 0.74);
+          ctx.quadraticCurveTo(cx + (compact ? 12 : 16), base - fh * 0.56, cx + (compact ? 11 : 14), base - 48);
           ctx.closePath(); ctx.fill(); ctx.restore();
-          // Info card right
-          draw.rect(ctx, w * 0.72, h * 0.50, w * 0.42, 120, P.bgAlt, f.col, 14);
-          draw.label(ctx, f.name, w * 0.72, h * 0.50 - 20, f.col, 19, "center", "700");
-          draw.label(ctx, f.nm, w * 0.72, h * 0.50 + 8, P.ink, 12.5, "center", "600");
-          draw.label(ctx, "Note: Be²⁺ & Mg²⁺ give NO flame colour!", w * 0.72, h * 0.50 + 34, P.muted, 10, "center", "600");
+          const cardX = compact ? w * 0.69 : w * 0.71;
+          const cardW = compact ? w * 0.56 : w * 0.44;
+          draw.rect(ctx, cardX, h * 0.50, cardW, compact ? 108 : 122, P.bgAlt, f.col, 14);
+          draw.label(ctx, f.name, cardX, h * 0.50 - 20, f.col, compact ? 15 : 19, "center", "700");
+          draw.label(ctx, f.nm, cardX, h * 0.50 + 6, P.ink, compact ? 10 : 12, "center", "600");
+          draw.label(ctx, "Be²⁺ & Mg²⁺: NO flame colour!", cardX, h * 0.50 + 30, P.muted, compact ? 9 : 10, "center", "600");
           st.memo = { mode: "flame", f };
-        } else {
+        } else if (mode === "group") {
           const groups = [
-            ["Grp I",  "dil. HCl",          "#f8fafc", "Ag⁺, Pb²⁺, Hg₂²⁺ (White)"],
-            ["Grp II", "H₂S + HCl",         "#1e293b", "Pb²⁺, Cu²⁺ (Black) · Cd²⁺ (Yel)"],
-            ["Grp III","NH₄OH + NH₄Cl",     "#9a3412", "Fe³⁺ (Red-brn) · Al³⁺ (White)"],
-            ["Grp IV", "H₂S + NH₄OH",       "#cbd5e1", "Zn²⁺ (Dirty wht) · Mn²⁺ (Buff)"],
-            ["Grp V",  "(NH₄)₂CO₃",         "#e2e8f0", "Ba²⁺, Sr²⁺, Ca²⁺ (White)"],
+            ["Grp 0", "NaOH+Δ", "#92400e", "NH₄⁺", "Brown (Nessler)"],
+            ["Grp I", "dil. HCl", "#f8fafc", "Ag, Pb, Hg₂", "White Cl⁻"],
+            ["Grp II", "H₂S+HCl", "#1e293b", "Cu, Pb, Hg, Cd", "Blk / Yel S²⁻"],
+            ["Grp III", "NH₄OH/Cl", "#9a3412", "Fe, Al, Cr", "Red/Wht/Grn"],
+            ["Grp IV", "H₂S/OH⁻", "#cbd5e1", "Zn, Mn, Ni, Co", "Wht/Buf/Blk"],
+            ["Grp V–VI", "CO₃/PO₄", "#e2e8f0", "Ba,Sr,Ca · Mg", "White ppt"],
           ];
-          const cw = (w - 60) / 5;
-          groups.forEach(([g, reg, col, ions], i) => {
-            const x = 30 + i * cw + cw / 2;
-            draw.rect(ctx, x, h * 0.46, 46, 126, P.bgAlt, P.axis, 18);
-            draw.rect(ctx, x, h * 0.46 + 44, 40, 34, col, P.soft, 6);
-            draw.label(ctx, g, x, 38, P.ink, 12, "center", "700");
-            draw.label(ctx, reg, x, 54, P.primary, 9.2, "center", "700");
-            draw.label(ctx, ions.split("·")[0], x, h - 42, P.muted, 8.8, "center", "600");
-            if (ions.includes("·")) draw.label(ctx, ions.split("·")[1], x, h - 28, P.muted, 8.8, "center", "600");
-          });
+          if (compact) {
+            // 2 columns x 3 rows — zero horizontal overlap even on 320px phones!
+            const padX = 12, gap = 8;
+            const cw = (w - padX * 2 - gap) / 2;
+            const ch = (h - 32 - gap * 2) / 3;
+            groups.forEach(([g, reg, col, ions, ppt], i) => {
+              const colIdx = i % 2, rowIdx = Math.floor(i / 2);
+              const cx = padX + colIdx * (cw + gap) + cw / 2;
+              const cy = 16 + rowIdx * (ch + gap) + ch / 2;
+              draw.rect(ctx, cx, cy, cw, ch, P.bgAlt, P.axis, 10);
+              draw.rect(ctx, cx - cw / 2 + 18, cy, 18, ch - 18, col, P.soft, 6);
+              draw.label(ctx, `${g} · ${reg}`, cx - cw / 2 + 34, cy - 11, P.ink, 9.6, "left", "700");
+              draw.label(ctx, ions, cx - cw / 2 + 34, cy + 4, P.primary, 8.8, "left", "700");
+              draw.label(ctx, ppt, cx - cw / 2 + 34, cy + 18, P.muted, 8.2, "left", "600");
+            });
+          } else {
+            const pad = 20, cw = (w - pad * 2) / 6;
+            const tubeH = Math.min(126, h - 115);
+            groups.forEach(([g, reg, col, ions, ppt], i) => {
+              const x = pad + i * cw + cw / 2;
+              draw.rect(ctx, x, h * 0.45, 40, tubeH, P.bgAlt, P.axis, 16);
+              draw.rect(ctx, x, h * 0.45 + tubeH * 0.28, 34, 32, col, P.soft, 6);
+              draw.label(ctx, g, x, 26, P.ink, 11.2, "center", "700");
+              draw.label(ctx, reg, x, 42, P.primary, 8.8, "center", "700");
+              draw.label(ctx, ions, x, h - 38, P.ink, 8.5, "center", "700");
+              draw.label(ctx, ppt, x, h - 22, P.muted, 8.2, "center", "600");
+            });
+          }
           st.memo = { mode: "group" };
+        } else if (mode === "anion") {
+          const cards = [
+            { t: "Group A · dil. H₂SO₄", col: "#0284c7", rows: [
+              "CO₃²⁻ → CO₂ (lime milky)",
+              "S²⁻ → H₂S (Pb-Ac black)",
+              "SO₃²⁻ → SO₂ (Cr₂O₇²⁻ green)",
+              "NO₂⁻ → brown NO₂ (dil.!)",
+              "AcO⁻ → vinegar / red Fe³⁺",
+            ]},
+            { t: "Group B · conc. H₂SO₄", col: "#d97706", rows: [
+              "Cl⁻ → Chromyl CrO₂Cl₂ red",
+              "Br⁻ → Br₂ orange layer",
+              "I⁻ → I₂ violet layer",
+              "NO₃⁻ → Brown Ring (+1 Fe)",
+              "C₂O₄²⁻ → CO+CO₂ · KMnO₄",
+            ]},
+            { t: "Group C · Independent", col: "#16a34a", rows: [
+              "SO₄²⁻ → BaSO₄ white",
+              "  (insol. in conc. HCl!)",
+              "PO₄³⁻ → Amm. molybdate",
+              "  canary yellow ppt",
+              "Remove PO₄/Ox before Grp III",
+            ]},
+          ];
+          if (compact) {
+            const compactRows = [
+              { t: "Group A · dil. H₂SO₄", col: "#0284c7", l1: "CO₃²⁻ milky · S²⁻ black · SO₃²⁻ green", l2: "NO₂⁻ brown (dil.) · AcO⁻ vinegar/Fe³⁺" },
+              { t: "Group B · conc. H₂SO₄", col: "#d97706", l1: "Cl⁻ Chromyl · Br⁻ orange · I⁻ violet", l2: "NO₃⁻ Brown Ring · C₂O₄²⁻ KMnO₄" },
+              { t: "Group C · Independent", col: "#16a34a", l1: "SO₄²⁻ → BaSO₄ white (insol. HCl)", l2: "PO₄³⁻ → canary yellow molybdate" },
+            ];
+            const pad = 10, gap = 7;
+            const ch = (h - 20 - gap * 2) / 3;
+            compactRows.forEach((c, i) => {
+              const cy = 10 + i * (ch + gap) + ch / 2;
+              draw.rect(ctx, w / 2, cy, w - pad * 2, ch, P.bgAlt, c.col, 10);
+              draw.label(ctx, c.t, 20, cy - ch / 2 + 16, c.col, 9.8, "left", "800");
+              draw.label(ctx, c.l1, 20, cy + 3, P.ink, 8.6, "left", "600");
+              draw.label(ctx, c.l2, 20, cy + 18, P.muted, 8.4, "left", "600");
+            });
+          } else {
+            const pad = 16, gap = 12, cw = (w - pad * 2 - gap * 2) / 3;
+            cards.forEach((c, i) => {
+              const cx = pad + i * (cw + gap) + cw / 2;
+              draw.rect(ctx, cx, h / 2, cw, h - 36, P.bgAlt, c.col, 12);
+              draw.label(ctx, c.t, cx, 36, c.col, 11.2, "center", "800");
+              c.rows.forEach((line, j) => {
+                draw.label(ctx, line, pad + i * (cw + gap) + 12, 68 + j * 30, P.ink, 9.6, "left", "600");
+              });
+            });
+          }
+          st.memo = { mode: "anion" };
+        } else {
+          // Borax Bead Oxidising vs Reducing matrix
+          const beads = [
+            ["Cu²⁺", "#2563eb", "Blue", "#dc2626", "Opaque red"],
+            ["Fe²⁺/³⁺", "#eab308", "Yellow", "#16a34a", "Bottle grn"],
+            ["Co²⁺", "#1d4ed8", "Deep blue", "#1d4ed8", "Deep blue"],
+            ["Ni²⁺", "#92400e", "Brown", "#64748b", "Grey opaq."],
+            ["Mn²⁺", "#9333ea", "Violet", "#e2e8f0", "Colourless"],
+            ["Cr³⁺", "#15803d", "Green", "#15803d", "Green"],
+          ];
+          draw.label(ctx, "Borax Bead (cold): Oxidising vs Reducing Flame", w / 2, 24, P.ink, compact ? 11 : 13, "center", "800");
+          const top = 46, rowH = (h - top - 14) / beads.length;
+          const xIon = compact ? 22 : 42;
+          const xOx = compact ? w * 0.42 : w * 0.40;
+          const xRd = compact ? w * 0.77 : w * 0.74;
+          draw.label(ctx, "OXIDISING", xOx, 40, P.primary, compact ? 8.2 : 9.4, "center", "700");
+          draw.label(ctx, "REDUCING", xRd, 40, P.muted, compact ? 8.2 : 9.4, "center", "700");
+          beads.forEach(([ion, c1, n1, c2, n2], i) => {
+            const y = top + i * rowH + rowH / 2 + 4;
+            draw.label(ctx, ion, xIon, y + 3, P.ink, compact ? 10 : 11.5, "left", "800");
+            ctx.save();
+            ctx.fillStyle = c1; ctx.beginPath(); ctx.arc(xOx - (compact ? 26 : 36), y, compact ? 7.5 : 9, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = P.axis; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(xRd - (compact ? 26 : 36), y, compact ? 7.5 : 9, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = P.axis; ctx.lineWidth = 1; ctx.stroke();
+            ctx.restore();
+            draw.label(ctx, n1, xOx - (compact ? 14 : 20), y + 3, P.ink, compact ? 8.6 : 10, "left", "600");
+            draw.label(ctx, n2, xRd - (compact ? 14 : 20), y + 3, P.ink, compact ? 8.6 : 10, "left", "600");
+          });
+          st.memo = { mode: "bead" };
         }
       },
       readout(st) {
-        return st.memo.mode === "flame"
-          ? { metrics: [["Flame Colour", st.memo.f.name, "accent"], ["Emission", st.memo.f.nm]], formula: `Be &amp; Mg have high IE₁ → <b>NO visible flame colour</b> (common JEE trap!)` }
-          : { formula: `<b>Group II</b> uses acidic H₂S (low [S²⁻] via common-ion effect); <b>Group IV</b> uses basic H₂S (high [S²⁻])!` };
+        if (st.memo.mode === "flame") {
+          return { metrics: [["Flame Colour", st.memo.f.name, "accent"], ["Emission", st.memo.f.nm]], formula: `Be²⁺ &amp; Mg²⁺ have high IE₁ → <b>NO visible flame colour</b> (common JEE trap!)` };
+        }
+        if (st.memo.mode === "anion") {
+          return { formula: `<b>CO₃²⁻ vs SO₃²⁻:</b> Both turn lime water milky — test K₂Cr₂O₇ paper (only SO₂ turns it <b>green</b>!). <b>Chromyl Chloride fails</b> for covalent AgCl, HgCl₂, PbCl₂, SnCl₄!` };
+        }
+        if (st.memo.mode === "bead") {
+          return { formula: `<b>Co²⁺ stays deep blue</b> in BOTH flames; <b>Cu²⁺</b> flips blue → red metal; <b>Mn²⁺</b> flips violet → colourless!` };
+        }
+        return { formula: `<b>Group II</b>: acidic H₂S (low [S²⁻]); <b>Group III</b>: NH₄OH+NH₄Cl (low [OH⁻]); <b>Group IV</b>: basic H₂S (high [S²⁻]); <b>Group VI</b>: Mg(NH₄)PO₄!` };
       },
     },
   };
