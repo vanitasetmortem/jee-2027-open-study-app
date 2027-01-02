@@ -28,7 +28,7 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=77")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=78")
       .then(() => Promise.all([
         loadScriptOnce("./labs/challenges.js?v=66"),
         loadScriptOnce("./labs/physics.js?v=66"),
@@ -44,6 +44,18 @@ function ensureInteractiveLabs(onReady) {
   }
   if (onReady) labsPromise.then(onReady).catch(() => {});
   return labsPromise;
+}
+let studyEnrichPromise = null;
+function ensureStudyEnrich(onReady) {
+  if (window.JEE_STUDY_ENRICH) {
+    if (onReady) onReady(window.JEE_STUDY_ENRICH);
+    return Promise.resolve(window.JEE_STUDY_ENRICH);
+  }
+  if (!studyEnrichPromise) {
+    studyEnrichPromise = loadScriptOnce("./study-enrich.js?v=78").then(() => window.JEE_STUDY_ENRICH);
+  }
+  if (onReady) studyEnrichPromise.then(onReady).catch(() => {});
+  return studyEnrichPromise;
 }
 let math100Promise = null;
 function ensureMath100(onReady) {
@@ -87,9 +99,9 @@ const HB_LAB_COUNTS = {
   P2: 3, P3: 3, P4: 2, P5: 1, P6: 2, P7: 2, P8: 1, P9: 4,
   P10: 3, P11: 3, P12: 2, P13: 4, P14: 2, P15: 2, P16: 3,
   P17: 1, P18: 1, P19: 2, P23: 1, P24: 1, P25: 1, P26: 3, P27: 2,
-  C1: 1, C2: 2, C3: 2, C4: 1, C5: 1, C6: 2, C7: 2, C8: 1,
-  C9: 2, C10: 3, C11: 5, C12: 5, C13: 3, C14: 2, C15: 3, C16: 1,
-  C17: 1, C18: 2, C19: 1, C20: 3, C21: 1, C22: 4, C23: 3, C24: 4,
+  C1: 1, C2: 2, C3: 2, C4: 1, C5: 1, C6: 2, C7: 2, C8: 2,
+  C9: 2, C10: 3, C11: 5, C12: 6, C13: 3, C14: 2, C15: 3, C16: 1,
+  C17: 1, C18: 3, C19: 2, C20: 4, C21: 1, C22: 5, C23: 4, C24: 4,
   C25: 2, C26: 1,
   M1: 3, M2: 3, M3: 2, M4: 2, M5: 2, M6: 3, M7: 1, M8: 3,
   M9: 1, M10: 2, M11: 2, M12: 1, M13: 1, M14: 2, M15: 2,
@@ -714,12 +726,18 @@ function switchView(name, opts = {}) {
     name = "reader";
     readerMode = "chapter";
     if (ch) currentChapterId = ch.id;
-  } else if (name === "chem-pyq") {
-    name = "chem100";
-    opts = { ...opts, chem100Tab: "pyq" };
+  } else if (name === "phy100" || name === "chem100" || name === "math100" || name === "chem-pyq") {
+    const pfx = name === "phy100" ? "P" : name === "math100" ? "M" : "C";
+    const curCh = getActiveReaderChapter();
+    if (!curCh || !curCh.code?.startsWith(pfx)) {
+      const first = (DATA.chapters || []).find((c) => c.code?.startsWith(pfx));
+      if (first) currentChapterId = first.id;
+    }
+    name = "reader";
+    readerMode = "chapter";
   } else if (name === "vault") {
-    name = "chem100";
-    opts = { ...opts, chem100Tab: "vault" };
+    pracState.tab = "vault";
+    name = "practice";
   } else if (name === "marathon") {
     pracState.tab = "sprint";
     name = "practice";
@@ -743,9 +761,6 @@ function switchView(name, opts = {}) {
   });
   if (name === "hub") renderHub();
   if (name === "labs") renderLabsExplorer();
-  if (name === "phy100") renderPhy100View(opts.phy100Tab || null);
-  if (name === "chem100") renderChem100View(opts.chem100Tab || null);
-  if (name === "math100") renderMath100View(opts.math100Tab || null);
   if (name === "basics") renderBasicsView(opts.startDrill === true);
   if (name === "library") renderLibrary();
   if (name === "plan") renderPlan();
@@ -832,8 +847,9 @@ function base64ToUint8(b64) {
   return bytes;
 }
 
-async function getPdfDoc(name) {
-  if (pdfDocs[name]) return pdfDocs[name];
+async function getPdfDoc(name, forceNoWorker = false) {
+  const cacheKey = forceNoWorker ? `${name}::nw` : name;
+  if (pdfDocs[cacheKey]) return pdfDocs[cacheKey];
   if (!globalThis.JEE_PDFJS) {
     const pdfjsModule = await import("./lib/pdf.min.mjs");
     globalThis.JEE_PDFJS = pdfjsModule.default || pdfjsModule;
@@ -842,15 +858,34 @@ async function getPdfDoc(name) {
         new URL("./lib/pdf.worker.min.mjs", document.baseURI).href;
     }
   }
-  const src = name === "handbook" ? "./data/handbook-pdf.js" : "./data/weightage-pdf.js";
-  const varName = name === "handbook" ? "JEE_HANDBOOK_PDF_B64" : "JEE_WEIGHTAGE_PDF_B64";
-  if (!window[varName]) {
-    await loadScriptOnce(src);
+  const pdfUrl = name === "handbook" ? "./assets/handbook.pdf" : "./assets/weightage.pdf";
+  const workerOpts = forceNoWorker ? { disableWorker: true } : {};
+  try {
+    const task = globalThis.JEE_PDFJS.getDocument({
+      url: pdfUrl,
+      disableRange: true,
+      disableStream: true,
+      ...workerOpts,
+    });
+    const doc = await task.promise;
+    pdfDocs[cacheKey] = doc;
+    pdfDocs[name] = doc;
+    return doc;
+  } catch (urlErr) {
+    console.warn(`[PDF] Binary URL load failed for ${pdfUrl}, trying fallback:`, urlErr);
+    // Fallback to base64 script bundle (works on file:// or restricted servers)
+    const src = name === "handbook" ? "./data/handbook-pdf.js" : "./data/weightage-pdf.js";
+    const varName = name === "handbook" ? "JEE_HANDBOOK_PDF_B64" : "JEE_WEIGHTAGE_PDF_B64";
+    if (!window[varName]) {
+      await loadScriptOnce(src);
+    }
+    if (!window[varName]) throw urlErr;
+    const bytes = base64ToUint8(window[varName]);
+    const doc = await globalThis.JEE_PDFJS.getDocument({ data: bytes, ...workerOpts }).promise;
+    pdfDocs[cacheKey] = doc;
+    pdfDocs[name] = doc;
+    return doc;
   }
-  const bytes = base64ToUint8(window[varName]);
-  const task = globalThis.JEE_PDFJS.getDocument({ data: bytes });
-  pdfDocs[name] = await task.promise;
-  return pdfDocs[name];
 }
 
 async function renderPdfPage(pageNum, docName = currentDocName) {
@@ -957,7 +992,9 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const viewport = page.getViewport({ scale: clampedCssScale * dpr });
+    document.getElementById("pdfErrCard")?.remove();
     const canvas = document.getElementById("pdfCanvas");
+    if (canvas) canvas.style.display = "block";
     const ctx = canvas.getContext("2d");
     canvas.width = Math.floor(viewport.width);
     canvas.height = Math.floor(viewport.height);
@@ -974,7 +1011,51 @@ async function renderPdfPage(pageNum, docName = currentDocName) {
   } catch (err) {
     if (err?.name !== "RenderingCancelledException") {
       console.error("PDF render error:", err);
-      toast("Could not render PDF page. Ensure you are serving via HTTP.");
+      if (!renderPdfPage._retriedNoWorker) {
+        renderPdfPage._retriedNoWorker = true;
+        try {
+          const docNW = await getPdfDoc(docName, true);
+          const clampedNW = Math.max(1, Math.min(docNW.numPages, Number(pageNum) || 1));
+          const pageNW = await docNW.getPage(clampedNW);
+          const stageNW = document.getElementById("readerStage");
+          const availW = Math.max(280, Math.min((stageNW?.clientWidth || 720) - 48, 1080));
+          const baseVp = pageNW.getViewport({ scale: 1 });
+          const sc = Math.max(0.45, Math.min(2.6, availW / baseVp.width));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const vp = pageNW.getViewport({ scale: sc * dpr });
+          const cv = document.getElementById("pdfCanvas");
+          cv.style.display = "block";
+          cv.width = Math.floor(vp.width);
+          cv.height = Math.floor(vp.height);
+          cv.style.width = `${Math.floor(baseVp.width * sc)}px`;
+          cv.style.height = `${Math.floor(baseVp.height * sc)}px`;
+          await pageNW.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+          renderPdfPage._retriedNoWorker = false;
+          return;
+        } catch (nwErr) {
+          console.error("PDF no-worker retry failed:", nwErr);
+        }
+        renderPdfPage._retriedNoWorker = false;
+      }
+      const pdfWrap = document.getElementById("pdfCanvasWrap");
+      const cv = document.getElementById("pdfCanvas");
+      if (cv) cv.style.display = "none";
+      if (pdfWrap) {
+        document.getElementById("pdfErrCard")?.remove();
+        const rawUrl = docName === "handbook" ? "./assets/handbook.pdf" : "./assets/weightage.pdf";
+        const card = document.createElement("div");
+        card.id = "pdfErrCard";
+        card.className = "pdf-err-card";
+        card.innerHTML = `<h3>Couldn't display PDF inline</h3><p>${esc(err?.message || "Check connection or open the raw PDF directly.")}</p><div class="pdf-err-actions"><button type="button" class="btn-primary" id="pdfRetryBtn">Retry</button><a class="btn-subtle" href="${rawUrl}" target="_blank" rel="noopener" style="text-decoration:none">Open PDF ↗</a><a class="btn-subtle" href="${rawUrl}" download style="text-decoration:none">Download</a></div>`;
+        pdfWrap.appendChild(card);
+        document.getElementById("pdfRetryBtn")?.addEventListener("click", () => {
+          delete pdfDocs[docName];
+          delete pdfDocs[`${docName}::nw`];
+          card.remove();
+          renderPdfPage(pageNum, docName);
+        });
+      }
+      toast("Could not render PDF page — use Open PDF ↗ or Retry.");
     }
   } finally {
     loading.classList.add("hidden");
@@ -1256,11 +1337,14 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       `).join("")}
     </div>
 
+    <div id="chrEnrichQuick"></div>
+
     <nav class="chr-jump-bar" aria-label="Jump within chapter">
       ${labCount ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-labs">Interactive Models (${labCount})</button>` : ""}
       ${mnUnits.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-notes">Master Notes (${mnUnits.length})</button>` : ""}
       ${totalFormulas ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-formulas">Formulas (${totalFormulas})</button>` : ""}
       ${ncertChapters.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-concepts">Concepts &amp; Traps${totalTraps ? ` (${totalTraps})` : ""}</button>` : ""}
+      <button class="chr-jump-btn" id="chrJumpDriveBtn" data-chr-scroll="chr-sec-drive" style="display:none">Drive Notes &amp; Diagrams</button>
       ${chapterGuides.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-visualguide">Visual Guide${chapterGuides.length > 1 ? `s (${chapterGuides.length})` : ""}</button>` : ""}
       ${chemMatches.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-chempyq">Chem PYQ Patterns (${chemMatches.reduce((s, c) => s + (c.total || 0), 0)})</button>` : ""}
       ${hbCards.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-cards">Handbook Cards (${hbCards.length})</button>` : ""}
@@ -1360,6 +1444,8 @@ function renderChapterReader(ch, scrollSecIdx = null) {
         `).join("")}
       </section>
     ` : ""}
+
+    <div id="chrEnrichHost"></div>
 
     ${labCount ? `<div id="chrLabsHost"><section class="chr-section chr-labs-section" id="chr-sec-labs"><div class="sl-loading">Loading ${labCount} interactive Studio Lab${labCount > 1 ? "s" : ""}…</div></section></div>` : ""}
 
@@ -1494,6 +1580,29 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       }
     });
   }
+  ensureStudyEnrich((SE) => {
+    if (activeView !== "reader" || readerMode !== "chapter" || getActiveReaderChapter()?.id !== ch.id) return;
+    const host = document.getElementById("chrEnrichHost");
+    const quick = document.getElementById("chrEnrichQuick");
+    if (!host || !SE?.renderInto) return;
+    Promise.resolve(SE.renderInto(host, quick, ch, {
+      openLabInExplorer: (key) => {
+        if (typeof labsExplorerState !== "undefined") {
+          labsExplorerState.subject = "all";
+          labsExplorerState.filter = "all";
+          labsExplorerState.query = "";
+          labsExplorerState.activeKey = key;
+        }
+        switchView("labs");
+      },
+    })).then(() => {
+      const jumpBtn = document.getElementById("chrJumpDriveBtn");
+      if (jumpBtn) jumpBtn.style.display = document.getElementById("chr-sec-drive") ? "" : "none";
+      if (pendingReaderRestore && pendingReaderRestore.chId === ch.id) {
+        applyScrollForView("reader", pendingReaderRestore.y);
+      }
+    }).catch(() => {});
+  });
   document.getElementById("chrOpenGuideBtn")?.addEventListener("click", () => {
     document.getElementById("chr-sec-visualguide")?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -1895,16 +2004,14 @@ function renderHub() {
             <div class="hero-eyebrow">Google Synced · Chrome, Phone &amp; iPad</div>
             <h1 class="hero-title">JEE Main 2027 Study Studio</h1>
             <p class="hero-desc">
-              Everything unified inside <strong>Study</strong> — 474-page Master Handbook, <strong>54 unit notes</strong>, <strong>77 NCERT chapter notes</strong>, <strong>25 Chem PYQ guides (1,721 items)</strong>, and <strong>93 illustrated visual guides</strong> — plus 83 Drive PDFs and 2024–2026 NTA weightage rankings.
+              Everything unified inside <strong>Study</strong> — 474-page Master Handbook, <strong>54 unit notes</strong>, <strong>77 NCERT chapter notes</strong>, <strong>20 inline Drive SVGs &amp; tables</strong>, <strong>25 Chem PYQ guides (1,721 items)</strong>, <strong>93 illustrated visual guides</strong> &amp; <strong>125 interactive labs</strong> — plus <strong>Vault (780 Qs + 58 papers)</strong> inside Practice.
             </p>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="hubResumeBtn">
               <span>Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500;white-space:nowrap">· p.${state.lastPage || 3}</span> →</span>
             </button>
-            <button class="btn-subtle" data-go="phy100">Physics HQ (6 SVGs)</button>
-            <button class="btn-subtle" data-go="math100">Maths HQ (6 SVGs)</button>
-            <button class="btn-subtle" data-go="practice">Test Series (20) &amp; Practice</button>
+            <button class="btn-subtle" data-go="practice">Test Series (20), Vault &amp; Practice</button>
             <button class="btn-subtle" data-go="plan">Plan &amp; Weightage</button>
             <button class="btn-subtle" data-go="library">Theory PDFs (${DRIVE_DATA.meta.driveFiles || 83})</button>
           </div>
@@ -1981,11 +2088,11 @@ function renderHub() {
         </div>
         <div class="card subject-card" id="hubOpenChemHqBtn" role="button" tabindex="0">
           <div class="subject-card-head">
-            <h3 style="color:var(--chem)">Chem &amp; Vault HQ</h3>
-            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--chem)">All-in-One</span>
+            <h3 style="color:var(--chem)">Unified Study (74 Ch.)</h3>
+            <span class="tabular" style="font-weight:700;font-size:12px;color:var(--chem)">P · C · M</span>
           </div>
-          <p class="section-sub" style="margin:4px 0 8px">26 chapters, 185 KaTeX formulas, 31 WebP + 563 SVGs, 6 atlases, 780 Qs &amp; 58 shift papers.</p>
-          <div style="font-size:12px;color:var(--chem);font-weight:600">Open Chem &amp; Vault →</div>
+          <p class="section-sub" style="margin:4px 0 8px">All P · C · M notes, formulas, 20 inline Drive SVGs, tables, 125 labs &amp; PDFs in one place!</p>
+          <div style="font-size:12px;color:var(--chem);font-weight:600">Open Unified Study →</div>
         </div>
         <div class="card subject-card" id="hubOpenSprintBtn" role="button" tabindex="0">
           <div class="subject-card-head">
@@ -2120,7 +2227,7 @@ function renderHub() {
     }
     switchView("labs");
   });
-  bindCard("hubOpenChemHqBtn", () => switchView("chem100"));
+  bindCard("hubOpenChemHqBtn", () => switchView("reader"));
   bindCard("hubOpenSprintBtn", () => { pracState.tab = "sprint"; switchView("practice"); });
   document.getElementById("hubOpenM175Btn")?.addEventListener("click", () => {
     planState.tab = "sprint175";
@@ -5483,6 +5590,8 @@ function renderPractice() {
     bodyHtml = `<div id="ctMount"></div>`;
   } else if (pracState.tab === "sprint") {
     bodyHtml = `<div id="view-marathon" class="mar-embedded active"></div>`;
+  } else if (pracState.tab === "vault") {
+    bodyHtml = `<div id="view-vault" class="active"><div class="c100-loading">Loading Vault (780 Qs + 58 Shift Papers)…</div></div>`;
   } else if (pracState.tab === "cbt") {
     const cbtRuns = mocks.filter((m) => m.source === "cbt");
     bodyHtml = `
@@ -5892,6 +6001,7 @@ function renderPractice() {
         <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,652)</button>
         <button class="plan-subtab ${pracState.tab === "build" ? "active" : ""}" data-prac-tab="build">Build Test</button>
         <button class="plan-subtab ${pracState.tab === "sprint" ? "active" : ""}" data-prac-tab="sprint">120+ Sprint</button>
+        <button class="plan-subtab ${pracState.tab === "vault" ? "active" : ""}" data-prac-tab="vault">Vault (780 Qs)</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
         <button class="plan-subtab ${pracState.tab === "mocks" ? "active" : ""}" data-prac-tab="mocks">Mock Log (${mocks.length})</button>
         <button class="plan-subtab ${pracState.tab === "mistakes" ? "active" : ""}" data-prac-tab="mistakes">Mistakes (${openMistakes})</button>
@@ -5914,6 +6024,9 @@ function renderPractice() {
   }
   if (pracState.tab === "sprint") {
     renderMarathon();
+  }
+  if (pracState.tab === "vault") {
+    renderVault();
   }
 
   // Wire Practice navigation

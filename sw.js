@@ -1,20 +1,18 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v77";
+const CACHE_NAME = "jee-2027-studio-v78";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=73",
+  "./styles.css?v=78",
   "./lib/katex/katex.min.css",
   "./lib/katex/katex.min.js",
   "./data/basics-core.js?v=72",
   "./basics.js?v=72",
   "./mission175.js?v=72",
   "./analysis.js?v=56",
-  "./app.js?v=77",
-  "./phy100.js?v=76",
-  "./chem100.js?v=75",
-  "./math100.js?v=77",
-  "./labs/engine.js?v=77",
+  "./study-enrich.js?v=78",
+  "./app.js?v=78",
+  "./labs/engine.js?v=78",
   "./labs/challenges.js?v=66",
   "./labs/physics.js?v=66",
   "./labs/phy-drive.js?v=76",
@@ -32,6 +30,8 @@ const PRECACHE_URLS = [
   "./icons/apple-touch-icon.png",
   "./lib/pdf.min.mjs",
   "./lib/pdf.worker.min.mjs",
+  "./assets/handbook.pdf",
+  "./assets/weightage.pdf",
   "./data/study-data.js",
   "./data/drive-and-syllabus.js",
   "./data/master-notes.js",
@@ -75,9 +75,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (event.request.headers.has("range")) return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|basics\.js|basics-core\.js|mission175\.js|phy100\.js|chem100\.js|math100\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
+  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|study-enrich\.js|basics\.js|basics-core\.js|mission175\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
   if (isShell) {
     event.respondWith(
       fetch(event.request, { cache: "no-cache" }).then((resp) => {

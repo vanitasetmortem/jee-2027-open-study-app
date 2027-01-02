@@ -8279,6 +8279,50 @@ html[data-auth="checking"] .auth-gate-actions {
   background: #3d3630;
 }
 
+/* Unified Study Drive Quick Card & PDF Fallback Card */
+.chr-enrich-quick {
+  margin: 14px 0 6px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-elevated));
+}
+.chr-enrich-qhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.chr-enrich-tag {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.chr-enrich-eq {
+  font-size: 14px;
+  margin: 4px 0 6px;
+  overflow-x: auto;
+}
+.pdf-err-card {
+  margin: 24px auto;
+  max-width: 460px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.pdf-err-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--ink); }
+.pdf-err-card p { margin: 0 0 14px; font-size: 13px; color: var(--ink-secondary); }
+.pdf-err-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+#view-practice #view-vault > .page-wrap { padding: 0; max-width: none; }
+#view-practice #view-vault .ov-hero { margin-top: 0; }
+
+
 
 
 
