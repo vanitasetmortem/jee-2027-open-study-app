@@ -130,6 +130,14 @@ for (const folder of (DRIVE_DATA.folders || [])) {
     driveByHandbookId.get(file.handbookId).push({ ...file, folderLabel: folder.label });
   }
 }
+const KOTA_DATA = window.JEE_KOTA_NOTES || { meta: { folders: {} }, items: [] };
+const kotaByChapterId = new Map();
+for (const kn of (KOTA_DATA.items || [])) {
+  for (const cid of (kn.chapters || [])) {
+    if (!kotaByChapterId.has(cid)) kotaByChapterId.set(cid, []);
+    kotaByChapterId.get(cid).push(kn);
+  }
+}
 const masterNotesByHandbookId = new Map();
 for (const u of (MASTER_NOTES.units || [])) {
   const hid = u.handbookId || (u.subject === "Chemistry" && u.unit === 7 ? "C7" : "");
@@ -1254,6 +1262,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
   const ncertChapters = ncertIds.map((id) => ncertAll.find((x) => x.id === id)).filter(Boolean);
   const hbCards = HB_CARDS.byChapter?.[ch.id] || [];
   const driveFiles = driveByHandbookId.get(ch.id) || [];
+  const kotaNotes = kotaByChapterId.get(ch.id) || [];
   const chemSlugs = HB_TO_CHEM_PYQ[ch.id] || [];
   if (chemSlugs.length && !window.CHEM_PYQ_NOTES) {
     ensureChemPyqNotes(() => {
@@ -1361,6 +1370,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       ${chapterGuides.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-visualguide">Visual Guide${chapterGuides.length > 1 ? `s (${chapterGuides.length})` : ""}</button>` : ""}
       ${chemMatches.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-chempyq">Chem PYQ Patterns (${chemMatches.reduce((s, c) => s + (c.total || 0), 0)})</button>` : ""}
       ${hbCards.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-cards">Handbook Cards (${hbCards.length})</button>` : ""}
+      ${kotaNotes.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-kota">Kota Handwritten (${kotaNotes.length})</button>` : ""}
       ${driveFiles.length ? `<button class="chr-jump-btn" data-chr-scroll="chr-sec-resources">Drive PDFs (${driveFiles.length})</button>` : ""}
     </nav>
 
@@ -1551,6 +1561,46 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       </section>
     ` : ""}
 
+    ${kotaNotes.length ? `
+      <section class="chr-section" id="chr-sec-kota">
+        <div class="chr-sec-head">
+          <div>
+            <h2 class="chr-sec-title">JEE Handwritten Kota IITian Notes (${kotaNotes.length})</h2>
+            <div class="chr-sec-sub">Chapter-mapped class notes from IITian Notes Kota · Preview inline or open full PDF in Drive</div>
+          </div>
+          ${KOTA_DATA.meta?.folders?.[ch.subject] ? `<a class="btn-xs" href="${esc(KOTA_DATA.meta.folders[ch.subject])}" target="_blank" rel="noopener" style="text-decoration:none">All Kota ${esc(ch.subject)} Folder ↗</a>` : ""}
+        </div>
+        <div class="kota-grid">
+          ${kotaNotes.map((kn, ki) => {
+            const stCls = kn.status === "active" ? "sy-active" : kn.status === "adv_only" ? "sy-removed" : "sy-partial";
+            const stLbl = kn.status === "active" ? "Main 2027 OK" : kn.status === "adv_only" ? "JEE Adv Only" : "Partial (2027)";
+            return `
+              <div class="kota-card ${kn.status === "adv_only" ? "adv-only" : ""}">
+                <div class="kota-card-top">
+                  <div>
+                    <div class="kota-title">${esc(kn.title)}</div>
+                    <div class="kota-sub">${esc(kn.fileName)}</div>
+                  </div>
+                  <span class="sy-badge ${stCls}">${stLbl}</span>
+                </div>
+                <div class="kota-note">${esc(kn.note)}</div>
+                <div class="kota-meta">
+                  <span class="kb-pill">Kota Handwritten</span>
+                  ${kn.pages ? `<span class="kb-pill tabular">${kn.pages} pages</span>` : ""}
+                  <span class="mono" style="font-size:11px;color:var(--ink-muted)">${esc(kn.size)}</span>
+                </div>
+                <div class="kota-actions">
+                  <button type="button" class="btn-primary" style="padding:5px 11px;font-size:12px" data-kota-preview="${ki}">Preview Inline</button>
+                  <a class="btn-subtle" style="padding:5px 10px;font-size:12px;text-decoration:none" href="${esc(kn.url)}" target="_blank" rel="noopener">Open PDF ↗</a>
+                </div>
+                <div class="kota-preview-slot" id="kotaPreview-${ki}" style="display:none"></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    ` : ""}
+
     ${driveFiles.length ? `
       <section class="chr-section" id="chr-sec-resources">
         <div class="chr-sec-head">
@@ -1568,6 +1618,33 @@ function renderChapterReader(ch, scrollSecIdx = null) {
       </section>
     ` : ""}
   `;
+
+  // Wire Kota Handwritten Notes inline preview toggles
+  wrap.querySelectorAll("[data-kota-preview]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.kotaPreview);
+      const kn = kotaNotes[idx];
+      const slot = document.getElementById(`kotaPreview-${idx}`);
+      if (!kn || !slot) return;
+      if (slot.style.display === "block") {
+        slot.style.display = "none";
+        slot.innerHTML = "";
+        btn.textContent = "Preview Inline";
+      } else {
+        slot.style.display = "block";
+        slot.innerHTML = `
+          <div class="kota-preview-wrap">
+            <div class="kota-preview-bar">
+              <span>Google Drive Preview · ${esc(kn.title)}</span>
+              <a href="${esc(kn.url)}" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+            </div>
+            <iframe class="kota-iframe" src="${esc(kn.previewUrl)}" loading="lazy" allow="autoplay" title="${esc(kn.title)} handwritten notes"></iframe>
+          </div>
+        `;
+        btn.textContent = "Hide Preview";
+      }
+    });
+  });
 
   // Wire chapter reader actions
   document.getElementById("chrOpenPdfBtn")?.addEventListener("click", () => {
@@ -6549,6 +6626,38 @@ function runGlobalSearch(rawQuery) {
   }
   out.innerHTML = html;
   bindSearchClicks(out, q);
+
+  // 2b) Kota IITian Handwritten Notes quick matches
+  const kotaHits = (KOTA_DATA.items || []).filter((kn) => {
+    if (searchSubjFilter !== "all" && kn.subject !== searchSubjFilter) return false;
+    return `kota handwritten iitian ${kn.title} ${kn.fileName} ${kn.note} ${(kn.chapters || []).join(" ")}`.toLowerCase().includes(qLower);
+  }).slice(0, 8);
+  if (kotaHits.length) {
+    const kWrap = document.createElement("div");
+    kWrap.innerHTML = `<div class="sr-group-label">JEE Handwritten Kota IITian Notes</div>` + kotaHits.map((kn) => {
+      const firstCh = chapterById.get((kn.chapters || [])[0]);
+      return `
+        <button class="sr-item" data-sr-kota="${esc(firstCh ? firstCh.id : "")}">
+          <div class="sr-top">
+            <span class="sr-title">${esc(kn.title)} · Kota Handwritten</span>
+            <span class="sr-page">${esc((kn.chapters || []).join(", "))}</span>
+          </div>
+          <div class="sr-snippet">${esc(kn.subject)} · ${esc(kn.size)}${kn.pages ? " · " + kn.pages + "p" : ""} · ${esc(kn.note)}</div>
+        </button>
+      `;
+    }).join("");
+    out.appendChild(kWrap);
+    kWrap.querySelectorAll("[data-sr-kota]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = chapterById.get(btn.dataset.srKota);
+        closeSearchModal();
+        if (target) {
+          openInReader(target.startPage, "handbook");
+          setTimeout(() => document.getElementById("chr-sec-kota")?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+        }
+      });
+    });
+  }
 
   // 3) Unified Knowledge Base hits (KG concepts/derivations, Organic Reactions, Original Multi-Format Qs)
   const snapQ = q;
