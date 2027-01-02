@@ -58,6 +58,18 @@ function ensureStudyEnrich(onReady) {
   if (onReady) studyEnrichPromise.then(onReady).catch(() => {});
   return studyEnrichPromise;
 }
+let kbPromise = null;
+function ensureKB(onReady) {
+  if (window.JEE_KB) {
+    if (onReady) onReady(window.JEE_KB);
+    return Promise.resolve(window.JEE_KB);
+  }
+  if (!kbPromise) {
+    kbPromise = loadScriptOnce("./knowledge-base.js?v=85").then(() => window.JEE_KB);
+  }
+  if (onReady) kbPromise.then(onReady).catch(() => {});
+  return kbPromise;
+}
 let math100Promise = null;
 function ensureMath100(onReady) {
   if (window.JEE_MATH100) {
@@ -1447,6 +1459,7 @@ function renderChapterReader(ch, scrollSecIdx = null) {
     ` : ""}
 
     <div id="chrEnrichHost"></div>
+    <div id="chrKgHost"></div>
 
     ${labCount ? `<div id="chrLabsHost"><section class="chr-section chr-labs-section" id="chr-sec-labs"><div class="sl-loading">Loading ${labCount} interactive Studio Lab${labCount > 1 ? "s" : ""}…</div></section></div>` : ""}
 
@@ -1611,6 +1624,25 @@ function renderChapterReader(ch, scrollSecIdx = null) {
         applyScrollForView("reader", pendingReaderRestore.y);
       }
     }).catch(() => {});
+  });
+  ensureKB((KB) => {
+    if (activeView !== "reader" || readerMode !== "chapter" || getActiveReaderChapter()?.id !== ch.id) return;
+    const kgHost = document.getElementById("chrKgHost");
+    if (!kgHost || !KB?.renderChapterKGInto) return;
+    KB.renderChapterKGInto(kgHost, ch, {
+      openChapterById: (cid) => {
+        const target = chapterById.get(cid);
+        if (target) renderChapterReader(target);
+      },
+      openPracticeTab: (tab) => {
+        pracState.tab = tab;
+        switchView("practice");
+      },
+      openLibraryMode: (mode) => {
+        KB.setRepoMode?.(mode);
+        switchView("library");
+      },
+    });
   });
   document.getElementById("chrOpenGuideBtn")?.addEventListener("click", () => {
     document.getElementById("chr-sec-visualguide")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3037,16 +3069,27 @@ function renderLibrary() {
   });
 
   const activeFolderObj = folders.find((f) => f.id === libFilter.folder);
+  const kbHooks = {
+    openChapterById: (cid) => {
+      const target = chapterById.get(cid);
+      if (target) openInReader(target.startPage, "handbook");
+    },
+  };
+  if (window.JEE_KB && window.JEE_KB.getRepoMode() !== "curated") {
+    window.JEE_KB.renderRepositoryViewInto(view, allFiles.length, renderLibrary, kbHooks);
+    return;
+  }
 
   view.innerHTML = `
     <div class="page-wrap">
       <div class="section-head" style="margin-top:0">
         <div>
           <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif)">Theory Library (${allFiles.length} Active 2027 PDFs)</h1>
-          <div class="section-sub">Strictly JEE Main 2027-relevant PDFs across all 5 Drive folders (13 deleted-syllabus PDFs removed)</div>
+          <div class="section-sub">Strictly JEE Main 2027-relevant PDFs across all 5 Drive folders (13 deleted-syllabus PDFs removed) · Full repository available below</div>
         </div>
         ${activeFolderObj ? `<a class="btn-subtle" href="${esc(activeFolderObj.url)}" target="_blank" rel="noopener">Open ${esc(activeFolderObj.label)} Folder ↗</a>` : `<button class="btn-subtle" data-go="syllabus">Official 2027 Syllabus →</button>`}
       </div>
+      <div id="kbRepoModeHost"></div>
 
       ${window.JEE_5YR_ARCHIVE ? `
         <div class="arch-banner">
@@ -3126,6 +3169,15 @@ function renderLibrary() {
     renderLibrary();
     const inp = document.getElementById("libSearchInput");
     if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  });
+  ensureKB((KB) => {
+    const host = document.getElementById("kbRepoModeHost");
+    if (!host || !KB?.renderRepoModeBar) return;
+    KB.ensureSummary().then((summary) => {
+      if (!host.isConnected) return;
+      host.innerHTML = KB.renderRepoModeBar(allFiles.length, summary);
+      KB.bindRepoModeBar(host, renderLibrary);
+    });
   });
 }
 
@@ -3218,6 +3270,8 @@ function renderPlan() {
     bodyHtml = window.JEE_M175
       ? window.JEE_M175.renderTabHtml(state.mockLogs, countdown.days)
       : `<div class="card empty-state">Mission 175+ module loading…</div>`;
+  } else if (planState.tab === "gaps") {
+    bodyHtml = `<div id="kbGapsMount"></div>`;
   } else if (planState.tab === "roadmap") {
     const qLower = planState.q.trim().toLowerCase();
     const rows = queue.filter((ch) => {
@@ -3760,6 +3814,7 @@ function renderPlan() {
         <button class="plan-subtab ${planState.tab === "roadmap" ? "active" : ""}" data-plan-tab="roadmap">Roadmap &amp; ROI</button>
         <button class="plan-subtab ${planState.tab === "weightage" ? "active" : ""}" data-plan-tab="weightage">Weightage (${DATA.weightage.length})</button>
         <button class="plan-subtab ${planState.tab === "syllabus" ? "active" : ""}" data-plan-tab="syllabus">2027 Syllabus (${totalUnits})</button>
+        <button class="plan-subtab ${planState.tab === "gaps" ? "active" : ""}" data-plan-tab="gaps">Gap Analysis &amp; Adv (14)</button>
         <button class="plan-subtab ${planState.tab === "schedule" ? "active" : ""}" data-plan-tab="schedule">3-Phase Schedule</button>
       </nav>
 
@@ -3767,6 +3822,19 @@ function renderPlan() {
     </div>
   `;
 
+  if (planState.tab === "gaps") {
+    ensureKB((KB) => {
+      const mount = document.getElementById("kbGapsMount");
+      if (mount && KB?.renderGapAnalysisInto) {
+        KB.renderGapAnalysisInto(mount, {
+          openChapterById: (cid) => {
+            const target = chapterById.get(cid);
+            if (target) openInReader(target.startPage, "handbook");
+          },
+        });
+      }
+    });
+  }
   if (planState.tab === "sprint175" && window.JEE_M175) {
     window.JEE_M175.bindEvents(view, (dest, opts = {}) => {
       if (opts.fav && typeof labsExplorerState !== "undefined") {
@@ -4070,7 +4138,7 @@ function qbCheckAnswer(q, userVal) {
   return uRaw.toLowerCase() === kClean.toLowerCase();
 }
 
-const MISTAKE_CATS = ["Concept Gap", "Formula Forgot", "Silly / Read Wrong", "Calculation Error", "Time Pressure"];
+const MISTAKE_CATS = ["Concept Gap", "Formula Recall", "Calculation Error", "Misinterpretation", "Incorrect Assumptions", "Logical Reasoning", "Time Management", "Silly Mistake"];
 
 function syncPracticeFromStorage() {
   try {
@@ -5608,6 +5676,10 @@ function renderPractice() {
     bodyHtml = `<div id="tsMount"></div>`;
   } else if (pracState.tab === "pyqbank") {
     bodyHtml = `<div id="qbMount"></div>`;
+  } else if (pracState.tab === "advkb") {
+    bodyHtml = `<div id="kbAdvMount"></div>`;
+  } else if (pracState.tab === "rxndb") {
+    bodyHtml = `<div id="kbRxnMount"></div>`;
   } else if (pracState.tab === "build") {
     bodyHtml = `<div id="ctMount"></div>`;
   } else if (pracState.tab === "sprint") {
@@ -5774,6 +5846,7 @@ function renderPractice() {
         </form>
       </div>
 
+      <div id="kbCoachHost"></div>
       ${catCounts.length ? `
         <div class="toolbar-row" style="margin-bottom:10px">
           <div class="filter-group">
@@ -6019,6 +6092,8 @@ function renderPractice() {
       <nav class="plan-subnav" role="tablist" aria-label="Practice sections">
         <button class="plan-subtab ${pracState.tab === "series" ? "active" : ""}" data-prac-tab="series">Test Series (20)</button>
         <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (8,432)</button>
+        <button class="plan-subtab ${pracState.tab === "advkb" ? "active" : ""}" data-prac-tab="advkb">Adv &amp; Multi-Format (36)</button>
+        <button class="plan-subtab ${pracState.tab === "rxndb" ? "active" : ""}" data-prac-tab="rxndb">Reaction DB (42)</button>
         <button class="plan-subtab ${pracState.tab === "build" ? "active" : ""}" data-prac-tab="build">Build Test</button>
         <button class="plan-subtab ${pracState.tab === "sprint" ? "active" : ""}" data-prac-tab="sprint">120+ Sprint</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
@@ -6037,6 +6112,59 @@ function renderPractice() {
   }
   if (pracState.tab === "pyqbank") {
     renderPyqBankInto(document.getElementById("qbMount"));
+  }
+  if (pracState.tab === "advkb") {
+    ensureKB((KB) => {
+      const mount = document.getElementById("kbAdvMount");
+      if (!mount || !KB?.renderAdvancedPracticeInto) return;
+      KB.renderAdvancedPracticeInto(mount, {
+        openChapterById: (cid) => {
+          const t = chapterById.get(cid);
+          if (t) openInReader(t.startPage, "handbook");
+        },
+        toast: (msg) => toast(msg),
+        logMistake: (mk) => {
+          if (!Array.isArray(state.mistakes)) state.mistakes = [];
+          state.mistakes.unshift({
+            id: "mk-" + Date.now(),
+            date: new Date().toISOString().slice(0, 10),
+            subject: mk.subject,
+            chapterId: mk.chapterId,
+            category: mk.category,
+            qRef: mk.qRef,
+            note: mk.note,
+            resolved: false,
+          });
+          saveState();
+          toast(`Logged ${mk.category} mistake for ${mk.qRef}`);
+        },
+      });
+    });
+  }
+  if (pracState.tab === "rxndb") {
+    ensureKB((KB) => {
+      const mount = document.getElementById("kbRxnMount");
+      if (!mount || !KB?.renderOrganicNetworkInto) return;
+      KB.renderOrganicNetworkInto(mount, {
+        openChapterById: (cid) => {
+          const t = chapterById.get(cid);
+          if (t) openInReader(t.startPage, "handbook");
+        },
+      });
+    });
+  }
+  if (pracState.tab === "mistakes") {
+    ensureKB((KB) => {
+      const coachHost = document.getElementById("kbCoachHost");
+      if (!coachHost || !KB?.buildPatternCoachHtml) return;
+      coachHost.innerHTML = KB.buildPatternCoachHtml(mistakes, chapterById);
+      coachHost.querySelectorAll("[data-kb-ch]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const t = chapterById.get(b.dataset.kbCh);
+          if (t) openInReader(t.startPage, "handbook");
+        });
+      });
+    });
   }
   if (pracState.tab === "build") {
     renderCustomTestBuilderInto(document.getElementById("ctMount"));
@@ -6421,6 +6549,43 @@ function runGlobalSearch(rawQuery) {
   }
   out.innerHTML = html;
   bindSearchClicks(out, q);
+
+  // 3) Unified Knowledge Base hits (KG concepts/derivations, Organic Reactions, Original Multi-Format Qs)
+  const snapQ = q;
+  ensureKB((KB) => {
+    if (!KB?.searchKB) return;
+    KB.searchKB(snapQ, searchSubjFilter).then((kbHits) => {
+      const inp = document.getElementById("globalSearchInput");
+      if (!inp || inp.value.trim() !== snapQ || !kbHits.length) return;
+      const kbWrap = document.createElement("div");
+      kbWrap.innerHTML = `<div class="sr-group-label">Knowledge Graph, Reactions &amp; Original Drills</div>` + kbHits.map((h) => `
+        <button class="sr-item" data-sr-kb="${esc(h.kind)}:${esc(h.id)}:${esc(h.chapterId || "")}">
+          <div class="sr-top">
+            <span class="sr-title">${esc(h.title)}</span>
+            <span class="sr-page">${esc(h.kind.toUpperCase())}</span>
+          </div>
+          <div class="sr-snippet">${esc(h.sub)} · ${esc(h.snippet)}</div>
+        </button>
+      `).join("");
+      out.appendChild(kbWrap);
+      kbWrap.querySelectorAll("[data-sr-kb]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [kind, id] = btn.dataset.srKb.split(":");
+          closeSearchModal();
+          if (kind === "kg") {
+            const t = chapterById.get(id);
+            if (t) openInReader(t.startPage, "handbook");
+          } else if (kind === "rxn") {
+            pracState.tab = "rxndb";
+            switchView("practice");
+          } else if (kind === "advq") {
+            pracState.tab = "advkb";
+            switchView("practice");
+          }
+        });
+      });
+    });
+  });
 }
 
 function bindSearchClicks(container, query) {

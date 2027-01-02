@@ -1,0 +1,1637 @@
+{
+ "schema": 1,
+ "updatedAt": "2027-01-02T09:23:07Z",
+ "files": {
+  "1WEndjj3Wi23oD3VNyatBLKMPP6Mkbi8B": {
+   "pageCount": 26,
+   "isEncrypted": false,
+   "titleMeta": "PowerPoint Presentation",
+   "authorMeta": "Mohit Goenka",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 161,
+   "avgCharsPerSampledPage": 20.1,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 2,
+   "ocrCharsExtracted": 270,
+   "imagesSampled": 9,
+   "estimatedImages": 29,
+   "cues": {
+    "qMarkersSampled": 1,
+    "hasSolutions": false,
+    "hasFormulas": false,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "Newtons",
+    "Laws of Motion i”5",
+    "REVISION in 45min",
+    "Mohit Sir, IIT Khoragp |",
+    "EDUNITI",
+    "1. Common FoYces acting on body",
+    "Weight m4 eee Gravitational Pull]",
+    "(acts Verticef dow qwards , tow ards Centae"
+   ],
+   "inspectedAt": "2027-01-02T09:18:06Z",
+   "status": "content_extracted",
+   "name": "Laws of Motion_Short Notes_Eduniti.pdf",
+   "sourceKey": "supp_eduniti",
+   "sizeMb": 7.07
+  },
+  "1k72pD-7a4G1AFpYGWNTrI0vxXKgAvbZc": {
+   "pageCount": 53,
+   "isEncrypted": false,
+   "titleMeta": "C:\\Users\\USER.ADMIN-PC\\Desktop\\1.xps",
+   "authorMeta": "USER",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 7488,
+   "avgCharsPerSampledPage": 936.0,
+   "isScannedLikely": false,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 1,
+   "ocrCharsExtracted": 44,
+   "imagesSampled": 48,
+   "estimatedImages": 318,
+   "cues": {
+    "qMarkersSampled": 0,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "IMPORTANT",
+    "FORMULAE",
+    "FOR JEE",
+    "aksh ya",
+    "CHEMISTRY",
+    "Lakshya Educare",
+    "i) At low pressure : \u0005",
+    "Second Law of Thermodynamics"
+   ],
+   "inspectedAt": "2027-01-02T09:18:09Z",
+   "status": "content_extracted",
+   "name": "Facts-Formulae-Chemistry-signed.pdf",
+   "sourceKey": "supp_extra_books",
+   "sizeMb": 1.65
+  },
+  "1FHpMqBwQYQxqvIuPj5J1TzTJ11vMoQPj": {
+   "pageCount": 70,
+   "isEncrypted": false,
+   "titleMeta": "C:\\Users\\USER.ADMIN-PC\\Desktop\\1.xps",
+   "authorMeta": "USER",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 8641,
+   "avgCharsPerSampledPage": 1080.1,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 3,
+   "estimatedImages": 26,
+   "cues": {
+    "qMarkersSampled": 11,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "IMPORTANT",
+    "FORMULAE",
+    "FOR JEE",
+    "MATHEMATICS",
+    "Lakshya Educare",
+    "Indeterminate Forms",
+    "If a function f(x) takes any of the following forms at x =a",
+    "Where c, is a point within or out of the interval [a, b]."
+   ],
+   "inspectedAt": "2027-01-02T09:18:11Z",
+   "status": "content_extracted",
+   "name": "Facts-Formulae-Maths.pdf",
+   "sourceKey": "supp_extra_books",
+   "sizeMb": 1.86
+  },
+  "14q0Zk5oY83NThluZ9sQeWQ95qS5DwU4I": {
+   "pageCount": 42,
+   "isEncrypted": false,
+   "titleMeta": "C:\\Users\\USER.ADMIN-PC\\Desktop\\1.xps",
+   "authorMeta": "USER",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 5832,
+   "avgCharsPerSampledPage": 729.0,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 20,
+   "estimatedImages": 105,
+   "cues": {
+    "qMarkersSampled": 33,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "IMPORTANT",
+    "FORMULAE",
+    "FOR JEE",
+    "PHYSICS",
+    "Lakshya Educare",
+    "WORK, ENERGY AND POWER",
+    "Total energy =",
+    "kinetic energy + potential energy"
+   ],
+   "inspectedAt": "2027-01-02T09:18:13Z",
+   "status": "content_extracted",
+   "name": "Facts-Formulae-Physics.pdf",
+   "sourceKey": "supp_extra_books",
+   "sizeMb": 1.16
+  },
+  "1COdGXYuPk53TL1IAdzHbuX8mtzRU9XT1": {
+   "pageCount": 120,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "user",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 15271,
+   "avgCharsPerSampledPage": 1908.9,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 0,
+   "estimatedImages": 0,
+   "cues": {
+    "qMarkersSampled": 66,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq",
+     "assertion_reason"
+    ]
+   },
+   "headingSamples": [
+    "F.R.M.",
+    "[Final Revision Module]",
+    "JEE Main - MATHEMATICS",
+    "Let f be a function satisfying f(xy) =",
+    ": 0744-2209671, 08003899588 | url : www.motioniitjee.com, :info@motioniitjee.com",
+    "The maximum number of points of intersection of 8 circles, is",
+    "(A) 16",
+    "(B) 24"
+   ],
+   "inspectedAt": "2027-01-02T09:18:16Z",
+   "status": "content_extracted",
+   "name": "Final Revision Module(MATHS) by Motion.pdf",
+   "sourceKey": "supp_extra_books",
+   "sizeMb": 2.8
+  },
+  "1IGi5ioc_60tn6UuxaWVp8wNxfnN1ZFUg": {
+   "pageCount": 96,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "user",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 11002,
+   "avgCharsPerSampledPage": 1375.2,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 0,
+   "estimatedImages": 0,
+   "cues": {
+    "qMarkersSampled": 48,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "F.R.M.",
+    "[Final Revision Module]",
+    "JEE Main - CHEMISTRY",
+    ": 0744-2209671, 08003899588 | url : www.motioniitjee.com, :info@motioniitjee.com",
+    "(accurate up to 0.011%) will be",
+    "(A) 1.92 cm",
+    "(B) 7.68 cm",
+    "(C) 0.528 cm"
+   ],
+   "inspectedAt": "2027-01-02T09:18:19Z",
+   "status": "content_extracted",
+   "name": "FRM Chemistry by Motion.pdf",
+   "sourceKey": "supp_extra_books",
+   "sizeMb": 2.37
+  },
+  "1ZM74UOA-lmIiBUn3e3CTI6m6ZwuI2TQ3": {
+   "pageCount": 104,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "user",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 13989,
+   "avgCharsPerSampledPage": 1748.6,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 3,
+   "estimatedImages": 39,
+   "cues": {
+    "qMarkersSampled": 88,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "F.R.M.",
+    "[Final Revision Module]",
+    "JEE Main - PHYSICS",
+    "projected horizontally from its lowest position with velocity",
+    "point of suspension O at a distance 4",
+    "3l . The pendulum is released from rest. Through-",
+    "pendulum returns back to its initial position is -",
+    ": 0744-2209671, 08003899588 | url : www.motioniitjee.com, :info@motioniitjee.com"
+   ],
+   "inspectedAt": "2027-01-02T09:18:22Z",
+   "status": "content_extracted",
+   "name": "FRM Physics by Motion.pdf",
+   "sourceKey": "supp_extra_books",
+   "sizeMb": 2.64
+  },
+  "1J3BGiZksBWmZckMxukn5-tcKf-PC80Dd": {
+   "pageCount": 778,
+   "isEncrypted": false,
+   "titleMeta": "Electricity & Magnetism B025 (Final).job",
+   "authorMeta": "",
+   "tocCount": 13,
+   "toc": [
+    {
+     "level": 1,
+     "title": "Cover",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "Title page",
+     "page": 4
+    },
+    {
+     "level": 1,
+     "title": "Copyright page",
+     "page": 5
+    },
+    {
+     "level": 1,
+     "title": "Preface",
+     "page": 6
+    },
+    {
+     "level": 1,
+     "title": "Contents",
+     "page": 7
+    },
+    {
+     "level": 1,
+     "title": "SYLLABUS",
+     "page": 9
+    },
+    {
+     "level": 1,
+     "title": "Current Electricity",
+     "page": 12
+    },
+    {
+     "level": 1,
+     "title": "Electrostatics",
+     "page": 120
+    },
+    {
+     "level": 1,
+     "title": "Capacitors",
+     "page": 244
+    },
+    {
+     "level": 1,
+     "title": "Magnetics",
+     "page": 346
+    },
+    {
+     "level": 1,
+     "title": "Electromagnetic Induction",
+     "page": 466
+    },
+    {
+     "level": 1,
+     "title": "Alternating Current",
+     "page": 572
+    },
+    {
+     "level": 1,
+     "title": "Hints & Solutions",
+     "page": 620
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 10468,
+   "avgCharsPerSampledPage": 1308.5,
+   "isScannedLikely": false,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 1,
+   "ocrCharsExtracted": 287,
+   "imagesSampled": 10,
+   "estimatedImages": 972,
+   "cues": {
+    "qMarkersSampled": 39,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq",
+     "matrix_match",
+     "comprehension"
+    ]
+   },
+   "headingSamples": [
+    ">\\<arihant",
+    "Understanding Physics",
+    "JEE Main & Advanced",
+    "a See Se a =¥ . WW vs f wide ig ee” (“ “¥",
+    "ey) it i",
+    "ee if) oS a <<",
+    "- i) ? ~ es =< a 2 Se. i Q ‘ i",
+    "Comprehension Based Questions"
+   ],
+   "inspectedAt": "2027-01-02T09:18:38Z",
+   "status": "content_extracted",
+   "name": "Arihant Understanding Physics Electricity And Magnetism.pdf",
+   "sourceKey": "phy_dc_pandey",
+   "sizeMb": 24.09
+  },
+  "1C8QNhtn6VahMLZ2XPTAI334ippejN42Z": {
+   "pageCount": 637,
+   "isEncrypted": false,
+   "titleMeta": "Mechanics Vol-1 B021 (Final).job",
+   "authorMeta": "",
+   "tocCount": 18,
+   "toc": [
+    {
+     "level": 1,
+     "title": "Cover",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "Title page",
+     "page": 3
+    },
+    {
+     "level": 1,
+     "title": "Copyright page",
+     "page": 4
+    },
+    {
+     "level": 1,
+     "title": "PREFACE",
+     "page": 5
+    },
+    {
+     "level": 1,
+     "title": "CONTENTS",
+     "page": 6
+    },
+    {
+     "level": 1,
+     "title": "SYLLABUS",
+     "page": 9
+    },
+    {
+     "level": 1,
+     "title": "Basic Mathematics",
+     "page": 12
+    },
+    {
+     "level": 1,
+     "title": "Measurement and Errors",
+     "page": 24
+    },
+    {
+     "level": 1,
+     "title": "Experiments",
+     "page": 44
+    },
+    {
+     "level": 1,
+     "title": "Units and Dimensions",
+     "page": 90
+    },
+    {
+     "level": 1,
+     "title": "Vectors",
+     "page": 108
+    },
+    {
+     "level": 1,
+     "title": "Kinematics",
+     "page": 138
+    },
+    {
+     "level": 1,
+     "title": "Projectile Motion",
+     "page": 226
+    },
+    {
+     "level": 1,
+     "title": "Laws of Motion",
+     "page": 272
+    },
+    {
+     "level": 1,
+     "title": "Work, Enengy and Power",
+     "page": 372
+    },
+    {
+     "level": 1,
+     "title": "Circular Motion",
+     "page": 440
+    },
+    {
+     "level": 1,
+     "title": "Hints & Solutions",
+     "page": 488
+    },
+    {
+     "level": 1,
+     "title": "JEE Main and Advanced (2018-13)",
+     "page": 620
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 10571,
+   "avgCharsPerSampledPage": 1321.4,
+   "isScannedLikely": false,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 1,
+   "ocrCharsExtracted": 234,
+   "imagesSampled": 22,
+   "estimatedImages": 1752,
+   "cues": {
+    "qMarkersSampled": 18,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    ">\\<arihant",
+    "Understanding Physics",
+    "JEE Main & Advanced",
+    "Volume 1",
+    "7 n> / Y, 4 } ro",
+    "Tf. SA NLS %",
+    "WY A. AN a",
+    "‘, tt Keg A"
+   ],
+   "inspectedAt": "2027-01-02T09:19:02Z",
+   "status": "content_extracted",
+   "name": "Arihant Understanding Physics Mechanics Volume 1.pdf",
+   "sourceKey": "phy_dc_pandey",
+   "sizeMb": 26.8
+  },
+  "1jQOR8A4JgU3NT7lmb73qqNEbjWVaQ_C5": {
+   "pageCount": 535,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 17725,
+   "avgCharsPerSampledPage": 2215.6,
+   "isScannedLikely": false,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 1,
+   "ocrCharsExtracted": 97,
+   "imagesSampled": 11,
+   "estimatedImages": 736,
+   "cues": {
+    "qMarkersSampled": 113,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "for | EE Aavanced",
+    "K Mechanics Vo] |",
+    "~ | ; } ‘ » >",
+    "\\ . es ae 3 a2 .—",
+    "Shashi Bhushan Tiwari",
+    "3.8 Mechanics I",
+    "Solution",
+    "Concepts"
+   ],
+   "inspectedAt": "2027-01-02T09:19:07Z",
+   "status": "content_extracted",
+   "name": "1. Mechanics - Volume I.pdf",
+   "sourceKey": "phy_sbt",
+   "sizeMb": 11.12
+  },
+  "1JsJ6JeUX9Hquf4Lbl0-s8OKRY1rTTL3P": {
+   "pageCount": 29,
+   "isEncrypted": false,
+   "titleMeta": "CENGAGE",
+   "authorMeta": "Ananth Garg",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 0,
+   "avgCharsPerSampledPage": 0.0,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 2,
+   "ocrCharsExtracted": 4900,
+   "imagesSampled": 8,
+   "estimatedImages": 29,
+   "cues": {
+    "qMarkersSampled": 0,
+    "hasSolutions": false,
+    "hasFormulas": false,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "Inorganic Chemistry Part 2",
+    "CHAPTER 5",
+    "p-Block Group 18 Elements The Inert Family 5.1-5.22",
+    "Overview 5.1",
+    "5.1 General Introduction De",
+    "5.2. Occurrence and Abundance 50",
+    "5.3. Atomic and Physical Properties 5.4",
+    "p-Block Group 18 Elements: The Inert Family 5.3"
+   ],
+   "inspectedAt": "2027-01-02T09:19:20Z",
+   "status": "content_extracted",
+   "name": "5. p-Block Group 18 Elements The Inert Family.pdf",
+   "sourceKey": "phy_cengage",
+   "sizeMb": 22.74
+  },
+  "1IyA0C480zou7la0hJQ-KAg4loytbVjwb": {
+   "pageCount": 46,
+   "isEncrypted": false,
+   "titleMeta": "CENGAGE",
+   "authorMeta": "Ananth Garg",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 0,
+   "avgCharsPerSampledPage": 0.0,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 2,
+   "ocrCharsExtracted": 2496,
+   "imagesSampled": 8,
+   "estimatedImages": 46,
+   "cues": {
+    "qMarkersSampled": 1,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "CHAPTER 1",
+    "Classification and Nomenclature of",
+    "Organic Compounds 1.1-1.38",
+    "1.1 Introduction 1.1",
+    "1.2 Properties of Organic Compounds 1.1",
+    "1.3 Classification of Organic Compounds 1.1",
+    "1.3.1 Homologous Series Jae",
+    "1.3.2 Characteristics of a Homologous Series 1.2"
+   ],
+   "inspectedAt": "2027-01-02T09:19:32Z",
+   "status": "content_extracted",
+   "name": "1. Classification and Nomenclature of Organic Compounds.pdf",
+   "sourceKey": "phy_cengage",
+   "sizeMb": 30.69
+  },
+  "1In3pY3kx9AEU-YwCKqSiZPKQ7Dx5BW-4": {
+   "pageCount": 372,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 6824,
+   "avgCharsPerSampledPage": 853.0,
+   "isScannedLikely": false,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 1,
+   "ocrCharsExtracted": 90,
+   "imagesSampled": 5,
+   "estimatedImages": 232,
+   "cues": {
+    "qMarkersSampled": 13,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "Balad!",
+    "; Vikas Gupta",
+    "Pankaj Joshi",
+    "Solution",
+    "Advanced Problems.",
+    "Mathematics",
+    "Clearly 3 sharp points.",
+    "48. g x"
+   ],
+   "inspectedAt": "2027-01-02T09:19:36Z",
+   "status": "content_extracted",
+   "name": "1. SOLUTION OF BLACK BOOK.pdf",
+   "sourceKey": "math_das_gupta",
+   "sizeMb": 6.49
+  },
+  "1VlmK4NX3-tXUeElQNnJjMCR-p7yB-m-G": {
+   "pageCount": 304,
+   "isEncrypted": false,
+   "titleMeta": "Advanced Problem in Coordinate Geometry for JEE.cdr",
+   "authorMeta": "Prakash Arora",
+   "tocCount": 18,
+   "toc": [
+    {
+     "level": 1,
+     "title": "Page 1",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "1",
+     "page": 4
+    },
+    {
+     "level": 1,
+     "title": "2",
+     "page": 11
+    },
+    {
+     "level": 1,
+     "title": "3",
+     "page": 43
+    },
+    {
+     "level": 1,
+     "title": "4",
+     "page": 67
+    },
+    {
+     "level": 1,
+     "title": "1",
+     "page": 79
+    },
+    {
+     "level": 1,
+     "title": "2",
+     "page": 85
+    },
+    {
+     "level": 1,
+     "title": "3",
+     "page": 123
+    },
+    {
+     "level": 1,
+     "title": "4",
+     "page": 147
+    },
+    {
+     "level": 1,
+     "title": "1",
+     "page": 158
+    },
+    {
+     "level": 1,
+     "title": "2",
+     "page": 164
+    },
+    {
+     "level": 1,
+     "title": "3",
+     "page": 189
+    },
+    {
+     "level": 1,
+     "title": "1",
+     "page": 216
+    },
+    {
+     "level": 1,
+     "title": "2",
+     "page": 221
+    },
+    {
+     "level": 1,
+     "title": "3",
+     "page": 240
+    },
+    {
+     "level": 1,
+     "title": "1",
+     "page": 264
+    },
+    {
+     "level": 1,
+     "title": "2",
+     "page": 271
+    },
+    {
+     "level": 1,
+     "title": "3",
+     "page": 288
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 8618,
+   "avgCharsPerSampledPage": 1077.2,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 1,
+   "estimatedImages": 38,
+   "cues": {
+    "qMarkersSampled": 26,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq",
+     "comprehension"
+    ]
+   },
+   "headingSamples": [
+    "ꕯ 𝛼𝑚 𝞠𝙧⚈",
+    "l = 11",
+    "Þ A ºæ",
+    "(a) 4/3",
+    "(b) 3/2",
+    "(c) 5/3",
+    "(d) 7/4",
+    "internally at D and E respectively. If BD = 20 and DC = 16 then the length AC equals:"
+   ],
+   "inspectedAt": "2027-01-02T09:20:27Z",
+   "status": "content_extracted",
+   "name": "2. PINK BOOK.pdf",
+   "sourceKey": "math_das_gupta",
+   "sizeMb": 8.66
+  },
+  "1ysM1XUYgFHQR8xlZ5YLvmYNp_CfwzvSA": {
+   "pageCount": 1,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 1,
+   "sampledTextChars": 23,
+   "avgCharsPerSampledPage": 23.0,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 1,
+   "ocrCharsExtracted": 348,
+   "imagesSampled": 1,
+   "estimatedImages": 1,
+   "cues": {
+    "qMarkersSampled": 0,
+    "hasSolutions": false,
+    "hasFormulas": false,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "jenvsics | | CT | CT",
+    "po fe ffm ts fs",
+    "ES CO EC CC",
+    "jefe fee amo fs fo fee",
+    "jefe fer te fe tof",
+    "js fe fe fee fr fe",
+    "je fa fas fe fe fe ee",
+    "7p fo enemstey | to fe ef"
+   ],
+   "inspectedAt": "2027-01-02T09:20:29Z",
+   "status": "content_extracted",
+   "name": "QFT 1 Solution key (1).pdf",
+   "sourceKey": "pyq_mathongo_2025",
+   "sizeMb": 0.52
+  },
+  "17HbYEiw-SA7RvMogn4SGUPoWkcQJIqz_": {
+   "pageCount": 1,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 1,
+   "sampledTextChars": 23,
+   "avgCharsPerSampledPage": 23.0,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 1,
+   "ocrCharsExtracted": 348,
+   "imagesSampled": 1,
+   "estimatedImages": 1,
+   "cues": {
+    "qMarkersSampled": 0,
+    "hasSolutions": false,
+    "hasFormulas": false,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "jenvsics | | CT | CT",
+    "po fe ffm ts fs",
+    "ES CO EC CC",
+    "jefe fee amo fs fo fee",
+    "jefe fer te fe tof",
+    "js fe fe fee fr fe",
+    "je fa fas fe fe fe ee",
+    "7p fo enemstey | to fe ef"
+   ],
+   "inspectedAt": "2027-01-02T09:20:32Z",
+   "status": "content_extracted",
+   "name": "QFT 1 Solution key.pdf",
+   "sourceKey": "pyq_mathongo_2025",
+   "sizeMb": 0.52
+  },
+  "11PYOwBt41KSb7T6BGuoYf3999IeEx9pH": {
+   "pageCount": 184,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 4,
+   "toc": [
+    {
+     "level": 1,
+     "title": "Handbook of Chemistry_(Eng)",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "60",
+     "page": 62
+    },
+    {
+     "level": 1,
+     "title": "61-126",
+     "page": 63
+    },
+    {
+     "level": 1,
+     "title": "127-182",
+     "page": 129
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 11619,
+   "avgCharsPerSampledPage": 1452.4,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 1,
+   "estimatedImages": 23,
+   "cues": {
+    "qMarkersSampled": 36,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "CONTENTS",
+    "HANDBOOK OF CHEMISTRY",
+    "PHYSICAL CHEMISTRY",
+    "Chemistry HandBook",
+    "Mixed buffers",
+    "These are of two types :",
+    "Cubic close packing (CCP) :",
+    "Effective number of particle = 4"
+   ],
+   "inspectedAt": "2027-01-02T09:20:36Z",
+   "status": "content_extracted",
+   "name": "Allen Handbook of Chemistry 23.pdf",
+   "sourceKey": "coach_allen_modules",
+   "sizeMb": 6.63
+  },
+  "1kPx657xN98v2TX34zeXIBIZSU-b1bN5H": {
+   "pageCount": 224,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 3,
+   "toc": [
+    {
+     "level": 1,
+     "title": "index",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "1",
+     "page": 3
+    },
+    {
+     "level": 1,
+     "title": "2",
+     "page": 107
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 8393,
+   "avgCharsPerSampledPage": 1049.1,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 2,
+   "estimatedImages": 56,
+   "cues": {
+    "qMarkersSampled": 11,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "\u0000\u0001\u0002 \u0003\u0004\u0005",
+    "Mathematics HandBook",
+    "COMPLEX NUMBER",
+    "DEFINITION :",
+    "(e) Ex-centers :",
+    "LINE AND AN ELLIPSE :",
+    "The line y = mx + c meets the ellipse",
+    "(ii) If the tangent at any point P on the curve is parallel to the"
+   ],
+   "inspectedAt": "2027-01-02T09:21:23Z",
+   "status": "content_extracted",
+   "name": "Allen Handbook of Mathematics 23.pdf",
+   "sourceKey": "coach_allen_modules",
+   "sizeMb": 1.9
+  },
+  "16UnnAr1Xmdibqd7tD04LFe5QPYCWuJE2": {
+   "pageCount": 155,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 15221,
+   "avgCharsPerSampledPage": 1902.6,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 0,
+   "estimatedImages": 0,
+   "cues": {
+    "qMarkersSampled": 25,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "CONTENTS",
+    "HANDBOOK OF PHYSICS",
+    "Physics HandBook",
+    "C H A P T E R",
+    "KEY POINTS :",
+    "\u0013 \u0003\u00147\u0000+\u0012&'\u0003$'9\u0014%#9"
+   ],
+   "inspectedAt": "2027-01-02T09:21:25Z",
+   "status": "content_extracted",
+   "name": "Allen Handbook of Physics 23.pdf",
+   "sourceKey": "coach_allen_modules",
+   "sizeMb": 10.33
+  },
+  "1SK8IWXyHwUn7IenenmWqmP0M1iN5DaU_": {
+   "pageCount": 60,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 0,
+   "avgCharsPerSampledPage": 0.0,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 2,
+   "ocrCharsExtracted": 2440,
+   "imagesSampled": 496,
+   "estimatedImages": 3720,
+   "cues": {
+    "qMarkersSampled": 1,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "multi_correct",
+     "comprehension",
+     "numerical_integer"
+    ]
+   },
+   "headingSamples": [
+    "> DEFINITE INTEGRATION & ITS APPLICATION",
+    "Topic Page No.",
+    "Theory 01-20",
+    "Exercise#1 Part-1 : Subjective Question 21-31",
+    "Part - Il : Only one option correct type",
+    "Part - Ill : Match the column",
+    "Exercise - 2 Part - | : Only one option correct type 31-41",
+    "Part - Il : Single and double value integer type"
+   ],
+   "inspectedAt": "2027-01-02T09:21:34Z",
+   "status": "content_extracted",
+   "name": "27Mb_Definite Integration Sheet.pdf",
+   "sourceKey": "coach_resonance_sheets",
+   "sizeMb": 27.82
+  },
+  "1NSTcQTRLeZp5FYW1U89UDk2SUBV9m5J9": {
+   "pageCount": 60,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 0,
+   "avgCharsPerSampledPage": 0.0,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 2,
+   "ocrCharsExtracted": 2454,
+   "imagesSampled": 480,
+   "estimatedImages": 3600,
+   "cues": {
+    "qMarkersSampled": 1,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq",
+     "multi_correct",
+     "comprehension",
+     "numerical_integer"
+    ]
+   },
+   "headingSamples": [
+    "> DEFINITE INTEGRATION & ITS APPLICATION",
+    "Topic Page No.",
+    "Theory 01-20",
+    "Exercise #1 Part-1 : Subjective Question 21-31",
+    "Part - Il : Only one option correct type",
+    "Part - Ill : Match the column",
+    "Exercise - 2 Part- | : Only one option correct type 31-41",
+    "Part - Il : Single and double value integer type"
+   ],
+   "inspectedAt": "2027-01-02T09:22:24Z",
+   "status": "content_extracted",
+   "name": "7Mb_Definite Integration Sheet.pdf",
+   "sourceKey": "coach_resonance_sheets",
+   "sizeMb": 7.71
+  },
+  "1O4eubQNbbmo1ATDbrwijPT-MF5sW313f": {
+   "pageCount": 3,
+   "isEncrypted": false,
+   "titleMeta": "Advanced Leader.cdr",
+   "authorMeta": "Surendra Singh Solanki",
+   "tocCount": 3,
+   "toc": [
+    {
+     "level": 1,
+     "title": "Page 1",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "Page 2",
+     "page": 2
+    },
+    {
+     "level": 1,
+     "title": "Page 3",
+     "page": 3
+    }
+   ],
+   "sampledPages": 3,
+   "sampledTextChars": 7538,
+   "avgCharsPerSampledPage": 2512.7,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 0,
+   "estimatedImages": 0,
+   "cues": {
+    "qMarkersSampled": 12,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "JEE(Main+Advanced) : Topic Wise Syllabus & Schedule",
+    "For : Leader Test Series/Joint Package (Class XII / XII Pass Students)",
+    "Test No.",
+    "Topics Covered",
+    "Test Date",
+    "Test Type",
+    "Subject",
+    "Mode of Test"
+   ],
+   "inspectedAt": "2027-01-02T09:22:26Z",
+   "status": "content_extracted",
+   "name": "JEE-Adv-leader-schedule-and-syllabus.pdf",
+   "sourceKey": "test_allen_leader",
+   "sizeMb": 0.1
+  },
+  "16i0KV-Q9E01I43fomqs0WWQmBIg8mOey": {
+   "pageCount": 3,
+   "isEncrypted": false,
+   "titleMeta": "Main Leader.cdr",
+   "authorMeta": "Surendra Singh Solanki",
+   "tocCount": 3,
+   "toc": [
+    {
+     "level": 1,
+     "title": "Page 1",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "Page 2",
+     "page": 2
+    },
+    {
+     "level": 1,
+     "title": "Page 3",
+     "page": 3
+    }
+   ],
+   "sampledPages": 3,
+   "sampledTextChars": 7275,
+   "avgCharsPerSampledPage": 2425.0,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 0,
+   "estimatedImages": 0,
+   "cues": {
+    "qMarkersSampled": 8,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "Test No.",
+    "Topics Covered",
+    "Test Date",
+    "Test Type",
+    "Subject",
+    "Mode of Test",
+    "Test Pattern",
+    "Test Timings"
+   ],
+   "inspectedAt": "2027-01-02T09:22:27Z",
+   "status": "content_extracted",
+   "name": "jee-main-leader-test-schedule-and-syllabus.pdf",
+   "sourceKey": "test_allen_leader",
+   "sizeMb": 0.1
+  },
+  "1IkghmllRkbxMhzobdxyNzZksob2cBs3H": {
+   "pageCount": 286,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 286,
+   "toc": [
+    {
+     "level": 1,
+     "title": "IMG_0001.pdf (p.1)",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "IMG_0002.pdf (p.2)",
+     "page": 2
+    },
+    {
+     "level": 1,
+     "title": "IMG_0003.pdf (p.3)",
+     "page": 3
+    },
+    {
+     "level": 1,
+     "title": "IMG_0004.pdf (p.4)",
+     "page": 4
+    },
+    {
+     "level": 1,
+     "title": "IMG_0005.pdf (p.5)",
+     "page": 5
+    },
+    {
+     "level": 1,
+     "title": "IMG_0006.pdf (p.6)",
+     "page": 6
+    },
+    {
+     "level": 1,
+     "title": "IMG_0007.pdf (p.7)",
+     "page": 7
+    },
+    {
+     "level": 1,
+     "title": "IMG_0008.pdf (p.8)",
+     "page": 8
+    },
+    {
+     "level": 1,
+     "title": "IMG_0009.pdf (p.9)",
+     "page": 9
+    },
+    {
+     "level": 1,
+     "title": "IMG_0010.pdf (p.10)",
+     "page": 10
+    },
+    {
+     "level": 1,
+     "title": "IMG_0011.pdf (p.11)",
+     "page": 11
+    },
+    {
+     "level": 1,
+     "title": "IMG_0012.pdf (p.12)",
+     "page": 12
+    },
+    {
+     "level": 1,
+     "title": "IMG_0013.pdf (p.13)",
+     "page": 13
+    },
+    {
+     "level": 1,
+     "title": "IMG_0014.pdf (p.14)",
+     "page": 14
+    },
+    {
+     "level": 1,
+     "title": "IMG_0015.pdf (p.15)",
+     "page": 15
+    },
+    {
+     "level": 1,
+     "title": "IMG_0016.pdf (p.16)",
+     "page": 16
+    },
+    {
+     "level": 1,
+     "title": "IMG_0017.pdf (p.17)",
+     "page": 17
+    },
+    {
+     "level": 1,
+     "title": "IMG_0018.pdf (p.18)",
+     "page": 18
+    },
+    {
+     "level": 1,
+     "title": "IMG_0019.pdf (p.19)",
+     "page": 19
+    },
+    {
+     "level": 1,
+     "title": "IMG_0020.pdf (p.20)",
+     "page": 20
+    },
+    {
+     "level": 1,
+     "title": "IMG_0021.pdf (p.21)",
+     "page": 21
+    },
+    {
+     "level": 1,
+     "title": "IMG_0022.pdf (p.22)",
+     "page": 22
+    },
+    {
+     "level": 1,
+     "title": "IMG_0023.pdf (p.23)",
+     "page": 23
+    },
+    {
+     "level": 1,
+     "title": "IMG_0024.pdf (p.24)",
+     "page": 24
+    },
+    {
+     "level": 1,
+     "title": "IMG_0025.pdf (p.25)",
+     "page": 25
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 1064,
+   "avgCharsPerSampledPage": 133.0,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 8,
+   "estimatedImages": 286,
+   "cues": {
+    "qMarkersSampled": 0,
+    "hasSolutions": false,
+    "hasFormulas": false,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "www.atpstar.com"
+   ],
+   "inspectedAt": "2027-01-02T09:22:33Z",
+   "status": "content_extracted",
+   "name": "Inorganic Chemistry Handwritten Notes by Vineet Khatri Sir @JEEAdvanced_2024.pdf",
+   "sourceKey": "primary_repo",
+   "sizeMb": 24.72
+  },
+  "1BwN2LZnZI2D5cDlNoMnV4vwv1kmIwLIe": {
+   "pageCount": 264,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 264,
+   "toc": [
+    {
+     "level": 1,
+     "title": "IMG_0001.pdf (p.1)",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "IMG_0002.pdf (p.2)",
+     "page": 2
+    },
+    {
+     "level": 1,
+     "title": "IMG_0003.pdf (p.3)",
+     "page": 3
+    },
+    {
+     "level": 1,
+     "title": "IMG_0004.pdf (p.4)",
+     "page": 4
+    },
+    {
+     "level": 1,
+     "title": "IMG_0005.pdf (p.5)",
+     "page": 5
+    },
+    {
+     "level": 1,
+     "title": "IMG_0006.pdf (p.6)",
+     "page": 6
+    },
+    {
+     "level": 1,
+     "title": "IMG_0007.pdf (p.7)",
+     "page": 7
+    },
+    {
+     "level": 1,
+     "title": "IMG_0008.pdf (p.8)",
+     "page": 8
+    },
+    {
+     "level": 1,
+     "title": "IMG_0009.pdf (p.9)",
+     "page": 9
+    },
+    {
+     "level": 1,
+     "title": "IMG_0010.pdf (p.10)",
+     "page": 10
+    },
+    {
+     "level": 1,
+     "title": "IMG_0011.pdf (p.11)",
+     "page": 11
+    },
+    {
+     "level": 1,
+     "title": "IMG_0012.pdf (p.12)",
+     "page": 12
+    },
+    {
+     "level": 1,
+     "title": "IMG_0013.pdf (p.13)",
+     "page": 13
+    },
+    {
+     "level": 1,
+     "title": "IMG_0014.pdf (p.14)",
+     "page": 14
+    },
+    {
+     "level": 1,
+     "title": "IMG_0015.pdf (p.15)",
+     "page": 15
+    },
+    {
+     "level": 1,
+     "title": "IMG_0016.pdf (p.16)",
+     "page": 16
+    },
+    {
+     "level": 1,
+     "title": "IMG_0017.pdf (p.17)",
+     "page": 17
+    },
+    {
+     "level": 1,
+     "title": "IMG_0018.pdf (p.18)",
+     "page": 18
+    },
+    {
+     "level": 1,
+     "title": "IMG_0019.pdf (p.19)",
+     "page": 19
+    },
+    {
+     "level": 1,
+     "title": "IMG_0020.pdf (p.20)",
+     "page": 20
+    },
+    {
+     "level": 1,
+     "title": "IMG_0021.pdf (p.21)",
+     "page": 21
+    },
+    {
+     "level": 1,
+     "title": "IMG_0022.pdf (p.22)",
+     "page": 22
+    },
+    {
+     "level": 1,
+     "title": "IMG_0023.pdf (p.23)",
+     "page": 23
+    },
+    {
+     "level": 1,
+     "title": "IMG_0024.pdf (p.24)",
+     "page": 24
+    },
+    {
+     "level": 1,
+     "title": "IMG_0025.pdf (p.25)",
+     "page": 25
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 1064,
+   "avgCharsPerSampledPage": 133.0,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 8,
+   "estimatedImages": 264,
+   "cues": {
+    "qMarkersSampled": 0,
+    "hasSolutions": false,
+    "hasFormulas": false,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "www.atpstar.com"
+   ],
+   "inspectedAt": "2027-01-02T09:22:42Z",
+   "status": "content_extracted",
+   "name": "Organic Chemistry Handwritten Notes by Vineet Khatri Sir Part 1 @JEEAdvanced_2024.pdf",
+   "sourceKey": "primary_repo",
+   "sizeMb": 22.45
+  },
+  "1f3Qe_OkZyMpBmA9aUIFY3J-OgTQZvzJs": {
+   "pageCount": 20,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "Hp",
+   "tocCount": 2,
+   "toc": [
+    {
+     "level": 1,
+     "title": "p1",
+     "page": 1
+    },
+    {
+     "level": 1,
+     "title": "p2",
+     "page": 6
+    }
+   ],
+   "sampledPages": 8,
+   "sampledTextChars": 9,
+   "avgCharsPerSampledPage": 1.1,
+   "isScannedLikely": true,
+   "ocrStatus": "completed",
+   "ocrPagesRun": 2,
+   "ocrCharsExtracted": 1588,
+   "imagesSampled": 757,
+   "estimatedImages": 1892,
+   "cues": {
+    "qMarkersSampled": 0,
+    "hasSolutions": false,
+    "hasFormulas": true,
+    "formatsDetected": []
+   },
+   "headingSamples": [
+    "Qi ick Revision",
+    "Chapterwise",
+    "Mind-Maps —",
+    "= HYSICS",
+    "Covers 15 chapters of NCERT",
+    "The most Innovative book of the year",
+    "i | = * Last 11 years Solved Papers categorised as",
+    "cL ee Skill-wise & Chapter-wise."
+   ],
+   "inspectedAt": "2027-01-02T09:23:05Z",
+   "status": "content_extracted",
+   "name": "Physics MindMaps.pdf",
+   "sourceKey": "supp_extra_books",
+   "sizeMb": 27.46
+  },
+  "1kx3Lei9EeaoV_N01-KwtqlnfurftdUGR": {
+   "pageCount": 48,
+   "isEncrypted": false,
+   "titleMeta": "",
+   "authorMeta": "",
+   "tocCount": 0,
+   "toc": [],
+   "sampledPages": 8,
+   "sampledTextChars": 7597,
+   "avgCharsPerSampledPage": 949.6,
+   "isScannedLikely": false,
+   "ocrStatus": "not_needed",
+   "ocrPagesRun": 0,
+   "ocrCharsExtracted": 0,
+   "imagesSampled": 10,
+   "estimatedImages": 60,
+   "cues": {
+    "qMarkersSampled": 20,
+    "hasSolutions": true,
+    "hasFormulas": true,
+    "formatsDetected": [
+     "single_mcq"
+    ]
+   },
+   "headingSamples": [
+    "Velocity of a particle of mass 2 kg changes from",
+    "m/s to",
+    "m/s with a plane friction",
+    "less surface. Choose the correct option regarding this collision :",
+    "(1) The angle made by the plane surface with the positive -axis is",
+    "(2) The angle made by the plane surface with the positive -axis is",
+    "constant acceleration",
+    "table, the maximum vertical displacement of the particle is"
+   ],
+   "inspectedAt": "2027-01-02T09:23:07Z",
+   "status": "content_extracted",
+   "name": "AYJR-ADV-PAPER1-2022.pdf",
+   "sourceKey": "supp_misc_dump",
+   "sizeMb": 1.78
+  }
+ }
+}

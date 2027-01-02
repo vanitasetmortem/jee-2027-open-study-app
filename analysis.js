@@ -16,6 +16,9 @@
     { id: "formula", label: "Formula" },
     { id: "calculation", label: "Calculation" },
     { id: "misread", label: "Misread" },
+    { id: "assumption", label: "Assumption" },
+    { id: "reasoning", label: "Reasoning" },
+    { id: "silly", label: "Silly" },
     { id: "guess", label: "Guess" },
     { id: "time", label: "Time" },
   ];

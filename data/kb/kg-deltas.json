@@ -1,0 +1,3161 @@
+{
+  "schema": 1,
+  "title": "Unified JEE Main 2027 + JEE Advanced Knowledge Graph",
+  "origin": "original_app_generated",
+  "updatedAt": "2027-01-02",
+  "chapterCount": 74,
+  "advancedDeltaCount": 14,
+  "chapters": {
+    "P1": {
+      "branch": "Mechanics & Measurement",
+      "ncertRef": "Class 11 Ch 1 (Units & Measurements)",
+      "mainStatus": "Active (Unit 1)",
+      "advStatus": "Active (high weight in error/dimension matching)",
+      "prereqs": [],
+      "crossLinks": [
+        "P27",
+        "P8",
+        "P14",
+        "P16",
+        "M11"
+      ],
+      "derivations": [
+        "Dimensional homogeneity: $[X]=M^aL^bT^c \\implies$ equate exponents",
+        "Max fractional error: $Z=A^pB^q/C^r \\implies \\frac{\\Delta Z}{Z}=|p|\\frac{\\Delta A}{A}+|q|\\frac{\\Delta B}{B}+|r|\\frac{\\Delta C}{C}$"
+      ],
+      "specialCases": [
+        "Zero error must ALWAYS be subtracted with sign: True = Observed − (ZE)",
+        "Dimensionless constants ($\\pi, e, \\sin\\theta$) cannot be determined by dimensional analysis"
+      ],
+      "exceptions": [
+        "Addition/subtraction adds ABSOLUTE errors ($\\Delta(A-B)=\\Delta A+\\Delta B$), never subtracts!"
+      ],
+      "advApps": [
+        "Expressing physical quantities in non-standard fundamental bases $(G, c, h)$ or $(F, v, t)$",
+        "Logarithmic differentiation error propagation in optics & SHM experiments"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Matrix Match",
+        "Experimental Error"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 1 + NCERT",
+        "illustrations": "Cengage Mechanics 1 / Physics Galaxy",
+        "practice": "DC Pandey Mech 1 + Eduniti Short Notes",
+        "advanced": "SBT Vol 1 + JEE Adv PYQs (MTG)"
+      }
+    },
+    "P2": {
+      "branch": "Mechanics",
+      "ncertRef": "Class 11 Ch 2 & 3 (Motion in Straight Line / Plane)",
+      "mainStatus": "Active (Unit 2)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P1",
+        "M20"
+      ],
+      "crossLinks": [
+        "P3",
+        "P4",
+        "M11",
+        "M12",
+        "M14",
+        "M19"
+      ],
+      "derivations": [
+        "Variable acceleration: $a=v\\,dv/dx \\implies \\int v\\,dv = \\int a\\,dx$",
+        "Projectile trajectory: $y = x\\tan\\theta - \\frac{gx^2}{2u^2\\cos^2\\theta} = x\\tan\\theta(1 - x/R)$"
+      ],
+      "specialCases": [
+        "Area under $a$–$t$ is $\\Delta v$, NOT $v$",
+        "Complementary angles $\\theta$ and $90^\\circ-\\theta$ give equal horizontal range $R$"
+      ],
+      "exceptions": [
+        "Distance $\\ge$ |Displacement|; average speed $\\ge$ |average velocity|"
+      ],
+      "advApps": [
+        "Inclined-plane projectile & bounce-restitution problems",
+        "Relative motion minimum separation & river-boat / rain-umbrella optimization"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Graph Reading",
+        "Numerical",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 2–3",
+        "illustrations": "Physics Galaxy Vol 1 / Cengage Mech 1",
+        "practice": "DC Pandey Mech 1 + ALLEN Modules",
+        "advanced": "SBT Vol 1 / Irodov Ch 1"
+      }
+    },
+    "P3": {
+      "branch": "Mechanics",
+      "ncertRef": "Class 11 Ch 4 (Laws of Motion)",
+      "mainStatus": "Active (Unit 3)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P2",
+        "M20"
+      ],
+      "crossLinks": [
+        "P4",
+        "P5",
+        "P6",
+        "P12"
+      ],
+      "derivations": [
+        "String constraint via virtual work: $\\sum \\vec{T}\\cdot\\vec{a}_i = 0$",
+        "Banked road with friction: $v_{\\max} = \\sqrt{Rg\\frac{\\tan\\theta+\\mu}{1-\\mu\\tan\\theta}}$"
+      ],
+      "specialCases": [
+        "Static friction is self-adjusting ($f_s \\le \\mu_s N$), NOT always equal to $\\mu_s N$",
+        "Spring force cannot change instantaneously on cutting; string tension CAN!"
+      ],
+      "exceptions": [
+        "Angle of repose $\\tan\\alpha = \\mu_s$ equals limiting friction angle"
+      ],
+      "advApps": [
+        "Multi-block friction slipping order & wedge constraint",
+        "Pseudo force in rotating/accelerating frames"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Multi-Correct",
+        "FBD / Constraint",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 5–6",
+        "illustrations": "Eduniti Short Notes (Laws of Motion!) + Physics Galaxy",
+        "practice": "DC Pandey Mech 1 + Resonance Sheets",
+        "advanced": "SBT Vol 1 + Cengage Mech 1"
+      }
+    },
+    "P4": {
+      "branch": "Mechanics",
+      "ncertRef": "Class 11 Ch 5 (Work, Energy & Power)",
+      "mainStatus": "Active (Unit 4)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P2",
+        "P3",
+        "M14"
+      ],
+      "crossLinks": [
+        "P5",
+        "P6",
+        "P7",
+        "P12",
+        "P14"
+      ],
+      "derivations": [
+        "Work-energy theorem: $W_{\\text{all}} = \\Delta K$",
+        "Potential energy stability: $F=-dU/dx$; stable min ($U''>0$), unstable max ($U''<0$)",
+        "Vertical circle min bottom speed (string): $\\sqrt{5gR}$ vs (rod): $\\sqrt{4gR}$"
+      ],
+      "specialCases": [
+        "Work done by internal static friction sums to ZERO across the system (not necessarily on one body!)"
+      ],
+      "exceptions": [
+        "$W = -\\Delta U$ holds ONLY for conservative forces"
+      ],
+      "advApps": [
+        "Variable power curves & chain/rope work integrals",
+        "Potential wells and turning-point oscillations"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Graph ($U(x)/F(x)$)",
+        "Numerical",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 8",
+        "illustrations": "Physics Galaxy Vol 1",
+        "practice": "DC Pandey Mech 1 + ALLEN Exercise",
+        "advanced": "SBT Vol 1"
+      }
+    },
+    "P5": {
+      "branch": "Mechanics",
+      "ncertRef": "Class 11 Ch 6 (System of Particles)",
+      "mainStatus": "Active (Unit 5)",
+      "advStatus": "Active (incl. variable mass / rocket propulsion)",
+      "prereqs": [
+        "P3",
+        "P4",
+        "M14"
+      ],
+      "crossLinks": [
+        "P6",
+        "P10",
+        "P14"
+      ],
+      "derivations": [
+        "COM velocity: $\\vec{v}_{CM} = \\sum m_i\\vec{v}_i / M$; zero external force $\\implies \\vec{v}_{CM}$ constant",
+        "1D collision: $e = \\frac{v_2 - v_1}{u_1 - u_2}$; KE loss $= \\frac{1}{2}\\mu(1-e^2)(u_1-u_2)^2$"
+      ],
+      "specialCases": [
+        "Cavity COM uses negative-mass superposition ($-\\rho V_{\\text{cavity}}$)",
+        "Equal masses elastic head-on swap velocities completely"
+      ],
+      "exceptions": [
+        "Maximum KE loss occurs at $e = 0$ (perfectly inelastic), NOT necessarily zero final KE!"
+      ],
+      "advApps": [
+        "Variable mass systems ($F_{\\text{ext}} + v_{\\text{rel}}dm/dt = m\\,dv/dt$)",
+        "2D oblique collision in CM frame"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Comprehension",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 9",
+        "illustrations": "Cengage Mech 2",
+        "practice": "DC Pandey Mech 2",
+        "advanced": "SBT Vol 2"
+      }
+    },
+    "P6": {
+      "branch": "Mechanics",
+      "ncertRef": "Class 11 Ch 6 (Rotational Motion)",
+      "mainStatus": "Active (Unit 5 — Tier A)",
+      "advStatus": "Active (core JEE Advanced differentiator!)",
+      "prereqs": [
+        "P3",
+        "P4",
+        "P5",
+        "M20"
+      ],
+      "crossLinks": [
+        "P7",
+        "P12",
+        "P17"
+      ],
+      "derivations": [
+        "Parallel axis: $I = I_{CM} + Md^2$; Perpendicular axis (lamina only): $I_z = I_x + I_y$",
+        "Rolling acceleration: $a = \\frac{g\\sin\\theta}{1 + I_{CM}/(mR^2)}$; $f = \\frac{\\beta}{1+\\beta}mg\\sin\\theta$"
+      ],
+      "specialCases": [
+        "Angular momentum $L = I_{CM}\\omega + m(\\vec{r}_{CM}\\times\\vec{v}_{CM})_z$ conserved about any axis where $\\tau_{\\text{ext}} = 0$"
+      ],
+      "exceptions": [
+        "Perpendicular axis theorem does NOT apply to 3D solids (spheres/cylinders)!"
+      ],
+      "advApps": [
+        "Instantaneous Axis of Rotation (IAOR), eccentric impulse & sweet spot, slipping-to-rolling transitions, toppling vs sliding"
+      ],
+      "questionTypes": [
+        "Multi-Correct",
+        "Matrix Match",
+        "Comprehension",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 10",
+        "illustrations": "Physics Galaxy Vol 1",
+        "practice": "Cengage Mech 2 + Resonance",
+        "advanced": "SBT Vol 2 + 200 Puzzling"
+      }
+    },
+    "P7": {
+      "branch": "Mechanics",
+      "ncertRef": "Class 11 Ch 7 (Gravitation)",
+      "mainStatus": "Active (Unit 6)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P4",
+        "P6",
+        "M14"
+      ],
+      "crossLinks": [
+        "P14",
+        "P12",
+        "M19"
+      ],
+      "derivations": [
+        "$g' = g(1 - 2h/R)$ ($h\\ll R$), $g_d = g(1 - d/R)$",
+        "Kepler 3rd law: $T^2 = \\frac{4\\pi^2}{GM}a^3$; Satellite total energy $E = -\\frac{GMm}{2a}$"
+      ],
+      "specialCases": [
+        "Escape velocity $v_e = \\sqrt{2}v_o$; shell interior field = 0, potential constant $-GM/R$"
+      ],
+      "exceptions": [
+        "Use exact formula $g' = g/(1+h/R)^2$ when $h$ is NOT $\\ll R$!"
+      ],
+      "advApps": [
+        "Double-star orbits, tunnel SHM through Earth, gravitational self-energy $-\\frac{3GM^2}{5R}$, orbit transfer"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Graph ($g(r), V(r)$)"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 11",
+        "illustrations": "DC Pandey Mech 2",
+        "practice": "ALLEN Modules + PYQs",
+        "advanced": "SBT / Cengage Mech 2"
+      }
+    },
+    "P8": {
+      "branch": "Properties of Matter",
+      "ncertRef": "Class 11 Ch 8 (Mechanical Properties of Solids)",
+      "mainStatus": "Active (Unit 7)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P1",
+        "P3"
+      ],
+      "crossLinks": [
+        "P10",
+        "P12",
+        "P27"
+      ],
+      "derivations": [
+        "Elastic energy density: $u = \\frac{1}{2}\\sigma\\varepsilon = \\frac{1}{2}Y\\varepsilon^2 = \\frac{\\sigma^2}{2Y}$",
+        "Thermal stress (clamped rod): $\\sigma = Y\\alpha\\Delta T$"
+      ],
+      "specialCases": [
+        "Elongation under self-weight: $\\Delta L = \\frac{MgL}{2AY} = \\frac{\\rho g L^2}{2Y}$ (half of end-load!)"
+      ],
+      "exceptions": [
+        "Poisson's ratio theoretical range $-1 < \\sigma < 0.5$ (real solids $0$–$0.5$)"
+      ],
+      "advApps": [
+        "Tapered rods, rotating elastic rings, Searle's wire experiment error propagation"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Experimental"
+      ],
+      "bestFor": {
+        "concept": "NCERT + HC Verma Ch 14",
+        "illustrations": "Cengage Waves & Thermo",
+        "practice": "DC Pandey + Resonance",
+        "advanced": "SBT Vol 2"
+      }
+    },
+    "P9": {
+      "branch": "Properties of Matter",
+      "ncertRef": "Class 11 Ch 9 (Mechanical Properties of Fluids)",
+      "mainStatus": "Active (Unit 7)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P3",
+        "P4",
+        "M14"
+      ],
+      "crossLinks": [
+        "P12",
+        "P27"
+      ],
+      "derivations": [
+        "Bernoulli: $P + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{const}$",
+        "Terminal velocity: $v_T = \\frac{2r^2(\\rho-\\sigma)g}{9\\eta}$; Capillary rise: $h = \\frac{2T\\cos\\theta}{\\rho gr}$"
+      ],
+      "specialCases": [
+        "Excess pressure: drop $= 2T/R$, soap bubble $= 4T/R$ (two surfaces!)",
+        "In short capillary ($h_{\\text{tube}} < h$), liquid does NOT overflow — meniscus radius enlarges!"
+      ],
+      "exceptions": [
+        "Torricelli $v = \\sqrt{2gh}$ fails if orifice area is comparable to tank area"
+      ],
+      "advApps": [
+        "Rotating/accelerating fluid free surface, tank-emptying time integral, merged bubble thermodynamics"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Multi-Correct",
+        "Numerical",
+        "Comprehension"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 13–14",
+        "illustrations": "Physics Galaxy Vol 1",
+        "practice": "Cengage + ALLEN",
+        "advanced": "SBT Vol 2"
+      }
+    },
+    "P10": {
+      "branch": "Thermal Physics",
+      "ncertRef": "Class 11 Ch 10 (Thermal Properties of Matter)",
+      "mainStatus": "Partial (Unit 7 — skip Newton's law of cooling in Main)",
+      "advStatus": "Active (INCLUDES Newton's law of cooling!)",
+      "prereqs": [
+        "P1",
+        "P8"
+      ],
+      "crossLinks": [
+        "P11",
+        "P16",
+        "C3",
+        "P27"
+      ],
+      "derivations": [
+        "Thermal resistance: $R_{th} = L/(kA)$, Fourier law $H = \\Delta T / R_{th}$",
+        "Stefan–Boltzmann: $P = e\\sigma A T^4$; Wien law: $\\lambda_m T = b$"
+      ],
+      "specialCases": [
+        "Effective conductivity: series $L_{\\text{tot}}/\\sum(L_i/k_i)$, parallel $\\sum(k_i A_i)/A_{\\text{tot}}$"
+      ],
+      "exceptions": [
+        "Newton's law of cooling is **removed from Main 2027** but **relevant in JEE Advanced** — check exam track!"
+      ],
+      "advApps": [
+        "Ice-layer growth rate ($t \\propto x^2$), radiating blackbody spheres, bimetallic strip curvature"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Graph",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 23,25,28",
+        "illustrations": "Physics Galaxy Vol 2",
+        "practice": "DC Pandey Waves & Thermo",
+        "advanced": "SBT + ADV-P1 delta"
+      }
+    },
+    "P11": {
+      "branch": "Thermal Physics",
+      "ncertRef": "Class 11 Ch 11–12 (Thermodynamics & KTG)",
+      "mainStatus": "Partial (Unit 8–9 — skip Carnot engine in Main)",
+      "advStatus": "Active (INCLUDES Carnot engine & entropy!)",
+      "prereqs": [
+        "P4",
+        "P10",
+        "C3",
+        "M14"
+      ],
+      "crossLinks": [
+        "C3",
+        "P13",
+        "M14"
+      ],
+      "derivations": [
+        "First Law (Physics sign!): $Q = \\Delta U + W$ where $W = \\int P\\,dV$ (WORK BY gas)",
+        "Polytropic molar heat capacity: $C = C_V + \\frac{R}{1-n}$ ($PV^n = \\text{const}$)"
+      ],
+      "specialCases": [
+        "Monatomic $f=3$ ($\\gamma=5/3$), Diatomic $f=5$ ($\\gamma=7/5$), Non-linear polyatomic $f=6$ ($\\gamma=4/3$)"
+      ],
+      "exceptions": [
+        "SIGN TRAP: Physics uses $W$ = work **by** gas ($\\Delta U = Q - W$); Chemistry uses $W$ = work **on** gas ($\\Delta U = Q + W$)!"
+      ],
+      "advApps": [
+        "Cyclic $PV/PT/VT$ graph conversions, adiabatic elasticity $\\gamma P$, Maxwell speed distribution"
+      ],
+      "questionTypes": [
+        "Graph Conversion",
+        "Multi-Correct",
+        "Numerical",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 24,26,27",
+        "illustrations": "Physics Galaxy Vol 2",
+        "practice": "Cengage Waves & Thermo",
+        "advanced": "SBT + Cengage"
+      }
+    },
+    "P12": {
+      "branch": "Oscillations & Waves",
+      "ncertRef": "Class 11 Ch 13 (Oscillations)",
+      "mainStatus": "Active (Unit 10)",
+      "advStatus": "Active (incl. damped/forced basics)",
+      "prereqs": [
+        "P3",
+        "P4",
+        "P6",
+        "M2",
+        "M16"
+      ],
+      "crossLinks": [
+        "P13",
+        "P19",
+        "P27",
+        "M16"
+      ],
+      "derivations": [
+        "Physical pendulum: $T = 2\\pi\\sqrt{I/(mgd)}$",
+        "Energy in SHM: $K = \\frac{1}{2}k(A^2-x^2)$, $U = \\frac{1}{2}kx^2$, $\\langle K\\rangle = \\langle U\\rangle = \\frac{1}{4}kA^2$"
+      ],
+      "specialCases": [
+        "Time from $x=0$ to $A/2$ is $T/12$, while $A/2$ to $A$ is $T/6$ (phasor circle!)",
+        "Spring cut into $n$ pieces: $k' = nk$"
+      ],
+      "exceptions": [
+        "Energy oscillates at frequency **$2f$**, NOT $f$!"
+      ],
+      "advApps": [
+        "Two-body reduced mass SHM ($\\mu = m_1m_2/(m_1+m_2)$), liquid U-tube, SHM inside Earth tunnel, small oscillations near $U(x)$ min"
+      ],
+      "questionTypes": [
+        "Phasor",
+        "Numerical",
+        "Multi-Correct",
+        "Derivation"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 12",
+        "illustrations": "Physics Galaxy Vol 2",
+        "practice": "DC Pandey Waves & Thermo",
+        "advanced": "SBT"
+      }
+    },
+    "P13": {
+      "branch": "Oscillations & Waves",
+      "ncertRef": "Class 11 Ch 14 (Waves)",
+      "mainStatus": "Partial (Unit 10 — skip Doppler effect in Main)",
+      "advStatus": "Active (INCLUDES Doppler effect!)",
+      "prereqs": [
+        "P12",
+        "P11",
+        "M2"
+      ],
+      "crossLinks": [
+        "P22",
+        "P27"
+      ],
+      "derivations": [
+        "String speed $v=\\sqrt{T/\\mu}$; Sound speed $v=\\sqrt{\\gamma RT/M}$",
+        "Open pipe $f_n = nv/(2L)$ (all harmonics); Closed pipe $f_n = (2k-1)v/(4L)$ (odd only!)"
+      ],
+      "specialCases": [
+        "Beat frequency $f_b = |f_1 - f_2|$; loading prongs lowers $f$, filing raises $f$"
+      ],
+      "exceptions": [
+        "Doppler effect is **skipped in Main 2027** (check ADV-P2 for JEE Advanced!)"
+      ],
+      "advApps": [
+        "End correction $e\\approx 0.6r$ in resonance tube, interference path difference, Kundt's tube, standing wave energy"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Experimental",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 15–16",
+        "illustrations": "Physics Galaxy Vol 2",
+        "practice": "Resonance Sheets + ALLEN",
+        "advanced": "SBT + ADV-P2"
+      }
+    },
+    "P14": {
+      "branch": "Electromagnetism",
+      "ncertRef": "Class 12 Ch 1–2 (Electric Charges & Potential)",
+      "mainStatus": "Partial (Unit 11 — skip Van de Graaff)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P4",
+        "P7",
+        "M14",
+        "M20"
+      ],
+      "crossLinks": [
+        "P15",
+        "P16",
+        "P17"
+      ],
+      "derivations": [
+        "Gauss law: $\\oint \\vec{E}\\cdot d\\vec{A} = q_{\\text{enc}}/\\varepsilon_0$",
+        "Dipole field: axial $\\frac{2kp}{r^3}$, equatorial $-\\frac{kp}{r^3}$; $U = -\\vec{p}\\cdot\\vec{E}$"
+      ],
+      "specialCases": [
+        "Conductor interior: $E = 0$, $V$ constant, excess charge lies strictly on surface",
+        "Field immediately outside conductor $= \\sigma/\\varepsilon_0$ (vs $\\sigma/(2\\varepsilon_0)$ for single thin non-conducting sheet!)"
+      ],
+      "exceptions": [
+        "Van de Graaff removed from Main 2027"
+      ],
+      "advApps": [
+        "Electric cavity shifting ($\\vec{E}_{\\text{cav}} = \\frac{\\rho\\vec{a}}{3\\varepsilon_0}$), method of images, electrostatic self-energy, earthing charge redistribution"
+      ],
+      "questionTypes": [
+        "Multi-Correct",
+        "Comprehension",
+        "Numerical",
+        "Derivation"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 29–30",
+        "illustrations": "Physics Galaxy Vol 3A",
+        "practice": "Cengage Electrostatics + DC Pandey",
+        "advanced": "SBT Electrostatics"
+      }
+    },
+    "P15": {
+      "branch": "Electromagnetism",
+      "ncertRef": "Class 12 Ch 2 (Electrostatic Potential & Capacitance)",
+      "mainStatus": "Active (Unit 11)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P14",
+        "M16"
+      ],
+      "crossLinks": [
+        "P16",
+        "P18",
+        "P19"
+      ],
+      "derivations": [
+        "$C = \\frac{\\varepsilon_0 A}{(d-t)+t/K}$ (series slab); parallel split $C = \\frac{\\varepsilon_0}{d}(K_1A_1+K_2A_2)$",
+        "RC transient: $q(t)=q_0(1-e^{-t/RC})$ (charging), $q_0 e^{-t/RC}$ (discharging)"
+      ],
+      "specialCases": [
+        "Battery connected ($V$ const): $C\\uparrow \\implies U\\uparrow, Q\\uparrow$. Disconnected ($Q$ const): $C\\uparrow \\implies U\\downarrow, V\\downarrow$!"
+      ],
+      "exceptions": [
+        "Half of battery work $\\frac{1}{2}CV^2$ is ALWAYS dissipated as heat when charging through ANY resistance $R$!"
+      ],
+      "advApps": [
+        "Force on dielectric slab ($F = \\frac{1}{2}V^2 dC/dx$), Wheatstone & nodal plate rearrangement, spherical/cylindrical capacitors"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Multi-Correct",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 31",
+        "illustrations": "Physics Galaxy Vol 3A",
+        "practice": "Cengage Electrostatics",
+        "advanced": "SBT Electrostatics"
+      }
+    },
+    "P16": {
+      "branch": "Electromagnetism",
+      "ncertRef": "Class 12 Ch 3 (Current Electricity)",
+      "mainStatus": "Partial (Unit 12 — skip Potentiometer & colour code in Main)",
+      "advStatus": "Active (INCLUDES Potentiometer!)",
+      "prereqs": [
+        "P14",
+        "P15"
+      ],
+      "crossLinks": [
+        "P10",
+        "P17",
+        "P19",
+        "P27",
+        "C7"
+      ],
+      "derivations": [
+        "Drift velocity: $I = n e A v_d$, $J = \\sigma E$",
+        "Max power transfer theorem: $R_{\\text{load}} = r_{\\text{internal}} \\implies P_{\\max} = E^2/(4r)$"
+      ],
+      "specialCases": [
+        "Infinite resistor ladder & cube/symmetry (folding/perpendicular plane) reductions",
+        "Metre bridge: $R/S = l/(100-l)$ (balance near 50 cm minimizes % error!)"
+      ],
+      "exceptions": [
+        "Colour code & potentiometer removed in Main 2027 (keep potentiometer in ADV-P3 for Advanced!)"
+      ],
+      "advApps": [
+        "Non-uniform resistive solids (frustum/spherical shell), thermal-electric balance, RC-network initial/steady-state switching"
+      ],
+      "questionTypes": [
+        "Circuit Analysis",
+        "Numerical",
+        "Experimental",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 32",
+        "illustrations": "Physics Galaxy Vol 3A",
+        "practice": "DC Pandey E&M + ALLEN",
+        "advanced": "SBT Vol 3"
+      }
+    },
+    "P17": {
+      "branch": "Electromagnetism",
+      "ncertRef": "Class 12 Ch 4–5 (Moving Charges & Magnetism)",
+      "mainStatus": "Partial (Unit 13 — skip Cyclotron & Earth's magnetism in Main)",
+      "advStatus": "Active (INCLUDES Cyclotron & Earth's magnetism!)",
+      "prereqs": [
+        "P2",
+        "P16",
+        "M20"
+      ],
+      "crossLinks": [
+        "P18",
+        "P19",
+        "P27",
+        "C13"
+      ],
+      "derivations": [
+        "Biot–Savart loop axis: $B = \\frac{\\mu_0 I R^2}{2(R^2+x^2)^{3/2}}$",
+        "Cyclotron/helical radius $r = \\frac{mv_\\perp}{qB}$, pitch $p = v_\\parallel \\frac{2\\pi m}{qB}$"
+      ],
+      "specialCases": [
+        "Galvanometer → Ammeter: shunt $S = \\frac{I_g G}{I - I_g}$ (parallel); Voltmeter: $R = \\frac{V}{I_g} - G$ (series)"
+      ],
+      "exceptions": [
+        "Magnetic force does **ZERO work** on a point charge ($\\vec{F}\\perp\\vec{v}$)!"
+      ],
+      "advApps": [
+        "Velocity selector, cavity inside thick current-carrying wire, non-uniform B-field trajectories, dia/para/ferro Curie law"
+      ],
+      "questionTypes": [
+        "3D Direction",
+        "Multi-Correct",
+        "Numerical",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 34–36",
+        "illustrations": "Physics Galaxy Vol 3B",
+        "practice": "Cengage Magnetism",
+        "advanced": "SBT Magnetism"
+      }
+    },
+    "P18": {
+      "branch": "Electromagnetism",
+      "ncertRef": "Class 12 Ch 6 (EMI)",
+      "mainStatus": "Active (Unit 14)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P16",
+        "P17",
+        "M14",
+        "M16"
+      ],
+      "crossLinks": [
+        "P19",
+        "P20"
+      ],
+      "derivations": [
+        "Faraday–Lenz: $\\mathcal{E} = -d\\Phi/dt$; Motional emf $= \\int(\\vec{v}\\times\\vec{B})\\cdot d\\vec{\\ell}$",
+        "Rotating rod emf $= \\frac{1}{2}B\\omega L^2$; Solenoid $L = \\mu_0 n^2 A\\ell$"
+      ],
+      "specialCases": [
+        "LR growth: $I(t)=\\frac{\\mathcal{E}}{R}(1-e^{-Rt/L})$, energy $U=\\frac{1}{2}LI^2$"
+      ],
+      "exceptions": [
+        "Induced **non-conservative** electric field has nonzero closed line integral $\\oint \\vec{E}_{\\text{ind}}\\cdot d\\vec{\\ell} = -d\\Phi/dt$!"
+      ],
+      "advApps": [
+        "Induced E-field torque on charged ring, magnetic braking terminal velocity, coupled inductors $M \\le \\sqrt{L_1L_2}$"
+      ],
+      "questionTypes": [
+        "Multi-Correct",
+        "Comprehension",
+        "Numerical",
+        "Graph"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 38",
+        "illustrations": "Physics Galaxy Vol 3B",
+        "practice": "Cengage Magnetism & EMI",
+        "advanced": "SBT Magnetism"
+      }
+    },
+    "P19": {
+      "branch": "Electromagnetism",
+      "ncertRef": "Class 12 Ch 7 (Alternating Current)",
+      "mainStatus": "Active (Unit 14)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P12",
+        "P15",
+        "P16",
+        "P18",
+        "M2"
+      ],
+      "crossLinks": [
+        "P20",
+        "P12"
+      ],
+      "derivations": [
+        "$Z = \\sqrt{R^2 + (X_L - X_C)^2}$; $\\tan\\phi = (X_L - X_C)/R$",
+        "Avg power $P = V_{\\text{rms}}I_{\\text{rms}}\\cos\\phi$; $Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}$"
+      ],
+      "specialCases": [
+        "At resonance $X_L=X_C$, $Z=R$, $\\phi=0$, power factor $=1$; voltage across L or C individually can exceed $V_{\\text{source}}$ by factor $Q$!"
+      ],
+      "exceptions": [
+        "Never add $V_R + V_L + V_C$ algebraically — use phasor vector sum!"
+      ],
+      "advApps": [
+        "Half-power bandwidth $\\Delta\\omega = R/L$, transformer loss & efficiency, LC oscillations analogy with spring-block SHM"
+      ],
+      "questionTypes": [
+        "Matrix Match",
+        "Phasor",
+        "Numerical",
+        "Single MCQ"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 2 Ch 39",
+        "illustrations": "Physics Galaxy Vol 3B",
+        "practice": "DC Pandey E&M",
+        "advanced": "Cengage + ALLEN Score"
+      }
+    },
+    "P20": {
+      "branch": "Electromagnetism",
+      "ncertRef": "Class 12 Ch 8 (EM Waves)",
+      "mainStatus": "Active (Unit 15)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P14",
+        "P17",
+        "P18"
+      ],
+      "crossLinks": [
+        "P21",
+        "P22",
+        "P23"
+      ],
+      "derivations": [
+        "$I_d = \\varepsilon_0 d\\Phi_E/dt$; $c = 1/\\sqrt{\\mu_0\\varepsilon_0} = E_0/B_0$",
+        "Poynting vector $\\vec{S} = \\frac{1}{\\mu_0}(\\vec{E}\\times\\vec{B})$; Radiation pressure: $I/c$ (abs), $2I/c$ (refl)"
+      ],
+      "specialCases": [
+        "Avg energy density $u = \\frac{1}{2}\\varepsilon_0 E_0^2 = \\frac{B_0^2}{2\\mu_0}$ (50% electric, 50% magnetic!)"
+      ],
+      "exceptions": [
+        "$\\vec{E} \\times \\vec{B}$ ALWAYS points along propagation direction $\\hat{k}$"
+      ],
+      "advApps": [
+        "Spectrum band ordering + medical/telecom uses, laser force on perfectly reflecting/absorbing discs"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Statement I/II",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "NCERT Class 12 Ch 8",
+        "illustrations": "DC Pandey",
+        "practice": "MTG PYQs (guaranteed 1 Q/shift!)"
+      }
+    },
+    "P21": {
+      "branch": "Optics",
+      "ncertRef": "Class 12 Ch 9 (Ray Optics & Instruments)",
+      "mainStatus": "Active (Unit 16 — #1 Physics chapter!)",
+      "advStatus": "Active",
+      "prereqs": [
+        "M2",
+        "M17"
+      ],
+      "crossLinks": [
+        "P22",
+        "P27"
+      ],
+      "derivations": [
+        "Mirror: $\\frac{1}{v}+\\frac{1}{u}=\\frac{1}{f}$; Lens: $\\frac{1}{v}-\\frac{1}{u}=\\frac{1}{f}=(\\mu-1)(\\frac{1}{R_1}-\\frac{1}{R_2})$",
+        "Prism min deviation: $\\mu = \\frac{\\sin((A+\\delta_m)/2)}{\\sin(A/2)}$"
+      ],
+      "specialCases": [
+        "Silvered lens: $1/F_{\\text{eq}} = 2/f_L + 1/f_M$ (power adds!)",
+        "TIR requires denser→rarer and $i > \\sin^{-1}(n_2/n_1)$"
+      ],
+      "exceptions": [
+        "For real object and real image with convex lens, min distance is $4f$ (displacement method $f = (D^2-d^2)/(4D)$!)"
+      ],
+      "advApps": [
+        "Variable refractive index curved ray ($n(y)\\sin\\theta = \\text{const}$), cut/shifted lenses, chromatic dispersion achromat ($\\omega_1/f_1+\\omega_2/f_2=0$)"
+      ],
+      "questionTypes": [
+        "Ray Diagram",
+        "Numerical",
+        "Multi-Correct",
+        "Experimental"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 18",
+        "illustrations": "Physics Galaxy Vol 4",
+        "practice": "Cengage Optics + DC Pandey",
+        "advanced": "SBT + Physics Galaxy Vol 4"
+      }
+    },
+    "P22": {
+      "branch": "Optics",
+      "ncertRef": "Class 12 Ch 10 (Wave Optics)",
+      "mainStatus": "Partial (Unit 16 — skip resolving power in Main)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P13",
+        "P21"
+      ],
+      "crossLinks": [
+        "P20",
+        "P23"
+      ],
+      "derivations": [
+        "YDSE: $\\beta = \\lambda D/d$, $I = 4I_0\\cos^2(\\phi/2)$",
+        "Single-slit min: $a\\sin\\theta = n\\lambda$; Central max angular width $= 2\\lambda/a$"
+      ],
+      "specialCases": [
+        "Thin slab shift $N = (\\mu-1)t/\\lambda$ toward slab slit; Brewster $\\tan i_p = \\mu$ (refl $\\perp$ refr!)"
+      ],
+      "exceptions": [
+        "Malus law $I = I_0\\cos^2\\theta$ applies AFTER first polarizer (unpolarized light loses 50% first!)"
+      ],
+      "advApps": [
+        "Lloyd's mirror ($\\pi$ phase flip), thin-film interference, missing wavelengths in YDSE, oblique incidence YDSE"
+      ],
+      "questionTypes": [
+        "Assertion-Reason",
+        "Numerical",
+        "Multi-Correct",
+        "Comprehension"
+      ],
+      "bestFor": {
+        "concept": "HC Verma Vol 1 Ch 17",
+        "illustrations": "Existing 15 Wave Optics DPPs + Physics Galaxy",
+        "practice": "Cengage Optics",
+        "advanced": "SBT + JEE Adv PYQs"
+      }
+    },
+    "P23": {
+      "branch": "Modern Physics",
+      "ncertRef": "Class 12 Ch 11 (Dual Nature)",
+      "mainStatus": "Active (Unit 17)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P20",
+        "C2"
+      ],
+      "crossLinks": [
+        "P24",
+        "P25",
+        "C2"
+      ],
+      "derivations": [
+        "$K_{\\max} = h\\nu - \\phi = eV_s$; $hc \\approx 12400\\,\\text{eV}\\cdot\\text{\\AA}$",
+        "de Broglie: $\\lambda = h/p$; for electron $\\lambda \\approx 12.27/\\sqrt{V}\\,\\text{\\AA}$"
+      ],
+      "specialCases": [
+        "Intensity increases saturation current ONLY; frequency increases stopping potential $V_s$ ONLY"
+      ],
+      "exceptions": [
+        "Photoelectric emission is instantaneous ($<10^{-9}\\,\\text{s}$), zero threshold time lag!"
+      ],
+      "advApps": [
+        "Radiation force/recoil of atoms, photon-electron elastic collision (Compton intuition), X-ray cutoff $\\lambda_{\\min} = hc/(eV)$"
+      ],
+      "questionTypes": [
+        "Graph ($V_s$ vs $\\nu$)",
+        "Numerical",
+        "Mixed-Concept"
+      ],
+      "bestFor": {
+        "concept": "NCERT + HC Verma Vol 2 Ch 42",
+        "illustrations": "Physics Galaxy Vol 4",
+        "practice": "MTG PYQs (super high ROI!)"
+      }
+    },
+    "P24": {
+      "branch": "Modern Physics",
+      "ncertRef": "Class 12 Ch 12 (Atoms)",
+      "mainStatus": "Active (Unit 18)",
+      "advStatus": "Active",
+      "prereqs": [
+        "P23",
+        "C2"
+      ],
+      "crossLinks": [
+        "C2",
+        "P23",
+        "P25"
+      ],
+      "derivations": [
+        "$r_n = 0.529\\frac{n^2}{Z}\\,\\text{\\AA}$, $E_n = -13.6\\frac{Z^2}{n^2}\\,\\text{eV}$, $v_n = 2.18\\times 10^6\\frac{Z}{n}\\,\\text{m/s}$",
+        "Max emission lines $n_2\\to n_1$: $\\Delta n(\\Delta n+1)/2$"
+      ],
+      "specialCases": [
+        "$E_n = -K_n = U_n/2$ (Virial theorem for Coulomb potential!)"
+      ],
+      "exceptions": [
+        "Bohr model holds strictly for hydrogenic (1-electron) ions ($H, He^+, Li^{2+}$) only!"
+      ],
+      "advApps": [
+        "Atom recoil on emission, reduced-mass correction (positronium / muonic atom), Moseley's X-ray law $\\sqrt{\\nu}=a(Z-b)$"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "NCERT + C2 Cross-Study",
+        "illustrations": "Physics Galaxy Vol 4",
+        "practice": "DC Pandey + PYQs"
+      }
+    },
+    "P25": {
+      "branch": "Modern Physics",
+      "ncertRef": "Class 12 Ch 13 (Nuclei)",
+      "mainStatus": "Partial (Unit 18 — skip Radioactivity decay law in Main!)",
+      "advStatus": "Active (INCLUDES Radioactivity, half-life, parallel decay!)",
+      "prereqs": [
+        "P24",
+        "C8"
+      ],
+      "crossLinks": [
+        "C8",
+        "M16"
+      ],
+      "derivations": [
+        "$R = R_0 A^{1/3}$ ($\\implies$ nuclear density constant!); $Q = (\\Delta m)\\cdot 931.5\\,\\text{MeV}$"
+      ],
+      "specialCases": [
+        "BE/A peaks near $^{56}\\text{Fe}$ (~8.8 MeV/nucleon); fission & fusion both move UP toward peak"
+      ],
+      "exceptions": [
+        "Radioactivity decay $N=N_0e^{-\\lambda t}$ is **out of Main 2027** but **ACTIVE in JEE Advanced** (see ADV-P4)!"
+      ],
+      "advApps": [
+        "Consecutive & parallel radioactive decay (analogous to C8 parallel kinetics!), Q-value & recoil kinematics"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Adv Kinetics Bridge"
+      ],
+      "bestFor": {
+        "concept": "NCERT Class 12 Ch 13",
+        "illustrations": "Physics Galaxy Vol 4",
+        "practice": "MTG PYQs + ADV-P4"
+      }
+    },
+    "P26": {
+      "branch": "Electronics",
+      "ncertRef": "Class 12 Ch 14 (Semiconductor Electronics)",
+      "mainStatus": "Partial (Unit 19 — skip Transistors/amplifiers!)",
+      "advStatus": "Not in JEE Advanced core syllabus (Main only!)",
+      "prereqs": [
+        "P16"
+      ],
+      "crossLinks": [
+        "P27",
+        "M1"
+      ],
+      "derivations": [
+        "Mass-action law: $n_e n_h = n_i^2$; De Morgan: $\\overline{A+B}=\\bar{A}\\bar{B}$, $\\overline{AB}=\\bar{A}+\\bar{B}$"
+      ],
+      "specialCases": [
+        "Zener voltage regulator works strictly in **reverse breakdown**; LED forward-biased; Photodiode reverse-biased"
+      ],
+      "exceptions": [
+        "**JEE Main ONLY** — skip completely if targeting Advanced exclusively, skip transistors even for Main!"
+      ],
+      "advApps": [
+        "Multi-stage diode clipping/clamping circuits, universal NAND/NOR gate synthesis"
+      ],
+      "questionTypes": [
+        "Logic Gates",
+        "Circuit I-V",
+        "Single MCQ",
+        "Statement I/II"
+      ],
+      "bestFor": {
+        "concept": "NCERT Class 12 Ch 14",
+        "illustrations": "Existing App Notes",
+        "practice": "MTG PYQs (nearly 100% repeat rate!)"
+      }
+    },
+    "P27": {
+      "branch": "Experimental & Errors",
+      "ncertRef": "Class 11–12 Lab Manuals (Unit 20)",
+      "mainStatus": "Active (Unit 20 — 18 experiments!)",
+      "advStatus": "Active (MAJOR Advanced Paper 1/2 source!)",
+      "prereqs": [
+        "P1",
+        "P8",
+        "P9",
+        "P12",
+        "P13",
+        "P16",
+        "P17",
+        "P21",
+        "P26"
+      ],
+      "crossLinks": [
+        "P1",
+        "P16",
+        "P21",
+        "P26"
+      ],
+      "derivations": [
+        "Vernier LC = 1 MSD − 1 VSD; Screw gauge LC = Pitch / N",
+        "Galvanometer half-deflection: $G = \\frac{RS}{R-S}$, $k = \\frac{E}{(R+G)\\theta}$"
+      ],
+      "specialCases": [
+        "Parallax elimination, resonance tube $l_2 - l_1 = \\lambda/2$ cancels end correction $e$!"
+      ],
+      "exceptions": [
+        "EXISTING BANK GAP: `bank/p.json` has NO dedicated `P27` chapter yet — filled in Original Bank (`ORG-P03`) & Study Enrich!"
+      ],
+      "advApps": [
+        "Backlash error, optical bench u–v graph ($1/v$ vs $1/u$), Searle's apparatus, travelling microscope slab shift"
+      ],
+      "questionTypes": [
+        "Instrument Reading",
+        "Error Analysis",
+        "Graph",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "NCERT Lab Manual + App P27 HQ",
+        "illustrations": "Physics Galaxy / ALLEN Handbooks",
+        "practice": "MTG Adv PYQs + Original Bank"
+      }
+    },
+    "C1": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 11 Ch 1 & 7 (Some Basic Concepts & Redox)",
+      "mainStatus": "Active (Unit 1 & 7)",
+      "advStatus": "Active",
+      "prereqs": [],
+      "crossLinks": [
+        "C4",
+        "C5",
+        "C6",
+        "C7"
+      ],
+      "derivations": [
+        "$n$-factor in disproportionation: $\\frac{1}{n} = \\frac{1}{n_{\\text{ox}}} + \\frac{1}{n_{\\text{red}}}$",
+        "POAC: moles of conserved atoms in reactants = products"
+      ],
+      "specialCases": [
+        "Volume strength of $H_2O_2$: $M = V/11.2$, $N = V/5.6$"
+      ],
+      "exceptions": [
+        "$M$ (molarity) is temperature-dependent; $m$ (molality) & mole fraction are temperature-INDEPENDENT!"
+      ],
+      "advApps": [
+        "Oleum labelling (% free $SO_3$), back-titration, iodometry/iodimetry ($Na_2S_2O_3$ vs $I_2$), double-indicator titrations"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Titration",
+        "Single MCQ",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C01a/b",
+        "illustrations": "ALLEN Physical Notes",
+        "practice": "Narendra Awasthi Level 1–2",
+        "advanced": "N. Awasthi Level 2–3 + Resonance"
+      }
+    },
+    "C2": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 11 Ch 2 (Structure of Atom)",
+      "mainStatus": "Active (Unit 2)",
+      "advStatus": "Active (incl. radial/angular wavefunctions)",
+      "prereqs": [
+        "P23",
+        "P24"
+      ],
+      "crossLinks": [
+        "C9",
+        "C10",
+        "P24"
+      ],
+      "derivations": [
+        "Radial nodes $= n - l - 1$; Angular nodes $= l$; Total nodes $= n - 1$",
+        "Heisenberg: $\\Delta x \\cdot \\Delta p \\ge \\frac{h}{4\\pi}$"
+      ],
+      "specialCases": [
+        "Exceptions in config: Cr ($[Ar]3d^54s^1$), Cu ($[Ar]3d^{10}4s^1$), Pd ($[Kr]4d^{10}5s^0$!)"
+      ],
+      "exceptions": [
+        "$d_{z^2}$ has **0** planar angular nodes — it has **2 conical** nodal surfaces!"
+      ],
+      "advApps": [
+        "Plotting $R(r)$, $R^2(r)$, and $4\\pi r^2 R^2(r)$ radial distribution curves & finding maxima"
+      ],
+      "questionTypes": [
+        "Graph",
+        "Quantum Numbers",
+        "Multi-Correct",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C02",
+        "illustrations": "Resonance Atomic Sheet",
+        "practice": "Narendra Awasthi Ch 2",
+        "advanced": "N. Awasthi + Adv PYQs"
+      }
+    },
+    "C3": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 11 Ch 5 (Chemical Thermodynamics)",
+      "mainStatus": "Active (Unit 4)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C1",
+        "P11"
+      ],
+      "crossLinks": [
+        "P11",
+        "C4",
+        "C7"
+      ],
+      "derivations": [
+        "Chemistry 1st law: $\\Delta U = q + w$ ($w = -\\int P_{\\text{ext}}dV$); $\\Delta H = \\Delta U + \\Delta n_g RT$",
+        "Kirchhoff: $\\Delta H_{T_2}-\\Delta H_{T_1} = \\int \\Delta C_p\\,dT$; $\\Delta G^\\circ = -RT\\ln K$"
+      ],
+      "specialCases": [
+        "Irreversible expansion against $P_{\\text{ext}}$ does LESS work magnitude than reversible isothermal expansion"
+      ],
+      "exceptions": [
+        "$\\Delta_r H = \\sum BE_{\\text{reactants}} - \\sum BE_{\\text{products}}$ (BACKWARDS from $\\Delta_f H^\\circ$ = products − reactants!)"
+      ],
+      "advApps": [
+        "Born–Haber cycle, enthalpy of neutralization anomalies (HF = −68.6 kJ/mol due to hydration!), third law entropy"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Sign Logic",
+        "Multi-Correct",
+        "Graph"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C03",
+        "illustrations": "ALLEN TD 1/2 + Thermochem",
+        "practice": "N. Awasthi Thermo",
+        "advanced": "N. Awasthi Level 2–3"
+      }
+    },
+    "C4": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 11 Ch 6 (Equilibrium — Chemical)",
+      "mainStatus": "Active (Unit 6)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C1",
+        "C3"
+      ],
+      "crossLinks": [
+        "C5",
+        "C7"
+      ],
+      "derivations": [
+        "$K_p = K_c(RT)^{\\Delta n_g}$; van 't Hoff: $\\ln(K_2/K_1) = \\frac{\\Delta H^\\circ}{R}(\\frac{1}{T_1}-\\frac{1}{T_2})$",
+        "Vapour density degree of dissociation: $\\alpha = \\frac{D - d}{(n-1)d}$"
+      ],
+      "specialCases": [
+        "Inert gas at constant $V$: zero shift; at constant $P$: shifts toward MORE gas moles ($\\Delta n_g > 0$)"
+      ],
+      "exceptions": [
+        "Pure solids/liquids are omitted from $K_p/K_c$ — adding more solid $CaCO_3$ causes ZERO shift!"
+      ],
+      "advApps": [
+        "Simultaneous equilibria, degree of dissociation vs pressure plots, equilibrium thermodynamics coupling"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Le Chatelier",
+        "Assertion-Reason"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C04",
+        "illustrations": "ALLEN Chem Eqb",
+        "practice": "N. Awasthi"
+      }
+    },
+    "C5": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 11 Ch 6 (Equilibrium — Ionic)",
+      "mainStatus": "Active (Unit 6)",
+      "advStatus": "Active (core Physical Adv differentiator)",
+      "prereqs": [
+        "C1",
+        "C4"
+      ],
+      "crossLinks": [
+        "C7",
+        "C22"
+      ],
+      "derivations": [
+        "Buffer: $\\text{pH} = \\text{p}K_a + \\log([A^-]/[HA])$; Salt (WA+SB): $\\text{pH} = 7 + \\frac{1}{2}(\\text{p}K_a + \\log C)$",
+        "Ostwald: $K_a = C\\alpha^2/(1-\\alpha)$"
+      ],
+      "specialCases": [
+        "Diluting $10^{-8}\\,\\text{M}$ HCl gives pH $\\approx 6.98$ (always $<7$, include $H_2O$ auto-ionization!)"
+      ],
+      "exceptions": [
+        "$K_{sp}$ comparisons require SAME stoichiometry ($AB$ vs $AB_2$ cannot be compared directly by $K_{sp}$ value — compute molar solubility $S$!)"
+      ],
+      "advApps": [
+        "Polyprotic acids ($H_3PO_4$), amphiprotic salt pH $\\approx (pK_{a1}+pK_{a2})/2$, titration curves & indicator range, simultaneous solubility"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Titration Curve",
+        "Multi-Correct",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "App Vault C05 + ALLEN Ionic",
+        "illustrations": "Physical Graph Atlas",
+        "practice": "N. Awasthi Ionic (must-do!)"
+      }
+    },
+    "C6": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 12 Ch 1 (Solutions)",
+      "mainStatus": "Active (Unit 5)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C1"
+      ],
+      "crossLinks": [
+        "C4",
+        "C7"
+      ],
+      "derivations": [
+        "Raoult: $P = x_A P_A^\\circ + x_B P_B^\\circ$; Vapour comp: $y_A = P_A / P_{\\text{tot}}$",
+        "Colligative: $\\Delta T_b = i K_b m$, $\\Delta T_f = i K_f m$, $\\pi = iCRT$"
+      ],
+      "specialCases": [
+        "Association: $i = 1 + (\\frac{1}{n}-1)\\alpha$ ($<1$); Dissociation: $i = 1 + (n-1)\\alpha$ ($>1$)"
+      ],
+      "exceptions": [
+        "**+ve deviation** = weaker A–B = min-boiling azeotrope (EtOH+$H_2O$); **−ve deviation** = stronger A–B = max-boiling azeotrope ($CHCl_3$+acetone)!"
+      ],
+      "advApps": [
+        "Fractional distillation vapour-liquid phase diagram, Henry's law ($K_H\\uparrow \\implies$ solubility $\\downarrow$)"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Graph",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C06",
+        "illustrations": "Physical Graph Atlas",
+        "practice": "N. Awasthi Solutions"
+      }
+    },
+    "C7": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 12 Ch 2 (Electrochemistry)",
+      "mainStatus": "Active (Unit 7 — Tier A)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "crossLinks": [
+        "P16",
+        "C5",
+        "C22"
+      ],
+      "derivations": [
+        "Nernst: $E = E^\\circ - \\frac{0.0591}{n}\\log Q$; $\\Delta G^\\circ = -nFE^\\circ$",
+        "Faraday: $w = \\frac{ZIt}{1} = \\frac{EIt}{96500}$; Kohlrausch: $\\Lambda_m^\\circ = \\nu_+\\lambda_+^\\circ + \\nu_-\\lambda_-^\\circ$"
+      ],
+      "specialCases": [
+        "Latimer diagram non-additivity: add $\\Delta G^\\circ$ ($n_3 E_3^\\circ = n_1 E_1^\\circ + n_2 E_2^\\circ$), NEVER add $E^\\circ$ directly!"
+      ],
+      "exceptions": [
+        "$E^\\circ$ is **intensive** — multiplying a reaction by 2 leaves $E^\\circ$ unchanged!"
+      ],
+      "advApps": [
+        "Thermodynamic parameters ($\\Delta S = nF\\,dE/dT$), concentration cells + $K_{sp}$/pH determination, conductometric titrations"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Graph ($\\Lambda_m$ vs $\\sqrt{C}$)",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C07",
+        "illustrations": "Electrochemical Series SVG",
+        "practice": "N. Awasthi Electrochemistry"
+      }
+    },
+    "C8": {
+      "branch": "Physical Chemistry",
+      "ncertRef": "Class 12 Ch 3 (Chemical Kinetics)",
+      "mainStatus": "Active (Unit 8)",
+      "advStatus": "Active (incl. parallel/consecutive/reversible)",
+      "prereqs": [
+        "C1",
+        "M14",
+        "M16"
+      ],
+      "crossLinks": [
+        "P25",
+        "M16"
+      ],
+      "derivations": [
+        "0th: $[A]=[A]_0-kt$, $t_{1/2}=[A]_0/(2k)$; 1st: $k=\\frac{2.303}{t}\\log\\frac{a}{a-x}$, $t_{1/2}=\\frac{0.693}{k}$",
+        "Arrhenius: $\\ln(k_2/k_1)=\\frac{E_a}{R}(\\frac{1}{T_1}-\\frac{1}{T_2})$"
+      ],
+      "specialCases": [
+        "Parallel 1st-order: $k_{\\text{eff}}=k_1+k_2$, yield $B = k_1/(k_1+k_2)$, $E_{a,\\text{eff}} = (k_1E_{a1}+k_2E_{a2})/(k_1+k_2)$"
+      ],
+      "exceptions": [
+        "Order is experimental (can be 0, fractional, negative); molecularity is strictly a positive integer for elementary steps!"
+      ],
+      "advApps": [
+        "Pressure/optical-rotation/titration tracking of 1st-order reactions, steady-state approximation (Lindemann), consecutive $A\\to B\\to C$ max $[B]$"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Graph",
+        "Multi-Correct",
+        "Comprehension"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C08",
+        "illustrations": "Parallel Kinetics Lab + Graph Atlas",
+        "practice": "N. Awasthi Kinetics"
+      }
+    },
+    "C9": {
+      "branch": "Inorganic Chemistry",
+      "ncertRef": "Class 11 Ch 3 (Classification & Periodicity)",
+      "mainStatus": "Active (Unit 9)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C2"
+      ],
+      "crossLinks": [
+        "C10",
+        "C11",
+        "C12"
+      ],
+      "derivations": [
+        "Slater's rule screening estimate: $Z_{\\text{eff}} = Z - \\sigma$"
+      ],
+      "specialCases": [
+        "Electron gain enthalpy: **$Cl > F > Br > I$** and **$S > Se > Te > Po > O$** (tiny 2p repulsion!)"
+      ],
+      "exceptions": [
+        "IE₁ anomalies: **B < Be** ($2p$ vs $2s$) and **O < N** (half-filled $2p^3$)! Neutral/acidic/amphoteric oxides: $CO, NO, N_2O$ neutral; $Al_2O_3, ZnO, PbO, SnO, BeO, Cr_2O_3$ amphoteric"
+      ],
+      "advApps": [
+        "Successive IE jump analysis, diagonal relationship, inert-pair stability trend in Groups 13–15"
+      ],
+      "questionTypes": [
+        "Order Ranking",
+        "Statement I/II",
+        "Assertion-Reason"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C09",
+        "illustrations": "ALLEN Periodic",
+        "practice": "V.K. Jaiswal Ch 1"
+      }
+    },
+    "C10": {
+      "branch": "Inorganic Chemistry",
+      "ncertRef": "Class 11 Ch 4 (Chemical Bonding)",
+      "mainStatus": "Active (Unit 3 — Tier A)",
+      "advStatus": "Active (cornerstone of ALL Inorganic!)",
+      "prereqs": [
+        "C2",
+        "C9"
+      ],
+      "crossLinks": [
+        "C11",
+        "C12",
+        "C13",
+        "C15"
+      ],
+      "derivations": [
+        "Steric number $= \\frac{1}{2}(V + M - C + A)$; Bond order $= \\frac{1}{2}(N_b - N_a)$"
+      ],
+      "specialCases": [
+        "s–p mixing in $\\le 14e^-$ diatomics ($B_2, C_2, N_2$): $\\pi 2p$ below $\\sigma 2p_z$",
+        "Bent's rule: electronegative atoms prefer p-rich orbitals (smaller bond angle!), lone pairs prefer s-rich"
+      ],
+      "exceptions": [
+        "**$C_2$ is diamagnetic** with two $\\pi$ bonds only! **$B_2$ is paramagnetic**! Back-bonding makes $N(SiH_3)_3$ **planar** (not pyramidal like $N(CH_3)_3$)!"
+      ],
+      "advApps": [
+        "Drago's rule ($PH_3, H_2S$ ~90°), solid-state ionic dimerization ($PCl_5(s) = [PCl_4]^+[PCl_6]^-$), dipole moment cancellation, Fajan's rule"
+      ],
+      "questionTypes": [
+        "Multi-Correct",
+        "Matrix Match",
+        "Single MCQ",
+        "Statement I/II"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C10",
+        "illustrations": "ALLEN CB1/CB2 + VSEPR Table",
+        "practice": "V.K. Jaiswal Chemical Bonding"
+      }
+    },
+    "C11": {
+      "branch": "Inorganic Chemistry",
+      "ncertRef": "Class 11 & 12 p-Block",
+      "mainStatus": "Partial (Unit 10 — Gr 13–18 trends & general properties)",
+      "advStatus": "Active (INCLUDES detailed compounds, oxoacids, halides, silicates!)",
+      "prereqs": [
+        "C9",
+        "C10"
+      ],
+      "crossLinks": [
+        "C12",
+        "C22"
+      ],
+      "derivations": [
+        "Oxoacid basicity = count of ionizable $-OH$ groups attached to central atom ($H_3PO_2=1, H_3PO_3=2, H_3PO_4=3$)"
+      ],
+      "specialCases": [
+        "Boron nitride = inorganic graphite; $B_2H_6$ has two 3c–2e⁻ banana bonds; Borax bead test"
+      ],
+      "exceptions": [
+        "**$BF_3 < BCl_3 < BBr_3 < BI_3$** Lewis acid strength (back-bonding!). Hydride b.p.: $H_2O > TeH_2 > SeH_2 > H_2S$ and $HF > HI > HBr > HCl$!"
+      ],
+      "advApps": [
+        "Full Group 13–18 hydrolysis pathways, silicates/silicones, interhalogen geometry, xenon fluorides & hydrolysis"
+      ],
+      "questionTypes": [
+        "Matrix Match",
+        "Reaction Prediction",
+        "Statement I/II",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "NCERT (both Main trends + Adv compounds)",
+        "illustrations": "Oxoacids & Alloys Table",
+        "practice": "V.K. Jaiswal p-Block"
+      }
+    },
+    "C12": {
+      "branch": "Inorganic Chemistry",
+      "ncertRef": "Class 12 Ch 4 (d- and f-Block Elements)",
+      "mainStatus": "Active (Unit 11 — Tier A)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C9",
+        "C10"
+      ],
+      "crossLinks": [
+        "C13",
+        "C22"
+      ],
+      "derivations": [
+        "Spin-only magnetic moment: $\\mu = \\sqrt{n(n+2)}\\,\\text{BM}$"
+      ],
+      "specialCases": [
+        "$KMnO_4$ $n$-factor: acidic 5 ($Mn^{2+}$), neutral/faint alk 3 ($MnO_2$), strong alk 1 ($MnO_4^{2-}$)",
+        "Lanthanoid contraction makes Zr/Hf and Nb/Ta nearly identical radii!"
+      ],
+      "exceptions": [
+        "$Cr_2O_7^{2-}$ (orange) $\\rightleftharpoons CrO_4^{2-}$ (yellow) pH equilibrium; $Cu^+$ disproportionates in aq. solution!"
+      ],
+      "advApps": [
+        "Chromyl chloride test, actinoid +3/+4/+5/+6/+7 oxidation range vs lanthanoid +3 dominance, alloy composition"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Multi-Correct",
+        "Statement I/II",
+        "Numerical ($\\mu$)"
+      ],
+      "bestFor": {
+        "concept": "NCERT line-by-line + App Vault C12",
+        "illustrations": "ALLEN d & f block",
+        "practice": "V.K. Jaiswal"
+      }
+    },
+    "C13": {
+      "branch": "Inorganic Chemistry",
+      "ncertRef": "Class 12 Ch 5 (Coordination Compounds)",
+      "mainStatus": "Active (Unit 12 — #1 Inorganic chapter!)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C10",
+        "C12"
+      ],
+      "crossLinks": [
+        "C12",
+        "C14",
+        "C22"
+      ],
+      "derivations": [
+        "Octahedral CFSE $= (-0.4 n_{t_{2g}} + 0.6 n_{e_g})\\Delta_o + xP$; $\\Delta_t \\approx \\frac{4}{9}\\Delta_o$"
+      ],
+      "specialCases": [
+        "Tetrahedral complexes are ALWAYS high spin; $d^8$ + SFL ($CN^-$) gives $dsp^2$ square planar"
+      ],
+      "exceptions": [
+        "$H_2O/C_2O_4^{2-}$ act STRONG for $Co^{3+}$ ($d^6$ low spin!); $NH_3$ acts WEAK for $Fe^{2+}/Mn^{2+}$!"
+      ],
+      "advApps": [
+        "Stereoisomer counting ($M(AA)_2b_2$, $Mabcdef$=15 geo × 2 opt=30!), synergic $\\pi$-back-bonding in metal carbonyls (CO bond length $\\uparrow$ when $\\nu_{CO}\\downarrow$!)"
+      ],
+      "questionTypes": [
+        "Isomer Count",
+        "Matrix Match",
+        "CFSE Numerical",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C13",
+        "illustrations": "Spectrochemical SVG + Coord Isomerism Table",
+        "practice": "V.K. Jaiswal Coord (gold!)"
+      }
+    },
+    "C14": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 11 Ch 8 (IUPAC, Isomerism, Purification)",
+      "mainStatus": "Active (Unit 13–14)",
+      "advStatus": "Active (deep stereochemistry!)",
+      "prereqs": [
+        "C10"
+      ],
+      "crossLinks": [
+        "C15",
+        "C17",
+        "C22"
+      ],
+      "derivations": [
+        "Degree of Unsaturation (RDB): $C + 1 - \\frac{H+X-N}{2}$"
+      ],
+      "specialCases": [
+        "Mesocompound has $\\ge 2$ chiral centres + internal symmetry plane/centre (optically inactive internally!)"
+      ],
+      "exceptions": [
+        "Chiral molecules can lack chiral carbon (allenes with even $\\pi$-bonds, spiro, ortho-substituted biphenyls)!"
+      ],
+      "advApps": [
+        "Newman/chair conformers, axial-equatorial E2/NGP stereocontrol, CIP R/S, E/Z, diastereomer counting, Kjeldahl limitations"
+      ],
+      "questionTypes": [
+        "Isomer Count",
+        "R/S & E/Z",
+        "Multi-Correct",
+        "POC Numerical"
+      ],
+      "bestFor": {
+        "concept": "App Vault C14a/b + C13b",
+        "illustrations": "Peter Sykes + Resonance",
+        "practice": "M.S. Chouhan 20e Ch 1–2"
+      }
+    },
+    "C15": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 11 Ch 8 (GOC & Electronic Effects)",
+      "mainStatus": "Active (Unit 14 — #1 Organic chapter!)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C10",
+        "C14"
+      ],
+      "crossLinks": [
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "derivations": [
+        "Hückel aromaticity: cyclic, planar, fully conjugated, $(4n+2)\\pi e^-$; anti-aromatic $= 4n\\pi e^-$"
+      ],
+      "specialCases": [
+        "Ortho effect boosts benzoic acid acidity (SIR!) AND lowers aniline basicity (SIP!)"
+      ],
+      "exceptions": [
+        "**Guanidine > aliphatic amines ($2^\\circ > 1^\\circ > 3^\\circ$ in water for Me; $2^\\circ > 3^\\circ > 1^\\circ$ for Et!) > $NH_3$ > aniline**!"
+      ],
+      "advApps": [
+        "Quasi-aromaticity, tautomerism enol % (1,3-diketones, phenol!), heats of hydrogenation/combustion comparisons"
+      ],
+      "questionTypes": [
+        "Acid/Base Rank",
+        "Aromaticity",
+        "Multi-Correct",
+        "Stability Order"
+      ],
+      "bestFor": {
+        "concept": "Peter Sykes + App Vault C15",
+        "illustrations": "Resonance GOC Theory",
+        "practice": "M.S. Chouhan 20e GOC"
+      }
+    },
+    "C16": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 11 Ch 9 (Hydrocarbons)",
+      "mainStatus": "Active (Unit 15 — Tier A)",
+      "advStatus": "Active (incl. Diels–Alder & Birch!)",
+      "prereqs": [
+        "C14",
+        "C15"
+      ],
+      "crossLinks": [
+        "C17",
+        "C18",
+        "C19",
+        "C24",
+        "C25"
+      ],
+      "derivations": [
+        "Stereochemistry mnemonic: **CS M / TS R** (Cis+Syn=Meso) & **CA R / TA M** (Cis+Anti=Racemic)"
+      ],
+      "specialCases": [
+        "Kharasch peroxide effect works for **HBr ONLY** (never HCl or HI)"
+      ],
+      "exceptions": [
+        "Halogens on benzene are **deactivating** ($-I > +M$) yet **o/p-directing** ($+M$ controls arenium stabilization!)"
+      ],
+      "advApps": [
+        "Diels–Alder [4+2] endo rule, Birch reduction regioselectivity, conjugated diene 1,2 vs 1,4 control, Kekulé ozonolysis proof"
+      ],
+      "questionTypes": [
+        "Reaction Prediction",
+        "Stereo Product",
+        "Ozonolysis",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "App Vault C16 + Organic Reaction DB",
+        "illustrations": "Reaction DB Flowchart",
+        "practice": "M.S. Chouhan 20e"
+      }
+    },
+    "C17": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 12 Ch 6 (Haloalkanes & Haloarenes)",
+      "mainStatus": "Active (Unit 16)",
+      "advStatus": "Active (incl. NGP & benzyne!)",
+      "prereqs": [
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "crossLinks": [
+        "C18",
+        "C20",
+        "C23"
+      ],
+      "derivations": [
+        "SN2 rate $= k[RX][Nu^-]$ (Walden inversion); SN1 rate $= k[RX]$ (partial racemization)"
+      ],
+      "specialCases": [
+        "SNAr order $ArF \\gg ArCl > ArBr > ArI$ (OPPOSITE of SN1/SN2!)"
+      ],
+      "exceptions": [
+        "Bridgehead halides fail BOTH SN1 & SN2! Neopentyl is $1^\\circ$ yet virtually dead in SN2!"
+      ],
+      "advApps": [
+        "NGP double-inversion retention, chair-flipped anti-periplanar E2, benzyne cine-substitution $^{14}C$ labelling"
+      ],
+      "questionTypes": [
+        "Comprehension",
+        "Mechanism Competition",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "App Vault C17 + Reaction DB",
+        "illustrations": "Mechanism Matrix",
+        "practice": "M.S. Chouhan + Solution Manual 20e"
+      }
+    },
+    "C18": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 12 Ch 7 (Alcohols, Phenols & Ethers)",
+      "mainStatus": "Active (Unit 17)",
+      "advStatus": "Active (incl. Pinacol–Pinacolone & Fries!)",
+      "prereqs": [
+        "C15",
+        "C16",
+        "C17"
+      ],
+      "crossLinks": [
+        "C19",
+        "C22",
+        "C24",
+        "C25"
+      ],
+      "derivations": [
+        "Pinacol aptitude: $H > Ph > 3^\\circ > 2^\\circ > 1^\\circ$ (anti-periplanar migration)"
+      ],
+      "specialCases": [
+        "Anisole + HI → **Phenol + $CH_3I$** (never iodobenzene!)"
+      ],
+      "exceptions": [
+        "$3^\\circ$ alcohol + hot $Cu/573K$ gives **alkene** (dehydration), NOT ketone!"
+      ],
+      "advApps": [
+        "Abnormal Reimer–Tiemann, Kolbe NaOH vs KOH ortho/para selectivity, $HIO_4$ oxidative cleavage mole counting"
+      ],
+      "questionTypes": [
+        "Product Prediction",
+        "Test Distinction",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C18",
+        "illustrations": "ALLEN OC + Reaction DB",
+        "practice": "M.S. Chouhan 20e"
+      }
+    },
+    "C19": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 12 Ch 8 (Aldehydes, Ketones & Carboxylic Acids)",
+      "mainStatus": "Active (Unit 17–18)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C15",
+        "C17",
+        "C18"
+      ],
+      "crossLinks": [
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25"
+      ],
+      "derivations": [
+        "Cross-Cannizzaro: $HCHO$ always oxidized to $HCOO^-$; Nucleophilic addition rate tracks $\\delta^+$ and low sterics"
+      ],
+      "specialCases": [
+        "Intramolecular aldol prefers 5- and 6-membered rings; Tollens positive for ALL aldehydes, Fehling aliphatic ONLY"
+      ],
+      "exceptions": [
+        "**EXISTING BANK GAP:** Carboxylic Acids has only 27 Qs in `bank/c.json` — reinforce with Reaction DB & M.S. Chouhan!"
+      ],
+      "advApps": [
+        "Wittig Z/E control, Baeyer–Villiger migratory aptitude, Arndt–Eistert (+1C), Claisen/Dieckmann condensations, Favorskii"
+      ],
+      "questionTypes": [
+        "Multi-Step Conversion",
+        "Test Matrix",
+        "Comprehension",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C19",
+        "illustrations": "Reaction DB + Master Conversion Map",
+        "practice": "M.S. Chouhan 20e (essential!)"
+      }
+    },
+    "C20": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 12 Ch 9 (Amines)",
+      "mainStatus": "Active (Unit 18)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C15",
+        "C17",
+        "C19"
+      ],
+      "crossLinks": [
+        "C22",
+        "C23"
+      ],
+      "derivations": [
+        "Hofmann bromamide step-down ($-1C$): 100% stereochemical retention at migrating chiral C"
+      ],
+      "specialCases": [
+        "$ArN_2^+$ azo coupling: phenol at weak alkaline pH 9–10, aniline at weak acidic pH 4–5"
+      ],
+      "exceptions": [
+        "Gabriel phthalimide CANNOT synthesize aniline! Aniline gives m-nitroaniline (47%!) on direct nitration unless protected by acetylation!"
+      ],
+      "advApps": [
+        "Hinsberg separation, selective m-DNB monoreduction ($NH_4HS$), Sandmeyer/Gattermann/Balz–Schiemann pipelines"
+      ],
+      "questionTypes": [
+        "Conversion Pathway",
+        "Distinction Test",
+        "Subjective"
+      ],
+      "bestFor": {
+        "concept": "NCERT + App Vault C20",
+        "illustrations": "Reaction DB",
+        "practice": "M.S. Chouhan 20e"
+      }
+    },
+    "C21": {
+      "branch": "Organic Chemistry",
+      "ncertRef": "Class 12 Ch 10 (Biomolecules)",
+      "mainStatus": "Active (Unit 19)",
+      "advStatus": "Active (incl. amino acid pI & carbohydrate stereochemistry)",
+      "prereqs": [
+        "C14",
+        "C19",
+        "C20"
+      ],
+      "crossLinks": [
+        "C22",
+        "C26"
+      ],
+      "derivations": [
+        "Isoelectric point: $pI = \\frac{1}{2}(pK_{a1} + pK_{a2})$ (average the two pKa's flanking the neutral zwitterion!)"
+      ],
+      "specialCases": [
+        "Sucrose = non-reducing (C1–C2 locked); Glucose, Mannose & Fructose give **identical osazone**"
+      ],
+      "exceptions": [
+        "Fructose is a ketose yet **gives positive Tollens' & Fehling's** (basic enediol rearrangement)!"
+      ],
+      "advApps": [
+        "Ruff degradation, Kiliani–Fischer chain extension, peptide linkage & ninhydrin/biuret tests, DNA/RNA base pairing"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Statement I/II",
+        "Matrix Match",
+        "Numerical (pI)"
+      ],
+      "bestFor": {
+        "concept": "NCERT Class 12 Ch 10 (verbatim!)",
+        "illustrations": "Biomolecules Sheet",
+        "practice": "MTG PYQs"
+      }
+    },
+    "C22": {
+      "branch": "Practical Chemistry",
+      "ncertRef": "NCERT Practical Manuals (Salt & POC)",
+      "mainStatus": "Active (Unit 20 — huge recent weight!)",
+      "advStatus": "Active (MAJOR Paper 1/2 question source!)",
+      "prereqs": [
+        "C5",
+        "C12",
+        "C13",
+        "C14",
+        "C19",
+        "C20"
+      ],
+      "crossLinks": [
+        "C5",
+        "C13",
+        "C14",
+        "C26"
+      ],
+      "derivations": [
+        "Group separation relies on $K_{sp}$ + common ion ($HCl$ in Gr II suppresses $S^{2-}$, $NH_4Cl$ in Gr III suppresses $OH^-$)"
+      ],
+      "specialCases": [
+        "Lassaigne Prussian blue ($Fe_4[Fe(CN)_6]_3$), violet nitroprusside ($S^{2-}$), blood red ($Fe(SCN)^{2+}$ when N+S both present)"
+      ],
+      "exceptions": [
+        "**EXISTING BANK GAP:** Salt Analysis has only **3 / 31** worked solutions in `bank/c.json`! Use app Salt Matrix + Inorganic Labs!"
+      ],
+      "advApps": [
+        "Dry heating/flame/borax bead colours, chromyl chloride vapours, brown ring $[Fe(H_2O)_5(NO)]^{2+}$, Kjeldahl failures"
+      ],
+      "questionTypes": [
+        "Colour/PPT Matrix",
+        "Assertion-Reason",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "App Salt/Organic Atlases + ALLEN Salt PDFs",
+        "illustrations": "Inorganic Labs (dry/flame/bead/orgtests)",
+        "practice": "V.K. Jaiswal Qualitative + Resonance"
+      }
+    },
+    "C23": {
+      "branch": "Organic Toolkit",
+      "ncertRef": "Cross-Chapter Synthesis (C16–C20)",
+      "mainStatus": "Active (Synthesis Toolkit)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "crossLinks": [
+        "C24",
+        "C25",
+        "C26"
+      ],
+      "derivations": [
+        "Step-up (+1C): KCN, Grignard+$CO_2$, Arndt–Eistert; Step-down (−1C): Hofmann, Soda-lime, Haloform, Ozonolysis"
+      ],
+      "specialCases": [
+        "Always protect $-NH_2$ (acetylation) or $-CHO$ (acetal) before oxidizing or running EAS"
+      ],
+      "exceptions": [
+        "Match reagents to chemoselectivity — never destroy adjacent acid/base-sensitive groups!"
+      ],
+      "advApps": [
+        "5–7 step JEE Advanced roadmap chains (`A → B → C → D → E`)"
+      ],
+      "questionTypes": [
+        "Comprehension",
+        "Conversion Chain",
+        "Subjective"
+      ],
+      "bestFor": {
+        "concept": "Organic Reaction DB (this upgrade!)",
+        "illustrations": "Master Conversion SVG",
+        "practice": "M.S. Chouhan 20e"
+      }
+    },
+    "C24": {
+      "branch": "Organic Toolkit",
+      "ncertRef": "Cross-Chapter Reductions",
+      "mainStatus": "Active (Toolkit)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C16",
+        "C18",
+        "C19",
+        "C20"
+      ],
+      "crossLinks": [
+        "C23",
+        "C25"
+      ],
+      "derivations": [
+        "Chemoselectivity ladder: $H_2/Pd$ (non-selective) vs $LiAlH_4$ vs $NaBH_4$ vs $DIBAL-H$ vs $B_2H_6$"
+      ],
+      "specialCases": [
+        "$B_2H_6$ reduces $-COOH \\to -CH_2OH$ selectively in presence of $-NO_2, -X, -COOR$!"
+      ],
+      "exceptions": [
+        "Clemmensen ($Zn-Hg/HCl$) attacks $-OH/C=C$; Wolff–Kishner ($NH_2NH_2/KOH$) attacks $-X$!"
+      ],
+      "advApps": [
+        "Selective reduction of bifunctional molecules & Lindlar vs Birch alkyne stereocontrol"
+      ],
+      "questionTypes": [
+        "Matrix Match",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "App Reductant Lab + Reaction DB",
+        "practice": "M.S. Chouhan + Resonance"
+      }
+    },
+    "C25": {
+      "branch": "Organic Toolkit",
+      "ncertRef": "Cross-Chapter Oxidations",
+      "mainStatus": "Active (Toolkit)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C16",
+        "C18",
+        "C19"
+      ],
+      "crossLinks": [
+        "C23",
+        "C24"
+      ],
+      "derivations": [
+        "$PCC/PDC$ (anhydrous) stops at aldehyde; $Jones/KMnO_4$ goes all the way to acid"
+      ],
+      "specialCases": [
+        "$MnO_2$ selectively oxidizes allylic/benzylic alcohols only; $SeO_2$ oxidizes $\\alpha-CH_2$ to carbonyl!"
+      ],
+      "exceptions": [
+        "Any benzylic C with $\\ge 1$ H oxidizes straight to $-COOH$ with hot $KMnO_4$ (tert-butylbenzene does NOT!)"
+      ],
+      "advApps": [
+        "Baeyer–Villiger, $HIO_4$ glycol cleavage, oxidative vs reductive ozonolysis reconstruction"
+      ],
+      "questionTypes": [
+        "Matrix Match",
+        "Product Prediction",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "App Oxidation Tricks + Reaction DB",
+        "practice": "M.S. Chouhan 20e"
+      }
+    },
+    "C26": {
+      "branch": "Organic Toolkit",
+      "ncertRef": "Named Reactions & Tests Index",
+      "mainStatus": "Active (Toolkit)",
+      "advStatus": "Active",
+      "prereqs": [
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22"
+      ],
+      "crossLinks": [
+        "C22",
+        "C23",
+        "C24",
+        "C25"
+      ],
+      "derivations": [
+        "Index uniting 42 reactions, intermediates, stereochemical rules, exceptions & conversion hops"
+      ],
+      "specialCases": [
+        "Quick-check: distinguishes Tollens/Fehling/Iodoform/Lucas/Hinsberg/Carbylamine/Victor Meyer"
+      ],
+      "exceptions": [
+        "Cross-check false positives: fructose (Tollens), HCOOH (Tollens), PhCHO (fails Fehling)"
+      ],
+      "advApps": [
+        "Multi-step unknown structure elucidation puzzles"
+      ],
+      "questionTypes": [
+        "Matrix Match",
+        "Comprehension",
+        "Identification"
+      ],
+      "bestFor": {
+        "concept": "Integrated Organic Reaction DB",
+        "practice": "ALLEN Race + MTG PYQs"
+      }
+    },
+    "M1": {
+      "branch": "Algebra & Functions",
+      "ncertRef": "Class 11–12 Ch 1 (Sets, Relations & Functions)",
+      "mainStatus": "Active (Unit 1)",
+      "advStatus": "Active",
+      "prereqs": [],
+      "crossLinks": [
+        "M2",
+        "M7",
+        "M10",
+        "M12"
+      ],
+      "derivations": [
+        "Equivalence classes partition set $A$; Reflexive $= 2^{n^2-n}$, Symmetric $= 2^{n(n+1)/2}$, Onto $= \\sum_{k=0}^m (-1)^k\\binom{m}{k}(m-k)^n$"
+      ],
+      "specialCases": [
+        "Period of $|\\sin x|$ is $\\pi$; LCM of rational periods exists, LCM of $1$ and $\\sqrt{2}$ does NOT!"
+      ],
+      "exceptions": [
+        "Check domain of $f$ BEFORE cancelling algebraically (e.g., $(x^2-1)/(x-1) \\ne x+1$ at $x=1$)!"
+      ],
+      "advApps": [
+        "Functional equations (Cauchy/symmetric), composite continuity/invertibility, transitive relation counting"
+      ],
+      "questionTypes": [
+        "Relation Count",
+        "Domain/Range",
+        "Multi-Correct",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "Resonance FOM-I + Arihant Play with Graphs",
+        "illustrations": "App 12-fn Grapher Lab",
+        "practice": "Cengage Algebra + Black Book"
+      }
+    },
+    "M2": {
+      "branch": "Trigonometry",
+      "ncertRef": "Class 11 Ch 3 & Class 12 Ch 2 (Trig & ITF)",
+      "mainStatus": "Active (Unit 14)",
+      "advStatus": "Active (plus SOT/Properties of Triangles — see ADV-M1!)",
+      "prereqs": [
+        "M1"
+      ],
+      "crossLinks": [
+        "M3",
+        "M10",
+        "M13",
+        "M14",
+        "P2"
+      ],
+      "derivations": [
+        "$\\sin^{-1}x + \\cos^{-1}x = \\pi/2$ ($|x|\\le 1$); $\\tan^{-1}x + \\cot^{-1}x = \\pi/2$ ($x\\in\\mathbb{R}$)",
+        "$\\tan^{-1}x + \\tan^{-1}y = \\tan^{-1}\\frac{x+y}{1-xy}$ (+$\\pi$ if $x,y>0, xy>1$!)"
+      ],
+      "specialCases": [
+        "Principal ranges: $\\sin^{-1}[-\\pi/2,\\pi/2]$, $\\cos^{-1}[0,\\pi]$, $\\tan^{-1}(-\\pi/2,\\pi/2)$"
+      ],
+      "exceptions": [
+        "NEVER blindly simplify $\\sin^{-1}(\\sin x) = x$ outside $[-\\pi/2, \\pi/2]$!"
+      ],
+      "advApps": [
+        "Telescoping $\\tan^{-1}$ sums, sawtooth graph equation counting, trigonometric inequalities"
+      ],
+      "questionTypes": [
+        "Solution Count",
+        "ITF Identity",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Arihant Trig + App Visual Wall",
+        "illustrations": "App Trig/ITF Lab",
+        "practice": "Cengage Trig + Pink Book"
+      }
+    },
+    "M3": {
+      "branch": "Algebra",
+      "ncertRef": "Class 11 Ch 4 (Complex Numbers)",
+      "mainStatus": "Partial (Unit 2 — skip sq root & triangle ineq proofs)",
+      "advStatus": "Active (full Argand geometry + De Moivre!)",
+      "prereqs": [
+        "M2",
+        "M4",
+        "M17",
+        "M18"
+      ],
+      "crossLinks": [
+        "M2",
+        "M18",
+        "M19"
+      ],
+      "derivations": [
+        "Rotation theorem: $\\frac{z_3-z_1}{z_2-z_1} = \\frac{|z_3-z_1|}{|z_2-z_1|}e^{i\\theta}$",
+        "Cube roots of unity: $1+\\omega+\\omega^2=0$, $\\omega^3=1$"
+      ],
+      "specialCases": [
+        "$|z-z_1|+|z-z_2|=2a$ is ellipse; $||z-z_1|-|z-z_2||=2a$ is hyperbola; $\\arg\\frac{z-z_1}{z-z_2}=\\theta$ is circular arc!"
+      ],
+      "exceptions": [
+        "Complex numbers CANNOT be ordered ($z_1 > z_2$ is meaningless unless both are purely real!)"
+      ],
+      "advApps": [
+        "$n$-th roots of unity products, regular polygon geometry on Argand plane, Coni's rotation, bilinear transformations"
+      ],
+      "questionTypes": [
+        "Locus Geometry",
+        "Numerical",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Cengage Algebra + Resonance",
+        "illustrations": "MathOnGo Adv Geometry",
+        "practice": "Black Book + A. Das Gupta"
+      }
+    },
+    "M4": {
+      "branch": "Algebra",
+      "ncertRef": "Class 11 Ch 4 (Quadratic Equations)",
+      "mainStatus": "Active (Unit 2)",
+      "advStatus": "Active (Location of Roots + Higher Degree)",
+      "prereqs": [
+        "M1"
+      ],
+      "crossLinks": [
+        "M3",
+        "M5",
+        "M8",
+        "M12"
+      ],
+      "derivations": [
+        "Newton's sums: $S_n = a_n$ power sums satisfy $a S_n + b S_{n-1} + c S_{n-2} = 0$!"
+      ],
+      "specialCases": [
+        "Common roots: 1 common root via cross-multiplication; 2 common roots via coefficient ratios"
+      ],
+      "exceptions": [
+        "Check $a \\ne 0$ before assuming a quadratic stays quadratic! Always check discriminant $D \\ge 0$ for real roots"
+      ],
+      "advApps": [
+        "Location of roots relative to $(k_1, k_2)$, Rolle's theorem bridges, symmetric root transformations"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Parameter Range",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Arihant Algebra / Resonance",
+        "practice": "Cengage Algebra + Black Book"
+      }
+    },
+    "M5": {
+      "branch": "Algebra",
+      "ncertRef": "Class 11 Ch 8 (Sequences & Series)",
+      "mainStatus": "Partial (Unit 6 — skip AGP/special sums in Main)",
+      "advStatus": "Active (INCLUDES telescoping, AGP, Cauchy–Schwarz!)",
+      "prereqs": [
+        "M4"
+      ],
+      "crossLinks": [
+        "M6",
+        "M12",
+        "P9"
+      ],
+      "derivations": [
+        "Weighted AM–GM: $\\frac{\\sum w_i x_i}{\\sum w_i} \\ge \\prod x_i^{w_i / \\sum w_i}$",
+        "Cauchy–Schwarz: $(\\sum a_i^2)(\\sum b_i^2) \\ge (\\sum a_i b_i)^2$"
+      ],
+      "specialCases": [
+        "AP: $S_n = An^2+Bn$ (zero constant term!); GP: $S_\\infty = a/(1-r)$ iff $|r|<1$"
+      ],
+      "exceptions": [
+        "AM–GM requires **strictly non-negative** terms! Check equality condition is actually attainable!"
+      ],
+      "advApps": [
+        "Method of differences ($V_n$ telescoping), recurrence relations, AM–GM–HM chains"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Min/Max Inequality",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Cengage Algebra",
+        "practice": "A. Das Gupta + Black Book"
+      }
+    },
+    "M6": {
+      "branch": "Algebra",
+      "ncertRef": "Class 11 Ch 7 (Binomial Theorem)",
+      "mainStatus": "Partial (Unit 5 — skip heavy coeff properties)",
+      "advStatus": "Active (INCLUDES Vandermonde, multinomial, fractional index!)",
+      "prereqs": [
+        "M5",
+        "M7"
+      ],
+      "crossLinks": [
+        "M7",
+        "M9",
+        "M10"
+      ],
+      "derivations": [
+        "General term $T_{r+1}=\\binom{n}{r}a^{n-r}b^r$; Remainder theorem via $(km \\pm 1)^n$"
+      ],
+      "specialCases": [
+        "Sum of even = sum of odd binomial coeffs $= 2^{n-1}$",
+        "Differentiate/integrate $(1+x)^n$ to sum $r\\binom{n}{r}$ or $\\frac{\\binom{n}{r}}{r+1}$"
+      ],
+      "exceptions": [
+        "Numerically greatest term must check BOTH integer and non-integer values of $\\frac{(n+1)|x|}{1+|x|}$!"
+      ],
+      "advApps": [
+        "Fractional/negative index expansions, divisibility & last-two-digits mod 100, Vandermonde identity"
+      ],
+      "questionTypes": [
+        "Remainder/Numerical",
+        "Independent Term",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Cengage Algebra",
+        "practice": "MTG PYQs + Black Book"
+      }
+    },
+    "M7": {
+      "branch": "Algebra",
+      "ncertRef": "Class 11 Ch 6 (Permutations & Combinations)",
+      "mainStatus": "Active (Unit 4)",
+      "advStatus": "Active (core Adv counting!)",
+      "prereqs": [
+        "M1"
+      ],
+      "crossLinks": [
+        "M6",
+        "M9"
+      ],
+      "derivations": [
+        "Stars & bars: $x_1+\\dots+x_r=n$ has $\\binom{n+r-1}{r-1}$ non-negative integer solutions",
+        "Derangements: $D_n = n!\\sum_{k=0}^n \\frac{(-1)^k}{k!}$ ($D_3=2, D_4=9, D_5=44$)"
+      ],
+      "specialCases": [
+        "Grouping into equal sizes divides by $(p!)$ symmetry; distributing multiplies by group permutations!"
+      ],
+      "exceptions": [
+        "Watch identical vs distinct objects/boxes — 4 distinct cases (DD, ID, DI, II)!"
+      ],
+      "advApps": [
+        "Dictionary rank, bijection counting, inclusion–exclusion, grid paths, matrix/function counts"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Word Problem",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Cengage Algebra + Resonance",
+        "practice": "A. Das Gupta + Black Book (crucial!)"
+      }
+    },
+    "M8": {
+      "branch": "Algebra",
+      "ncertRef": "Class 12 Ch 3–4 (Matrices & Determinants)",
+      "mainStatus": "Partial (Unit 3 — #1 Algebra reliability, 58/58 shifts!)",
+      "advStatus": "Active (incl. Cayley–Hamilton & full det properties)",
+      "prereqs": [
+        "M4"
+      ],
+      "crossLinks": [
+        "M20",
+        "M21"
+      ],
+      "derivations": [
+        "$|\\operatorname{adj} A| = |A|^{n-1}$; $\\operatorname{adj}(\\operatorname{adj} A) = |A|^{n-2}A$",
+        "2×2 Cayley–Hamilton: $A^2 - (\\operatorname{Tr}A)A + |A|I = 0$"
+      ],
+      "specialCases": [
+        "Skew-symmetric of odd order has $|A|=0$; Orthogonal $AA^T=I \\implies |A|=\\pm 1$"
+      ],
+      "exceptions": [
+        "Matrix multiplication is NOT commutative ($AB\\ne BA$), so $(A+B)^2 = A^2+AB+BA+B^2$!"
+      ],
+      "advApps": [
+        "System of linear equations (Cramer + rank/consistency), eigenvalue trace of $A^n$, matrix polynomials"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "System Consistency",
+        "Matrix Match",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "App Matrix Table + Cengage Algebra",
+        "practice": "MTG PYQs + Black Book"
+      }
+    },
+    "M9": {
+      "branch": "Probability & Statistics",
+      "ncertRef": "Class 11 Ch 13 & Class 12 Ch 13",
+      "mainStatus": "Partial (Unit 13 — skip Bernoulli/Binomial dist in Main)",
+      "advStatus": "Active (INCLUDES Binomial distribution & random variable variance!)",
+      "prereqs": [
+        "M7"
+      ],
+      "crossLinks": [
+        "M6",
+        "M7"
+      ],
+      "derivations": [
+        "Bayes: $P(B_i|A) = \\frac{P(B_i)P(A|B_i)}{\\sum P(B_j)P(A|B_j)}$",
+        "Variance: $\\sigma^2 = \\frac{\\sum x_i^2}{n} - \\bar{x}^2$; $\\operatorname{Var}(aX+b) = a^2\\operatorname{Var}(X)$"
+      ],
+      "specialCases": [
+        "First $n$ natural numbers: mean $= (n+1)/2$, variance $= (n^2-1)/12$"
+      ],
+      "exceptions": [
+        "Mutually exclusive ($P(A\\cap B)=0$) $\\ne$ Independent ($P(A\\cap B)=P(A)P(B)$)!"
+      ],
+      "advApps": [
+        "Mean deviation about mean/median, combined variance formula, conditional geometric probability"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Multi-Correct",
+        "Bayes Tree",
+        "Stats Table"
+      ],
+      "bestFor": {
+        "concept": "NCERT + Resonance",
+        "practice": "Cengage + Black Book"
+      }
+    },
+    "M10": {
+      "branch": "Calculus",
+      "ncertRef": "Class 11 Ch 12 & Class 12 Ch 5 (LCD)",
+      "mainStatus": "Active (Unit 7)",
+      "advStatus": "Active",
+      "prereqs": [
+        "M1",
+        "M2"
+      ],
+      "crossLinks": [
+        "M11",
+        "M12",
+        "M14"
+      ],
+      "derivations": [
+        "$1^\\infty$ form: $\\lim f^g = \\exp(\\lim (f-1)g)$",
+        "Maclaurin series: $\\sin x = x - \\frac{x^3}{6}$, $\\cos x = 1 - \\frac{x^2}{2} + \\frac{x^4}{24}$, $\\tan x = x + \\frac{x^3}{3}$"
+      ],
+      "specialCases": [
+        "Differentiability $\\implies$ Continuity (converse FALSE, e.g., $|x|$ at 0!)"
+      ],
+      "exceptions": [
+        "NEVER apply L'Hôpital carelessly on oscillating limits or when Taylor truncation exposes hidden cancellation!"
+      ],
+      "advApps": [
+        "Piecewise $[x]/\\{x\\}/|f(x)|$ nondifferentiability counting, functional-equation derivatives"
+      ],
+      "questionTypes": [
+        "Assertion-Reason",
+        "Multi-Correct",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "App Limits & Expansions Table + Cengage Calc",
+        "practice": "Black Book + A. Das Gupta"
+      }
+    },
+    "M11": {
+      "branch": "Calculus",
+      "ncertRef": "Class 12 Ch 5 (Differentiation)",
+      "mainStatus": "Active (Unit 7)",
+      "advStatus": "Active",
+      "prereqs": [
+        "M1",
+        "M2",
+        "M10"
+      ],
+      "crossLinks": [
+        "M12",
+        "M13",
+        "P2"
+      ],
+      "derivations": [
+        "Parametric 2nd derivative: $\\frac{d^2y}{dx^2} = \\frac{d}{dt}\\!\\left(\\frac{dy/dt}{dx/dt}\\right)\\cdot\\frac{1}{dx/dt}$",
+        "Inverse derivative: $(f^{-1})'(f(a)) = \\frac{1}{f'(a)}$"
+      ],
+      "specialCases": [
+        "Logarithmic differentiation for $u(x)^{v(x)}$; simplify ITF before differentiating!"
+      ],
+      "exceptions": [
+        "Forgetting the extra $\\div (dx/dt)$ factor in parametric second derivative!"
+      ],
+      "advApps": [
+        "Determinant differentiation, $n$-th derivative Leibniz rule, implicit higher derivatives"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "Cengage Differential Calculus",
+        "practice": "Arihant Diff Calc"
+      }
+    },
+    "M12": {
+      "branch": "Calculus",
+      "ncertRef": "Class 12 Ch 6 (Applications of Derivatives)",
+      "mainStatus": "Partial (Unit 7 — skip Rolle/LMVT & tangent/normal in Main)",
+      "advStatus": "Active (INCLUDES Rolle/LMVT, tangent-normal, concavity!)",
+      "prereqs": [
+        "M10",
+        "M11"
+      ],
+      "crossLinks": [
+        "M4",
+        "M5",
+        "M15",
+        "P2"
+      ],
+      "derivations": [
+        "Critical points: $f'(x)=0$ or undefined; inflection requires $f''$ sign change!"
+      ],
+      "specialCases": [
+        "Strict monotonicity allows isolated stationary points ($x^3$ is strictly increasing on $\\mathbb{R}$!)"
+      ],
+      "exceptions": [
+        "**EXISTING BANK GAP:** Only 8 worked solutions in `bank/m.json`! Rolle's/LMVT removed in Main 2027 but **essential in ADV-M2**!"
+      ],
+      "advApps": [
+        "Root counting using monotonicity + asymptotes, shortest distance between curves (common normal!), Jensen's convexity"
+      ],
+      "questionTypes": [
+        "Graph",
+        "Multi-Correct",
+        "Derivation",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "Arihant Diff Calc + Play with Graphs",
+        "practice": "Black Book + Yellow Book / A. Das Gupta"
+      }
+    },
+    "M13": {
+      "branch": "Calculus",
+      "ncertRef": "Class 12 Ch 7 (Indefinite Integration)",
+      "mainStatus": "Active (Unit 8)",
+      "advStatus": "Active",
+      "prereqs": [
+        "M2",
+        "M11"
+      ],
+      "crossLinks": [
+        "M14",
+        "M16"
+      ],
+      "derivations": [
+        "Classic cancellation: $\\int e^x[f(x)+f'(x)]dx = e^x f(x) + C$",
+        "By parts ILATE rule; algebraic twin $\\int \\frac{x^2\\pm 1}{x^4+kx^2+1}dx$ (divide by $x^2$!)"
+      ],
+      "specialCases": [
+        "Weierstrass substitution $t = \\tan(x/2)$ converts any rational trig integrand to rational polynomial"
+      ],
+      "exceptions": [
+        "Always check derivative of your answer to verify $+C$ sign! Only 10 solutions in `bank/m.json` — practice rigorously!"
+      ],
+      "advApps": [
+        "Reduction formulae, irrational Euler substitutions, partial fractions with repeated quadratics"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "Cengage Integral Calc",
+        "practice": "Arihant Integral Calc + MTG PYQs"
+      }
+    },
+    "M14": {
+      "branch": "Calculus",
+      "ncertRef": "Class 12 Ch 7 (Definite Integration)",
+      "mainStatus": "Partial (Unit 8 — Tier A; skip limit of sum in Main)",
+      "advStatus": "Active (INCLUDES limit of sum & Leibniz!)",
+      "prereqs": [
+        "M10",
+        "M13"
+      ],
+      "crossLinks": [
+        "M15",
+        "M16",
+        "P4",
+        "P14"
+      ],
+      "derivations": [
+        "King's rule: $\\int_a^b f(x)dx = \\int_a^b f(a+b-x)dx$",
+        "Newton–Leibniz: $\\frac{d}{dx}\\int_{u(x)}^{v(x)} f(t)dt = f(v)v' - f(u)u'$"
+      ],
+      "specialCases": [
+        "Wallis formula on $[0,\\pi/2]$; odd function over $[-a,a]$ equals 0; periodic $\\int_0^{nT} = n\\int_0^T$"
+      ],
+      "exceptions": [
+        "Split integral across EVERY discontinuity/corner ($|x|, [x]$) before applying FTC!"
+      ],
+      "advApps": [
+        "Inequality bounds on integrals, limit of Riemann sums, Feynman parameter differentiation, functional integral eqns"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Multi-Correct",
+        "Comprehension"
+      ],
+      "bestFor": {
+        "concept": "App Def Int Table + Cengage Calc",
+        "practice": "Black Book + A. Das Gupta"
+      }
+    },
+    "M15": {
+      "branch": "Calculus",
+      "ncertRef": "Class 12 Ch 8 (Application of Integrals)",
+      "mainStatus": "Active (Unit 9)",
+      "advStatus": "Active",
+      "prereqs": [
+        "M14",
+        "M18",
+        "M19"
+      ],
+      "crossLinks": [
+        "M14",
+        "M19"
+      ],
+      "derivations": [
+        "Parabola–line: $\\frac{|a|(\\beta-\\alpha)^3}{6}$; Two parabolas $y^2=4ax, x^2=4by \\implies \\frac{16ab}{3}$"
+      ],
+      "specialCases": [
+        "Switch to $dy$-integration whenever horizontal strips avoid splitting branches!"
+      ],
+      "exceptions": [
+        "Always take $|f(x)-g(x)|$ and split at intersections so signed regions do NOT cancel!"
+      ],
+      "advApps": [
+        "Regions bounded by $\\max/\\min$ of curves, inverse-function symmetric area $\\int f + \\int f^{-1} = bf(b)-af(a)$"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Sketch + Integrate",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "App Area Shortcuts Table",
+        "practice": "Cengage Calc + MTG PYQs"
+      }
+    },
+    "M16": {
+      "branch": "Calculus",
+      "ncertRef": "Class 12 Ch 9 (Differential Equations)",
+      "mainStatus": "Active (Unit 9 — Tier A)",
+      "advStatus": "Active",
+      "prereqs": [
+        "M11",
+        "M13",
+        "M14"
+      ],
+      "crossLinks": [
+        "P12",
+        "P15",
+        "P18",
+        "C8"
+      ],
+      "derivations": [
+        "Linear 1st-order: $y\\cdot\\text{IF} = \\int Q\\cdot\\text{IF}\\,dx + C$ where $\\text{IF}=e^{\\int P\\,dx}$"
+      ],
+      "specialCases": [
+        "Exact differentials: $x\\,dy - y\\,dx = x^2 d(y/x) = -y^2 d(x/y)$; Bernoulli $y^{-n}$ substitution"
+      ],
+      "exceptions": [
+        "Degree is undefined unless the ODE is a **polynomial** in derivatives (e.g., $\\sin(y')=0$ has order 1, degree undefined!)"
+      ],
+      "advApps": [
+        "Orthogonal trajectories ($y' \\to -1/y'$), curves via tangent/subtangent geometry, physics RC/LR/drag ODEs"
+      ],
+      "questionTypes": [
+        "Comprehension",
+        "Numerical",
+        "Single MCQ"
+      ],
+      "bestFor": {
+        "concept": "Cengage Integral Calc",
+        "practice": "MTG PYQs + Black Book"
+      }
+    },
+    "M17": {
+      "branch": "Coordinate Geometry",
+      "ncertRef": "Class 11 Ch 9 (Straight Lines)",
+      "mainStatus": "Partial (Unit 10 — skip translation of axes)",
+      "advStatus": "Active (incl. rotation/translation + pair of lines)",
+      "prereqs": [
+        "M2"
+      ],
+      "crossLinks": [
+        "M18",
+        "M19",
+        "M3"
+      ],
+      "derivations": [
+        "Foot/image of $(x_1,y_1)$ in $ax+by+c=0$: $\\frac{x-x_1}{a}=\\frac{y-y_1}{b}=-k\\frac{ax_1+by_1+c}{a^2+b^2}$ ($k=1$ foot, $k=2$ image)"
+      ],
+      "specialCases": [
+        "Family of lines $L_1 + \\lambda L_2 = 0$; angular bisector containing origin ($c_1,c_2 > 0$ sign rule)"
+      ],
+      "exceptions": [
+        "Check vertical-line slope $m \\to \\infty$ before dropping parametric case!"
+      ],
+      "advApps": [
+        "Orthocentre/circumcentre/centroid/Euler line (2:1!), variable-line reflection optics, homogenized pair of lines"
+      ],
+      "questionTypes": [
+        "Locus",
+        "Numerical",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "Arihant Coordinate Geom",
+        "practice": "Cengage Coord + Yellow Book"
+      }
+    },
+    "M18": {
+      "branch": "Coordinate Geometry",
+      "ncertRef": "Class 11 Ch 10 (Circles)",
+      "mainStatus": "Partial (Unit 10 — skip removed tangent condition formulas)",
+      "advStatus": "Active (INCLUDES radical axis, coaxial family, orthogonal circles!)",
+      "prereqs": [
+        "M17"
+      ],
+      "crossLinks": [
+        "M19",
+        "M3",
+        "M15"
+      ],
+      "derivations": [
+        "Orthogonal circles: $2(g_1g_2+f_1f_2)=c_1+c_2$; Radical axis: $S_1 - S_2 = 0$ (normalized!)"
+      ],
+      "specialCases": [
+        "Circle touching axes, diametric form $(x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0$"
+      ],
+      "exceptions": [
+        "Always normalize $x^2, y^2$ coeffs to $1$ before computing $S_1 - S_2 = 0$ or $\\sqrt{S_1}$!"
+      ],
+      "advApps": [
+        "Common tangent counts (0–4 cases), pole-polar, radical centre, locus of centres"
+      ],
+      "questionTypes": [
+        "Matrix Match",
+        "Numerical",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Cengage Coord Geom",
+        "practice": "Pink Book + Black Book"
+      }
+    },
+    "M19": {
+      "branch": "Coordinate Geometry",
+      "ncertRef": "Class 11 Ch 10 (Conic Sections)",
+      "mainStatus": "Partial (Unit 10 — standard forms active; skip removed tangent conditions)",
+      "advStatus": "Active (FULL tangents, normals, director circle, reflection property!)",
+      "prereqs": [
+        "M17",
+        "M18"
+      ],
+      "crossLinks": [
+        "M15",
+        "P2",
+        "P7"
+      ],
+      "derivations": [
+        "Ellipse $b^2=a^2(1-e^2)$, focal sum $PS+PS'=2a$; Hyperbola $b^2=a^2(e^2-1)$, $|PS-PS'|=2a$"
+      ],
+      "specialCases": [
+        "Optical reflection property: parabola reflects focus $\\leftrightarrow$ parallel axis; ellipse reflects $S \\leftrightarrow S'$!"
+      ],
+      "exceptions": [
+        "Remember tangent/normal condition formulae removed in Main 2027 remain **CRITICAL in JEE Advanced** (see ADV-M3)!"
+      ],
+      "advApps": [
+        "Conormal points on parabola ($t_1+t_2+t_3=0$), confocal conics intersect orthogonally, rectangular hyperbola $xy=c^2$"
+      ],
+      "questionTypes": [
+        "Matrix Match",
+        "Comprehension",
+        "Multi-Correct",
+        "Numerical"
+      ],
+      "bestFor": {
+        "concept": "Arihant Coord Geom + App Conics Table",
+        "practice": "Cengage Coord + MathOnGo Adv Geometry"
+      }
+    },
+    "M20": {
+      "branch": "Vector & 3D",
+      "ncertRef": "Class 12 Ch 10 (Vector Algebra)",
+      "mainStatus": "Partial (Unit 12 — Tier A; skip STP & VTP in Main!)",
+      "advStatus": "Active (INCLUDES STP, VTP & reciprocal system!)",
+      "prereqs": [
+        "P2"
+      ],
+      "crossLinks": [
+        "M21",
+        "M8",
+        "P6",
+        "P17"
+      ],
+      "derivations": [
+        "Lagrange identity: $|\\vec{a}\\times\\vec{b}|^2 + (\\vec{a}\\cdot\\vec{b})^2 = |\\vec{a}|^2|\\vec{b}|^2$",
+        "VTP: $\\vec{a}\\times(\\vec{b}\\times\\vec{c}) = (\\vec{a}\\cdot\\vec{c})\\vec{b} - (\\vec{a}\\cdot\\vec{b})\\vec{c}$ (BAC−CAB!)"
+      ],
+      "specialCases": [
+        "Projection of $\\vec{a}$ on $\\vec{b}$ $= \\vec{a}\\cdot\\hat{b}$"
+      ],
+      "exceptions": [
+        "Cross product is **not associative**! STP & VTP skipped in Main 2027 but **high-yield in Advanced** (ADV-M1/M3)"
+      ],
+      "advApps": [
+        "Tetrahedron volume $\\frac{1}{6}|[\\vec{a}\\,\\vec{b}\\,\\vec{c}]|$, vector equations $\\vec{r}\\times\\vec{a}=\\vec{b}$"
+      ],
+      "questionTypes": [
+        "Single MCQ",
+        "Numerical",
+        "Multi-Correct"
+      ],
+      "bestFor": {
+        "concept": "Arihant Vector & 3D",
+        "practice": "MTG PYQs + Black Book"
+      }
+    },
+    "M21": {
+      "branch": "Vector & 3D",
+      "ncertRef": "Class 12 Ch 11 (Three-Dimensional Geometry)",
+      "mainStatus": "Partial (Unit 11 — #1 Maths chapter, 58/58 shifts! Lines & skew distance)",
+      "advStatus": "Active (INCLUDES Planes, line-plane angles, family of planes!)",
+      "prereqs": [
+        "M8",
+        "M20"
+      ],
+      "crossLinks": [
+        "M20",
+        "M8"
+      ],
+      "derivations": [
+        "Skew-line shortest distance: $d = \\frac{|(\\vec{a}_2-\\vec{a}_1)\\cdot(\\vec{b}_1\\times\\vec{b}_2)|}{|\\vec{b}_1\\times\\vec{b}_2|}$",
+        "Parallel-line distance: $d = \\frac{|(\\vec{a}_2-\\vec{a}_1)\\times\\vec{b}|}{|\\vec{b}|}$"
+      ],
+      "specialCases": [
+        "Foot of perpendicular from point to line: parameter $t$ sets $(\\vec{p}(t)-\\vec{q})\\cdot\\vec{b}=0$"
+      ],
+      "exceptions": [
+        "Planes removed in Main 2027 — keep straight-line / angle-bisector / image-in-line sharp for Main, and study Planes for Advanced!"
+      ],
+      "advApps": [
+        "Line of intersection of planes, reflection across plane, sphere-plane intersection, shortest distance to skew lines"
+      ],
+      "questionTypes": [
+        "Numerical",
+        "Single MCQ",
+        "Multi-Correct",
+        "Matrix Match"
+      ],
+      "bestFor": {
+        "concept": "Cengage Vector & 3D",
+        "practice": "MTG PYQs (guaranteed 2+ Qs/shift!)"
+      }
+    }
+  },
+  "advancedDeltaUnits": [
+    {
+      "id": "ADV-P1",
+      "subject": "Physics",
+      "title": "Carnot Engine, Refrigerator & Newton's Law of Cooling",
+      "linkedTo": [
+        "P10",
+        "P11"
+      ],
+      "reason": "Removed from JEE Main 2027; active in JEE Advanced thermodynamics & heat transfer.",
+      "keyFormulas": [
+        "$\\eta = 1 - T_C/T_H$",
+        "$\\text{COP}_{\\text{ref}} = T_C/(T_H-T_C)$",
+        "$\\ln\\frac{T_1-T_0}{T_2-T_0} = kt$"
+      ],
+      "recommended": [
+        "DC Pandey Waves & Thermo",
+        "SBT Vol 2",
+        "HC Verma Vol 2"
+      ]
+    },
+    {
+      "id": "ADV-P2",
+      "subject": "Physics",
+      "title": "Doppler Effect in Sound & Light",
+      "linkedTo": [
+        "P13",
+        "P22"
+      ],
+      "reason": "Removed from JEE Main 2027; high-yield in JEE Advanced waves.",
+      "keyFormulas": [
+        "$f' = f\\frac{v \\pm v_o}{v \\mp v_s}$",
+        "Relativistic shift $\\Delta\\lambda/\\lambda \\approx v/c$"
+      ],
+      "recommended": [
+        "Physics Galaxy Vol 2",
+        "HC Verma Vol 1 Ch 16"
+      ]
+    },
+    {
+      "id": "ADV-P3",
+      "subject": "Physics",
+      "title": "Potentiometer, Cyclotron & Earth's Magnetism",
+      "linkedTo": [
+        "P16",
+        "P17"
+      ],
+      "reason": "Removed from JEE Main 2027; tested in Advanced circuits & magnetism.",
+      "keyFormulas": [
+        "$E_1/E_2 = l_1/l_2$, $r = R(l_1/l_2 - 1)$",
+        "$\\tan\\delta = B_V/B_H$"
+      ],
+      "recommended": [
+        "Cengage Electrostatics/Magnetism",
+        "SBT Vol 3"
+      ]
+    },
+    {
+      "id": "ADV-P4",
+      "subject": "Physics",
+      "title": "Radioactivity, Decay Law, Half-Life & Series/Parallel Decay",
+      "linkedTo": [
+        "P25",
+        "C8"
+      ],
+      "reason": "Removed from JEE Main 2027; classic Advanced bridge with chemical kinetics!",
+      "keyFormulas": [
+        "$N(t)=N_0 e^{-\\lambda t}$",
+        "$t_{1/2} = \\ln 2 / \\lambda$",
+        "$\\lambda_{\\text{eff}} = \\lambda_1 + \\lambda_2$"
+      ],
+      "recommended": [
+        "Physics Galaxy Vol 4",
+        "Cengage Optics & Modern"
+      ]
+    },
+    {
+      "id": "ADV-P5",
+      "subject": "Physics",
+      "title": "Resolving Power (Microscope/Telescope) & Rayleigh Criterion",
+      "linkedTo": [
+        "P21",
+        "P22"
+      ],
+      "reason": "Removed from JEE Main 2027; active in Advanced optical instruments.",
+      "keyFormulas": [
+        "$\\theta_{\\min} = 1.22\\lambda/D$",
+        "$\\text{RP}_{\\text{micro}} = 2\\mu\\sin\\theta/\\lambda$"
+      ],
+      "recommended": [
+        "DC Pandey Optics",
+        "NCERT Class 12 Ch 10"
+      ]
+    },
+    {
+      "id": "ADV-C1",
+      "subject": "Chemistry",
+      "title": "Solid State (Bravais Lattices, Packing, Voids & Defects)",
+      "linkedTo": [
+        "C10",
+        "C12"
+      ],
+      "reason": "Removed from JEE Main 2027; core JEE Advanced Physical Chemistry!",
+      "keyFormulas": [
+        "$\\rho = \\frac{ZM}{N_A a^3}$",
+        "Packing: SC 52.4%, BCC 68%, FCC/HCP 74%",
+        "$r_+/r_-$ radius ratio rules"
+      ],
+      "recommended": [
+        "Narendra Awasthi Solid State",
+        "ALLEN Separate PC Module",
+        "Resonance Sheet"
+      ]
+    },
+    {
+      "id": "ADV-C2",
+      "subject": "Chemistry",
+      "title": "States of Matter (Real Gases, van der Waals & Compressibility Z)",
+      "linkedTo": [
+        "C1",
+        "P11"
+      ],
+      "reason": "Removed from JEE Main 2027; tested in Advanced gas mixtures & critical constants.",
+      "keyFormulas": [
+        "$(P+an^2/V^2)(V-nb)=nRT$",
+        "$T_B = a/(Rb)$, $T_c = 8a/(27Rb)$",
+        "$Z_c = 3/8$"
+      ],
+      "recommended": [
+        "Narendra Awasthi Gaseous State",
+        "ALLEN PC Module"
+      ]
+    },
+    {
+      "id": "ADV-C3",
+      "subject": "Chemistry",
+      "title": "Surface Chemistry (Adsorption, Freundlich, Colloids & Hardy–Schulze)",
+      "linkedTo": [
+        "C8",
+        "C6"
+      ],
+      "reason": "Removed from JEE Main 2027; factual + graph topic in Advanced.",
+      "keyFormulas": [
+        "$x/m = kP^{1/n}$",
+        "$\\log(x/m) = \\log k + \\frac{1}{n}\\log P$"
+      ],
+      "recommended": [
+        "ALLEN PC Module",
+        "Resonance Surface Chem"
+      ]
+    },
+    {
+      "id": "ADV-C4",
+      "subject": "Chemistry",
+      "title": "Metallurgy (Ellingham Diagrams, Extraction & Refining)",
+      "linkedTo": [
+        "C3",
+        "C12"
+      ],
+      "reason": "Removed from JEE Main 2027; major Advanced Inorganic chapter!",
+      "keyFormulas": [
+        "$\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ$ line slopes",
+        "Roasting vs Calcination vs Cyanide process (MacArthur–Forrest)"
+      ],
+      "recommended": [
+        "V.K. Jaiswal Metallurgy",
+        "ALLEN IOC Metallurgy.pdf"
+      ]
+    },
+    {
+      "id": "ADV-C5",
+      "subject": "Chemistry",
+      "title": "Hydrogen & s-Block Elements (Hydrides, H₂O₂, Solvay & Liquid NH₃)",
+      "linkedTo": [
+        "C9",
+        "C11"
+      ],
+      "reason": "Removed from JEE Main 2027; active in Advanced Inorganic.",
+      "keyFormulas": [
+        "Group 1/2 flame colours, solvation vs lattice energy, $Na/liq. NH_3$ blue paramagnetic $e^-$"
+      ],
+      "recommended": [
+        "V.K. Jaiswal",
+        "ALLEN IOC Hydrogen.pdf & s-block"
+      ]
+    },
+    {
+      "id": "ADV-C6",
+      "subject": "Chemistry",
+      "title": "Polymers, Environmental & Chemistry in Everyday Life",
+      "linkedTo": [
+        "C21",
+        "C16"
+      ],
+      "reason": "Removed from JEE Main 2027; occasional Advanced matching questions.",
+      "keyFormulas": [
+        "Condensation vs addition monomers (Nylon-6,6, Dacron, Bakelite, Buna-N/S, Neoprene)"
+      ],
+      "recommended": [
+        "ALLEN OC Polymers/Environmental PDFs",
+        "Resonance Sheets"
+      ]
+    },
+    {
+      "id": "ADV-M1",
+      "subject": "Mathematics",
+      "title": "Solution / Properties of Triangles (SOT) & Scalar/Vector Triple Products",
+      "linkedTo": [
+        "M2",
+        "M20"
+      ],
+      "reason": "Removed from JEE Main 2027; frequent in JEE Advanced geometry & vectors.",
+      "keyFormulas": [
+        "$a/\\sin A = 2R$, $r = \\Delta/s$, $r_1 = \\Delta/(s-a)$",
+        "$[\\vec{a}\\,\\vec{b}\\,\\vec{c}] = \\det$, BAC−CAB"
+      ],
+      "recommended": [
+        "Cengage Trig / Vector-3D",
+        "A. Das Gupta"
+      ]
+    },
+    {
+      "id": "ADV-M2",
+      "subject": "Mathematics",
+      "title": "Rolle's / LMVT, Integral as Limit of Sum & Binomial Distribution",
+      "linkedTo": [
+        "M12",
+        "M14",
+        "M9"
+      ],
+      "reason": "Removed from JEE Main 2027; high-value Advanced calculus & probability.",
+      "keyFormulas": [
+        "$f'(c) = \\frac{f(b)-f(a)}{b-a}$",
+        "$\\lim \\frac{1}{n}\\sum f(r/n) = \\int_0^1 f(x)dx$",
+        "$P(X=k)=\\binom{n}{k}p^kq^{n-k}$"
+      ],
+      "recommended": [
+        "Black Book",
+        "A. Das Gupta",
+        "Cengage Calculus"
+      ]
+    },
+    {
+      "id": "ADV-M3",
+      "subject": "Mathematics",
+      "title": "Conic Tangents/Normals, Planes in 3D & Complex Square Root / Triangle Inequality",
+      "linkedTo": [
+        "M18",
+        "M19",
+        "M21",
+        "M3"
+      ],
+      "reason": "Trimmed in Main 2027; cornerstone of JEE Advanced Paper 1 & 2!",
+      "keyFormulas": [
+        "$y = mx + a/m$ (parabola), $y = mx \\pm \\sqrt{a^2m^2 \\pm b^2}$ (ellipse/hyperbola)",
+        "Plane $\\vec{r}\\cdot\\hat{n}=d$, line-plane angle $\\sin\\theta = |\\hat{b}\\cdot\\hat{n}|$"
+      ],
+      "recommended": [
+        "MathOnGo Adv Geometry",
+        "Pink Book",
+        "Cengage Coord/3D"
+      ]
+    }
+  ]
+}

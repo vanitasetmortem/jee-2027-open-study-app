@@ -1,18 +1,19 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v84";
+const CACHE_NAME = "jee-2027-studio-v85";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=84",
+  "./styles.css?v=85",
   "./lib/katex/katex.min.css",
   "./lib/katex/katex.min.js",
   "./data/basics-core.js?v=72",
   "./basics.js?v=72",
   "./mission175.js?v=72",
-  "./analysis.js?v=56",
+  "./analysis.js?v=85",
   "./organic-mastery.js?v=84",
   "./study-enrich.js?v=84",
-  "./app.js?v=84",
+  "./knowledge-base.js?v=85",
+  "./app.js?v=85",
   "./labs/engine.js?v=84",
   "./labs/challenges.js?v=66",
   "./labs/physics.js?v=66",
@@ -48,6 +49,11 @@ const PRECACHE_URLS = [
   "./data/organic-mastery-kb.json",
   "./data/phy-hq-reference.json",
   "./data/math-hq-reference.json",
+  "./data/kb/ingestion-summary.json?v=85",
+  "./data/kb/kg-deltas.json?v=85",
+  "./data/kb/organic-reactions.json?v=85",
+  "./data/kb/advanced-question-bank.json?v=85",
+  "./data/kb/gap-analysis.json?v=85",
   "./bank/qtop.json",
   "./bank/solutions.json",
   "./cbt/index.html",
@@ -81,7 +87,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.headers.has("range")) return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|study-enrich\.js|organic-mastery\.js|chem100\.js|basics\.js|basics-core\.js|mission175\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/data\/(chem-hq-reference|chem-study-vault|organic-mastery-kb|phy-hq-reference|math-hq-reference)\.json$/.test(url.pathname);
+  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|study-enrich\.js|knowledge-base\.js|organic-mastery\.js|chem100\.js|basics\.js|basics-core\.js|mission175\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/data\/(chem-hq-reference|chem-study-vault|organic-mastery-kb|phy-hq-reference|math-hq-reference)\.json$/.test(url.pathname) || /\/data\/kb\/.*\.json$/.test(url.pathname);
   if (isShell) {
     event.respondWith(
       fetch(event.request, { cache: "no-cache" }).then((resp) => {
