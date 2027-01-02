@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02 (full 11th & 12th CBSE Salt Analysis + Organic Qualitative/Quantitative)",
+  "updatedAt": "2027-01-02 (Merged full 15-chapter Organic Mastery synthesis + 20e SM verification)",
   "organicReagents": [
     {
       "group": "Reduction",
@@ -119,6 +119,321 @@
       "transforms": "$1^\\circ \\to$ aldehyde; $2^\\circ \\to$ ketone; <strong>$3^\\circ \\to$ alkene</strong>",
       "spares": "—",
       "trap": "$3^\\circ$ alcohol dehydrates instead of oxidising!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "LiAlH₄ (dry ether, then H₃O⁺)",
+      "transforms": "RCHO, R₂CO, RCO₂H, RCOOR', RCOCl, (RCO)₂O → alcohol; RCONR₂, RCN, oxime → amine; epoxide → less-sub alc; NO₂ → azo/amine",
+      "spares": "Isolated C=C, C≡C, benzene ring",
+      "trap": "Reacts violently w/ H₂O/ROH! 1 mol reduces 4 mol R₂CO or 2 mol ester."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "LiAlH₄ + AlCl₃ (mixed hydride)",
+      "transforms": "Epoxide → MORE-sub C cleavage (2° alc!); diaryl ketone (Ar₂CO) → Ar₂CH₂",
+      "spares": "Isolated alkenes",
+      "trap": "Reverses normal LAH epoxide regioselectivity (Ch 6 Q38)!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "NaBH₄ (MeOH / EtOH)",
+      "transforms": "RCHO → 1° alc; R₂CO → 2° alc; RCOCl → 1° alc (fast/decomp)",
+      "spares": "–COOR, –COOH, –CONR₂, –CN, –NO₂, epoxides, isolated C=C",
+      "trap": "Stops cinnamaldehyde at cinnamyl alcohol (spares C=C!)."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "LiAlH(Ot-Bu)₃ (−78°C)",
+      "transforms": "RCOCl → ALDEHYDE",
+      "spares": "Esters, –NO₂, –CN, slow on ketones",
+      "trap": "Classic ketone-free acyl chloride → aldehyde reagent."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "NaBH₃CN (pH 3–6)",
+      "transforms": "Iminium ion (C=N⁺R₂) → amine (reductive amination)",
+      "spares": "Neutral C=O, esters, –COOH, –NO₂",
+      "trap": "Best reagent for direct reductive amination!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "BH₃·THF / B₂H₆",
+      "transforms": "Alkene (HBO → anti-M alc); –COOH → 1° alc FAST; amide → amine",
+      "spares": "–NO₂, –COCl (slower than –COOH!), cyclic esters/lactones",
+      "trap": "Reduces –COOH selectively OVER ester & –NO₂!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "9-BBN / Sia₂BH (bulky borane)",
+      "transforms": "Terminal alkene → 1° alc; terminal alkyne → ALDEHYDE (after H₂O₂/OH⁻)",
+      "spares": "Hindered internal C=C, esters, halides",
+      "trap": "Stops terminal alkyne cleanly at mono-addition → aldehyde!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "H₂ / Pd–C, Pt, PtO₂, Raney Ni",
+      "transforms": "C=C, C≡C → alkane; NO₂ → NH₂; CN → RCH₂NH₂; RCOCl/ketone slow",
+      "spares": "Benzene ring (needs high P/T or Rh/Ru)",
+      "trap": "Raney Ni also desulfurizes thioacetals → CH₂ (destroys –SR)!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Lindlar (H₂ / Pd–CaCO₃, quinoline)",
+      "transforms": "Alkyne → CIS (Z) alkene",
+      "spares": "Isolated C=C, esters, alcohols",
+      "trap": "Poisoned catalyst prevents over-reduction to alkane (P-2 Ni₂B similar)."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Wilkinson's RhCl(PPh₃)₃",
+      "transforms": "Unhindered terminal/disub C=C → alkane",
+      "spares": "Tri-/tetrasub C=C, C=O, NO₂, CN, COOH, Cl",
+      "trap": "Chooses LEAST hindered C=C selectively!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Na / liq. NH₃ (EtOH) — Birch",
+      "transforms": "Alkyne → TRANS (E) alkene; Benzene → 1,4-cyclohexadiene",
+      "spares": "Isolated alkenes",
+      "trap": "EDG stays ON C=C; EWG lands ON sp³ CH! Cleaves Ar–Cl!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "N₂H₂ (diimide) / N₂D₂",
+      "transforms": "Non-polar C=C / C≡C → alkane (cis/syn)",
+      "spares": "C=O, –CN, –NO₂, S–S, halides",
+      "trap": "Generated in situ from NH₂NH₂/H₂O₂; selective for unpolarized π bonds."
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Zn(Hg) / conc. HCl — Clemmensen",
+      "transforms": "R₂C=O / ArCOR → CH₂",
+      "spares": "–Cl, esters, –NMe₃⁺, base-labile halides",
+      "trap": "Reduces –NO₂ → –NH₂ & dehydrates/rearranges –OH & acetals!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "NH₂NH₂ / KOH / glycol, Δ — Wolff–Kishner",
+      "transforms": "R₂C=O → CH₂",
+      "spares": "–OH, –NO₂, acetals, ethers",
+      "trap": "Eliminates RX (E2!), triggers SNAr on o/p-NO₂ ArCl, hydrolyzes esters!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "SnCl₂ / HCl (Stephen) · H₂/Pd-BaSO₄ (Rosenmund)",
+      "transforms": "Stephen: RCN → RCHO · Rosenmund: RCOCl → RCHO",
+      "spares": "Mild conditions",
+      "trap": "Rosenmund uses quinoline/S poison to stop at aldehyde!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Na / EtOH (Bouveault–Blanc) · Red P/HI (150°C)",
+      "transforms": "BB: ester → 2 alcohols · Red P/HI: R₂CO, ROH, RCOOH → alkane!",
+      "spares": "BB spares isolated C=C",
+      "trap": "Red P/HI takes glucose straight to n-hexane!"
+    },
+    {
+      "group": "Reduction",
+      "reagent": "Al(Oi-Pr)₃ / i-PrOH — MPV",
+      "transforms": "RCHO / R₂CO → alcohol (reversible hydride transfer)",
+      "spares": "C=C, NO₂, ester, halogen",
+      "trap": "Reverse reaction (excess acetone) = Oppenauer oxidation!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "PCC (CH₂Cl₂) / PDC / Collins (CrO₃·2py)",
+      "transforms": "1° ROH → RCHO; 2° ROH → R₂CO",
+      "spares": "3° ROH, isolated C=C",
+      "trap": "PCC is mildly acidic; Collins/PDC safer for acid-labile acetals/epoxides!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "MnO₂ (active, neutral)",
+      "transforms": "Allylic, benzylic & propargylic ROH → enal / enone / ArCHO",
+      "spares": "Saturated aliphatic 1° & 2° ROH!",
+      "trap": "Classic chemoselective test on diols containing one allylic + one aliphatic OH."
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "Cu / 300°C (vapor phase)",
+      "transforms": "1° → RCHO; 2° → R₂CO; 3° → ALKENE!",
+      "spares": "—",
+      "trap": "3° alcohol gives ALKENE (not ketone)!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "OsO₄ (or catalytic + TMAO/NMO) · cold KMnO₄",
+      "transforms": "Alkene → SYN vicinal 1,2-diol",
+      "spares": "—",
+      "trap": "12:1 steric face control! Cold KMnO₄ = Baeyer's test (purple → brown MnO₂)."
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "mCPBA / RCO₃H (Prilezhaev)",
+      "transforms": "Alkene → epoxide (cis→cis); ketone → ester/lactone (B–V)",
+      "spares": "Electron-poor α,β-unsat C=C",
+      "trap": "Attacks electron-RICH C=C; allylic OH directs SYN (Henbest)!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "RCO₃H followed by H₃O⁺",
+      "transforms": "Alkene → ANTI vicinal 1,2-diol",
+      "spares": "—",
+      "trap": "Opposite stereochem to OsO₄ / cold KMnO₄!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "O₃ + Me₂S / Zn–H₂O / PPh₃ (reductive)",
+      "transforms": "C=C → RCHO/R₂CO; C≡C → α-diketone; allene → central CO₂",
+      "spares": "α,β-unsat ester at 1 eq −78°C",
+      "trap": "o-Xylene gives 3 glyoxal : 2 pyruvaldehyde : 1 diacetyl!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "O₃ + H₂O₂ (oxidative) · O₃ + NaBH₄ (hydride)",
+      "transforms": "H₂O₂: RCOOH/R₂CO (=CH₂→CO₂) · NaBH₄: 1°/2° alcohols",
+      "spares": "—",
+      "trap": "Never mix up Me₂S (aldehyde) vs H₂O₂ (acid) vs NaBH₄ (alcohol)!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "HIO₄ / NaIO₄ (Malaprade)",
+      "transforms": "1,2-diols, α-OH carbonyl, α-diketone, α-amino alc/ketone",
+      "spares": "1,3-diols, β-alkoxy alc, α-OH acids!",
+      "trap": "Rigid trans-diaxial 1,2-diols fail! Fructose:glucose HCHO ratio = 2:1!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "Pb(OAc)₄ (dry AcOH/benzene)",
+      "transforms": "1,2-diols + α-HYDROXY ACIDS (+CO₂!)",
+      "spares": "—",
+      "trap": "Works on α-OH acids where HIO₄ fails!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "SeO₂ (Riley oxidation)",
+      "transforms": "–CO–CH₂– → –CO–CO–; allylic CH₂/CH₃ → OH/enal",
+      "spares": "—",
+      "trap": "Allylic C–H order: CH₂ > CH₃ > CH!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "CrO₂Cl₂ / CS₂ (Étard) · Hot alk. KMnO₄",
+      "transforms": "Étard: ArCH₃ → ArCHO · KMnO₄: Ar–CHR₂ → ArCOOH",
+      "spares": "—",
+      "trap": "KMnO₄ needs ≥1 benzylic H (t-Bu fails!); KMnO₄+NaIO₄ over-oxidizes to acids."
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "PdCl₂ / CuCl₂ / O₂ / H₂O (Wacker)",
+      "transforms": "Terminal alkene → methyl ketone (CH₂=CH₂ → CH₃CHO)",
+      "spares": "—",
+      "trap": "Internal alkenes react slower & give mixtures."
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "Br₂ / H₂O (mild selective)",
+      "transforms": "Aldose → aldonic acid; phenol/aniline → 2,4,6-tribromo white ppt",
+      "spares": "Ketoses (fructose untouched!)",
+      "trap": "ONLY reliable test (vs Tollens/Schiff) to split glucose vs fructose!"
+    },
+    {
+      "group": "Oxidation",
+      "reagent": "Warm conc. HNO₃",
+      "transforms": "Aldose → aldaric (diacid) · ArH → nitration (NO₂⁺)",
+      "spares": "—",
+      "trap": "D-glucose gives OPTICALLY ACTIVE glucaric acid!"
+    },
+    {
+      "group": "Additions",
+      "reagent": "HX (HCl/HBr/HI) without peroxide",
+      "transforms": "Alkene → Markovnikov RX (rearranges!); alkyne → gem-dihalide",
+      "spares": "—",
+      "trap": "O₂N–CH=CH₂ gives anti-M ionically! Allyl iodide+excess HI → 2-iodopropane!"
+    },
+    {
+      "group": "Additions",
+      "reagent": "HBr + R₂O₂ / hν (Kharasch)",
+      "transforms": "Alkene → anti-Markovnikov RBr (NO rearrangement!)",
+      "spares": "—",
+      "trap": "Works ONLY with HBr — NEVER HCl or HI!"
+    },
+    {
+      "group": "Additions",
+      "reagent": "Hg(OAc)₂ / H₂O (or ROH), then NaBH₄ (OMDM)",
+      "transforms": "Alkene → Markovnikov alcohol / ether (NO rearrangement!)",
+      "spares": "—",
+      "trap": "(CF₃CO₂)₂Hg prevents acetate side-attack! γ/δ-OH cyclizes!"
+    },
+    {
+      "group": "Additions",
+      "reagent": "Br₂/CCl₄ · Br₂/H₂O · Br₂/MeOH · HOCl",
+      "transforms": "X₂: vic-dihalide · X₂/H₂O or MeOH: halohydrin/ether",
+      "spares": "—",
+      "trap": "Nu (OH/OMe) hits MORE substituted C! γ,δ-unsat acid + I₂/NaHCO₃ → 5-ring iodolactone!"
+    },
+    {
+      "group": "Additions",
+      "reagent": "ICl / IBr / NOCl (Tilden)",
+      "transforms": "Alkene → mixed anti-adduct",
+      "spares": "—",
+      "trap": "Iδ⁺ / NOδ⁺ goes to LESS hindered C; Cl⁻/Br⁻ to MORE substituted C!"
+    },
+    {
+      "group": "Additions",
+      "reagent": "HgSO₄ / dil. H₂SO₄ (Kucherov)",
+      "transforms": "Alkyne → enol → methyl ketone (terminal) / ketone mix",
+      "spares": "—",
+      "trap": "1-heptyne gives pure 2-heptanone; 2-heptyne gives mixture!"
+    },
+    {
+      "group": "Additions",
+      "reagent": "NBS / hν (CCl₄) · SO₂Cl₂ / hν · CBrCl₃ / hν",
+      "transforms": "Allylic & benzylic radical substitution (3° > 2° > 1°)",
+      "spares": "Alkene π-bond stays (low [Br₂]!)",
+      "trap": "Scrambles ¹⁴C & shifts C=C to more substituted! Run NBS BEFORE Cl₂/CCl₄!"
+    },
+    {
+      "group": "Sub / Elim",
+      "reagent": "SOCl₂ neat (SNi) vs SOCl₂/py (Darzens)",
+      "transforms": "ROH → RCl",
+      "spares": "No carbocation rearrangement",
+      "trap": "Allylic ROH + SOCl₂/ether undergoes 6-TS SNi' shift!"
+    },
+    {
+      "group": "Sub / Elim",
+      "reagent": "PBr₃ / PCl₃ / PI₃ vs PCl₅",
+      "transforms": "1°/2° ROH → RX (no rearrangement)",
+      "spares": "Fails on 3°/vinyl/aryl",
+      "trap": "Used to convert isobutyl alcohol → isobutyl bromide cleanly!"
+    },
+    {
+      "group": "Sub / Elim",
+      "reagent": "TsCl / MsCl + pyridine (0°C)",
+      "transforms": "ROH → ROTs / ROMs (great LG!)",
+      "spares": "Selective 1° OH > 2° OH at 0°C!",
+      "trap": "Follow with LiBr/KCN/LAH → clean SN2 INVERSION (deoxygenation w/ LAH)!"
+    },
+    {
+      "group": "Sub / Elim",
+      "reagent": "HI / HBr (cold 1 eq vs hot excess)",
+      "transforms": "Ether cleavage: ROR' → RI + R'OH (or 2 RI hot excess)",
+      "spares": "Aryl–O NEVER cleaves (ArOH + RI!)",
+      "trap": "BBr₃/H₂O also demethylates ArOMe mildly!"
+    },
+    {
+      "group": "Sub / Elim",
+      "reagent": "NaI / acetone (Finkelstein)",
+      "transforms": "R–Cl / R–Br → R–I (1° > 2°)",
+      "spares": "Neopentyl, 3°, vinyl, aryl",
+      "trap": "Polar APROTIC acetone precipitates NaCl/NaBr driving equilibrium right!"
+    },
+    {
+      "group": "Sub / Elim",
+      "reagent": "POCl₃ / pyridine vs conc. H₂SO₄ / Δ",
+      "transforms": "ROH → alkene",
+      "spares": "—",
+      "trap": "Classic trap comparing rearranged vs unrearranged dehydration!"
     }
   ],
   "namedReactions": [
@@ -251,6 +566,286 @@
       "name": "Azo Coupling",
       "rxn": "$\\text{PhN}_2^+ + \\text{PhOH (pH 9–10)} \\to \\text{Orange dye}$",
       "note": "With aniline (pH 4–5) $\\to$ Yellow dye (POAY!)."
+    },
+    {
+      "name": "Wurtz Coupling",
+      "rxn": "2 R–X + 2 Na →(dry ether) R–R",
+      "note": "Free radical / organosodium; cross gives 3+ products · Trap: Fails for CH₄ & 3° RX! Me+Et+Pr = 5 alkanes (not 6!). 1,3–1,5 dihalides cyclize."
+    },
+    {
+      "name": "Corey–House Coupling",
+      "rxn": "R₂CuLi + R'–X → R–R'",
+      "note": "Soft organocuprate SN2/oxidative addition · Trap: Works w/ aryl/vinyl/1°/2° R'X & tolerates esters/ketones!"
+    },
+    {
+      "name": "Kharasch Peroxide Effect",
+      "rxn": "RCH=CH₂ + HBr (R₂O₂) → RCH₂CH₂Br",
+      "note": "Free radical chain, anti-M, non-stereospec · Trap: ONLY HBr! HCl & HI stay Markovnikov ionic!"
+    },
+    {
+      "name": "Prins Reaction",
+      "rxn": "Alkene + HCHO (H⁺/H₂O) → 1,3-diol",
+      "note": "Electrophilic oxocarbenium attack · Trap: Yields 1,3-diols (not 1,2-diols!)."
+    },
+    {
+      "name": "Prilezhaev Epoxidation",
+      "rxn": "Alkene + RCO₃H (mCPBA) → epoxide",
+      "note": "Concerted butterfly TS, stereospec syn · Trap: Electrophilic: picks e⁻-rich C=C; OH directs syn (Henbest)!"
+    },
+    {
+      "name": "Kucherov Hydration",
+      "rxn": "RC≡CH + H₂O (HgSO₄/H₂SO₄) → RCOCH₃",
+      "note": "Vinyl alcohol (enol) tautomerism · Trap: Unsym internal alkynes give ketone mixtures!"
+    },
+    {
+      "name": "Glaser Coupling",
+      "rxn": "2 R–C≡CH + CuCl/NH₄Cl/O₂ → R–C≡C–C≡C–R",
+      "note": "Cu(I)/Cu(II) oxidative dimerization · Trap: Terminal alkynes only → symmetrical 1,3-diyne!"
+    },
+    {
+      "name": "Fritsch–Buttenberg–Wiechell",
+      "rxn": "Ar₂C=CHX + t-BuOK → Ar–C≡C–Ar",
+      "note": "α-halovinyl carbanion → −X⁻ + ANTI aryl shift · Trap: Rate I>Br>Cl>F; group ANTI to X migrates (verify ¹⁴C!)."
+    },
+    {
+      "name": "Darzens (SOCl₂/py)",
+      "rxn": "ROH + SOCl₂/pyridine → RCl + SO₂ + py·HCl",
+      "note": "SN2 backside attack (inversion) · Trap: Neat SOCl₂ = SNi RETENTION; +pyridine = SN2 INVERSION!"
+    },
+    {
+      "name": "Williamson Ether",
+      "rxn": "R'O⁻ + R–X →(SN2) R'–O–R",
+      "note": "SN2 inversion at R–X; retention at R'O⁻ · Trap: R–X MUST be Me/1°! Never t-BuBr + MeO⁻ (gives E2) or PhBr!"
+    },
+    {
+      "name": "Freund (1,3-Dihalide)",
+      "rxn": "Br(CH₂)₃Br + Zn/Δ → cyclopropane",
+      "note": "1,3-reductive elimination · Trap: Gives CYCLOPROPANE, NOT propene!"
+    },
+    {
+      "name": "Cope Elimination (Ei)",
+      "rxn": "R₃N⁺–O⁻ (Δ, 100–150°C) → alkene + R₂NOH",
+      "note": "Intramolecular 5-TS syn-Ei, Hofmann · Trap: No base needed! Shows D-KIE; contrasts anti-E2 HEM!"
+    },
+    {
+      "name": "Chugaev Xanthate (Ei)",
+      "rxn": "RO–C(=S)SMe (Δ, 100–200°C) → alkene + COS + MeSH",
+      "note": "6-TS concerted syn-Ei, no shift · Trap: Much milder than acetate pyrolysis (400–500°C)!"
+    },
+    {
+      "name": "Selenoxide Elimination (Ei)",
+      "rxn": "R–Se(=O)Ar (RT) → alkene + ArSeOH",
+      "note": "5-TS concerted syn-Ei at ROOM TEMP · Trap: Mildest Ei; Hofmann & no rearrangement!"
+    },
+    {
+      "name": "Pinacol–Pinacolone",
+      "rxn": "1,2-diol + H⁺ → ketone/aldehyde",
+      "note": "RDS −H₂O → C⁺ → anti-periplanar 1,2-shift · Trap: H > p-OMe-Ph > Ph > 3° > 2° > 1° > Me; zero crossover!"
+    },
+    {
+      "name": "Semi-Pinacol / Diazotization",
+      "rxn": "β-OTs/Br or β-NH₂ alc + Ag⁺/HNO₂ → ketone",
+      "note": "Same 1,2-shift w/o protonation · Trap: Irreversible N₂ loss drives anti-periplanar ring shift!"
+    },
+    {
+      "name": "Tiffeneau–Demjanov",
+      "rxn": "Cyclic ketone → cyanohydrin → β-NH₂ alc →(HNO₂) (n+1) ketone",
+      "note": "Diazotization + ring expansion · Trap: Clean 1-carbon ring expansion (5 → 6)!"
+    },
+    {
+      "name": "Malaprade (HIO₄)",
+      "rxn": "1,2-diol + HIO₄ → 2 carbonyls",
+      "note": "5-ring cyclic periodate ester (cis ≫ trans) · Trap: Skips 1,3-diols, β-alkoxy, α-OH acids! Glc=5, Fru=5 (2 HCHO)!"
+    },
+    {
+      "name": "MPV / Oppenauer",
+      "rxn": "C=O + i-PrOH/Al(Oi-Pr)₃ ⇌ CHOH + acetone",
+      "note": "6-ring Al-alkoxide hydride transfer · Trap: Spares C=C, NO₂, esters & halides completely!"
+    },
+    {
+      "name": "Fischer Esterification",
+      "rxn": "RCOOH + R'¹⁸OH (H⁺) ⇌ RCO¹⁸OR' + H₂O",
+      "note": "AAC2 acyl-O cleavage, no R' inversion · Trap: ¹⁸O stays in ester alkoxy O! Rate MeOH>EtOH>i-PrOH>t-BuOH."
+    },
+    {
+      "name": "Claisen Rearrangement",
+      "rxn": "Allyl aryl ether (200°C) → o-allylphenol",
+      "note": "Concerted [3,3]-sigmatropic shift (inverts allyl!) · Trap: Both ortho blocked → 2nd Cope gives PARA un-inverted!"
+    },
+    {
+      "name": "Vinylogous Aldol",
+      "rxn": "CH₃–CH=CH–CHO (base) → extended polyenal",
+      "note": "γ-H dienolate condensation · Trap: Crotonaldehyde reacts at γ-CH₃, NOT just α-C!"
+    },
+    {
+      "name": "Crossed Cannizzaro",
+      "rxn": "ArCHO + HCHO (50% NaOH) → HCOO⁻ + ArCH₂OH",
+      "note": "HCHO forms adduct first → always oxidized · Trap: Me₂CHCHO (1 α-H) gives Cannizzaro trap; PhCH₂CHO gives aldol!"
+    },
+    {
+      "name": "Tishchenko",
+      "rxn": "2 RCHO + Al(OR')₃ → RCO₂CH₂R",
+      "note": "Disproportionation to ester · Trap: Works WITH α-H too! 1,4/1,5-dialdehyde → lactone!"
+    },
+    {
+      "name": "Perkin",
+      "rxn": "ArCHO + (RCH₂CO)₂O/RCH₂CO₂Na (180°C) → ArCH=CRCO₂H",
+      "note": "Anhydride enolate aldol + elim · Trap: Needs ≥2 α-H in anhydride & matching Na-carboxylate salt!"
+    },
+    {
+      "name": "Knoevenagel",
+      "rxn": "R₂CO + CH₂(EWG)₂ (py/piperidine) → R₂C=C(EWG)₂",
+      "note": "Weak-base active-CH₂ condensation · Trap: Doebner mod decarboxylates → α,β-unsat acid."
+    },
+    {
+      "name": "Claisen / Dieckmann",
+      "rxn": "2 RCH₂CO₂Et + NaOEt → H₃O⁺ → β-ketoester",
+      "note": "Requires ≥2 α-H! (Deprotonation drives eq!) · Trap: Dieckmann: 1,6-diester → 5-ring; 1,7 → 6-ring. Match NaOR!"
+    },
+    {
+      "name": "Stobbe",
+      "rxn": "R₂CO + diethyl succinate (t-BuOK) → half-ester",
+      "note": "γ-lactone intermediate opens to RCO₂⁻ · Trap: Exclusive to succinate esters!"
+    },
+    {
+      "name": "Michael / Robinson Annul.",
+      "rxn": "Enolate + α,β-enone → 1,5-dicarbonyl →(Δ) cyclohexenone",
+      "note": "1,4-add + intramolecular aldol · Trap: Classic 6-membered ring construction!"
+    },
+    {
+      "name": "Reformatsky",
+      "rxn": "R₂CO + BrCH₂CO₂Et + Zn → β-hydroxy ester",
+      "note": "Organozinc chemoselective add · Trap: Zn enolate spares ester carbonyl!"
+    },
+    {
+      "name": "Mannich",
+      "rxn": "Ketone + HCHO + 1°/2° amine·HCl → β-amino ketone",
+      "note": "Enol traps iminium R₂N⁺=CH₂ · Trap: HCHO is the non-enolizable acceptor!"
+    },
+    {
+      "name": "Wittig / HWE",
+      "rxn": "R₂CO + Ph₃P=CR'₂ → R₂C=CR'₂ + Ph₃P=O",
+      "note": "Oxaphosphetane; ΔH driven by P=O · Trap: Unstab ylide → Z; Stab/HWE → E! Spares esters!"
+    },
+    {
+      "name": "Corey–Chaykovsky",
+      "rxn": "Enone + S-ylide → epoxide (1,2) OR cyclopropane (1,4)",
+      "note": "Sulfonium = irrev 1,2; Sulfoxonium = rev 1,4 · Trap: Classic regioselectivity switch on enones!"
+    },
+    {
+      "name": "Darzens Glycidic Ester",
+      "rxn": "R₂CO + ClCH₂CO₂Et + t-BuOK → α,β-epoxy ester",
+      "note": "Intramolecular SN2 ring closure · Trap: Hydrolysis + −CO₂ yields +1 C aldehyde/ketone!"
+    },
+    {
+      "name": "Baeyer–Villiger",
+      "rxn": "R–CO–R' + RCO₃H → R–CO–OR'",
+      "note": "Criegee int. + migration w/ RETENTION · Trap: H > 3° > c-Hex > 2° ≈ Ph > 1° > Me! Cyclic → lactone!"
+    },
+    {
+      "name": "Favorskii",
+      "rxn": "α-haloketone + RO⁻ → rearranged acid/ester",
+      "note": "Sym. cyclopropanone int. (¹⁴C scrambles!) · Trap: 2-Cl-cyclohexanone → cyclopentanecarboxylic acid!"
+    },
+    {
+      "name": "Benzilic Acid Rearr.",
+      "rxn": "ArCOCOAr + OH⁻/Δ → H⁺ → Ar₂C(OH)CO₂H",
+      "note": "OH⁻ hits EWG-side C=O → 1,2-Ar shift · Trap: No α-H! EWG-aryl migrates faster here (opposite Pinacol)!"
+    },
+    {
+      "name": "Benzoin Condensation",
+      "rxn": "2 ArCHO + cat. CN⁻ → ArCH(OH)COAr",
+      "note": "Umpolung cyanohydrin carbanion · Trap: Fails for simple aliphatic aldehydes (aldol competes!)."
+    },
+    {
+      "name": "Wacker Process",
+      "rxn": "RCH=CH₂ + O₂ (PdCl₂/CuCl₂/H₂O) → RCOCH₃",
+      "note": "Industrial Pd-catalyzed oxidation · Trap: Ethene → CH₃CHO; propene → acetone."
+    },
+    {
+      "name": "Étard Reaction",
+      "rxn": "ArCH₃ + CrO₂Cl₂/CS₂ → ArCHO",
+      "note": "Etard brown complex hydrolyzed · Trap: Stops cleanly at aldehyde (unlike KMnO₄)!"
+    },
+    {
+      "name": "Riley (SeO₂) Oxidation",
+      "rxn": "–CO–CH₂– + SeO₂ → –CO–CO–",
+      "note": "Oxidation of α-methylene / allylic · Trap: Allylic C–H: CH₂ > CH₃ > CH!"
+    },
+    {
+      "name": "Henry (Nitro-aldol)",
+      "rxn": "ArCHO + CH₃NO₂/NaOH → Δ → ArCH=CHNO₂",
+      "note": "Nitronate aldol + dehydration · Trap: Gives β-nitrostyrene!"
+    },
+    {
+      "name": "Paal–Knorr",
+      "rxn": "1,4-diketone + (NH₄)₂CO₃/Δ → pyrrole",
+      "note": "Double condensation + aromatization · Trap: Classic 5-ring heterocycle synthesis!"
+    },
+    {
+      "name": "HVZ (α-Halogenation)",
+      "rxn": "RCH₂CO₂H + X₂/red P → RCH(X)CO₂H",
+      "note": "Acyl halide enolization · Trap: Requires α-H! Used to synthesize α-amino acids."
+    },
+    {
+      "name": "Arndt–Eistert (Wolff)",
+      "rxn": "RCOCl + CH₂N₂ → Ag₂O/hν → RCH=C=O → RCH₂CO₂H",
+      "note": "Ketene int., 100% RETENTION (+1 C) · Trap: Original C=O stays as –COOH! Cyclic contracts ring!"
+    },
+    {
+      "name": "Curtius / Schmidt / Lossen",
+      "rxn": "RCON₃ / RCO₂H+HN₃ / RCONHOAc → R–N=C=O → RNH₂",
+      "note": "Concerted 1,2-shift, 100% RETENTION · Trap: Schmidt w/ ketones gives AMIDES! Curtius is neutral/mild!"
+    },
+    {
+      "name": "Beckmann Rearrangement",
+      "rxn": "R¹R²C=NOH + H⁺/TsCl/PCl₅ → R²CONHR¹",
+      "note": "ANTI group migrates; H₂¹⁸O → C=O! · Trap: Cyclohexanone oxime → ε-caprolactam! Fails w/ base!"
+    },
+    {
+      "name": "Eschweiler–Clarke",
+      "rxn": "1°/2° amine + xs HCHO + HCOOH → 3° NMe₂",
+      "note": "Iminium reduced by HCOO⁻ (+CO₂) · Trap: Stops cleanly at 3° amine (NEVER quaternizes!)."
+    },
+    {
+      "name": "Carbylamine (Isocyanide)",
+      "rxn": "1° RNH₂ + CHCl₃ + 3 KOH → R–N≡C (foul)",
+      "note": ":CCl₂ trapped by 1° amine · Trap: 3 mol KOH! Negative for 2° & 3° amines!"
+    },
+    {
+      "name": "Simmons–Smith",
+      "rxn": "Alkene + CH₂I₂/Zn–Cu → cyclopropane",
+      "note": "ICH₂ZnI carbenoid, stereospec SYN · Trap: Chelate-directed SYN to allylic –OH / –OR!"
+    },
+    {
+      "name": "Skattebøl Rearr.",
+      "rxn": "1,1-diBr-cyclopropane + MeLi → allene",
+      "note": "Cyclopropylidene carbene ring-opening · Trap: Clean cyclopropane → allene!"
+    },
+    {
+      "name": "Kolbe–Schmidt",
+      "rxn": "PhONa + CO₂ (Δ, P) → o-OH-PhCOOH (salicylic)",
+      "note": "Na⁺ chelate = ortho; K⁺ = PARA! · Trap: Classic counter-ion regioselectivity switch!"
+    },
+    {
+      "name": "Fries Rearrangement",
+      "rxn": "PhOCOR + AlCl₃ → low T PARA / high T ORTHO",
+      "note": "Acylium rearrangement · Trap: Kinetic PARA (~40°C) vs Thermodynamic ORTHO (>160°C)!"
+    },
+    {
+      "name": "Benzidine Rearr.",
+      "rxn": "Ph–NH–NH–Ph + H⁺ → 4,4'-diaminobiphenyl",
+      "note": "Concerted intramolecular · Trap: Zero crossover!"
+    },
+    {
+      "name": "Kiliani–Fischer / Ruff / Lobry de Bruyn",
+      "rxn": "KF +1 C · Ruff −1 C · LdB Glc⇌Man⇌Fru",
+      "note": "C2 epimers · Ca-salt/H₂O₂ · 1,2-enediol · Trap: LdB explains why fructose gives +ve Tollens/Fehling!"
+    },
+    {
+      "name": "Strecker Synthesis",
+      "rxn": "RCHO + NH₃ + HCN → H₃O⁺ → α-amino acid",
+      "note": "α-aminonitrile hydrolysis · Trap: Produces racemic (±) α-amino acid!"
     }
   ],
   "labTests": [
@@ -866,6 +1461,36 @@
       "topic": "Semi-Essential Amino Acids & pH=7",
       "fact": "At pH 7: Asp/Glu carry net $-$ charge (acidic); Lys/Arg carry net $+$ charge (basic); His/Arg are semi-essential",
       "trap": "All amino acids except Glycine are optically active (chiral $\\alpha$-C)!"
+    },
+    {
+      "topic": "Mutarotation Algebra",
+      "fact": "$\\alpha(+112^\\circ, 36\\%) \\rightleftharpoons \\text{open} \\rightleftharpoons \\beta(+18.7^\\circ, 64\\%)$, eq $+52.7^\\circ$",
+      "trap": "Glycoside/acetal formation at C1 BLOCKS mutarotation!"
+    },
+    {
+      "topic": "Osazone Formation",
+      "fact": "Needs $\\alpha$-OH carbonyl + **3 eq $\\text{PhNHNH}_2$**; Glc, Man & Fru give **identical** osazone",
+      "trap": "Needle (Glc/Man/Fru), sunflower (maltose), powder-puff (lactose)!"
+    },
+    {
+      "topic": "Amino Acid pI & pKb Trap",
+      "fact": "Neutral: $(pK_{a1}+pK_{a2})/2$ · Acidic: avg 2 lowest · Basic: avg 2 highest",
+      "trap": "If given $pK_b(\\text{NH}_2)$, FIRST compute $pK_a(\\text{NH}_3^+) = 14 - pK_b$!"
+    },
+    {
+      "topic": "Amino Acid Chirality",
+      "fact": "All natural chiral AA are **L** & **$(S)$** EXCEPT **L-cysteine = $(R)$**!",
+      "trap": "Glycine achiral; Ile & Thr have 2 chiral centers; **Serine is NON-essential!**"
+    },
+    {
+      "topic": "Protected Peptide (Z/Bn)",
+      "fact": "N-term A: Z–NH–A–COOH + C-term B: H₂N–B–CO₂Bn $\\xrightarrow{\\text{DCC}\\to\\text{H}_2/\\text{Pd}}$ A–B",
+      "trap": "Sanger's DNFB tags N-terminus; Edman uses PhNCS!"
+    },
+    {
+      "topic": "Protein Denaturation & Chargaff",
+      "fact": "Denaturation destroys **2°–4°** (1° sequence intact!) · dsDNA: A=T (2 H), G≡C (3 H)",
+      "trap": "Vitamin **B₁₂** is the ONLY water-soluble vitamin stored in the liver!"
     }
   ],
   "oxoacidsAndAlloys": [
@@ -1143,6 +1768,38 @@
       "nabh4": 0,
       "b2h6": 0,
       "h2": 1
+    },
+    {
+      "grp": "Epoxide (basic vs acidic)",
+      "prod": "Less-sub (LAH) / More-sub (LAH+AlCl₃)",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 0,
+      "h2": 0
+    },
+    {
+      "grp": "Cinnamaldehyde ($\\text{PhCH=CHCHO}$)",
+      "prod": "Sat. alc (LAH) / Cinnamyl alc (NaBH₄)",
+      "lah": 1,
+      "nabh4": 1,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Iminium ($\\text{C=N}^+\\text{R}_2$)",
+      "prod": "Amine (use $\\text{NaBH}_3\\text{CN}$ pH 5!)",
+      "lah": 1,
+      "nabh4": 1,
+      "b2h6": 1,
+      "h2": 1
+    },
+    {
+      "grp": "Alkyl Nitro ($-\\text{NO}_2$)",
+      "prod": "Amine (Clemmensen also hits $-\\text{NO}_2$!)",
+      "lah": 1,
+      "nabh4": 0,
+      "b2h6": 0,
+      "h2": 1
     }
   ],
   "oxidationTricks": [
@@ -1185,6 +1842,41 @@
       "name": "V₂O₅ / Air Aromatic [O]",
       "rule": "Benzene $\\xrightarrow{500^\\circ\\text{C}}$ maleic anhydride · Naphthalene $\\to$ phthalic anhydride",
       "note": "Hot $\\text{KMnO}_4$ spares benzene ring, oxidises any alkyl side chain with $\\ge 1$ benzylic H to $-\\text{COOH}$!"
+    },
+    {
+      "name": "MnO₂ (Active Neutral)",
+      "rule": "Allylic / Benzylic / Propargylic ROH $\\to$ enal / enone / ArCHO",
+      "note": "Completely **spares** saturated aliphatic 1° & 2° alcohols!"
+    },
+    {
+      "name": "Cu / 300°C (Vapour Phase)",
+      "rule": "1° $\\to$ RCHO · 2° $\\to$ R₂CO · **3° $\\to$ ALKENE** (dehydration!)",
+      "note": "Top NCERT/JEE trap — 3° alcohol does NOT resist Cu/300°C!"
+    },
+    {
+      "name": "Wacker Process",
+      "rule": "Terminal alkene + O₂ (PdCl₂/CuCl₂/H₂O) $\\to$ **methyl ketone**",
+      "note": "Ethene $\\to$ CH₃CHO; propene $\\to$ acetone."
+    },
+    {
+      "name": "Étard Reaction",
+      "rule": "ArCH₃ + CrO₂Cl₂/CS₂ $\\to$ **ArCHO**",
+      "note": "Stops cleanly at aldehyde (unlike hot KMnO₄ $\\to$ ArCOOH)!"
+    },
+    {
+      "name": "Pb(OAc)₄ (Dry AcOH)",
+      "rule": "Cleaves 1,2-diols AND **α-hydroxy acids (+CO₂!)**",
+      "note": "Works on α-OH acids where HIO₄ fails!"
+    },
+    {
+      "name": "Br₂ / H₂O (Sugar Distinction)",
+      "rule": "Aldose $\\to$ aldonic acid · **Ketose (fructose) = NR**",
+      "note": "ONLY reliable reagent (vs Tollens/Schiff) to split glucose vs fructose!"
+    },
+    {
+      "name": "Ozonolysis Workup Switcher",
+      "rule": "Me₂S/Zn = aldehyde/ketone · H₂O₂ = acid (=CH₂→CO₂) · NaBH₄ = alcohol",
+      "note": "o-Xylene gives 3 glyoxal : 2 pyruvaldehyde : 1 diacetyl! Allene → CO₂!"
     }
   ],
   "commonNames": [
@@ -1287,6 +1979,41 @@
       "reagent": "Strong base + heat (e.g. Aldol condensation)",
       "rate": "Carbanion formed first; often Hofmann",
       "trap": "Rate depends on carbanion stability, NOT LG departure!"
+    },
+    {
+      "mech": "SNi (Internal Return)",
+      "sub": "2° chiral alcohol",
+      "reagent": "SOCl₂ neat (ether/no base)",
+      "rate": "$r=k[ROSOCl]$ · **100% Retention**",
+      "trap": "Add pyridine (Darzens) → flips to SN2 **inversion**! Allylic ROH gives 6-TS SNi' shift!"
+    },
+    {
+      "mech": "NGP (Anchimeric)",
+      "sub": "β-SR, β-NR₂, β-OMe, β-Ar, homoallylic",
+      "reagent": "Any solvolysis when anti to LG",
+      "rate": "$10^3\\text{–}10^{11}\\times$ boost · **Net retention**",
+      "trap": "Symmetric bridged ion scrambles $^{14}$C 50:50 (mustard gas β-S fastest!)."
+    },
+    {
+      "mech": "Ei (Pyrolytic Syn)",
+      "sub": "Amine oxide, xanthate, selenoxide, acetate",
+      "reagent": "Heat only (no base!) — RT for selenoxide",
+      "rate": "Intramolecular 5-/6-TS · **0° Syn, Hofmann**",
+      "trap": "Cope (120°C) > Chugaev (150°C) > Acetate (450°C); zero rearrangement!"
+    },
+    {
+      "mech": "SNAr (Meisenheimer)",
+      "sub": "Aryl-X w/ $o/p$ –NO₂, –CN, –COR",
+      "reagent": "Strong Nu (MeO⁻, NH₂⁻, OH⁻)",
+      "rate": "Step 1 RDS · **$F \\gg Cl > Br > I$** (312:1:0.8:0.6)",
+      "trap": "meta-NO₂ cannot stabilize σ⁻! Hypothetical step-2 RDS would favor I⁻."
+    },
+    {
+      "mech": "Benzyne (Elim-Add)",
+      "sub": "Unactivated Ar–X w/ $o$-H",
+      "reagent": "NaNH₂/liq. NH₃ or NaOH/350°C (Dow)",
+      "rate": "Cine + 50:50 $^{14}$C scrambling",
+      "trap": "–I group (–OMe/–F) places anion closest → *m*-anisidine major!"
     }
   ],
   "carbocationRules": [
@@ -1314,6 +2041,36 @@
       "topic": "EAS vs NAS Directing",
       "rule": "EAS: $+M/+I$ activate ($o/p$), $-M/-I$ deactivate ($m$, except halogens $o/p$!)",
       "note": "NAS ($S_NAr$): needs strong $-M$ ($-\\text{NO}_2$) at **$o/p$** to leaving group (F reacts fastest!)."
+    },
+    {
+      "topic": "Pinacol vs Baeyer–Villiger vs Benzilic",
+      "rule": "Pinacol: H > p-OMe-Ph > Ph > 3° > 2° > 1° > Me · B–V: H > 3° > c-Hex > 2° ≈ Ph > 1° > Me · Benzilic: **EWG-Ar** > H > EDG-Ar",
+      "note": "Beckmann ignores aptitude: ALWAYS migrates group **ANTI** to –OH!"
+    },
+    {
+      "topic": "Cyclic Diol Anti-Periplanar Rule",
+      "rule": "Migrating bond (ring C–C or axial Me/H) MUST be **180° anti-periplanar** to departing –OH₂⁺",
+      "note": "Cis vs trans cyclohexane-1,2-diols give ring contraction vs simple shift!"
+    },
+    {
+      "topic": "Bridgehead 8-Ring Threshold",
+      "rule": "No SN1, SN2, E2, or bridgehead enol/decarboxylation in bicyclic systems until a ring reaches **≥8 members**",
+      "note": "Applies to 1-Br-triptycene, bicyclo[2.2.1] β-ketoacids & small trans-cycloalkenes!"
+    },
+    {
+      "topic": "Octet-Complete α-Heteroatom C⁺",
+      "rule": "R₂C⁺–NR₂ / R₂C⁺–OR beat simple benzylic & 3° alkyl carbocations!",
+      "note": "α-Halo ethers accelerate SN1 ONLY if heteroatom lp aligns coplanar with empty p."
+    },
+    {
+      "topic": "α-Halo Carbonyl Paradox",
+      "rule": "**Blazing fast** in SN2 (π* TS overlap) · **Slower than n-PrCl** in SN1 (–I kills C⁺)!",
+      "note": "Classic exam trap — never assume α-halo ketones speed SN1!"
+    },
+    {
+      "topic": "Demjanov Ring Equilibrium",
+      "rule": "Cyclopropylmethanamine + HNO₂ ⇌ cyclopropylcarbinyl⁺ ⇌ cyclobutyl⁺ ⇌ homoallylic⁺",
+      "note": "Dancing resonance gives 3-product alcohol mixture (c-BuOH + c-PrCH₂OH + 3-buten-1-ol)!"
     }
   ],
   "saltAnions": [

@@ -28,7 +28,7 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=78")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=83")
       .then(() => Promise.all([
         loadScriptOnce("./labs/challenges.js?v=66"),
         loadScriptOnce("./labs/physics.js?v=66"),
@@ -36,6 +36,7 @@ function ensureInteractiveLabs(onReady) {
         loadScriptOnce("./labs/chemistry.js?v=66"),
         loadScriptOnce("./labs/inorganic.js?v=80"),
         loadScriptOnce("./labs/chem-drive.js?v=75"),
+        loadScriptOnce("./labs/organic-master.js?v=83"),
         loadScriptOnce("./labs/maths.js?v=82"),
         loadScriptOnce("./labs/math-drive.js?v=77"),
         loadScriptOnce("./labs/favorites.js?v=81"),
@@ -52,7 +53,7 @@ function ensureStudyEnrich(onReady) {
     return Promise.resolve(window.JEE_STUDY_ENRICH);
   }
   if (!studyEnrichPromise) {
-    studyEnrichPromise = loadScriptOnce("./study-enrich.js?v=82").then(() => window.JEE_STUDY_ENRICH);
+    studyEnrichPromise = loadScriptOnce("./study-enrich.js?v=83").then(() => window.JEE_STUDY_ENRICH);
   }
   if (onReady) studyEnrichPromise.then(onReady).catch(() => {});
   return studyEnrichPromise;
@@ -88,7 +89,7 @@ function ensureChem100(onReady) {
     return Promise.resolve(window.JEE_CHEM100);
   }
   if (!chem100Promise) {
-    chem100Promise = loadScriptOnce("./chem100.js?v=75").then(() => window.JEE_CHEM100);
+    chem100Promise = loadScriptOnce("./chem100.js?v=83").then(() => window.JEE_CHEM100);
   }
   if (onReady) chem100Promise.then(onReady).catch(() => {});
   return chem100Promise;

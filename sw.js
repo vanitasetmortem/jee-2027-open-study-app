@@ -1,24 +1,26 @@
 // Offline cache Service Worker for JEE Main 2027 Open Study Studio
-const CACHE_NAME = "jee-2027-studio-v82";
+const CACHE_NAME = "jee-2027-studio-v83";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./styles.css?v=78",
+  "./styles.css?v=83",
   "./lib/katex/katex.min.css",
   "./lib/katex/katex.min.js",
   "./data/basics-core.js?v=72",
   "./basics.js?v=72",
   "./mission175.js?v=72",
   "./analysis.js?v=56",
-  "./study-enrich.js?v=82",
-  "./app.js?v=82",
-  "./labs/engine.js?v=78",
+  "./organic-mastery.js?v=83",
+  "./study-enrich.js?v=83",
+  "./app.js?v=83",
+  "./labs/engine.js?v=83",
   "./labs/challenges.js?v=66",
   "./labs/physics.js?v=66",
   "./labs/phy-drive.js?v=76",
   "./labs/chemistry.js?v=66",
   "./labs/inorganic.js?v=80",
   "./labs/chem-drive.js?v=75",
+  "./labs/organic-master.js?v=83",
   "./labs/maths.js?v=82",
   "./labs/math-drive.js?v=77",
   "./labs/favorites.js?v=81",
@@ -43,6 +45,7 @@ const PRECACHE_URLS = [
   "./data/solved-2026-index.js?v=41",
   "./vault/index.json",
   "./vault/chem-hq-reference.json",
+  "./vault/organic-mastery-kb.json",
   "./vault/phy-hq-reference.json",
   "./vault/math-hq-reference.json",
   "./bank/qtop.json",
@@ -78,7 +81,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.headers.has("range")) return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|study-enrich\.js|basics\.js|basics-core\.js|mission175\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
+  const isShell = event.request.mode === "navigate" || /\/(index\.html|app\.js|study-enrich\.js|organic-mastery\.js|chem100\.js|basics\.js|basics-core\.js|mission175\.js|analysis\.js|firebase-sync\.js|firebase-applet-config\.json|styles\.css)$/.test(url.pathname) || /\/vault\/.*\.json$/.test(url.pathname);
   if (isShell) {
     event.respondWith(
       fetch(event.request, { cache: "no-cache" }).then((resp) => {

@@ -119,17 +119,17 @@
     "c-inorg-rxns": ["pblock", "oxacids", "oxides", "saltanalysis"],
     "c12-d-f-block": ["lanthanide", "kmno4", "cft"],
     "c13-coordination-compounds": ["vbtcoord", "cft", "coordisomer"],
-    "c13b-purification": ["orgtests"],
-    "c14a-nomenclature": ["isomer"],
-    "c14b-isomerism": ["isomer"],
-    "c15-goc": ["goc", "isomer"],
-    "c16-hydrocarbons": ["isomer", "sn1sn2"],
-    "c17-haloalkanes": ["sn1sn2"],
-    "c18-alcohols-phenols-ethers": ["sn1sn2", "carbonyl", "orgtests"],
-    "c19-aldehydes-ketones-acids": ["carbonyl", "orgtests", "goc"],
-    "c20-amines": ["orgtests", "carbonyl"],
-    "c21-biomolecules": ["orgtests"],
-    "c22-salt-analysis": ["saltanalysis", "titration"],
+    "c13b-purification": ["orgtests", "carbonylstudio"],
+    "c14a-nomenclature": ["isomer", "stereomaster"],
+    "c14b-isomerism": ["isomer", "stereomaster"],
+    "c15-goc": ["goc", "isomer", "cbrearrange", "eassnar"],
+    "c16-hydrocarbons": ["isomer", "sn1sn2", "stereomaster", "cbrearrange"],
+    "c17-haloalkanes": ["sn1sn2", "mechdecide", "cbrearrange", "stereomaster"],
+    "c18-alcohols-phenols-ethers": ["sn1sn2", "carbonyl", "orgtests", "mechdecide", "cbrearrange", "eassnar", "carbonylstudio"],
+    "c19-aldehydes-ketones-acids": ["carbonyl", "orgtests", "goc", "carbonylstudio", "cbrearrange"],
+    "c20-amines": ["orgtests", "carbonyl", "eassnar"],
+    "c21-biomolecules": ["orgtests", "stereomaster", "carbonylstudio"],
+    "c22-salt-analysis": ["saltanalysis", "titration", "carbonylstudio"],
   };
 
   const INORGANIC_ORDERS = [
@@ -498,7 +498,7 @@
     const totalCards = Object.entries(window.JEE_HANDBOOK_CARDS?.byChapter || {})
       .filter(([k]) => k.startsWith("C"))
       .reduce((s, [, arr]) => s + arr.length, 0);
-    const chemLabsCount = window.JEE_LABS?.CHEMISTRY_KEYS?.length || 32;
+    const chemLabsCount = window.JEE_LABS?.CHEMISTRY_KEYS?.length || 37;
     const mnChem = (window.JEE_MASTER_NOTES?.units || []).filter((u) => u.subject === "Chemistry").length;
     const ncertChem = (window.JEE_NCERT_77?.chapters || []).filter((c) => c.subject === "Chemistry").length;
 
@@ -950,12 +950,12 @@
     return `
       <div class="c100-toolbar-sub">
         <div class="c100-pills">
-          ${[["all", "All 32 Chem Labs"], ["fav", "★ High-Yield Favs"], ["phys", "Physical"], ["inorg", "Inorganic"], ["org", "Organic"]].map(([id, l]) =>
+          ${[["all", "All 37 Chem Labs"], ["fav", "★ High-Yield Favs"], ["phys", "Physical"], ["inorg", "Inorganic"], ["org", "Organic (11)"]].map(([id, l]) =>
             `<button type="button" class="c100-pill ${state.labBranch === id ? "is-on" : ""}" data-c100-lbr="${id}">${l}</button>`
           ).join("")}
         </div>
       </div>
-      <div id="c100LabsHost" class="sl-grid"><div class="c100-loading">Loading all 32 interactive Chemistry Studio Labs…</div></div>
+      <div id="c100LabsHost" class="sl-grid"><div class="c100-loading">Loading all 37 interactive Chemistry Studio Labs…</div></div>
     `;
   }
 
@@ -965,7 +965,7 @@
     hooks.ensureLabs((L) => {
       if (state.tab !== "labs") return;
       const inorgSet = new Set(["periodic", "oxides", "vsepr", "mot", "fajans", "pblock", "oxacids", "lanthanide", "cft", "vbtcoord", "coordisomer", "kmno4", "saltanalysis", "heating"]);
-      const orgSet = new Set(["isomer", "sn1sn2", "carbonyl", "goc", "orgtests", "reductant"]);
+      const orgSet = new Set(["isomer", "sn1sn2", "carbonyl", "goc", "orgtests", "reductant", "mechdecide", "cbrearrange", "stereomaster", "eassnar", "carbonylstudio"]);
       const keys = L.CHEMISTRY_KEYS.filter((k) => {
         if (state.labBranch === "fav") return Boolean(L.CATALOG[k]?.fav);
         if (state.labBranch === "inorg") return inorgSet.has(k);
@@ -1291,7 +1291,7 @@
     return `
       <div class="c100-box">
         <h3>🖨️ Printable 100 Percentile Chemistry Master Pack</h3>
-        <p class="c100-muted">Loads all 26 Revision Cards, 92 Vault Formulas, 12 Inorganic Orders, 17 Reagents, 26 Named Reactions, 27 Lab Tests, 21 Exceptions, 13 Heating Effects, VSEPR, Coordination Isomerism, Oxoacids, Biomolecules, and all 6 SVG Atlases into one clean print layout.</p>
+        <p class="c100-muted">Loads all 26 Revision Cards, 92 Vault Formulas, 12 Inorganic Orders, ${(hqRef?.organicReagents || []).length} Reagents, ${(hqRef?.namedReactions || []).length} Named Reactions, 27 Lab Tests, 21 Exceptions, 13 Heating Effects, VSEPR, Coordination Isomerism, Oxoacids, Biomolecules, and all Vector Atlases into one clean print layout.</p>
         <div class="c100-pills">
           <button type="button" class="c100-btn is-primary" id="c100BuildPrintBtn">Build Full Print Pack</button>
           <button type="button" class="c100-btn" onclick="window.print()">Print / Save PDF</button>
@@ -1308,7 +1308,7 @@
     const chs = await ensureAllVaultChapters();
     host.innerHTML = `
       <section class="c100-box"><h2>100 Percentile Chemistry — Complete Master Revision Pack (JEE Main 2027)</h2>
-      <p class="c100-muted">26 Chapters · 92 Vault Formulas · 563 Vector SVGs · 31 HD WebP Diagrams · 32 Interactive Labs · 17 Reagents · 26 Named Reactions · 27 Lab Tests · 21 Exceptions</p></section>
+      <p class="c100-muted">26 Chapters · 92 Vault Formulas · 563 Vector SVGs · 31 HD WebP + 41 RDKit SVGs · 37 Interactive Labs · ${(hqRef?.organicReagents || []).length} Reagents · ${(hqRef?.namedReactions || []).length} Named Reactions · 27 Lab Tests · 21 Exceptions</p></section>
       ${chs.map((ch) => `
         <section class="c100-box c100-print-break">
           <h3>${esc(ch.handbookId || "")} · ${esc(ch.title)} <small class="c100-muted">(${esc(ch.branch)})</small></h3>
@@ -1326,11 +1326,12 @@
   // ==================== MAIN SHELL ====================
   const TABS = [
     ["overview", "Overview & Atlases"],
+    ["msmaster", "Organic Mastery (15 Ch)"],
     ["chapters", "All 26 Chapters"],
     ["vault", "Vault Practice (780 Qs + Papers)"],
     ["formulas", "Formula Sheet"],
     ["gallery", "Diagrams & Images (60+530)"],
-    ["labs", "Interactive Labs (32)"],
+    ["labs", "Interactive Labs (37)"],
     ["organic", "Reagents & Named Rxns"],
     ["tests", "Lab Tests"],
     ["hq", "Exceptions & Inorganic"],
@@ -1348,6 +1349,7 @@
 
     let bodyHtml = "";
     if (state.tab === "overview") bodyHtml = renderOverview();
+    else if (state.tab === "msmaster") bodyHtml = `<div id="c100OmHost"><div class="c100-loading">Loading Full-Depth Organic Mastery…</div></div>`;
     else if (state.tab === "chapters") bodyHtml = renderChaptersShell();
     else if (state.tab === "vault") bodyHtml = renderVaultHost();
     else if (state.tab === "formulas") bodyHtml = renderFormulasShell();
@@ -1363,13 +1365,13 @@
       <div class="c100-wrap">
         <header class="c100-hero">
           <div>
-            <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · ONE-SHOT VAULT UNIFIED</div>
+            <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · ONE-SHOT VAULT · 15-CH ORGANIC MASTERY</div>
             <h1>Chemistry &amp; Vault HQ</h1>
-            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP/RDKit images, 563 vector SVGs (+4 new!), 32 interactive labs, 17 reagents, 26 named reactions, 27 tests, 21 exceptions, 13 heating-effect rules, reductant &amp; salt matrices, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
+            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP + 41 RDKit SVGs, 563 vector SVGs (+3 Atlases!), 37 interactive labs, ${(hqRef?.organicReagents || []).length} reagents, ${(hqRef?.namedReactions || []).length} named reactions, 19 full-depth Organic Mastery modules, 76 worked archetypes, 40-cell SN/E matrix, 18 verified errata alerts, 27 tests, 21 exceptions, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
           </div>
           <div class="c100-hero-btns">
-            <button type="button" class="c100-btn is-primary" data-c100-tab="vault">Vault Practice</button>
-            <button type="button" class="c100-btn" data-c100-tab="gallery">Visual Wall</button>
+            <button type="button" class="c100-btn is-primary" data-c100-tab="msmaster">Organic Mastery (15 Ch)</button>
+            <button type="button" class="c100-btn" data-c100-tab="vault">Vault Practice</button>
             <button type="button" class="c100-btn" data-c100-tab="print">Print / PDF</button>
           </div>
         </header>
@@ -1452,6 +1454,10 @@
     bindSearch("c100GSearch", "gSearch", populateGalleryBody);
 
     // Async tab content loaders
+    if (state.tab === "msmaster") {
+      const omHost = document.getElementById("c100OmHost");
+      if (omHost && window.JEE_ORGANIC_MASTERY) window.JEE_ORGANIC_MASTERY.renderInto(omHost, hooks);
+    }
     if (state.tab === "chapters") populateChapterBody(state.chId);
     if (state.tab === "vault" && hooks?.mountVault) hooks.mountVault();
     if (state.tab === "formulas") populateFormulasBody();

@@ -8327,3 +8327,46 @@ html[data-auth="checking"] .auth-gate-actions {
 
 
 
+
+/* ===== Organic Mastery (15 Ch · Full-Depth) ===== */
+.om-wrap { display: flex; flex-direction: column; gap: 14px; }
+.om-banner { border-left: 4px solid #7c3aed; }
+.om-prog { min-width: 240px; flex: 0 1 380px; }
+.om-prog-bar { height: 8px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; margin-top: 4px; }
+.om-prog-bar i { display: block; height: 100%; background: linear-gradient(90deg, #7c3aed, #16a34a); transition: width .25s ease; }
+.om-subnav { gap: 6px; flex-wrap: wrap; }
+.om-detail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.om-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; line-height: 1.5; }
+.om-trap-ul li::marker { color: #c8643a; }
+.om-algo-list { display: flex; flex-direction: column; gap: 8px; }
+.om-algo-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.52; padding: 8px 10px; border-radius: 9px; background: var(--bg-subtle); }
+.om-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: #7c3aed; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; margin-top: 1px; }
+.om-svg-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; margin-top: 12px; }
+.om-svg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+.om-svg-card { border: 1px solid var(--border); border-radius: 10px; padding: 8px; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.om-svg-inline { max-width: 240px; margin-bottom: 8px; }
+.om-rdkit-svg { width: 100%; height: auto; max-height: 150px; color: var(--ink); }
+.om-atlas-box svg { color: var(--ink); width: 100%; height: auto; }
+.om-arch { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg-elevated); margin-bottom: 10px; }
+.om-arch.is-done { border-color: color-mix(in srgb, #16a34a 55%, var(--border)); }
+.om-arch-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.om-arch-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.om-arch-q { margin: 4px 0 0; font-size: 13.4px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+.om-arch-sol { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--bg-subtle); font-size: 13px; line-height: 1.52; }
+.om-arch-sol ol { margin: 0 0 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.om-arch-ans { padding: 6px 9px; border-radius: 7px; background: color-mix(in srgb, #16a34a 14%, transparent); color: var(--ink); margin-bottom: 5px; }
+.om-arch-trap { padding: 6px 9px; border-radius: 7px; background: color-mix(in srgb, #c8643a 14%, transparent); color: var(--ink); }
+.om-mat-table td, .om-mat-table th { text-align: center; vertical-align: middle; font-size: 12px; }
+.om-mat-table td:first-child, .om-mat-table th:first-child { text-align: left; min-width: 195px; }
+.om-cell { width: 42px; height: 34px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated); color: var(--ink); font-weight: 800; font-size: 13px; cursor: pointer; }
+.om-cell.is-sel { outline: 2.5px solid #7c3aed; }
+.om-cell.is-right { background: color-mix(in srgb, #16a34a 22%, var(--bg-elevated)); border-color: #16a34a; color: #16a34a; }
+.om-cell.is-wrong { background: color-mix(in srgb, #be123c 18%, var(--bg-elevated)); border-color: #be123c; color: #be123c; }
+.om-mat-explain { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg-subtle); font-size: 13px; }
+.om-ok { color: #16a34a; font-weight: 600; }
+.om-bad { color: #be123c; font-weight: 600; }
+.om-note { color: var(--ink); font-weight: 500; }
+@media (max-width: 640px) {
+  .om-prog { min-width: 0; width: 100%; }
+  .om-svg-strip, .om-svg-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); }
+}

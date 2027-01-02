@@ -1686,32 +1686,37 @@
         (data.labTests || []).map((t) => `<tr><td><span class="c100-badge is-organic">${esc(t.cat)}</span></td><td><strong>${esc(t.test)}</strong></td><td>${richMath(t.detects)}</td><td>${richMath(t.result)}</td><td class="c100-trap-td">${richMath(t.trap)}</td></tr>`).join(""));
     }
 
-    // Organic mechanism matrix & carbocation rules (from Sykes synthesis)
-    if (["C14", "C17", "C18"].includes(code)) {
-      extra += tbl("⚗️ Mechanism Decision Matrix (SN1 / SN2 / E1 / E2 / E1cb)", ["Pathway", "Best Substrate", "Reagent &amp; Solvent", "Rate / Stereochem", "#1 Trap"],
+    // Organic mechanism matrix & carbocation rules (expanded from full 15-chapter audit)
+    if (["C14", "C15", "C16", "C17", "C18", "C23", "C26"].includes(code)) {
+      if (window.JEE_ORGANIC_MASTERY) {
+        if (["C14", "C15", "C16", "C21"].includes(code)) extra += window.JEE_ORGANIC_MASTERY.svgStereoTree();
+        if (["C16", "C17", "C18", "C19", "C20", "C23", "C26"].includes(code)) extra += window.JEE_ORGANIC_MASTERY.svgAliphaticAtlas();
+        if (["C15", "C18", "C20", "C23", "C26"].includes(code)) extra += window.JEE_ORGANIC_MASTERY.svgAromaticAtlas();
+      }
+      extra += tbl(`⚗️ Mechanism Decision Matrix (${(data.mechMatrix || []).length} Pathways: SN1/SN2/SNi/NGP/E1/E2/E1cb/Ei/SNAr/Benzyne)`, ["Pathway", "Best Substrate", "Reagent &amp; Solvent", "Rate / Stereochem", "#1 Trap"],
         (data.mechMatrix || []).map((m) => `<tr><td><strong>${esc(m.mech)}</strong></td><td>${richMath(m.sub)}</td><td>${richMath(m.reagent)}</td><td>${richMath(m.rate)}</td><td class="c100-trap-td">${richMath(m.trap)}</td></tr>`).join(""));
-      extra += tbl("⚡ Carbocation Shifts, Ring Expansion &amp; Directing Rules (5)", ["Topic", "Rule / Order", "Exam Note"],
+      extra += tbl(`⚡ Carbocation Shifts, Ring Expansion &amp; Aptitude Rules (${(data.carbocationRules || []).length})`, ["Topic", "Rule / Order", "Exam Note"],
         (data.carbocationRules || []).map((c) => `<tr><td><strong>${esc(c.topic)}</strong></td><td>${richMath(c.rule)}</td><td>${richMath(c.note)}</td></tr>`).join(""));
     }
 
-    // Organic tables
-    if (["C17", "C18", "C19", "C20", "C23"].includes(code)) {
-      extra += tbl("🎯 Reducing Agent Chemoselectivity Matrix (12 Groups)", ["Functional Group", "Product", "LiAlH₄", "NaBH₄", "B₂H₆/THF", "H₂/Cat"],
+    // Organic tables (C16–C26)
+    if (["C16", "C17", "C18", "C19", "C20", "C23", "C24", "C25", "C26"].includes(code)) {
+      extra += tbl(`🎯 Reducing Agent Chemoselectivity Matrix (${(data.reductantMatrix || []).length} Groups)`, ["Functional Group", "Product", "LiAlH₄", "NaBH₄", "B₂H₆/THF", "H₂/Cat"],
         (data.reductantMatrix || []).map((r) => `<tr><td><b>${richMath(r.grp)}</b></td><td>${richMath(r.prod)}</td><td style="text-align:center">${tick(r.lah)}</td><td style="text-align:center">${tick(r.nabh4)}</td><td style="text-align:center">${tick(r.b2h6)}</td><td style="text-align:center">${tick(r.h2)}</td></tr>`).join(""),
         "B₂H₆/THF reduces acids selectively over –COCl &amp; –NO₂ (spares cyclic esters too!). NaBH₄ only hits aldehydes, ketones &amp; acyl chlorides.");
-      extra += tbl("⚡ Special Oxidation Rules &amp; Reagents (8)", ["Reagent / Rule", "Transformation", "Exam Shortcut / Order"],
+      extra += tbl(`⚡ Special Oxidation Rules &amp; Reagents (${(data.oxidationTricks || []).length})`, ["Reagent / Rule", "Transformation", "Exam Shortcut / Order"],
         (data.oxidationTricks || []).map((o) => `<tr><td><b>${esc(o.name)}</b></td><td>${richMath(o.rule)}</td><td class="c100-trap-td">${richMath(o.note)}</td></tr>`).join(""));
-      extra += tbl("🧪 Organic Reagents Master Matrix (17)", ["Group", "Reagent", "Transforms", "Spares", "JEE Trap"],
+      extra += tbl(`🧪 Organic Reagents Master Matrix (${(data.organicReagents || []).length})`, ["Group", "Reagent", "Transforms", "Spares", "JEE Trap"],
         (data.organicReagents || []).map((r) => `<tr><td><span class="c100-badge is-organic">${esc(r.group)}</span></td><td><b>${richMath(r.reagent)}</b></td><td>${richMath(r.transforms)}</td><td>${richMath(r.spares)}</td><td class="c100-trap-td">${richMath(r.trap)}</td></tr>`).join(""));
-      extra += tbl("⚡ 26 Named Organic Reactions", ["Reaction", "Transformation", "Mechanism / Exam Note"],
+      extra += tbl(`⚡ ${(data.namedReactions || []).length} Named Organic Reactions &amp; Mechanisms`, ["Reaction", "Transformation", "Mechanism / Exam Note"],
         (data.namedReactions || []).map((r) => `<tr><td><b>${esc(r.name)}</b></td><td>${richMath(r.rxn)}</td><td>${richMath(r.note)}</td></tr>`).join(""));
     }
-    if (["C14", "C15", "C16", "C18", "C19", "C20", "C25"].includes(code)) {
+    if (["C14", "C15", "C16", "C18", "C19", "C20", "C21", "C25", "C26"].includes(code)) {
       extra += tbl("🏷️ Must-Know Organic Common Names (6)", ["Category", "Key Names / Examples"],
         (data.commonNames || []).map((x) => `<tr><td><b>${esc(x.cat)}</b></td><td>${richMath(x.items)}</td></tr>`).join(""));
     }
-    if (code === "C25") {
-      extra += tbl("🧬 Biomolecules Kill-Sheet (12)", ["Topic", "Must-Know Fact", "Trap"],
+    if (["C21", "C25"].includes(code)) {
+      extra += tbl(`🧬 Biomolecules Master Kill-Sheet (${(data.biomoleculesSheet || []).length})`, ["Topic", "Must-Know Fact", "Trap"],
         (data.biomoleculesSheet || []).map((b) => `<tr><td><strong>${esc(b.topic)}</strong></td><td>${richMath(b.fact)}</td><td class="c100-trap-td">${richMath(b.trap)}</td></tr>`).join(""));
     }
 
