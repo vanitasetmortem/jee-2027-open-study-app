@@ -52,7 +52,7 @@ function ensureStudyEnrich(onReady) {
     return Promise.resolve(window.JEE_STUDY_ENRICH);
   }
   if (!studyEnrichPromise) {
-    studyEnrichPromise = loadScriptOnce("./study-enrich.js?v=78").then(() => window.JEE_STUDY_ENRICH);
+    studyEnrichPromise = loadScriptOnce("./study-enrich.js?v=79").then(() => window.JEE_STUDY_ENRICH);
   }
   if (onReady) studyEnrichPromise.then(onReady).catch(() => {});
   return studyEnrichPromise;

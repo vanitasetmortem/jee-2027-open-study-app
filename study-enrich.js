@@ -827,6 +827,180 @@
     </div>`;
   }
 
+  function svgWpeCircTrap() {
+    const uPts = Array.from({ length: 65 }, (_, i) => {
+      const t = i / 64;
+      const x = 442 + t * 336;
+      const s = (t - 0.5) * 4.4;
+      const u = 0.34 * s * s * s * s - 1.55 * s * s + 1.05;
+      const y = Math.max(40, Math.min(176, 118 - u * 26));
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🎯 Curved-Path Acceleration &amp; Potential Energy Well (F = −dU/dx)</strong>
+        <button type="button" class="c100-btn" data-p100-jump-lab="vcircle">Open Vertical Circle Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 205" class="c100-chart-svg" role="img" aria-label="Curved path velocity and acceleration angles plus potential energy well equilibrium">
+        <rect x="14" y="14" width="388" height="176" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="30" y="34" font-size="11.2" font-weight="800" fill="var(--ink)">A. Curved Trajectory: a ALWAYS Points Concave!</text>
+        <path d="M 54 156 Q 196 34 352 146" fill="none" stroke="var(--ink-muted)" stroke-width="2.4" stroke-dasharray="5 3"/>
+        <circle cx="196" cy="92" r="5.5" fill="var(--ink)"/>
+        <line x1="196" y1="92" x2="278" y2="88" stroke="#2563eb" stroke-width="2.6"/>
+        <polygon points="282,88 273,83 273,93" fill="#2563eb"/>
+        <text x="287" y="92" font-size="10.2" font-weight="800" fill="#2563eb">v (tangent)</text>
+        <line x1="196" y1="92" x2="242" y2="142" stroke="#16a34a" stroke-width="2.4"/>
+        <polygon points="245,146 235,142 243,135" fill="#16a34a"/>
+        <text x="249" y="150" font-size="9" font-weight="800" fill="#16a34a">θ&lt;90° Speed↑</text>
+        <line x1="196" y1="92" x2="196" y2="152" stroke="#d97706" stroke-width="2.4"/>
+        <polygon points="196,156 191,147 201,147" fill="#d97706"/>
+        <text x="196" y="170" text-anchor="middle" font-size="8.8" font-weight="800" fill="#d97706">θ=90° Const v</text>
+        <line x1="196" y1="92" x2="144" y2="140" stroke="#dc2626" stroke-width="2.4"/>
+        <polygon points="140,144 143,134 150,142" fill="#dc2626"/>
+        <text x="32" y="148" font-size="9" font-weight="800" fill="#dc2626">θ&gt;90° Speed↓</text>
+        <line x1="196" y1="92" x2="196" y2="48" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <text x="204" y="54" font-size="8.5" font-weight="800" fill="#dc2626">✗ Outward impossible!</text>
+        <text x="30" y="182" font-size="8.9" fill="var(--ink-secondary)">W_total = ΔK holds ALWAYS (friction, pseudo &amp; internal forces included).</text>
+
+        <rect x="418" y="14" width="388" height="176" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="434" y="34" font-size="11.2" font-weight="800" fill="var(--ink)">B. Potential Well U(x): Stability &amp; Trapping</text>
+        <line x1="436" y1="158" x2="786" y2="158" stroke="var(--ink-muted)" stroke-width="1.2"/>
+        <line x1="440" y1="170" x2="440" y2="46" stroke="var(--ink-muted)" stroke-width="1.2"/>
+        <polyline fill="none" stroke="#2563eb" stroke-width="2.6" points="${uPts}"/>
+        <line x1="472" y1="114" x2="748" y2="114" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 3"/>
+        <text x="752" y="117" font-size="9" font-weight="800" fill="#16a34a">Total E</text>
+        <circle cx="610" cy="91" r="4.5" fill="#dc2626"/>
+        <text x="610" y="79" text-anchor="middle" font-size="8.6" font-weight="800" fill="#dc2626">Unstable (dF/dx &gt; 0)</text>
+        <circle cx="496" cy="136" r="4.5" fill="#16a34a"/>
+        <circle cx="724" cy="136" r="4.5" fill="#16a34a"/>
+        <text x="496" y="151" text-anchor="middle" font-size="8.6" font-weight="800" fill="#16a34a">Stable (dF/dx &lt; 0)</text>
+        <text x="724" y="151" text-anchor="middle" font-size="8.6" font-weight="800" fill="#16a34a">Stable Min</text>
+        <text x="434" y="182" font-size="8.9" fill="var(--ink-secondary)">K = E − U(x) ≥ 0 · If F_drag ∝ v, v_max ∝ √P (double P → √2 v!)</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgWaveOpticsAtlas() {
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🌊 Wave Optics Kill-Atlas: YDSE Slab Shift, Brewster 90° &amp; Single-Slit</strong>
+        <button type="button" class="c100-btn" data-p100-jump-lab="ydse">Open YDSE Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 205" class="c100-chart-svg" role="img" aria-label="YDSE thin film shift, Brewster polarising angle 90 degree rule, and single slit diffraction width">
+        <rect x="12" y="14" width="260" height="176" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="26" y="34" font-size="10.6" font-weight="800" fill="var(--ink)">A. YDSE Slab &amp; Missing λ</text>
+        <line x1="46" y1="48" x2="46" y2="152" stroke="var(--ink)" stroke-width="3"/>
+        <line x1="46" y1="74" x2="46" y2="82" stroke="var(--bg-subtle)" stroke-width="5"/>
+        <line x1="46" y1="120" x2="46" y2="128" stroke="var(--bg-subtle)" stroke-width="5"/>
+        <rect x="58" y="69" width="12" height="18" rx="2" fill="#0284c7" opacity="0.82"/>
+        <text x="64" y="62" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0284c7">μ, t</text>
+        <line x1="226" y1="46" x2="226" y2="154" stroke="var(--ink-muted)" stroke-width="2"/>
+        <line x1="46" y1="78" x2="226" y2="74" stroke="#2563eb" stroke-width="1.6"/>
+        <line x1="46" y1="124" x2="226" y2="74" stroke="#2563eb" stroke-width="1.6"/>
+        <line x1="46" y1="101" x2="226" y2="101" stroke="var(--ink-muted)" stroke-dasharray="3 3"/>
+        <line x1="236" y1="74" x2="236" y2="101" stroke="#dc2626" stroke-width="2"/>
+        <text x="242" y="90" font-size="8.2" font-weight="800" fill="#dc2626">Δy↑</text>
+        <circle cx="226" cy="74" r="3.5" fill="#dc2626"/>
+        <text x="24" y="168" font-size="8.7" font-weight="700" fill="#2563eb">Δy = (μ−1)tD/d · shifts TOWARD slab</text>
+        <text x="24" y="182" font-size="8.6" fill="var(--ink-secondary)">At y=d/2: missing λ = d² / [(2n−1)D]</text>
+
+        <rect x="284" y="14" width="256" height="176" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="298" y="34" font-size="10.6" font-weight="800" fill="var(--ink)">B. Brewster's Law (iₚ + r = 90°)</text>
+        <rect x="298" y="102" width="228" height="52" rx="4" fill="#0284c7" opacity="0.16"/>
+        <line x1="298" y1="102" x2="526" y2="102" stroke="#0284c7" stroke-width="2"/>
+        <line x1="412" y1="48" x2="412" y2="152" stroke="var(--ink-muted)" stroke-dasharray="3 3"/>
+        <line x1="336" y1="54" x2="412" y2="102" stroke="#d97706" stroke-width="2.2"/>
+        <line x1="412" y1="102" x2="488" y2="54" stroke="#16a34a" stroke-width="2.4"/>
+        <line x1="412" y1="102" x2="446" y2="152" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 2"/>
+        <circle cx="448" cy="79" r="3" fill="#16a34a"/><circle cx="465" cy="68" r="3" fill="#16a34a"/>
+        <text x="314" y="64" font-size="8.3" font-weight="800" fill="#d97706">Unpol I₀</text>
+        <text x="454" y="51" font-size="8.3" font-weight="800" fill="#16a34a">100% ⊥ Pol</text>
+        <text x="452" y="140" font-size="8.2" font-weight="800" fill="#7c3aed">Partial Pol</text>
+        <text x="433" y="96" font-size="8.4" font-weight="800" fill="var(--ink)">90°</text>
+        <text x="298" y="168" font-size="8.7" font-weight="700" fill="#16a34a">tan iₚ = μ · Unpol → Polaroid gives I₀/2</text>
+        <text x="298" y="182" font-size="8.6" fill="var(--ink-secondary)">Refracted ray is NEVER 100% polarised!</text>
+
+        <rect x="552" y="14" width="256" height="176" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="566" y="34" font-size="10.6" font-weight="800" fill="var(--ink)">C. Single-Slit &amp; Fresnel Z_F</text>
+        <line x1="568" y1="138" x2="792" y2="138" stroke="var(--ink-muted)" stroke-width="1.3"/>
+        <path d="M 568 137 Q 584 128 596 137 Q 612 115 628 137 Q 680 30 732 137 Q 748 115 764 137 Q 776 128 792 137" fill="#dc2626" opacity="0.2" stroke="#dc2626" stroke-width="2.2"/>
+        <line x1="628" y1="145" x2="732" y2="145" stroke="#2563eb" stroke-width="2"/>
+        <text x="680" y="156" text-anchor="middle" font-size="8.4" font-weight="800" fill="#2563eb">2λD/a (2× wider!)</text>
+        <text x="680" y="64" text-anchor="middle" font-size="8.2" font-weight="800" fill="#dc2626">I₀</text>
+        <text x="566" y="170" font-size="8.6" font-weight="700" fill="var(--ink)">Fresnel: Z_F = a²/λ (ray → diffraction)</text>
+        <text x="566" y="183" font-size="8.5" fill="var(--ink-secondary)">RP: Tele a/(1.22λ) · Micro 2μ sinθ/λ</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgWavyLogAtlas() {
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>📈 Wavy Curve Sign-Bounce &amp; Log Inequality Base-Flip Visual</strong>
+        <button type="button" class="c100-btn" data-m100-jump-lab="grapher">Open Function Grapher →</button>
+      </div>
+      <svg viewBox="0 0 820 200" class="c100-chart-svg" role="img" aria-label="Wavy curve with even power bounce and hollow pole alongside rising and falling log curves">
+        <rect x="14" y="14" width="410" height="172" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="30" y="34" font-size="11" font-weight="800" fill="var(--ink)">A. Wavy Curve: (x+2)(x−1)² / (x−3) ≤ 0</text>
+        <line x1="36" y1="108" x2="404" y2="108" stroke="var(--ink-muted)" stroke-width="1.6"/>
+        <path d="M 42 74 Q 78 72 114 108 Q 160 150 208 108 Q 258 150 308 108 Q 348 70 396 66" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+        <circle cx="114" cy="108" r="5.5" fill="#16a34a"/>
+        <circle cx="208" cy="108" r="5.5" fill="#16a34a"/>
+        <circle cx="308" cy="108" r="5.5" fill="var(--bg-subtle)" stroke="#dc2626" stroke-width="2.4"/>
+        <text x="114" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#16a34a">−2 (●)</text>
+        <text x="208" y="96" text-anchor="middle" font-size="8.8" font-weight="800" fill="#d97706">1 (● BOUNCE!)</text>
+        <text x="308" y="128" text-anchor="middle" font-size="9.5" font-weight="800" fill="#dc2626">3 (○ pole!)</text>
+        <text x="72" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">+</text>
+        <text x="160" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">−</text>
+        <text x="256" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#16a34a">−</text>
+        <text x="364" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#2563eb">+</text>
+        <text x="30" y="162" font-size="9" font-weight="700" fill="#16a34a">Ans: x ∈ [−2, 3)  (even power keeps sign!)</text>
+        <text x="30" y="176" font-size="8.7" fill="var(--ink-muted)">Denominator poles are ALWAYS excluded (open interval).</text>
+
+        <rect x="440" y="14" width="366" height="172" rx="12" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="456" y="34" font-size="11" font-weight="800" fill="var(--ink)">B. logₐ x Sign-Flip Rule (Domain: x &gt; 0)</text>
+        <line x1="484" y1="48" x2="484" y2="152" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="464" y1="104" x2="778" y2="104" stroke="var(--ink-muted)" stroke-width="1.3"/>
+        <path d="M 494 148 Q 512 108 552 104 Q 640 82 764 60" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+        <path d="M 494 58 Q 512 100 552 104 Q 640 124 764 146" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <circle cx="552" cy="104" r="4.5" fill="var(--ink)"/>
+        <text x="556" y="96" font-size="8.8" font-weight="800" fill="var(--ink)">(1, 0)</text>
+        <text x="688" y="58" font-size="9" font-weight="800" fill="#16a34a">a &gt; 1: KEEP sign</text>
+        <text x="676" y="148" font-size="9" font-weight="800" fill="#dc2626">0 &lt; a &lt; 1: FLIP sign!</text>
+        <text x="478" y="158" font-size="8" font-weight="800" fill="#dc2626">x=0 wall</text>
+        <text x="456" y="176" font-size="8.7" fill="var(--ink-secondary)">Char c = ⌊log₁₀N⌋: digits = c+1 (c≥0); zeros = |c|−1 (c&lt;0).</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgOrgMechBridge() {
+    const boxes = [
+      { x: 18, w: 120, t: "SN2", sub: "1° / Me · Aprotic", f: "Strong Nu · Inv.", col: "#2563eb" },
+      { x: 148, w: 120, t: "SN1", sub: "3° / Allyl / Benzyl", f: "Protic · C⁺ Rearr.", col: "#0284c7" },
+      { x: 278, w: 124, t: "E2 Saytzeff", sub: "3°>2° · alc. KOH", f: "Anti-periplanar", col: "#16a34a" },
+      { x: 412, w: 124, t: "E2 Hofmann", sub: "t-BuO⁻ / F⁻ / NR₃⁺", f: "Less subst. alkene", col: "#d97706" },
+      { x: 546, w: 120, t: "E1", sub: "3° · H₂SO₄ / Δ", f: "C⁺ → Saytzeff", col: "#7c3aed" },
+      { x: 676, w: 124, t: "E1cb", sub: "β-EWG + poor LG", f: "Carbanion first!", col: "#dc2626" },
+    ];
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>⚗️ Organic Mechanism Decision Bridge (SN1 / SN2 / E1 / E2 / E1cb)</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="sn1sn2">Open SN1/SN2 Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 182" class="c100-chart-svg" role="img" aria-label="Organic substitution and elimination mechanism decision chart and carbocation shift priority">
+        <text x="410" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">Check in order:  1. Substrate (1°/2°/3°/Allylic)  →  2. Solvent (Aprotic vs Protic)  →  3. Reagent (Nu vs Base vs Bulky)</text>
+        ${boxes.map((b) => `
+          <rect x="${b.x}" y="42" width="${b.w}" height="82" rx="10" fill="${b.col}" opacity="0.14" stroke="${b.col}" stroke-width="1.8"/>
+          <text x="${b.x + b.w / 2}" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="${b.col}">${b.t}</text>
+          <text x="${b.x + b.w / 2}" y="88" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--ink)">${b.sub}</text>
+          <text x="${b.x + b.w / 2}" y="108" text-anchor="middle" font-size="8.4" fill="var(--ink-secondary)">${b.f}</text>
+        `).join("")}
+        <rect x="18" y="138" width="782" height="32" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="410" y="158" text-anchor="middle" font-size="9.6" font-weight="800" fill="var(--ink)">1,2-Shift Priority:  H⁻ &gt; Ph⁻ &gt; R⁻   ·   Ring Exp: 4→5, 5→6   ·   Bredt's Rule: NO bridgehead C=C   ·   SₙAr: −NO₂ o/p to LG (F fastest!)</text>
+      </svg>
+    </div>`;
+  }
+
   /* ===================== CHAPTER-TO-CONTENT MAPS ===================== */
   const PHY_FG = {
     P1: [0], P2: [0], P3: [0], P4: [0], P5: [0], P6: [0], P7: [0], P27: [0],
@@ -838,6 +1012,9 @@
   };
   const PHY_SVGS = {
     P1: [svgErrorAndInstruments],
+    P2: [svgWpeCircTrap],
+    P3: [svgWpeCircTrap],
+    P4: [svgWpeCircTrap],
     P27: [svgErrorAndInstruments],
     P6: [svgRollingRace],
     P10: [svgThermoPV],
@@ -847,6 +1024,7 @@
     P20: [svgPhotoelectricAndEM],
     P23: [svgPhotoelectricAndEM],
     P21: [svgOpticsSignMap],
+    P22: [svgWaveOpticsAtlas],
   };
 
   const MATH_FG = {
@@ -858,6 +1036,7 @@
     M17: [5], M18: [5], M19: [5], M20: [5], M21: [5],
   };
   const MATH_SVGS = {
+    M1: [svgWavyLogAtlas],
     M2: [svgItfBranches],
     M3: [svgComplexRootsUnity],
     M8: [svgMatrixAdjointChain],
@@ -872,7 +1051,9 @@
     C8: [svgParallelKinetics, svgPhysicalGraphAtlas],
     C12: [svgHeatingTimeline],
     C13: [svgSpectrochemicalSeries],
-    C18: [svgOrganicFlowchart, svgOxidationLadder],
+    C14: [svgOrgMechBridge],
+    C17: [svgOrgMechBridge],
+    C18: [svgOrgMechBridge, svgOrganicFlowchart, svgOxidationLadder],
     C19: [svgOrganicFlowchart, svgOxidationLadder],
     C20: [svgOxidationLadder],
     C22: [svgSaltFlowTree, svgHeatingTimeline],
@@ -921,11 +1102,17 @@
       extra += tbl("🧲 Dia · Para · Ferro Magnetic Comparison", ["Type", "χ / μᵣ", "Temp &amp; Examples"],
         (data.magMaterials || []).map((x) => `<tr><td><strong>${esc(x.type)}</strong></td><td>${richMath(x.chi)} · ${richMath(x.mu)}</td><td>${richMath(x.temp)} (${esc(x.ex)})</td></tr>`).join(""));
     }
+    if (code === "P22") {
+      extra += tbl("💡 Light Theories Comparison Matrix (Assertion–Reason Killer)", ["Theory", "Refraction", "Interference", "Diffraction", "Polarisation", "Photoelectric"],
+        (data.waveOpticsMatrix || []).map((x) => `<tr><td><strong>${esc(x.theory)}</strong></td><td>${richMath(x.refraction)}</td><td>${richMath(x.interference)}</td><td>${richMath(x.diffraction)}</td><td>${richMath(x.polarisation)}</td><td>${richMath(x.photoelectric)}</td></tr>`).join(""));
+      extra += tbl("🌊 Wave Optics High-Yield Shortcuts &amp; Traps (6)", ["Topic", "Formula / Shortcut", "#1 Exam Trap"],
+        (data.waveOpticsExtras || []).map((x) => `<tr><td><strong>${esc(x.topic)}</strong></td><td>${richMath(x.formula)}</td><td class="c100-trap-td">${richMath(x.trap)}</td></tr>`).join(""));
+    }
 
     const trapKw = {
-      P1: ["zero", "power"], P2: ["projectile"], P3: ["friction"], P4: ["work"], P6: ["work"],
-      P11: ["adiabatic"], P12: ["shm"], P13: ["sound", "string", "adiabatic"], P14: ["gauss"],
-      P15: ["dielectric"], P17: ["hollow"], P18: ["rl"], P21: ["lens"], P22: ["diffraction"],
+      P1: ["zero", "power"], P2: ["projectile", "curved"], P3: ["friction", "curved"], P4: ["work", "wpe", "equilibrium", "drag", "spring"], P6: ["work"],
+      P11: ["adiabatic"], P12: ["shm", "spring"], P13: ["sound", "string", "adiabatic"], P14: ["gauss"],
+      P15: ["dielectric"], P17: ["hollow"], P18: ["rl"], P21: ["lens"], P22: ["diffraction", "brewster", "doppler"],
       P23: ["photoelectric"], P25: ["nuclear"], P26: ["reverse"], P27: ["zero", "power"],
     }[code];
     const traps = trapKw ? matchChapterRows(data.trapsAndExceptions, code, trapKw, (r) => `${r.topic} ${r.trap} ${r.fix}`) : [];
@@ -953,6 +1140,12 @@
     )).join("");
 
     let extra = "";
+    if (code === "M1") {
+      extra += tbl("📈 Wavy Curve, Logs, Sets &amp; Characteristic Kill-Sheet (6)", ["Rule", "Formula / Pattern", "Quick Note"],
+        (data.wavyAndLogs || []).map((r) => `<tr><td><strong>${esc(r.rule)}</strong></td><td>${richMath(r.expr)}</td><td>${richMath(r.note)}</td></tr>`).join(""));
+      extra += tbl("🔀 Logarithm Inequality Sign-Flip Matrix (Domain: f&gt;0, g&gt;0, g≠1)", ["Form", "Case 1: Base g(x) &gt; 1", "Case 2: Base 0 &lt; g(x) &lt; 1"],
+        (data.logInequalities || []).map((r) => `<tr><td><strong>${richMath(r.form)}</strong></td><td>${richMath(r.gt1)}</td><td class="c100-trap-td">${richMath(r.lt1)}</td></tr>`).join(""));
+    }
     if (code === "M2") {
       extra += tbl("📐 6 Inverse Trig Principal Value Branches", ["Function", "Domain", "Principal Range", "Negative / Symmetry"],
         (data.itfTable || []).map((r) => `<tr><td><strong>${richMath(r.fn)}</strong></td><td>${richMath(r.dom)}</td><td>${richMath(r.range)}</td><td>${richMath(r.sym)}</td></tr>`).join(""));
@@ -979,7 +1172,7 @@
     }
 
     const trapKw = {
-      M1: ["domain"], M2: ["itf", "tan"], M3: ["complex"], M8: ["matrix", "skew", "adjoint"],
+      M1: ["domain", "log base", "wavy", "power set", "characteristic"], M2: ["itf", "tan"], M3: ["complex"], M8: ["matrix", "skew", "adjoint"],
       M9: ["variance"], M10: ["limit", "continuity"], M11: ["parametric"], M12: ["stationary"],
       M14: ["leibniz"], M15: ["auc"], M16: ["degree"], M17: ["parallel"], M19: ["hyperbola"], M21: ["3d"],
     }[code];
@@ -1036,6 +1229,14 @@
     if (["C18", "C19", "C20", "C22", "C23"].includes(code)) {
       extra += tbl("🧪 Master Lab Tests &amp; Distinctions (27)", ["Category", "Test", "Detects", "Observation", "JEE Trap"],
         (data.labTests || []).map((t) => `<tr><td><span class="c100-badge is-organic">${esc(t.cat)}</span></td><td><strong>${esc(t.test)}</strong></td><td>${richMath(t.detects)}</td><td>${richMath(t.result)}</td><td class="c100-trap-td">${richMath(t.trap)}</td></tr>`).join(""));
+    }
+
+    // Organic mechanism matrix & carbocation rules (from Sykes synthesis)
+    if (["C14", "C17", "C18"].includes(code)) {
+      extra += tbl("⚗️ Mechanism Decision Matrix (SN1 / SN2 / E1 / E2 / E1cb)", ["Pathway", "Best Substrate", "Reagent &amp; Solvent", "Rate / Stereochem", "#1 Trap"],
+        (data.mechMatrix || []).map((m) => `<tr><td><strong>${esc(m.mech)}</strong></td><td>${richMath(m.sub)}</td><td>${richMath(m.reagent)}</td><td>${richMath(m.rate)}</td><td class="c100-trap-td">${richMath(m.trap)}</td></tr>`).join(""));
+      extra += tbl("⚡ Carbocation Shifts, Ring Expansion &amp; Directing Rules (5)", ["Topic", "Rule / Order", "Exam Note"],
+        (data.carbocationRules || []).map((c) => `<tr><td><strong>${esc(c.topic)}</strong></td><td>${richMath(c.rule)}</td><td>${richMath(c.note)}</td></tr>`).join(""));
     }
 
     // Organic tables

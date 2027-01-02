@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02 (merged Folfer: Sykes mechanism synthesis)",
   "organicReagents": [
     {
       "group": "Reduction",
@@ -1231,6 +1231,77 @@
       "topic": "High-T Gibbs Rule",
       "formula": "$\\Delta G = \\Delta H - T\\Delta S$",
       "note": "At very high $T$, $-T\\Delta S$ dominates so $G_{\\text{solid}} > G_{\\text{liquid}} > G_{\\text{gas}}$ (gas wins)!"
+    }
+  ],
+  "mechMatrix": [
+    {
+      "mech": "SN2 (Concerted)",
+      "sub": "Methyl, $1^\\circ$ > $2^\\circ$ (NO $3^\\circ$)",
+      "reagent": "Strong Nu (CN⁻, I⁻, RS⁻, OH⁻) · Polar **aprotic** (DMSO/acetone)",
+      "rate": "$r=k[RX][Nu]$ · Walden inversion",
+      "trap": "Neopentyl ($1^\\circ$ β-branched) is too hindered for SN2!"
+    },
+    {
+      "mech": "SN1 (Carbocation)",
+      "sub": "$3^\\circ$, Allylic, Benzylic > $2^\\circ$",
+      "reagent": "Weak Nu (H₂O, ROH) · Polar **protic** solvent",
+      "rate": "$r=k[RX]$ · Racemisation + rearrangements",
+      "trap": "Ion-pair shielding gives slight **excess inversion**!"
+    },
+    {
+      "mech": "E2 (Saytzeff)",
+      "sub": "$3^\\circ > 2^\\circ > 1^\\circ$",
+      "reagent": "Small strong base (alc. KOH, EtO⁻) + Δ",
+      "rate": "$r=k[RX][B]$ · **Anti-periplanar** H required",
+      "trap": "In cyclohexanes, β-H and LG must BOTH be **axial**!"
+    },
+    {
+      "mech": "E2 (Hofmann)",
+      "sub": "Bulky base or poor LG ($\\text{F}^-$, $\\text{NR}_3^+$)",
+      "reagent": "$t$-BuO⁻ / KOC(CH₃)₃, $\\text{R}_4\\text{N}^+\\text{OH}^-$ + Δ",
+      "rate": "Less-substituted alkene major (less steric)",
+      "trap": "Quaternary ammonium salts & alkyl fluorides give Hofmann even with small base!"
+    },
+    {
+      "mech": "E1 (Carbocation)",
+      "sub": "$3^\\circ$, Allylic, Benzylic",
+      "reagent": "Weak base + Δ (acidic dehydration, H₂SO₄/Δ)",
+      "rate": "$r=k[RX]$ · Rearranges to more stable C⁺",
+      "trap": "Major alkene is usually Saytzeff (more substituted, more hyperconj.)."
+    },
+    {
+      "mech": "E1cb (Carbanion)",
+      "sub": "β-EWG ($-\\text{NO}_2, -\\text{CN}, -\\text{C=O}$) + poor LG",
+      "reagent": "Strong base + heat (e.g. Aldol condensation)",
+      "rate": "Carbanion formed first; often Hofmann",
+      "trap": "Rate depends on carbanion stability, NOT LG departure!"
+    }
+  ],
+  "carbocationRules": [
+    {
+      "topic": "Carbocation Stability",
+      "rule": "Cyclopropylmethyl > Benzyl/Allyl (res.) > $3^\\circ$ > $2^\\circ$ > $1^\\circ$ > Vinyl/Phenyl",
+      "note": "Aromatic cations (tropylium $C_7H_7^+$) beat nearly all alkyl cations!"
+    },
+    {
+      "topic": "1,2-Shift Priority",
+      "rule": "Hydride ($\\text{H}^-$) > Aryl ($\\text{Ph}^-$) > Alkyl ($\\text{R}^-$) (more $e^-$-rich migrates faster)",
+      "note": "Only rearrange if new C⁺ is **strictly more stable** (extra α-H or resonance)."
+    },
+    {
+      "topic": "Ring Expansion Trigger",
+      "rule": "C⁺ on α-carbon next to a 3-, 4-, or 5-membered ring",
+      "note": "Relieves angle strain: $4\\to 5$ and $5\\to 6$ ring expansions happen rapidly!"
+    },
+    {
+      "topic": "Bredt's Rule Trap",
+      "rule": "No $C=C$ double bond (or planar C⁺) at bridgehead of small bicyclic rings",
+      "note": "Bridged rings cannot achieve $sp^2$ planarity without extreme strain."
+    },
+    {
+      "topic": "EAS vs NAS Directing",
+      "rule": "EAS: $+M/+I$ activate ($o/p$), $-M/-I$ deactivate ($m$, except halogens $o/p$!)",
+      "note": "NAS ($S_NAr$): needs strong $-M$ ($-\\text{NO}_2$) at **$o/p$** to leaving group (F reacts fastest!)."
     }
   ]
 }
