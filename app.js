@@ -4982,13 +4982,13 @@ const THETA_SERIES = [
 ].map((t) => t.kind === "mock" ? {
   ...t,
   title: `Mains Full Mock · ${t.code}`,
-  phyDesc: "Full Physics Syllabus", mathDesc: "Full Maths Syllabus", chemDesc: "Full Chemistry Syllabus (PCM mode)",
+  phyDesc: "Full Physics Syllabus", mathDesc: "Full Maths Syllabus", chemDesc: "Full Chemistry Syllabus (25 Qs · 20M+5N)",
   phyCh: null, mathCh: null, mcqEach: 20, numEach: 5, duration: 120, marking: [4, -1],
 } : t);
 
 const tsState = {
   filter: "all", // "all" | "p1" | "p2" | "pending" | "done"
-  fullMode: "pm", // "pm" (50Q 200M 120m exact Theta Batch 3) | "pcm" (75Q 300M 180m)
+  fullMode: "pcm", // "pcm" (75Q 300M 180m — Phase 2 always includes 25 Chem Qs) | "pm" (FM-2 only: 50Q 200M)
 };
 
 function tsMulberry32(seed) {
@@ -5070,7 +5070,7 @@ function tsPickForSubject(subj, chIndices, mcqWant, numWant, seed, options = {})
 
 function tsBuildPack(test, fullMode, salt = 0) {
   const isFull = test.kind === "full" || test.kind === "mock";
-  const includeChem = isFull && fullMode === "pcm";
+  const includeChem = test.kind === "mock" ? true : (test.kind === "full" && fullMode === "pcm");
   const seed = (test.id.split("").reduce((a, c) => a * 31 + c.charCodeAt(0), 7) + salt * 9973) >>> 0;
 
   const subjects = includeChem ? ["p", "c", "m"] : ["p", "m"];
@@ -5321,12 +5321,12 @@ async function renderTestSeriesInto(mount) {
   const renderCard = (t) => {
     const att = tsBestAttempt(t.id);
     const isFull = t.kind === "full" || t.kind === "mock";
-    const includeChem = isFull && tsState.fullMode === "pcm";
+    const includeChem = t.kind === "mock" ? true : (t.kind === "full" && tsState.fullMode === "pcm");
     const qTotal = (t.mcqEach + t.numEach) * (includeChem ? 3 : 2);
     const maxMarks = qTotal * t.marking[0];
     const dur = includeChem ? 180 : t.duration;
     const typeCls = t.kind === "adv" ? "adv" : t.kind === "topic" ? "topic" : t.kind === "full" ? "full" : "mock";
-    const typeLbl = t.kind === "adv" ? "Advanced Track" : t.kind === "topic" ? "Mains Topic" : t.kind === "full" ? "Full Mains" : "Mains Mock";
+    const typeLbl = t.kind === "adv" ? "Advanced Track" : t.kind === "topic" ? "Mains Topic" : t.kind === "full" ? "Full Mains" : "Mains Mock · PCM";
     const days = tsDaysFromToday(t.date);
     const dayTag = days === 0 ? "Today" : days === 1 ? "Tomorrow" : days > 1 ? `in ${days}d` : "";
 
@@ -5345,7 +5345,7 @@ async function renderTestSeriesInto(mount) {
         </div>
         <div class="ts-syll">
           <div><strong>Physics:</strong> ${esc(t.phyDesc)}</div>
-          ${includeChem ? `<div><strong>Chemistry:</strong> ${esc(t.chemDesc || "Full Chemistry Syllabus")}</div>` : ""}
+          ${includeChem ? `<div><strong>Chemistry:</strong> ${esc(t.chemDesc || "Full Chemistry Syllabus (25 Qs · 20M+5N)")}</div>` : ""}
           <div><strong>Maths:</strong> ${esc(t.mathDesc)}</div>
         </div>
         <div class="ts-meta">
@@ -5460,9 +5460,9 @@ async function renderTestSeriesInto(mount) {
           <button class="chip ${tsState.filter === k ? "active" : ""}" data-ts-filter="${k}">${lbl}</button>
         `).join("")}
       </div>
-      <div class="ts-mode-toggle" title="Toggle Full-Syllabus mocks between Theta P+M (50Q) and full JEE Main PCM (75Q)">
-        <button class="ts-mode-btn ${tsState.fullMode === "pm" ? "active" : ""}" data-ts-mode="pm">P+M · 50Q (200M)</button>
-        <button class="ts-mode-btn ${tsState.fullMode === "pcm" ? "active" : ""}" data-ts-mode="pcm">+Chem · 75Q (300M)</button>
+      <div class="ts-mode-toggle" title="Phase 2 Mocks 1–14 always include 25 Chem Qs (75Q PCM). Toggle FM-2 between P+M (50Q) and full PCM (75Q).">
+        <button class="ts-mode-btn ${tsState.fullMode === "pm" ? "active" : ""}" data-ts-mode="pm">FM-2: P+M · 50Q</button>
+        <button class="ts-mode-btn ${tsState.fullMode === "pcm" ? "active" : ""}" data-ts-mode="pcm">All +Chem · 75Q (300M)</button>
       </div>
     </div>
 
@@ -5477,7 +5477,7 @@ async function renderTestSeriesInto(mount) {
     ${p2Shown.length ? `
       <div class="ts-phase-title">
         <h3>Phase 2 · Mains-Only Sprint (Wed 6 Jan → Wed 20 Jan)</h3>
-        <span class="section-sub">Mocks 1–14 · Non-overlapping seeded sets from PYQ Bank · Double-headers on Jan 18, 19 &amp; 20</span>
+        <span class="section-sub">Mocks 1–14 · 75Q PCM (25P + 25C + 25M · 300M · 180m) · Non-overlapping seeded sets from PYQ Bank · Double-headers on Jan 18, 19 &amp; 20</span>
       </div>
       <div class="ts-list">${p2Shown.map(renderCard).join("")}</div>
     ` : ""}
@@ -5538,7 +5538,7 @@ async function renderTestSeriesInto(mount) {
     const t = THETA_SERIES.find((x) => x.id === b.dataset.tsEdit);
     if (!t) return;
     const isFull = t.kind === "full" || t.kind === "mock";
-    const includeChem = isFull && tsState.fullMode === "pcm";
+    const includeChem = t.kind === "mock" ? true : (t.kind === "full" && tsState.fullMode === "pcm");
     ctState.title = t.title;
     ctState.counts = {
       p: t.mcqEach + t.numEach,
