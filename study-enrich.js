@@ -1035,9 +1035,214 @@
     M13: [4], M14: [4], M15: [4], M16: [4],
     M17: [5], M18: [5], M19: [5], M20: [5], M21: [5],
   };
+  function svgTrigAllSixGraphs() {
+    // Helper to map (x, y) into a mini panel box
+    const panel = (idx, title, range, period, drawFn, col) => {
+      const c = idx % 3, r = Math.floor(idx / 3);
+      const px = 14 + c * 268, py = 12 + r * 116;
+      const w = 256, h = 106;
+      const ox = px + w / 2, oy = py + 62;
+      const sx = 30, sy = 16; // scale per rad / per unit
+      return `<g>
+        <rect x="${px}" y="${py}" width="${w}" height="${h}" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="${px + 10}" y="${py + 16}" font-size="10.2" font-weight="800" fill="${col}">${title}</text>
+        <text x="${px + w - 10}" y="${py + 16}" text-anchor="end" font-size="7.8" font-weight="700" fill="var(--ink-muted)">T = ${period} · ${range}</text>
+        <line x1="${px + 12}" y1="${oy}" x2="${px + w - 12}" y2="${oy}" stroke="var(--ink-muted)" stroke-width="1"/>
+        <line x1="${ox}" y1="${py + 25}" x2="${ox}" y2="${py + h - 8}" stroke="var(--ink-muted)" stroke-width="1"/>
+        ${drawFn(ox, oy, sx, sy, px + 12, px + w - 12, py + 26, py + h - 9, col)}
+      </g>`;
+    };
+    const curve = (ox, oy, sx, sy, x0, x1, ymin, ymax, fn, col, jump = 2.6) => {
+      let segs = [], cur = [];
+      const n = 120;
+      for (let i = 0; i <= n; i++) {
+        const vx = x0 + (x1 - x0) * (i / n);
+        const x = (vx - ox) / sx;
+        const y = fn(x);
+        if (!Number.isFinite(y) || Math.abs(y) > 3.6) {
+          if (cur.length > 1) segs.push(cur);
+          cur = [];
+          continue;
+        }
+        const vy = Math.max(ymin, Math.min(ymax, oy - y * sy));
+        if (cur.length && Math.abs(vy - cur[cur.length - 1][1]) > jump * sy * 0.9) {
+          if (cur.length > 1) segs.push(cur);
+          cur = [];
+        }
+        cur.push([vx, vy]);
+      }
+      if (cur.length > 1) segs.push(cur);
+      return segs.map((s) => `<polyline fill="none" stroke="${col}" stroke-width="2.1" points="${s.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(" ")}"/>`).join("");
+    };
+    const asym = (ox, sx, y0, y1, xs) =>
+      xs.map((a) => `<line x1="${(ox + a * sx).toFixed(1)}" y1="${y0}" x2="${(ox + a * sx).toFixed(1)}" y2="${y1}" stroke="#dc2626" stroke-width="1" stroke-dasharray="3 2.5" opacity="0.65"/>`).join("");
+
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>〰️ All 6 Trigonometric Function Graphs (Period, Range, Asymptotes &amp; ASTC)</strong>
+        <button type="button" class="c100-btn" data-m100-jump-lab="unitcircle">Open Unit Circle Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 274" class="c100-chart-svg" role="img" aria-label="Graphs of sin, cos, tan, cot, sec, and cosec with asymptotes and periods">
+        ${panel(0, "sin x (odd)", "[−1, 1]", "2π", (ox, oy, sx, sy, x0, x1, y0, y1, col) =>
+          curve(ox, oy, sx, sy * 1.45, x0, x1, y0, y1, Math.sin, col) +
+          `<text x="${(ox + 1.57 * sx).toFixed(1)}" y="${oy + 11}" text-anchor="middle" font-size="7.2" fill="var(--ink-muted)">π/2</text>` +
+          `<text x="${(ox + 3.14 * sx).toFixed(1)}" y="${oy + 11}" text-anchor="middle" font-size="7.2" fill="var(--ink-muted)">π</text>`, "#2563eb")}
+        ${panel(1, "cos x (even)", "[−1, 1]", "2π", (ox, oy, sx, sy, x0, x1, y0, y1, col) =>
+          curve(ox, oy, sx, sy * 1.45, x0, x1, y0, y1, Math.cos, col) +
+          `<text x="${ox + 4}" y="${oy - 1.45 * sy + 3}" font-size="7.2" fill="var(--ink-muted)">1</text>`, "#16a34a")}
+        ${panel(2, "tan x (odd)", "ℝ", "π", (ox, oy, sx, sy, x0, x1, y0, y1, col) =>
+          asym(ox, sx, y0, y1, [-Math.PI / 2, Math.PI / 2]) +
+          curve(ox, oy, sx, sy * 0.55, x0, x1, y0, y1, Math.tan, col, 2.2), "#d97706")}
+        ${panel(3, "cot x (odd)", "ℝ", "π", (ox, oy, sx, sy, x0, x1, y0, y1, col) =>
+          asym(ox, sx, y0, y1, [-Math.PI, 0, Math.PI]) +
+          curve(ox, oy, sx, sy * 0.55, x0, x1, y0, y1, (x) => 1 / Math.tan(x), col, 2.2), "#7c3aed")}
+        ${panel(4, "sec x (even)", "|y|≥1", "2π", (ox, oy, sx, sy, x0, x1, y0, y1, col) =>
+          asym(ox, sx, y0, y1, [-Math.PI / 2, Math.PI / 2]) +
+          curve(ox, oy, sx, sy * 0.65, x0, x1, y0, y1, (x) => 1 / Math.cos(x), col, 2.2), "#dc2626")}
+        ${panel(5, "csc x (odd)", "|y|≥1", "2π", (ox, oy, sx, sy, x0, x1, y0, y1, col) =>
+          asym(ox, sx, y0, y1, [-Math.PI, 0, Math.PI]) +
+          curve(ox, oy, sx, sy * 0.65, x0, x1, y0, y1, (x) => 1 / Math.sin(x), col, 2.2), "#0284c7")}
+        <rect x="14" y="242" width="792" height="24" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="410" y="258" text-anchor="middle" font-size="8.9" font-weight="800" fill="var(--ink)">ASTC Sign Rule: Q1 All(+) · Q2 Sin/Csc(+) · Q3 Tan/Cot(+) · Q4 Cos/Sec(+)   |   90°/270° flip cofunction · 180°/360° keep   |   |sin x|+|cos x| has T = π/2!</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgTrigIdentitiesMap() {
+    const cards = [
+      { x: 14, w: 192, t: "Special Exact Values", col: "#2563eb", lines: ["sin 15° = (√6−√2)/4", "cos 15° = (√6+√2)/4", "sin 18° = (√5−1)/4", "cos 36° = (√5+1)/4", "tan 15° = 2−√3 · 75° = 2+√3"] },
+      { x: 214, w: 192, t: "Double / Triple / Prod.", col: "#16a34a", lines: ["1−cos 2θ = 2 sin²θ", "1+cos 2θ = 2 cos²θ", "sin 3θ = 3s − 4s³", "cos 3θ = 4c³ − 3c", "Π sin(60°±θ,θ) = ¼ sin 3θ"] },
+      { x: 414, w: 192, t: "General Solutions", col: "#d97706", lines: ["sin x = sin α: nπ+(−1)ⁿα", "cos x = cos α: 2nπ ± α", "tan x = tan α: nπ + α", "All 3 squares: nπ ± α", "Never cancel sin x / cos x!"] },
+      { x: 614, w: 192, t: "Range & Telescoping", col: "#7c3aed", lines: ["a sin x + b cos x ∈ [−R, R]", "where R = √(a² + b²)", "a tan²x + b cot²x ≥ 2√ab", "Π cos(2ᵏθ) = sin(2ⁿθ)/(2ⁿsinθ)", "A+B+C=π: Σ tan = Π tan"] },
+    ];
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🧭 Trigonometry Identity, General Solution &amp; Range Speed Poster</strong>
+        <button type="button" class="c100-btn" data-m100-jump-lab="itfwave">Open ITF Sawtooth Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 148" class="c100-chart-svg" role="img" aria-label="Exact trig values, double and triple angle identities, general solutions, and range tricks">
+        ${cards.map((c) => `
+          <rect x="${c.x}" y="12" width="${c.w}" height="124" rx="11" fill="${c.col}" opacity="0.11" stroke="${c.col}" stroke-width="1.7"/>
+          <text x="${c.x + c.w / 2}" y="31" text-anchor="middle" font-size="10" font-weight="800" fill="${c.col}">${c.t}</text>
+          ${c.lines.map((l, i) => `<text x="${c.x + 12}" y="${51 + i * 17}" font-size="8.7" font-weight="700" fill="var(--ink)">• ${l}</text>`).join("")}
+        `).join("")}
+      </svg>
+    </div>`;
+  }
+
+  function svgAllFunctionGraphsAtlas() {
+    const mini = (idx, title, tag, fn, opts = {}) => {
+      const c = idx % 4, r = Math.floor(idx / 4);
+      const px = 14 + c * 200, py = 12 + r * 92;
+      const w = 190, h = 82;
+      const ox = opts.oxFrac != null ? px + w * opts.oxFrac : px + w / 2;
+      const oy = opts.oyFrac != null ? py + h * opts.oyFrac : py + 50;
+      const sx = opts.sx || 20, sy = opts.sy || 12;
+      const xmin = opts.xmin ?? -3.6, xmax = opts.xmax ?? 3.6;
+      const col = opts.col || "#2563eb";
+      let segs = [], cur = [];
+      const steps = 110;
+      for (let i = 0; i <= steps; i++) {
+        const x = xmin + (xmax - xmin) * (i / steps);
+        const y = fn(x);
+        if (!Number.isFinite(y) || Math.abs(y) > (opts.ymax || 4.5)) {
+          if (cur.length > 1) segs.push(cur);
+          cur = [];
+          continue;
+        }
+        const vx = ox + x * sx;
+        const vy = oy - y * sy;
+        if (vx < px + 8 || vx > px + w - 8 || vy < py + 22 || vy > py + h - 6) {
+          if (cur.length > 1) segs.push(cur);
+          cur = [];
+          continue;
+        }
+        if (cur.length && opts.jump && Math.abs(vy - cur[cur.length - 1][1]) > opts.jump) {
+          if (cur.length > 1) segs.push(cur);
+          cur = [];
+        }
+        cur.push([vx, vy]);
+      }
+      if (cur.length > 1) segs.push(cur);
+      return `<g>
+        <rect x="${px}" y="${py}" width="${w}" height="${h}" rx="9" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="${px + 9}" y="${py + 15}" font-size="9.2" font-weight="800" fill="${col}">${title}</text>
+        <text x="${px + w - 8}" y="${py + 15}" text-anchor="end" font-size="7.3" font-weight="700" fill="var(--ink-muted)">${tag}</text>
+        <line x1="${px + 8}" y1="${oy}" x2="${px + w - 8}" y2="${oy}" stroke="var(--ink-muted)" stroke-width="0.9"/>
+        <line x1="${ox}" y1="${py + 21}" x2="${ox}" y2="${py + h - 5}" stroke="var(--ink-muted)" stroke-width="0.9"/>
+        ${segs.map((s) => `<polyline fill="none" stroke="${col}" stroke-width="2" points="${s.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(" ")}"/>`).join("")}
+        ${opts.extra ? opts.extra(ox, oy, sx, sy, col) : ""}
+      </g>`;
+    };
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>📊 All 12 Standard Function Graphs Wall (JEE Main Toolkit)</strong>
+        <button type="button" class="c100-btn" data-m100-jump-lab="grapher">Open Interactive Grapher →</button>
+      </div>
+      <svg viewBox="0 0 820 296" class="c100-chart-svg" role="img" aria-label="12 standard function graphs including modulus, signum, floor, fractional part, exponential, log, reciprocal, root, x+1/x, and sin(x)/x">
+        ${mini(0, "x² (even)", "[0,∞)", (x) => x * x, { oyFrac: 0.78, sy: 6, col: "#2563eb" })}
+        ${mini(1, "x³ (odd)", "bijective", (x) => x * x * x, { oyFrac: 0.62, sy: 2.2, xmin: -2.6, xmax: 2.6, sx: 26, col: "#16a34a" })}
+        ${mini(2, "|x| (kink 0)", "not diff.", Math.abs, { oyFrac: 0.78, sy: 10, col: "#d97706" })}
+        ${mini(3, "sgn(x)", "{−1,0,1}", (x) => (Math.abs(x) < 0.08 ? NaN : x > 0 ? 1 : -1), { oyFrac: 0.62, sy: 16, col: "#dc2626", extra: (ox, oy, sx, sy, col) => `<circle cx="${ox}" cy="${oy}" r="2.6" fill="${col}"/>` })}
+        ${mini(4, "⌊x⌋ (GIF)", "rng ℤ", (x) => Math.floor(x), { oyFrac: 0.62, sy: 9, sx: 22, jump: 6, col: "#7c3aed" })}
+        ${mini(5, "{x} = x−⌊x⌋", "T=1 [0,1)", (x) => x - Math.floor(x), { oyFrac: 0.74, sy: 24, sx: 24, jump: 14, col: "#0284c7" })}
+        ${mini(6, "eˣ (a>1)", "(0,∞)", Math.exp, { oyFrac: 0.8, sy: 6, xmin: -3.2, xmax: 2.1, sx: 22, col: "#16a34a", extra: (ox, oy, sx, sy) => `<circle cx="${ox}" cy="${oy - sy}" r="2.3" fill="var(--ink)"/>` })}
+        ${mini(7, "ln x", "x > 0", (x) => (x > 0.05 ? Math.log(x) : NaN), { oxFrac: 0.25, oyFrac: 0.65, xmin: 0.06, xmax: 5.5, sx: 22, sy: 12, col: "#2563eb", extra: (ox, oy, sx) => `<circle cx="${ox + sx}" cy="${oy}" r="2.3" fill="var(--ink)"/>` })}
+        ${mini(8, "1/x (odd)", "ℝ−{0}", (x) => (Math.abs(x) < 0.14 ? NaN : 1 / x), { oyFrac: 0.62, sy: 9, sx: 22, col: "#dc2626" })}
+        ${mini(9, "√x", "x,y ≥ 0", (x) => (x >= 0 ? Math.sqrt(x) : NaN), { oxFrac: 0.22, oyFrac: 0.78, xmin: 0, xmax: 6.2, sx: 20, sy: 15, col: "#d97706" })}
+        ${mini(10, "x + 1/x", "|y| ≥ 2!", (x) => (Math.abs(x) < 0.18 ? NaN : x + 1 / x), { oyFrac: 0.62, sy: 5.5, sx: 20, ymax: 4.9, col: "#7c3aed" })}
+        ${mini(11, "sin(x)/x", "hole (0,1)", (x) => (Math.abs(x) < 0.12 ? NaN : Math.sin(x) / x), { oyFrac: 0.72, sy: 26, xmin: -8.2, xmax: 8.2, sx: 9.8, col: "#0284c7", extra: (ox, oy, sx, sy, col) => `<circle cx="${ox}" cy="${oy - sy}" r="2.8" fill="var(--bg-subtle)" stroke="${col}" stroke-width="1.6"/>` })}
+      </svg>
+    </div>`;
+  }
+
+  function svgGraphTransformAtlas() {
+    const drawTx = (idx, title, desc, drawCurves) => {
+      const c = idx % 3, r = Math.floor(idx / 3);
+      const px = 14 + c * 268, py = 12 + r * 98;
+      const w = 256, h = 88;
+      const ox = px + w / 2, oy = py + 54;
+      return `<g>
+        <rect x="${px}" y="${py}" width="${w}" height="${h}" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="${px + 10}" y="${py + 16}" font-size="9.8" font-weight="800" fill="var(--ink)">${title}</text>
+        <text x="${px + w - 10}" y="${py + 16}" text-anchor="end" font-size="7.6" font-weight="700" fill="var(--accent)">${desc}</text>
+        <line x1="${px + 16}" y1="${oy}" x2="${px + w - 16}" y2="${oy}" stroke="var(--ink-muted)" stroke-width="0.9"/>
+        <line x1="${ox}" y1="${py + 24}" x2="${ox}" y2="${py + h - 7}" stroke="var(--ink-muted)" stroke-width="0.9"/>
+        ${drawCurves(ox, oy)}
+      </g>`;
+    };
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🔀 Graph Transformation Visual Cheat-Sheet (Dashed Parent → Solid Result)</strong>
+        <button type="button" class="c100-btn" data-m100-jump-lab="grapher">Try Transformations Live →</button>
+      </div>
+      <svg viewBox="0 0 820 210" class="c100-chart-svg" role="img" aria-label="6 function graph transformations comparing dashed parent and solid transformed curves">
+        ${drawTx(0, "y = f(x − h) + k", "Shift R by h, U by k", (ox, oy) =>
+          `<path d="M ${ox - 46} ${oy - 22} L ${ox} ${oy} L ${ox + 46} ${oy - 22}" fill="none" stroke="var(--ink-muted)" stroke-dasharray="3 2.5" stroke-width="1.5"/>` +
+          `<path d="M ${ox - 16} ${oy - 32} L ${ox + 30} ${oy - 10} L ${ox + 76} ${oy - 32}" fill="none" stroke="#2563eb" stroke-width="2.4"/>`)}
+        ${drawTx(1, "y = −f(x) vs f(−x)", "x-flip vs y-flip", (ox, oy) =>
+          `<path d="M ${ox - 42} ${oy + 12} Q ${ox} ${oy - 24} ${ox + 42} ${oy - 8}" fill="none" stroke="var(--ink-muted)" stroke-dasharray="3 2.5" stroke-width="1.4"/>` +
+          `<path d="M ${ox - 42} ${oy - 12} Q ${ox} ${oy + 24} ${ox + 42} ${oy + 8}" fill="none" stroke="#dc2626" stroke-width="2.2"/>` +
+          `<text x="${ox + 50}" y="${oy + 12}" font-size="7.6" font-weight="800" fill="#dc2626">−f(x)</text>`)}
+        ${drawTx(2, "y = |f(x)|", "Bounce − part UP!", (ox, oy) =>
+          `<path d="M ${ox - 56} ${oy - 20} L ${ox - 20} ${oy + 18} L ${ox + 18} ${oy - 18} L ${ox + 56} ${oy + 14}" fill="none" stroke="var(--ink-muted)" stroke-dasharray="3 2.5" stroke-width="1.4"/>` +
+          `<path d="M ${ox - 56} ${oy - 20} L ${ox - 38} ${oy} L ${ox - 20} ${oy - 18} L ${ox} ${oy} L ${ox + 18} ${oy - 18} L ${ox + 38} ${oy} L ${ox + 56} ${oy - 14}" fill="none" stroke="#16a34a" stroke-width="2.4"/>`)}
+        ${drawTx(3, "y = f(|x|)", "Drop x&lt;0, mirror R→L", (ox, oy) =>
+          `<path d="M ${ox - 52} ${oy + 18} L ${ox} ${oy - 18} L ${ox + 52} ${oy + 12}" fill="none" stroke="var(--ink-muted)" stroke-dasharray="3 2.5" stroke-width="1.4"/>` +
+          `<path d="M ${ox - 52} ${oy + 12} L ${ox} ${oy - 18} L ${ox + 52} ${oy + 12}" fill="none" stroke="#d97706" stroke-width="2.4"/>`)}
+        ${drawTx(4, "|y| = f(x)", "Keep y≥0, mirror ↓", (ox, oy) =>
+          `<path d="M ${ox - 46} ${oy + 12} Q ${ox} ${oy - 26} ${ox + 46} ${oy + 12}" fill="none" stroke="var(--ink-muted)" stroke-dasharray="3 2.5" stroke-width="1.4"/>` +
+          `<path d="M ${ox - 34} ${oy} Q ${ox} ${oy - 24} ${ox + 34} ${oy} Q ${ox} ${oy + 24} ${ox - 34} ${oy}" fill="none" stroke="#7c3aed" stroke-width="2.2"/>`)}
+        ${drawTx(5, "y = f(bx), b &gt; 1", "Compress X by 1/b", (ox, oy) =>
+          `<path d="M ${ox - 84} ${oy} Q ${ox - 42} ${oy - 26} ${ox} ${oy} Q ${ox + 42} ${oy + 26} ${ox + 84} ${oy}" fill="none" stroke="var(--ink-muted)" stroke-dasharray="3 2.5" stroke-width="1.4"/>` +
+          `<path d="M ${ox - 42} ${oy} Q ${ox - 21} ${oy - 26} ${ox} ${oy} Q ${ox + 21} ${oy + 26} ${ox + 42} ${oy}" fill="none" stroke="#0284c7" stroke-width="2.4"/>`)}
+      </svg>
+    </div>`;
+  }
+
   const MATH_SVGS = {
-    M1: [svgWavyLogAtlas],
-    M2: [svgItfBranches],
+    M1: [svgAllFunctionGraphsAtlas, svgGraphTransformAtlas, svgWavyLogAtlas],
+    M2: [svgTrigAllSixGraphs, svgTrigIdentitiesMap, svgItfBranches],
     M3: [svgComplexRootsUnity],
     M8: [svgMatrixAdjointChain],
     M14: [svgDefIntFlow],
@@ -1365,14 +1570,24 @@
 
     let extra = "";
     if (code === "M1") {
+      extra += tbl("📊 All 12 Standard Functions — Domain, Range, Symmetry &amp; Trap", ["Function", "Domain", "Range", "Type / Period", "#1 Trap"],
+        (data.functionToolkitTable || []).map((r) => `<tr><td><strong>${richMath(r.fn)}</strong></td><td>${richMath(r.dom)}</td><td>${richMath(r.rng)}</td><td>${richMath(r.sym)}</td><td class="c100-trap-td">${richMath(r.trap)}</td></tr>`).join(""));
+      extra += tbl("🔀 8 Graph Transformation Rules (Shift, Flip, Scale, Mod)", ["Transformation", "Geometric Action", "#1 Trap"],
+        (data.graphTransformRules || []).map((r) => `<tr><td><strong>${richMath(r.tx)}</strong></td><td>${richMath(r.act)}</td><td class="c100-trap-td">${richMath(r.trap)}</td></tr>`).join(""));
       extra += tbl("📈 Wavy Curve, Logs, Sets &amp; Characteristic Kill-Sheet (6)", ["Rule", "Formula / Pattern", "Quick Note"],
         (data.wavyAndLogs || []).map((r) => `<tr><td><strong>${esc(r.rule)}</strong></td><td>${richMath(r.expr)}</td><td>${richMath(r.note)}</td></tr>`).join(""));
       extra += tbl("🔀 Logarithm Inequality Sign-Flip Matrix (Domain: f&gt;0, g&gt;0, g≠1)", ["Form", "Case 1: Base g(x) &gt; 1", "Case 2: Base 0 &lt; g(x) &lt; 1"],
         (data.logInequalities || []).map((r) => `<tr><td><strong>${richMath(r.form)}</strong></td><td>${richMath(r.gt1)}</td><td class="c100-trap-td">${richMath(r.lt1)}</td></tr>`).join(""));
     }
     if (code === "M2") {
+      extra += tbl("📐 Special Exact Trigonometric Values Table (0° – 90°)", ["Angle", "sin θ", "cos θ", "tan θ"],
+        (data.trigValuesTable || []).map((r) => `<tr><td><strong>${richMath(r.deg)}</strong></td><td>${richMath(r.sin)}</td><td>${richMath(r.cos)}</td><td>${richMath(r.tan)}</td></tr>`).join(""));
+      extra += tbl("🎯 Trigonometric Equations — General Solutions (6)", ["Equation", "General Solution (n ∈ ℤ)", "#1 Trap"],
+        (data.trigEqnsTable || []).map((r) => `<tr><td><strong>${richMath(r.eq)}</strong></td><td>${richMath(r.sol)}</td><td class="c100-trap-td">${richMath(r.trap)}</td></tr>`).join(""));
       extra += tbl("📐 6 Inverse Trig Principal Value Branches", ["Function", "Domain", "Principal Range", "Negative / Symmetry"],
         (data.itfTable || []).map((r) => `<tr><td><strong>${richMath(r.fn)}</strong></td><td>${richMath(r.dom)}</td><td>${richMath(r.range)}</td><td>${richMath(r.sym)}</td></tr>`).join(""));
+      extra += tbl("〰️ 6 ITF Sawtooth Compositions (Period &amp; Sample Values)", ["Composition", "Range", "Period", "Quick Branch Examples"],
+        (data.itfSawtoothTable || []).map((r) => `<tr><td><strong>${richMath(r.fn)}</strong></td><td>${richMath(r.rng)}</td><td>${richMath(r.per)}</td><td class="c100-trap-td">${richMath(r.vals)}</td></tr>`).join(""));
     }
     if (code === "M8") {
       extra += tbl("🧮 9 Special Square Matrices Master Table", ["Matrix Type", "Definition", "det(A)", "Key Property / Trap"],
@@ -1396,7 +1611,7 @@
     }
 
     const trapKw = {
-      M1: ["domain", "log base", "wavy", "power set", "characteristic"], M2: ["itf", "tan"], M3: ["complex"], M8: ["matrix", "skew", "adjoint"],
+      M1: ["domain", "log base", "wavy", "power set", "characteristic", "gif", "fractional", "|f(x)|", "period"], M2: ["itf", "tan", "cancelling", "period"], M3: ["complex"], M8: ["matrix", "skew", "adjoint"],
       M9: ["variance"], M10: ["limit", "continuity"], M11: ["parametric"], M12: ["stationary"],
       M14: ["leibniz"], M15: ["auc"], M16: ["degree"], M17: ["parallel"], M19: ["hyperbola"], M21: ["3d"],
     }[code];

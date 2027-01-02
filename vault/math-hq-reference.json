@@ -2,7 +2,7 @@
   "meta": {
     "title": "Maths Master HQ Reference (JEE Main 2027)",
     "sourceNote": "Original synthesis of universal JEE Main Mathematics theorems, formulas, shortcuts, graphs, matrix/ITF/conic/integral rules & NTA traps covering all 21 in-syllabus chapters (Induction, SOT & Heights/Distances excluded).",
-    "updated": "2027-01-02 (merged Folfer: Resonance FOM-I Sets/Wavy/Logs)"
+    "updated": "2027-01-02 (all Trig, ITF, Functions & Graphs mastery pack)"
   },
   "chapters": [
     {
@@ -275,14 +275,49 @@
       "group": "Trigonometry & Inverse Trig (ITF)",
       "items": [
         {
-          "name": "Range of $a\\sin x + b\\cos x$",
-          "tex": "-\\sqrt{a^2+b^2} \\le a\\sin x + b\\cos x \\le \\sqrt{a^2+b^2}",
-          "note": "Used everywhere in domain/range & extrema"
+          "name": "Allied Angles & ASTC",
+          "tex": "\\sin(90^\\circ\\pm\\theta)=\\cos\\theta,\\; \\sin(180^\\circ-\\theta)=\\sin\\theta,\\; \\tan(270^\\circ-\\theta)=\\cot\\theta",
+          "note": "90°/270° flip cofunction; 180°/360° keep; sign from original quadrant (ASTC)"
+        },
+        {
+          "name": "Compound Angles (A ± B)",
+          "tex": "\\sin(A\\pm B)=\\sin A\\cos B\\pm\\cos A\\sin B,\\; \\tan(A\\pm B)=\\frac{\\tan A\\pm\\tan B}{1\\mp\\tan A\\tan B}",
+          "note": "Also sin(A+B)sin(A−B) = sin²A − sin²B = cos²B − cos²A"
+        },
+        {
+          "name": "C–D & Product-to-Sum",
+          "tex": "\\sin C+\\sin D=2\\sin\\frac{C+D}{2}\\cos\\frac{C-D}{2},\\; \\cos C-\\cos D=2\\sin\\frac{C+D}{2}\\sin\\frac{D-C}{2}",
+          "note": "Watch D−C order in cos C − cos D! 2 sin A cos B = sin(A+B)+sin(A−B)"
+        },
+        {
+          "name": "Double & Half Angles",
+          "tex": "\\cos 2\\theta=2\\cos^2\\theta-1=1-2\\sin^2\\theta=\\frac{1-\\tan^2\\theta}{1+\\tan^2\\theta},\\; \\sin 2\\theta=\\frac{2\\tan\\theta}{1+\\tan^2\\theta}",
+          "note": "Power reduction: 1−cos 2θ = 2 sin²θ; 1+cos 2θ = 2 cos²θ"
         },
         {
           "name": "Triple-Angle & Product Trick",
-          "tex": "\\sin\\theta\\sin(60^\\circ-\\theta)\\sin(60^\\circ+\\theta)=\\frac{1}{4}\\sin 3\\theta",
-          "note": "Same for cos (¼ cos 3θ); tan gives tan 3θ"
+          "tex": "\\sin 3\\theta=3s-4s^3,\\; \\cos 3\\theta=4c^3-3c,\\; \\sin\\theta\\sin(60^\\circ-\\theta)\\sin(60^\\circ+\\theta)=\\frac{1}{4}\\sin 3\\theta",
+          "note": "Same product gives ¼ cos 3θ for cos, and tan 3θ for tan!"
+        },
+        {
+          "name": "Range of $a\\sin x + b\\cos x + c$",
+          "tex": "c-\\sqrt{a^2+b^2} \\le a\\sin x + b\\cos x + c \\le c+\\sqrt{a^2+b^2}",
+          "note": "Also a tan²x + b cot²x ≥ 2√(ab) by AM–GM"
+        },
+        {
+          "name": "Telescoping Product & Sum",
+          "tex": "\\cos\\theta\\cos 2\\theta\\cdots\\cos(2^{n-1}\\theta)=\\frac{\\sin(2^n\\theta)}{2^n\\sin\\theta}",
+          "note": "Multiply & divide by 2 sin θ to collapse the chain!"
+        },
+        {
+          "name": "Conditional ($A+B+C=\\pi$)",
+          "tex": "\\tan A+\\tan B+\\tan C=\\tan A\\tan B\\tan C,\\; \\sum\\cot A\\cot B=1",
+          "note": "Also sin 2A + sin 2B + sin 2C = 4 sin A sin B sin C"
+        },
+        {
+          "name": "General Trig Equations",
+          "tex": "\\sin x=\\sin\\alpha\\Rightarrow n\\pi+(-1)^n\\alpha,\\; \\cos x=\\cos\\alpha\\Rightarrow 2n\\pi\\pm\\alpha,\\; \\tan x=\\tan\\alpha\\Rightarrow n\\pi+\\alpha",
+          "note": "Squares (sin²=sin², cos²=cos², tan²=tan²): ALWAYS nπ ± α"
         },
         {
           "name": "Complementary ITF Identities",
@@ -290,9 +325,14 @@
           "note": "Exact on each function's valid domain"
         },
         {
+          "name": "Negative Argument ITF Rules",
+          "tex": "\\sin^{-1}(-x)=-\\sin^{-1}x\\;(\\text{tan,csc too}) \\quad\\text{vs}\\quad \\cos^{-1}(-x)=\\pi-\\cos^{-1}x\\;(\\text{cot,sec too})",
+          "note": "Odd family [−π/2,π/2] vs π−shifted family [0,π]!"
+        },
+        {
           "name": "$\\tan^{-1}x + \\tan^{-1}y$ Cases",
-          "tex": "\\tan^{-1}\\frac{x+y}{1-xy}\\;(xy<1);\\quad +\\pi\\;(x,y>0,xy>1)",
-          "note": "Subtract π if x,y < 0 and xy > 1!"
+          "tex": "\\tan^{-1}\\frac{x+y}{1-xy}\\;(xy<1);\\; +\\pi\\;(x,y>0,xy>1);\\; -\\pi\\;(x,y<0,xy>1)",
+          "note": "When xy = 1 & x>0, sum is π/2 (if x<0, sum is −π/2)!"
         }
       ]
     },
@@ -756,6 +796,36 @@
       "topic": "Negative Log Characteristic",
       "trap": "Taking characteristic of $-2.3$ as $-2$ and mantissa as $-0.3$.",
       "fix": "Mantissa $m \\in [0,1)$ always! Write $-2.3 = -3 + 0.7 \\Rightarrow c = -3$, zeros $= |-3|-1 = 2$."
+    },
+    {
+      "topic": "GIF Negative Value",
+      "trap": "Writing $\\lfloor -2.3\\rfloor = -2$.",
+      "fix": "Floor moves **LEFT** on number line: $\\lfloor -2.3\\rfloor = -3$!"
+    },
+    {
+      "topic": "Fractional Part Negative",
+      "trap": "Writing $\\{-1.3\\} = -0.3$.",
+      "fix": "$\\{x\\} = x - \\lfloor x\\rfloor \\in [0,1)$ always: $-1.3 - (-2) = 0.7$!"
+    },
+    {
+      "topic": "$|f(x)|$ vs $f(|x|)$",
+      "trap": "Swapping which half gets deleted/reflected.",
+      "fix": "$|f(x)|$ bounces **below x-axis up**; $f(|x|)$ deletes **$x<0$** & mirrors $x\\ge 0$!"
+    },
+    {
+      "topic": "Cancelling $\\sin\\theta$ / $\\cos\\theta$",
+      "trap": "Dividing $\\sin 2x = \\sin x$ by $\\sin x$.",
+      "fix": "Loses roots $\\sin x = 0$! Factor: $\\sin x(2\\cos x - 1) = 0$."
+    },
+    {
+      "topic": "Period of $|\\sin x|+|\\cos x|$",
+      "trap": "Saying LCM($\\pi, \\pi$) $= \\pi$.",
+      "fix": "Complementary swap ($x\\to x+\\pi/2$) leaves sum unchanged $\\implies T = \\mathbf{\\pi/2}$!"
+    },
+    {
+      "topic": "Period of $\\sin^2 x$, $|\\sin x|$",
+      "trap": "Keeping period $2\\pi$ after squaring or modulus.",
+      "fix": "$T(\\sin^n x) = \\pi$ for **even** $n$, $2\\pi$ for **odd** $n$; $|\\sin x|$ has $T=\\pi$!"
     }
   ],
   "wavyAndLogs": [
@@ -810,6 +880,266 @@
       "form": "$\\log_{g(x)} f(x) \\le a$",
       "gt1": "$g(x) > 1$ and $0 < f(x) \\le g(x)^a$",
       "lt1": "$0 < g(x) < 1$ and $f(x) \\ge g(x)^a$"
+    }
+  ],
+  "trigValuesTable": [
+    {
+      "deg": "$0^\\circ$ ($0$)",
+      "sin": "$0$",
+      "cos": "$1$",
+      "tan": "$0$"
+    },
+    {
+      "deg": "$15^\\circ$ ($\\pi/12$)",
+      "sin": "$\\frac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      "cos": "$\\frac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      "tan": "$2-\\sqrt{3}$"
+    },
+    {
+      "deg": "$18^\\circ$ ($\\pi/10$)",
+      "sin": "$\\frac{\\sqrt{5}-1}{4}$",
+      "cos": "$\\frac{\\sqrt{10+2\\sqrt{5}}}{4}$",
+      "tan": "use sin/cos"
+    },
+    {
+      "deg": "$22.5^\\circ$ ($\\pi/8$)",
+      "sin": "$\\frac{\\sqrt{2-\\sqrt{2}}}{2}$",
+      "cos": "$\\frac{\\sqrt{2+\\sqrt{2}}}{2}$",
+      "tan": "$\\sqrt{2}-1$"
+    },
+    {
+      "deg": "$30^\\circ$ ($\\pi/6$)",
+      "sin": "$\\frac{1}{2}$",
+      "cos": "$\\frac{\\sqrt{3}}{2}$",
+      "tan": "$\\frac{1}{\\sqrt{3}}$"
+    },
+    {
+      "deg": "$36^\\circ$ ($\\pi/5$)",
+      "sin": "$\\frac{\\sqrt{10-2\\sqrt{5}}}{4}$",
+      "cos": "$\\frac{\\sqrt{5}+1}{4}$",
+      "tan": "use sin/cos"
+    },
+    {
+      "deg": "$45^\\circ$ ($\\pi/4$)",
+      "sin": "$\\frac{1}{\\sqrt{2}}$",
+      "cos": "$\\frac{1}{\\sqrt{2}}$",
+      "tan": "$1$"
+    },
+    {
+      "deg": "$60^\\circ$ ($\\pi/3$)",
+      "sin": "$\\frac{\\sqrt{3}}{2}$",
+      "cos": "$\\frac{1}{2}$",
+      "tan": "$\\sqrt{3}$"
+    },
+    {
+      "deg": "$75^\\circ$ ($5\\pi/12$)",
+      "sin": "$\\frac{\\sqrt{6}+\\sqrt{2}}{4}$",
+      "cos": "$\\frac{\\sqrt{6}-\\sqrt{2}}{4}$",
+      "tan": "$2+\\sqrt{3}$"
+    },
+    {
+      "deg": "$90^\\circ$ ($\\pi/2$)",
+      "sin": "$1$",
+      "cos": "$0$",
+      "tan": "undef. ($\\pm\\infty$)"
+    }
+  ],
+  "trigEqnsTable": [
+    {
+      "eq": "$\\sin x = 0$ · $\\cos x = 0$",
+      "sol": "$x = n\\pi$ · $x = (2n+1)\\frac{\\pi}{2}$",
+      "trap": "Check original denominator ($\\tan x, \\sec x, \\csc x$ undefined!)"
+    },
+    {
+      "eq": "$\\sin x = 1$ / $-1$",
+      "sol": "$2n\\pi + \\frac{\\pi}{2}$ / $2n\\pi - \\frac{\\pi}{2}$",
+      "trap": "Notice $4n\\pm 1$ times $\\pi/2$ (NOT $2n\\pm 1$)."
+    },
+    {
+      "eq": "$\\cos x = 1$ / $-1$",
+      "sol": "$2n\\pi$ / $(2n+1)\\pi$",
+      "trap": "Combined $\\cos x = \\pm 1$ gives $n\\pi$."
+    },
+    {
+      "eq": "$\\sin x = \\sin\\alpha$ · $\\cos x = \\cos\\alpha$",
+      "sol": "$n\\pi+(-1)^n\\alpha$ · $2n\\pi\\pm\\alpha$",
+      "trap": "Never cancel $\\sin x$ or $\\cos x$ — factor and set to 0!"
+    },
+    {
+      "eq": "$\\tan x = \\tan\\alpha$",
+      "sol": "$x = n\\pi + \\alpha$ ($\\alpha \\ne (2k+1)\\pi/2$)",
+      "trap": "If $\\tan$ blows up in original equation, discard extraneous roots."
+    },
+    {
+      "eq": "$\\sin^2 x=\\sin^2\\alpha$, $\\cos^2$, $\\tan^2$",
+      "sol": "$x = n\\pi \\pm \\alpha$ (all 3 identical!)",
+      "trap": "Squaring adds extraneous roots — plug back if solving linear eq!"
+    }
+  ],
+  "functionToolkitTable": [
+    {
+      "fn": "Quadratic $x^2$",
+      "dom": "$\\mathbb{R}$",
+      "rng": "$[0,\\infty)$",
+      "sym": "Even · non-per.",
+      "trap": "Not 1-1 on $\\mathbb{R}$; invertible on $[0,\\infty)$."
+    },
+    {
+      "fn": "Cubic $x^3$",
+      "dom": "$\\mathbb{R}$",
+      "rng": "$\\mathbb{R}$",
+      "sym": "Odd · bijective",
+      "trap": "$f'(0)=0$ is an inflection point, NOT extremum!"
+    },
+    {
+      "fn": "Modulus $|x|$",
+      "dom": "$\\mathbb{R}$",
+      "rng": "$[0,\\infty)$",
+      "sym": "Even · cont.",
+      "trap": "NOT differentiable at $x=0$ (sharp V kink!)."
+    },
+    {
+      "fn": "Signum $\\text{sgn}(x)$",
+      "dom": "$\\mathbb{R}$",
+      "rng": "$\\{-1,0,1\\}$",
+      "sym": "Odd · jump at 0",
+      "trap": "$\\text{sgn}(x)=|x|/x$ for $x\\ne 0$, and $0$ at $x=0$."
+    },
+    {
+      "fn": "GIF $\\lfloor x \\rfloor$ / $[x]$",
+      "dom": "$\\mathbb{R}$",
+      "rng": "$\\mathbb{Z}$",
+      "sym": "Neither · disc. $\\mathbb{Z}$",
+      "trap": "$\\lfloor -2.3\\rfloor = -3$ (left integer, NOT $-2$!)."
+    },
+    {
+      "fn": "Fractional $\\{x\\}=x-[x]$",
+      "dom": "$\\mathbb{R}$",
+      "rng": "$[0,1)$",
+      "sym": "Period $T = 1$",
+      "trap": "$\\{-1.3\\} = -1.3-(-2) = 0.7$ (ALWAYS $\\ge 0$!)."
+    },
+    {
+      "fn": "Exponential $a^x$",
+      "dom": "$\\mathbb{R}$",
+      "rng": "$(0,\\infty)$",
+      "sym": "Bijective ($a>0,a\\ne 1$)",
+      "trap": "$a>1$ strictly ↑; $0<a<1$ strictly ↓ (passes $(0,1)$)."
+    },
+    {
+      "fn": "Logarithm $\\log_a x$",
+      "dom": "$(0,\\infty)$",
+      "rng": "$\\mathbb{R}$",
+      "sym": "Mirror of $a^x$ in $y=x$",
+      "trap": "Passes $(1,0)$; base $0<a<1$ **flips** inequalities!"
+    },
+    {
+      "fn": "Reciprocal $1/x$",
+      "dom": "$\\mathbb{R}-\\{0\\}$",
+      "rng": "$\\mathbb{R}-\\{0\\}$",
+      "sym": "Odd · rect. hyp.",
+      "trap": "Strictly ↓ on $(-\\infty,0)$ & $(0,\\infty)$ separately, NOT overall!"
+    },
+    {
+      "fn": "Root $\\sqrt{x}$",
+      "dom": "$[0,\\infty)$",
+      "rng": "$[0,\\infty)$",
+      "sym": "Strictly ↑",
+      "trap": "$\\sqrt{x^2} = |x|$ (NEVER just $x$!)."
+    },
+    {
+      "fn": "AM–GM $x + 1/x$",
+      "dom": "$\\mathbb{R}-\\{0\\}$",
+      "rng": "$(-\\infty,-2]\\cup[2,\\infty)$",
+      "sym": "Odd · gap $(-2,2)$",
+      "trap": "Min $=2$ at $x=1$ ($x>0$); Max $=-2$ at $x=-1$ ($x<0$)."
+    },
+    {
+      "fn": "Sinc $\\frac{\\sin x}{x}$",
+      "dom": "$\\mathbb{R}-\\{0\\}$",
+      "rng": "$\\approx(-0.22,1)$",
+      "sym": "Even · hole at $0$",
+      "trap": "$\\lim_{x\\to 0}\\frac{\\sin x}{x}=1$, yet **always $<1$** for $x\\ne 0$!"
+    }
+  ],
+  "graphTransformRules": [
+    {
+      "tx": "$y = f(x) \\pm k$",
+      "act": "Shift graph **UP** ($+$) or **DOWN** ($-$) by $k$ units",
+      "trap": "Changes range only; domain unchanged."
+    },
+    {
+      "tx": "$y = f(x \\pm h)$",
+      "act": "Shift graph **LEFT** ($+$) or **RIGHT** ($-$) by $h$ units",
+      "trap": "$f(x-2)$ moves **RIGHT** by 2 (solve $x-2=0$)."
+    },
+    {
+      "tx": "$y = a\\,f(x)$ ($a>0$)",
+      "act": "Vertical stretch ($a>1$) or compress ($0<a<1$)",
+      "trap": "Scale range by $a$; x-intercepts stay fixed!"
+    },
+    {
+      "tx": "$y = f(bx)$ ($b>0$)",
+      "act": "Horizontal **compress** by $1/b$ ($b>1$) · Period becomes $T/|b|$",
+      "trap": "$f(2x)$ is **HALF** as wide (not double!)."
+    },
+    {
+      "tx": "$y = -f(x)$ vs $f(-x)$",
+      "act": "$-f(x)$ flips across **x-axis**; $f(-x)$ flips across **y-axis**",
+      "trap": "Even: $f(-x)=f(x)$ (y-sym); Odd: $f(-x)=-f(x)$ (origin)."
+    },
+    {
+      "tx": "$y = |f(x)|$",
+      "act": "Keep portion **above** x-axis; **bounce/reflect** negative part upward",
+      "trap": "Creates sharp non-differentiable kinks at simple zeros!"
+    },
+    {
+      "tx": "$y = f(|x|)$",
+      "act": "**Delete** left of y-axis ($x<0$); mirror right side ($x\\ge 0$) to left",
+      "trap": "Always becomes **even**; kink possible at $x=0$ if $f'(0^+)\\ne 0$."
+    },
+    {
+      "tx": "$|y| = f(x)$",
+      "act": "Keep only where $f(x)\\ge 0$; mirror top half across **x-axis**",
+      "trap": "Symmetric about x-axis (relation, NOT a single-valued fxn!)."
+    }
+  ],
+  "itfSawtoothTable": [
+    {
+      "fn": "$\\sin^{-1}(\\sin x)$",
+      "rng": "$[-\\pi/2,\\pi/2]$",
+      "per": "$2\\pi$",
+      "vals": "$x=3\\to\\pi-3,\\; x=4\\to\\pi-4$"
+    },
+    {
+      "fn": "$\\cos^{-1}(\\cos x)$",
+      "rng": "$[0,\\pi]$",
+      "per": "$2\\pi$",
+      "vals": "$x=4\\to 2\\pi-4,\\; x=7\\to 7-2\\pi$"
+    },
+    {
+      "fn": "$\\tan^{-1}(\\tan x)$",
+      "rng": "$(-\\pi/2,\\pi/2)$",
+      "per": "$\\pi$",
+      "vals": "Jumps at $(2k+1)\\pi/2$; $x=2\\to 2-\\pi$"
+    },
+    {
+      "fn": "$\\cot^{-1}(\\cot x)$",
+      "rng": "$(0,\\pi)$",
+      "per": "$\\pi$",
+      "vals": "Jumps at $k\\pi$; $x=4\\to 4-\\pi$"
+    },
+    {
+      "fn": "$\\sec^{-1}(\\sec x)$",
+      "rng": "$[0,\\pi]-\\{\\pi/2\\}$",
+      "per": "$2\\pi$",
+      "vals": "Same sawtooth as $\\cos^{-1}\\cos$ minus holes"
+    },
+    {
+      "fn": "$\\csc^{-1}(\\csc x)$",
+      "rng": "$[-\\pi/2,\\pi/2]-\\{0\\}$",
+      "per": "$2\\pi$",
+      "vals": "Same sawtooth as $\\sin^{-1}\\sin$ minus holes"
     }
   ]
 }

@@ -36,31 +36,95 @@
     },
 
     grapher: {
-      title: "Function Transformations (Ghost vs Live)",
-      summary: "Compare dashed parent f(x) against live a·f(x − h) + k — watch stretching, flipping, and shifting directly.",
+      title: "All Functions & Graph Transformations (Ghost vs Live)",
+      summary: "Pick any of 12 JEE parent functions and toggle |f(x)|, f(|x|), |y| = f(x) or a·f(bx − h) + k — dashed parent vs live result!",
       animated: false,
-      modes: [{ id: "fn", label: "Parent f(x)", value: "abs", options: [["abs", "|x|"], ["sq", "x²"], ["sin", "sin x"], ["exp", "eˣ"], ["gif", "⌊x⌋"]] }],
+      modes: [
+        { id: "fn", label: "Parent f(x)", value: "abs", options: [
+          ["abs", "|x|"], ["sq", "x²"], ["cube", "x³"], ["sin", "sin x"], ["cos", "cos x"], ["tan", "tan x"],
+          ["exp", "eˣ"], ["ln", "ln x"], ["gif", "⌊x⌋"], ["frac", "{x}"], ["sgn", "sgn(x)"], ["inv", "1/x"],
+        ]},
+        { id: "tx", label: "Transform", value: "lin", options: [
+          ["lin", "a·f(bx−h)+k"], ["absf", "|f(x)|"], ["fabs", "f(|x|)"], ["absy", "|y| = f(x)"],
+        ]},
+      ],
       sliders: [
         { id: "a", label: "Scale a", min: -2, max: 3, step: 0.25, value: 1, dec: 2 },
+        { id: "b", label: "Freq b", min: 0.5, max: 3, step: 0.25, value: 1, dec: 2 },
         { id: "h", label: "Shift h", min: -3, max: 3, step: 0.5, value: 0, dec: 1 },
         { id: "k", label: "Shift k", min: -3, max: 3, step: 0.5, value: 0, dec: 1 },
       ],
-      tip: "Inside f(x − h), <b>h &gt; 0 moves RIGHT</b> (to hit the same input, x must be h bigger!). Negative <b>a</b> flips across the x-axis.",
+      tip: "Inside f(bx − h), <b>h &gt; 0 moves RIGHT</b> and <b>b &gt; 1 compresses X by 1/b</b>. <b>|f(x)|</b> bounces negative values UP; <b>f(|x|)</b> deletes x&lt;0 &amp; mirrors R→L; <b>|y|=f(x)</b> keeps f(x)≥0 &amp; mirrors ↓!",
       render(ctx, { w, h: H, P }, st) {
-        const { fn, a, h, k } = st.params;
-        const base = { abs: Math.abs, sq: (x) => x * x, sin: Math.sin, exp: Math.exp, gif: Math.floor }[fn];
+        const { fn, tx, a, b, h, k } = st.params;
+        const base = {
+          abs: Math.abs,
+          sq: (x) => x * x,
+          cube: (x) => x * x * x,
+          sin: Math.sin,
+          cos: Math.cos,
+          tan: (x) => (Math.abs(Math.cos(x)) < 0.08 ? NaN : Math.tan(x)),
+          exp: Math.exp,
+          ln: (x) => (x > 0.02 ? Math.log(x) : NaN),
+          gif: Math.floor,
+          frac: (x) => x - Math.floor(x),
+          sgn: (x) => (Math.abs(x) < 0.05 ? NaN : x > 0 ? 1 : -1),
+          inv: (x) => (Math.abs(x) < 0.08 ? NaN : 1 / x),
+        }[fn] || Math.abs;
+        const linFn = (x) => a * base(b * x - h) + k;
         const plt = plotArea(ctx, { w, h: H }, -5, 5, -4.5, 4.5, P).grid(1, 1).axes("x", "y", 1, 1);
-        plt.plot(base, P.soft, 1.6, -5, 5, 220, [4, 4]);
-        plt.plot((x) => a * base(x - h) + k, P.primary, 3, -5, 5, 260);
-        if (fn === "abs" || fn === "sq") {
-          draw.arrow(ctx, plt.px(0), plt.py(0), plt.px(h), plt.py(k), P.warm, 1.8);
-          plt.dot(h, k, P.warm, 5.5, `(${h}, ${k})`, P);
+
+        const plotSafe = (func, col, lw, dash = null) => {
+          const steps = 420, xMin = -5, xMax = 5;
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = lw;
+          if (dash) ctx.setLineDash(dash);
+          ctx.beginPath();
+          let started = false, prevY = NaN;
+          for (let i = 0; i <= steps; i++) {
+            const x = xMin + (xMax - xMin) * (i / steps);
+            const y = func(x);
+            if (!Number.isFinite(y) || Math.abs(y) > 8.5 || (started && Math.abs(y - prevY) > (fn === "gif" || fn === "frac" || fn === "sgn" ? 0.65 : 3.2))) {
+              started = false;
+              prevY = NaN;
+              continue;
+            }
+            const px = plt.px(x), py = plt.py(y);
+            if (!started) { ctx.moveTo(px, py); started = true; }
+            else { ctx.lineTo(px, py); }
+            prevY = y;
+          }
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        plotSafe(base, P.soft, 1.6, [4, 4]);
+        if (tx === "absf") {
+          plotSafe((x) => Math.abs(linFn(x)), P.green, 3);
+        } else if (tx === "fabs") {
+          plotSafe((x) => linFn(Math.abs(x)), P.warm, 3);
+        } else if (tx === "absy") {
+          plotSafe((x) => { const v = linFn(x); return v >= 0 ? v : NaN; }, P.violet, 3);
+          plotSafe((x) => { const v = linFn(x); return v >= 0 ? -v : NaN; }, P.violet, 3);
+        } else {
+          plotSafe(linFn, P.primary, 3);
         }
-        st.memo = { fn, a, h, k };
+        if ((fn === "abs" || fn === "sq") && tx === "lin") {
+          const vx = h / Math.max(0.25, b);
+          draw.arrow(ctx, plt.px(0), plt.py(0), plt.px(vx), plt.py(k), P.warm, 1.8);
+          plt.dot(vx, k, P.warm, 5.5, `(${fmtNum(vx, 1)}, ${fmtNum(k, 1)})`, P);
+        }
+        st.memo = { fn, tx, a, b, h, k };
       },
       readout(st) {
         const m = st.memo;
-        return { formula: `y = <b>${fmtNum(m.a, 2)}</b>·f(x − (${fmtNum(m.h, 1)})) + (${fmtNum(m.k, 1)})` };
+        const inner = `${fmtNum(m.a, 2)}·f(${fmtNum(m.b, 2)}x − ${fmtNum(m.h, 1)}) + ${fmtNum(m.k, 1)}`;
+        const lbl = m.tx === "absf" ? `y = | ${inner} |`
+          : m.tx === "fabs" ? `y = f(|x|) transformed`
+          : m.tx === "absy" ? `|y| = ${inner}  (exists only where RHS ≥ 0)`
+          : `y = ${inner}`;
+        return { formula: `<b>${lbl}</b>` };
       },
     },
 
