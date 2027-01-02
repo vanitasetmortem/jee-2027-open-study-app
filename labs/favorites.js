@@ -778,41 +778,68 @@
 
     orgtests: {
       fav: true,
-      title: "Organic Distinction Tests (Live Test Tubes)",
-      summary: "Pick any favourite JEE Main reagent and inspect 4 test tubes side-by-side — silver mirror, yellow ppt, red Cu₂O, violet colour, or turbidity!",
+      title: "Organic Compound Analysis (12 Live Test-Tube Panels)",
+      summary: "Full 11th & 12th CBSE + JEE organic qualitative tests side-by-side: Lassaigne SFE, Victor–Meyer (R-B-C), Hinsberg (1°/2°/3°), Tollens', Fehling's, Iodoform, Azo Dye & Biomolecules!",
       animated: false,
-      modes: [{ id: "test", label: "Reagent", value: "tollens", options: [
+      modes: [{ id: "test", label: "Test", value: "tollens", options: [
         ["tollens", "Tollens"], ["fehling", "Fehling"], ["iodoform", "Iodoform"],
-        ["lucas", "Lucas"], ["fecl3", "Neutral FeCl₃"], ["carbyl", "Carbylamine"],
+        ["lucas", "Lucas"], ["victormeyer", "Victor–Meyer"], ["fecl3", "FeCl₃"],
+        ["carbyl", "Carbylamine"], ["hinsberg", "Hinsberg"], ["lassaigne", "Lassaigne"],
+        ["dnp_acid", "DNP / NaHCO₃"], ["azo_unsat", "Azo / Br₂"], ["biomol", "Carbs / Prot."],
       ]}],
       presets: [
-        { label: "Tollens (Ag Mirror)", set: { test: "tollens" } },
-        { label: "Iodoform (CHI₃)", set: { test: "iodoform" } },
-        { label: "Lucas (3°/2°/1°)", set: { test: "lucas" } },
-        { label: "Carbylamine (1°)", set: { test: "carbyl" } },
+        { label: "Lassaigne SFE", set: { test: "lassaigne" } },
+        { label: "Victor–Meyer (R-B-C)", set: { test: "victormeyer" } },
+        { label: "Hinsberg (1°/2°/3°)", set: { test: "hinsberg" } },
+        { label: "Carbs & Proteins", set: { test: "biomol" } },
       ],
-      tip: "<b>Classic Organic Trap:</b> <b>Benzaldehyde</b> gives <b>+Tollens</b> but <b>−Fehling</b>! <b>Formic acid (HCOOH)</b> gives <b>+Tollens</b>! <b>2-Pentanone</b> gives <b>+Iodoform</b>, <b>3-Pentanone</b> does NOT.",
+      tip: "<b>Classic Traps:</b> <b>PhCHO</b> passes Tollens' but <b>fails Fehling's</b> · <b>HCOOH</b> passes Tollens' · <b>Excess Na</b> splits NaSCN → NaCN + Na₂S in Lassaigne · <b>Picric acid</b> passes NaHCO₃ · <b>Biuret</b> needs ≥2 peptide bonds!",
       render(ctx, { w, h, P }, st) {
         const data = {
-          tollens:  { r: "Ag(NH₃)₂⁺ (OH⁻)", tubes: [["Propanal", "#d1d5db", "Ag mirror ✓"], ["Acetone", "rgba(148,163,184,0.2)", "No reaction"], ["PhCHO", "#d1d5db", "Ag mirror ✓"], ["HCOOH*", "#d1d5db", "Ag mirror ✓"]] },
-          fehling:  { r: "Cu²⁺ tartrate (Δ)", tubes: [["Propanal", "#b91c1c", "Red Cu₂O ✓"], ["Acetone", "#0284c7", "Stays blue"], ["PhCHO*", "#0284c7", "NO! (trap)"], ["Glucose", "#b91c1c", "Red Cu₂O ✓"]] },
-          iodoform: { r: "I₂ + NaOH (Δ)", tubes: [["Ethanol", "#eab308", "Yellow ppt ✓"], ["Acetone", "#eab308", "Yellow ppt ✓"], ["3-Pentanone", "rgba(148,163,184,0.2)", "No ppt"], ["2-Propanol", "#eab308", "Yellow ppt ✓"]] },
-          lucas:    { r: "conc. HCl + ZnCl₂", tubes: [["1° Alcohol", "rgba(148,163,184,0.2)", "No cloud (RT)"], ["2° Alcohol", "rgba(226,232,240,0.6)", "Cloud ~5 min"], ["3° Alcohol", "#f8fafc", "Instant ppt ✓"], ["Benzyl OH", "#f8fafc", "Fast cloud ✓"]] },
-          fecl3:    { r: "Neutral FeCl₃", tubes: [["Phenol", "#7e22ce", "Violet ✓"], ["Ethanol", "rgba(234,179,8,0.25)", "No colour"], ["Salicylic", "#7e22ce", "Violet ✓"], ["Benzoic", "rgba(234,179,8,0.25)", "Buff ppt"]] },
-          carbyl:   { r: "CHCl₃ + KOH (Δ)", tubes: [["1° Amine", "#15803d", "Foul RNC ✓"], ["Aniline", "#15803d", "Foul PhNC ✓"], ["2° Amine", "rgba(148,163,184,0.2)", "No reaction"], ["3° Amine", "rgba(148,163,184,0.2)", "No reaction"]] },
-        }[st.params.test];
-        draw.label(ctx, `Reagent: ${data.r}`, w / 2, 28, P.ink, 12, "center", "800");
-        const cw = (w - 60) / 4;
-        data.tubes.forEach(([name, col, res], i) => {
-          const cx = 30 + i * cw + cw / 2;
-          draw.rect(ctx, cx, h * 0.48, 52, 134, P.bgAlt, P.axis, 24);
-          draw.rect(ctx, cx, h * 0.56, 44, 68, col, P.soft, 14);
-          draw.label(ctx, name, cx, h * 0.19, P.ink, 10.5, "center", "700");
-          draw.pill(ctx, res, cx, h - 18, P, res.includes("✓") ? P.green : P.muted, "center");
-        });
-        st.memo = { r: data.r };
+          tollens:     { r: "Ag(NH₃)₂⁺ (OH⁻)", note: "PhCHO & HCOOH both pass Tollens'; ordinary ketones fail!", tubes: [["Propanal", "#d1d5db", "Ag mirror ✓"], ["Acetone", "rgba(148,163,184,0.22)", "No rxn"], ["PhCHO*", "#d1d5db", "Ag mirror ✓"], ["HCOOH*", "#d1d5db", "Ag mirror ✓"]] },
+          fehling:     { r: "Cu²⁺ tartrate (Δ)", note: "Aliphatic –CHO & glucose pass; benzaldehyde (PhCHO) FAILS!", tubes: [["Propanal", "#b91c1c", "Red Cu₂O ✓"], ["Acetone", "#0284c7", "Stays blue"], ["PhCHO*", "#0284c7", "NO! (trap)"], ["Glucose", "#b91c1c", "Red Cu₂O ✓"]] },
+          iodoform:    { r: "I₂ + NaOH (Δ)", note: "Needs CH₃CO– or CH₃CH(OH)–; methanol & 3-pentanone fail!", tubes: [["Ethanol", "#eab308", "Yel CHI₃ ✓"], ["Acetone", "#eab308", "Yel CHI₃ ✓"], ["3-Pentanone", "rgba(148,163,184,0.22)", "No ppt"], ["2-Propanol", "#eab308", "Yel CHI₃ ✓"]] },
+          lucas:       { r: "conc. HCl + ZnCl₂", note: "Carbocation rate: 3°/allyl/benzyl instant · 2° ~5 min · 1° none!", tubes: [["1° Alcohol", "rgba(148,163,184,0.22)", "No cloud"], ["2° Alcohol", "rgba(226,232,240,0.62)", "Cloud ~5m"], ["3° Alcohol", "#f8fafc", "Instant ✓"], ["Benzyl OH", "#f8fafc", "Fast ✓"]] },
+          victormeyer: { r: "P/I₂ → AgNO₂ → HNO₂ → KOH", note: "R–B–C mnemonic: 1° Red · 2° Blue · 3° Colourless!", tubes: [["1° Alcohol", "#dc2626", "Blood-Red ✓"], ["2° Alcohol", "#2563eb", "Deep Blue ✓"], ["3° Alcohol", "rgba(148,163,184,0.22)", "Colourless"], ["Isopropyl", "#2563eb", "Blue (2°) ✓"]] },
+          fecl3:       { r: "Neutral FeCl₃", note: "Phenols & enols give violet/blue; benzoic acid gives buff ppt!", tubes: [["Phenol", "#7e22ce", "Violet ✓"], ["Ethanol", "rgba(234,179,8,0.25)", "No colour"], ["Salicylic", "#7e22ce", "Violet ✓"], ["Benzoic", "#d6d3d1", "Buff ppt"]] },
+          carbyl:      { r: "CHCl₃ + alc. KOH (Δ)", note: "ONLY 1° amines (aliphatic & aromatic) make foul isocyanide!", tubes: [["1° Amine", "#15803d", "Foul RNC ✓"], ["Aniline", "#15803d", "Foul PhNC ✓"], ["2° Amine", "rgba(148,163,184,0.22)", "No rxn"], ["3° Amine", "rgba(148,163,184,0.22)", "No rxn"]] },
+          hinsberg:    { r: "PhSO₂Cl + aq. KOH", note: "1° sulphonamide has acidic N–H → dissolves in KOH!", tubes: [["1° Amine", "#16a34a", "Sol. KOH ✓"], ["2° Amine", "#e2e8f0", "Insol. ppt"], ["3° Amine", "rgba(148,163,184,0.22)", "No rxn"], ["Aniline", "#16a34a", "Sol. KOH ✓"]] },
+          lassaigne:   { r: "Na Fusion Extract (SFE)", note: "Boil w/ conc. HNO₃ before AgNO₃ to expel HCN & H₂S!", tubes: [["N (NaCN)", "#1d4ed8", "Prus. Blue ✓"], ["S (Na₂S)", "#7c3aed", "Violet ✓"], ["N+S (SCN)", "#b91c1c", "Blood-Red ✓"], ["Cl/Br/I", "#facc15", "W/P/Y AgX ✓"]] },
+          dnp_acid:    { r: "2,4-DNP & NaHCO₃", note: "Picric acid (2,4,6-TNP) passes NaHCO₃ despite being a phenol!", tubes: [["Ald/Ketone", "#ea580c", "DNP Org ✓"], ["–COOH", "#38bdf8", "CO₂ Fizz ✓"], ["Phenol", "rgba(148,163,184,0.22)", "No NaHCO₃"], ["Picric*", "#38bdf8", "CO₂ Fizz ✓"]] },
+          azo_unsat:   { r: "Br₂/H₂O & Diazo Couple", note: "Azo scarlet dye (0–5°C β-naphthol) works for aromatic 1° only!", tubes: [["Aniline*", "#ef4444", "Azo Red ✓"], ["Phenol", "#f8fafc", "White TBP ✓"], ["Alkene", "rgba(226,232,240,0.4)", "Br₂ Clear ✓"], ["Benzene", "#ea580c", "Stays Org"]] },
+          biomol:      { r: "Carbs & Proteins (12th)", note: "Free amino acids & dipeptides (1 bond) FAIL Biuret test!", tubes: [["Molisch", "#9333ea", "Violet Ring ✓"], ["Seliwanoff", "#dc2626", "Cherry Ket ✓"], ["Biuret", "#7e22ce", "Violet ≥2 ✓"], ["Xanthoprot.", "#eab308", "Yellow Tyr ✓"]] },
+        }[st.params.test] || null;
+        if (!data) return;
+        const compact = w < 480;
+        draw.label(ctx, `Reagent: ${data.r}`, w / 2, compact ? 18 : 24, P.ink, compact ? 10.6 : 12, "center", "800");
+        if (compact) {
+          // 2x2 responsive tube grid — zero horizontal collision on 390px phones!
+          const padX = 12, gapX = 10, gapY = 8, topY = 30;
+          const cw = (w - padX * 2 - gapX) / 2;
+          const ch = (h - topY - 12 - gapY) / 2;
+          data.tubes.forEach(([name, col, res], i) => {
+            const c = i % 2, r = Math.floor(i / 2);
+            const cx = padX + c * (cw + gapX) + cw / 2;
+            const cy = topY + r * (ch + gapY) + ch / 2;
+            draw.rect(ctx, cx, cy, cw, ch, P.bgAlt, P.axis, 10);
+            draw.rect(ctx, cx - cw / 2 + 24, cy + 2, 24, Math.min(54, ch - 26), P.bg, P.axis, 10);
+            draw.rect(ctx, cx - cw / 2 + 24, cy + 12, 18, Math.min(28, ch * 0.34), col, P.soft, 6);
+            draw.label(ctx, name, cx - cw / 2 + 44, cy - 8, P.ink, 9.8, "left", "800");
+            draw.label(ctx, res, cx - cw / 2 + 44, cy + 10, res.includes("✓") ? P.green : P.muted, 8.9, "left", "700");
+          });
+        } else {
+          const cw = (w - 60) / 4;
+          data.tubes.forEach(([name, col, res], i) => {
+            const cx = 30 + i * cw + cw / 2;
+            draw.rect(ctx, cx, h * 0.48, 52, 128, P.bgAlt, P.axis, 24);
+            draw.rect(ctx, cx, h * 0.56, 44, 62, col, P.soft, 14);
+            draw.label(ctx, name, cx, h * 0.19, P.ink, 10.5, "center", "700");
+            draw.pill(ctx, res, cx, h - 18, P, res.includes("✓") ? P.green : P.muted, "center");
+          });
+        }
+        st.memo = { r: data.r, note: data.note };
       },
-      readout(st) { return { formula: `<b>${st.memo.r}</b> — memorize the starred traps (<b>PhCHO</b> fails Fehling; <b>HCOOH</b> passes Tollens)!` }; },
+      readout(st) { return { formula: `<b>${st.memo.r}</b> — ${st.memo.note}` }; },
     },
 
     vant: {

@@ -288,7 +288,7 @@
     const cw = (w - 32) / grps.length;
     return `<div class="c100-svg-box">
       <div class="c100-svg-head">
-        <strong>🎨 Cation Group I–V Sequential Reagent Tree &amp; Precipitate Colours</strong>
+        <strong>🎨 Cation Group 0–VI Sequential Reagent Tree &amp; Precipitate Colours</strong>
         <button type="button" class="c100-btn" data-c100-jump-lab="saltanalysis">Open Salt &amp; Flame Lab →</button>
       </div>
       <svg viewBox="0 0 ${w} ${h}" class="c100-chart-svg" role="img" aria-label="Cation salt analysis reagent flow tree">
@@ -307,7 +307,7 @@
             <text x="${x}" y="157" text-anchor="middle" font-size="8.6" font-weight="700" fill="var(--chem)">${gr.tip}</text>
           </g>`;
         }).join("")}
-        <text x="${w / 2}" y="185" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--ink-muted)">K₄[Fe(CN)₆] Quick Bar:  Fe³⁺ Prussian Blue  ·  Cu²⁺ Chocolate Brown  ·  Cd²⁺ Bluish-White  ·  Co²⁺ Green  ·  Zn²⁺/Ca²⁺/Mn²⁺/Ag⁺ White</text>
+        <text x="${w / 2}" y="185" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--ink-muted)">Grp 0: NH₄⁺ (NaOH/Nessler's brown)  ·  Grp VI: Mg²⁺ (Na₂HPO₄ white / Magneson blue)  ·  K₄[Fe(CN)₆]: Fe³⁺ Blue · Cu²⁺ Brown · Zn²⁺ White</text>
       </svg>
     </div>`;
   }
@@ -1112,19 +1112,177 @@
     </div>`;
   }
 
+  function svgSaltDryAndBeadAtlas() {
+    const flames = [
+      ["Li⁺/Sr²⁺", "#dc2626", "Crimson"],
+      ["Na⁺", "#f59e0b", "Golden Yel"],
+      ["K⁺", "#a855f7", "Lilac*"],
+      ["Ca²⁺", "#ea580c", "Brick Red"],
+      ["Ba²⁺", "#22c55e", "Apple Grn"],
+      ["Cu²⁺", "#06b6d4", "Blue-Grn"],
+      ["Be/Mg", "#64748b", "NO Colour"],
+    ];
+    const beads = [
+      ["Cu²⁺", "#2563eb", "Blue", "#dc2626", "Red"],
+      ["Fe", "#eab308", "Yel", "#16a34a", "Bottle G"],
+      ["Co²⁺", "#1d4ed8", "Deep B", "#1d4ed8", "Deep B"],
+      ["Ni²⁺", "#92400e", "Brown", "#64748b", "Grey"],
+      ["Mn²⁺", "#9333ea", "Violet", "#e2e8f0", "Clear"],
+      ["Cr³⁺", "#15803d", "Green", "#15803d", "Green"],
+    ];
+    const solids = [
+      ["Cu²⁺", "#0284c7", "Blue"],
+      ["Ni²⁺", "#16a34a", "Bright G"],
+      ["Fe²⁺", "#86efac", "Pale G"],
+      ["Fe³⁺", "#b45309", "Brn-Yel"],
+      ["Co²⁺", "#ec4899", "Pink"],
+      ["Mn²⁺", "#fbcfe8", "Pale Pk"],
+      ["Cr³⁺", "#14532d", "Dark G"],
+    ];
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🔥 Preliminary Dry Tests: Flame Colours, Borax Bead, Co(NO₃)₂ Ash &amp; Solid Salt Colours</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="saltanalysis">Open Flame &amp; Bead Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 222" class="c100-chart-svg" role="img" aria-label="Flame test colours, borax bead oxidising and reducing colours, cobalt nitrate ash test, and dry solid salt colours">
+        <rect x="14" y="12" width="470" height="84" rx="11" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="28" y="30" font-size="10.2" font-weight="800" fill="var(--ink)">A. Bunsen Flame Test (Pt wire + conc. HCl · *K⁺ via blue cobalt glass)</text>
+        ${flames.map(([ion, col, lbl], i) => {
+          const cx = 52 + i * 64;
+          return `<g>
+            <path d="M ${cx - 10} 68 Q ${cx - 12} 50 ${cx} 38 Q ${cx + 12} 50 ${cx + 10} 68 Z" fill="${col}" opacity="${ion === "Be/Mg" ? "0.28" : "0.92"}"/>
+            <text x="${cx}" y="79" text-anchor="middle" font-size="8.6" font-weight="800" fill="var(--ink)">${ion}</text>
+            <text x="${cx}" y="90" text-anchor="middle" font-size="7.6" fill="var(--ink-secondary)">${lbl}</text>
+          </g>`;
+        }).join("")}
+
+        <rect x="14" y="106" width="470" height="72" rx="11" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="28" y="124" font-size="10.2" font-weight="800" fill="var(--ink)">B. Solid Salt Colours (Dry Preliminary Check) · Charcoal Ash (Co(NO₃)₂)</text>
+        ${solids.map(([ion, col, lbl], i) => {
+          const x = 28 + i * 63;
+          return `<g>
+            <rect x="${x}" y="132" width="55" height="22" rx="6" fill="${col}" stroke="var(--border-strong)" stroke-width="0.9"/>
+            <text x="${x + 27.5}" y="146" text-anchor="middle" font-size="8.4" font-weight="800" fill="${["#86efac","#fbcfe8"].includes(col) ? "#0f172a" : "#ffffff"}">${ion}</text>
+            <text x="${x + 27.5}" y="167" text-anchor="middle" font-size="7.6" fill="var(--ink-secondary)">${lbl}</text>
+          </g>`;
+        }).join("")}
+
+        <rect x="498" y="12" width="308" height="166" rx="11" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="512" y="30" font-size="10.2" font-weight="800" fill="var(--ink)">C. Borax Bead (Cold): Ox vs Red Flame</text>
+        <text x="615" y="45" text-anchor="middle" font-size="7.8" font-weight="800" fill="#2563eb">OXIDISING</text>
+        <text x="735" y="45" text-anchor="middle" font-size="7.8" font-weight="800" fill="var(--ink-muted)">REDUCING</text>
+        ${beads.map(([ion, c1, n1, c2, n2], i) => {
+          const y = 62 + i * 19;
+          return `<g>
+            <text x="514" y="${y + 3}" font-size="8.8" font-weight="800" fill="var(--ink)">${ion}</text>
+            <circle cx="585" cy="${y}" r="6.5" fill="${c1}" stroke="var(--border-strong)" stroke-width="1"/>
+            <text x="597" y="${y + 3}" font-size="8.2" font-weight="700" fill="var(--ink-secondary)">${n1}</text>
+            <circle cx="702" cy="${y}" r="6.5" fill="${c2}" stroke="var(--border-strong)" stroke-width="1"/>
+            <text x="714" y="${y + 3}" font-size="8.2" font-weight="700" fill="var(--ink-secondary)">${n2}</text>
+          </g>`;
+        }).join("")}
+
+        <rect x="14" y="186" width="792" height="26" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+        <text x="410" y="203" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--ink)">Charcoal + Co(NO₃)₂ Ash:  Al³⁺ Thenard's Blue  ·  Zn²⁺ Rinmann's Green  ·  Mg²⁺ Pink   |   OS Order: H₂O → hot H₂O → dil. HCl → conc. HCl   |   Anions: 1:3 Na₂CO₃ Extract</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgOrgFunctionalAtlas() {
+    const tubes = [
+      { t: "Unsat.", r: "Br₂ / CCl₄", c1: "#f97316", c2: "#e2e8f0", out: "→ Clear", note: "Baeyer: clear" },
+      { t: "1°/2°/3° OH", r: "Lucas Test", c1: "#f8fafc", c2: "#cbd5e1", out: "3° Instant!", note: "2° 5m · 1° —" },
+      { t: "Victor–Meyer", r: "R–B–C Rule", c1: "#dc2626", c2: "#2563eb", out: "1°R · 2°B", note: "3° Colourless" },
+      { t: "Phenol", r: "Neut. FeCl₃", c1: "#7e22ce", c2: "#7e22ce", out: "Violet", note: "Br₂: Wht ppt" },
+      { t: "C=O Both", r: "2,4-DNP", c1: "#f59e0b", c2: "#ea580c", out: "Yel-Org", note: "Ald. & Ket." },
+      { t: "Aldehyde", r: "Tollens'", c1: "#cbd5e1", c2: "#94a3b8", out: "Ag Mirror", note: "PhCHO ✓" },
+      { t: "Aliph. –CHO", r: "Fehling's", c1: "#b91c1c", c2: "#b91c1c", out: "Red Cu₂O", note: "PhCHO ✗!" },
+      { t: "CH₃CO–", r: "Iodoform", c1: "#eab308", c2: "#eab308", out: "Yel CHI₃", note: "EtOH ✓" },
+      { t: "–COOH", r: "NaHCO₃", c1: "#e0f2fe", c2: "#38bdf8", out: "CO₂ ↑↑", note: "Picric acid ✓" },
+      { t: "Hinsberg", r: "PhSO₂Cl", c1: "#16a34a", c2: "#94a3b8", out: "1° Sol KOH", note: "2° Insol · 3° —" },
+      { t: "Ar–NH₂", r: "Azo Dye", c1: "#ef4444", c2: "#f97316", out: "Scarlet", note: "0–5°C β-naph" },
+      { t: "Carb/Prot.", r: "Molisch/Biu.", c1: "#9333ea", c2: "#facc15", out: "Violet*", note: "Xantho: Yel" },
+    ];
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>🧪 Organic Compound Functional Group Colour Atlas (11th &amp; 12th CBSE Practicals — 12 Test Tubes)</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="orgtests">Open Organic Tubes Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 264" class="c100-chart-svg" role="img" aria-label="12 organic functional group test tubes showing characteristic colours and precipitates">
+        ${tubes.map((tb, i) => {
+          const col = i % 6, row = Math.floor(i / 6);
+          const x = 18 + col * 132, y = 14 + row * 116;
+          return `<g>
+            <rect x="${x}" y="${y}" width="122" height="106" rx="10" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+            <text x="${x + 61}" y="${y + 16}" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--ink)">${tb.t}</text>
+            <text x="${x + 61}" y="${y + 28}" text-anchor="middle" font-size="7.9" font-weight="700" fill="var(--accent)">${tb.r}</text>
+            <rect x="${x + 43}" y="${y + 34}" width="36" height="42" rx="12" fill="none" stroke="var(--ink-muted)" stroke-width="1.4"/>
+            <path d="M ${x + 46} ${y + 52} L ${x + 61} ${y + 52} L ${x + 61} ${y + 73} L ${x + 54} ${y + 73} Q ${x + 46} ${y + 73} ${x + 46} ${y + 65} Z" fill="${tb.c1}"/>
+            <path d="M ${x + 61} ${y + 52} L ${x + 76} ${y + 52} L ${x + 76} ${y + 65} Q ${x + 76} ${y + 73} ${x + 68} ${y + 73} L ${x + 61} ${y + 73} Z" fill="${tb.c2}"/>
+            <text x="${x + 61}" y="${y + 89}" text-anchor="middle" font-size="8.4" font-weight="800" fill="var(--ink)">${tb.out}</text>
+            <text x="${x + 61}" y="${y + 100}" text-anchor="middle" font-size="7.6" fill="var(--ink-secondary)">${tb.note}</text>
+          </g>`;
+        }).join("")}
+        <text x="410" y="254" text-anchor="middle" font-size="8.8" font-weight="800" fill="var(--ink-muted)">*Biuret = violet (≥2 peptide bonds; fails free amino acids)  ·  Molisch = violet ring (all carbs)  ·  Seliwanoff = cherry-red (ketose/fructose)  ·  Ninhydrin = purple</text>
+      </svg>
+    </div>`;
+  }
+
+  function svgOrgQuantPurifyAtlas() {
+    const quants = [
+      { x: 14, w: 190, t: "Liebig (%C, %H)", s: "CuO, Δ → H₂O + CO₂", f: "%C=(12/44)·m₁/m · %H=(2/18)·m₂/m", col: "#2563eb" },
+      { x: 214, w: 190, t: "Dumas (%N · ALL)", s: "CuO, Δ → N₂ gas", f: "%N=(28/22400)·V_STP/m ×100", col: "#16a34a" },
+      { x: 414, w: 190, t: "Kjeldahl (%N)", s: "H₂SO₄ → NH₃ titrate", f: "%N = 1.4·N·V/m  (✗ NO₂/azo/pyr)", col: "#dc2626" },
+      { x: 614, w: 192, t: "Carius (%X, %S, %P)", s: "Fuming HNO₃ sealed", f: "AgX · BaSO₄(32/233) · Mg₂P₂O₇", col: "#d97706" },
+    ];
+    const purifs = [
+      ["Sublimation", "Camphor, I₂, C₁₀H₈"],
+      ["Crystallisation", "Solubility diff."],
+      ["Simple Dist.", "ΔTb > 25°C"],
+      ["Fractional", "ΔTb < 25°C"],
+      ["Reduced-P", "Glycerol (decomp.)"],
+      ["Steam Dist.", "Aniline + H₂O"],
+      ["Chromatog.", "R_f = d_s / d_f"],
+    ];
+    return `<div class="c100-svg-box">
+      <div class="c100-svg-head">
+        <strong>📐 Organic Quantitative Estimation (%C, H, N, X, S, P) &amp; Purification Selector</strong>
+        <button type="button" class="c100-btn" data-c100-jump-lab="orgtests">Open Organic Lab →</button>
+      </div>
+      <svg viewBox="0 0 820 164" class="c100-chart-svg" role="img" aria-label="Quantitative estimation formulas Liebig Dumas Kjeldahl Carius and 7 organic purification methods">
+        ${quants.map((q) => `
+          <rect x="${q.x}" y="12" width="${q.w}" height="74" rx="10" fill="${q.col}" opacity="0.12" stroke="${q.col}" stroke-width="1.7"/>
+          <text x="${q.x + q.w / 2}" y="31" text-anchor="middle" font-size="10" font-weight="800" fill="${q.col}">${q.t}</text>
+          <text x="${q.x + q.w / 2}" y="49" text-anchor="middle" font-size="8.4" font-weight="700" fill="var(--ink)">${q.s}</text>
+          <text x="${q.x + q.w / 2}" y="69" text-anchor="middle" font-size="7.9" font-weight="700" fill="var(--ink-secondary)">${q.f}</text>
+        `).join("")}
+        <text x="410" y="106" text-anchor="middle" font-size="9.4" font-weight="800" fill="var(--ink)">11th CBSE Purification Method Selector</text>
+        ${purifs.map(([m, ex], i) => {
+          const x = 14 + i * 114;
+          return `<g>
+            <rect x="${x}" y="114" width="108" height="38" rx="8" fill="var(--bg-subtle)" stroke="var(--border-strong)"/>
+            <text x="${x + 54}" y="130" text-anchor="middle" font-size="8.6" font-weight="800" fill="var(--accent)">${m}</text>
+            <text x="${x + 54}" y="143" text-anchor="middle" font-size="7.7" fill="var(--ink-secondary)">${ex}</text>
+          </g>`;
+        }).join("")}
+      </svg>
+    </div>`;
+  }
+
   const CHEM_SVGS = {
     C7: [svgElectrochemicalSeries],
     C8: [svgParallelKinetics, svgPhysicalGraphAtlas],
     C12: [svgHeatingTimeline],
     C13: [svgSpectrochemicalSeries],
-    C14: [svgOrgMechBridge, svgLassaigneFlow],
+    C14: [svgOrgMechBridge, svgLassaigneFlow, svgOrgQuantPurifyAtlas],
     C17: [svgOrgMechBridge],
-    C18: [svgOrgMechBridge, svgOrganicFlowchart, svgOxidationLadder],
-    C19: [svgOrganicFlowchart, svgOxidationLadder],
-    C20: [svgOxidationLadder],
-    C22: [svgAnionGroupTree, svgSaltFlowTree, svgLassaigneFlow, svgHeatingTimeline],
-    C23: [svgOrganicFlowchart, svgOxidationLadder],
+    C18: [svgOrgMechBridge, svgOrganicFlowchart, svgOxidationLadder, svgOrgFunctionalAtlas],
+    C19: [svgOrganicFlowchart, svgOxidationLadder, svgOrgFunctionalAtlas],
+    C20: [svgOxidationLadder, svgOrgFunctionalAtlas],
+    C22: [svgSaltDryAndBeadAtlas, svgAnionGroupTree, svgSaltFlowTree, svgHeatingTimeline, svgLassaigneFlow, svgOrgFunctionalAtlas, svgOrgQuantPurifyAtlas],
+    C23: [svgOrganicFlowchart, svgOxidationLadder, svgOrgFunctionalAtlas],
     C24: [svgElectrochemicalSeries],
+    C25: [svgOrgFunctionalAtlas],
   };
 
   function matchChapterRows(arr, chCode, kwList, fieldFn) {
