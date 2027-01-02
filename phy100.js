@@ -43,7 +43,7 @@
   function loadRef() {
     if (refData) return Promise.resolve(refData);
     if (!refPromise) {
-      refPromise = fetch("./vault/phy-hq-reference.json")
+      refPromise = fetch("./data/phy-hq-reference.json")
         .then((r) => r.json())
         .then((d) => { refData = d; return d; })
         .catch(() => ({ chapters: [], formulaGroups: [], experimentsSheet: [], graphMatrix: [], dimensionalPairs: [], sigFigRules: [], trapsAndExceptions: [], seriesParallelTable: [], magMaterials: [] }));

@@ -1,7 +1,7 @@
 /* JEE Main 2027 — Chem 100% Master Hub (Unified Chemistry Encyclopedia)
  * Zero startup cost: lazy-loaded only when the user opens #chem100.
  * Unifies:
- *   • 26 Vault Chemistry chapters (notes, 92 KaTeX formulas, 29 SVGs, 97 tricks, 26 revision cards)
+ *   • 26 Study Chemistry chapters (notes, 92 KaTeX formulas, 29 SVGs, 97 tricks, 26 revision cards)
  *   • 25 Pre-rendered KaTeX + mhchem PYQ chapters (1,721 items, formula sheet, concept blueprint)
  *   • 31 Offline WebP concept maps, graphs & RDKit molecular images (zoom lightbox)
  *   • 28 Illustrated Chemistry Study Guides (481 inline vector SVGs)
@@ -172,14 +172,19 @@
   let loadPromise = null;
   let hooks = null;
 
+  let chemVaultData = null;
+
   async function ensureCoreData() {
     if (vaultIndex && hqRef) return;
     if (!loadPromise) {
       loadPromise = Promise.all([
-        fetch("./vault/index.json").then((r) => r.json()),
-        fetch("./vault/chem-hq-reference.json").then((r) => r.json()),
-      ]).then(([vi, hq]) => {
-        vaultIndex = vi;
+        fetch("./data/chem-study-vault.json").then((r) => r.json()),
+        fetch("./data/chem-hq-reference.json").then((r) => r.json()),
+      ]).then(([cv, hq]) => {
+        chemVaultData = cv;
+        vaultIndex = { chapters: cv.indexChapters || [], gaps: cv.gaps || [], schedule: cv.schedule || [] };
+        Object.entries(cv.chapters || {}).forEach(([id, ch]) => vaultCache.set(id, ch));
+        allVaultLoaded = true;
         hqRef = hq;
       });
     }
@@ -198,17 +203,13 @@
 
   async function ensureVaultChapter(id) {
     if (vaultCache.has(id)) return vaultCache.get(id);
-    const data = await fetch(`./vault/ch/${encodeURIComponent(id)}.json`).then((r) => r.json());
-    vaultCache.set(id, data);
-    return data;
+    await ensureCoreData();
+    return vaultCache.get(id) || null;
   }
 
   async function ensureAllVaultChapters() {
-    if (allVaultLoaded) return Array.from(vaultCache.values());
-    await ensureCoreData();
+    if (!allVaultLoaded) await ensureCoreData();
     const list = chemIndexEntries();
-    await Promise.all(list.map((c) => ensureVaultChapter(c.id).catch(() => null)));
-    allVaultLoaded = true;
     return list.map((c) => vaultCache.get(c.id)).filter(Boolean);
   }
 
@@ -504,10 +505,10 @@
 
     return `
       <div class="c100-stat-grid">
-        <div class="c100-stat"><strong>${chList.length}</strong><span>Vault Chapters</span></div>
+        <div class="c100-stat"><strong>${chList.length}</strong><span>Study Chapters</span></div>
         <div class="c100-stat"><strong>1,721</strong><span>PYQ Pattern Items</span></div>
         <div class="c100-stat"><strong>31</strong><span>HD WebP &amp; RDKit</span></div>
-        <div class="c100-stat"><strong>29</strong><span>Vault Vector SVGs</span></div>
+        <div class="c100-stat"><strong>29</strong><span>Inline Vector SVGs</span></div>
         <div class="c100-stat"><strong>${totalGuideFigs}</strong><span>Guide SVG Figs</span></div>
         <div class="c100-stat"><strong>${chemLabsCount}</strong><span>Interactive Labs</span></div>
         <div class="c100-stat"><strong>${totalCards}</strong><span>Handbook Cards</span></div>
@@ -525,15 +526,15 @@
         </button>
         <button type="button" class="c100-qcard is-org" data-c100-jump="chapters" data-br="Organic">
           <b>Organic &amp; Biomolecules</b>
-          <span>10 chapters · GOC, Mechanisms, 17 Reagents, 26 Named Rxns &amp; 21 Tests</span>
+          <span>10 chapters · GOC, Mechanisms, ${(hqRef?.organicReagents || []).length} Reagents, ${(hqRef?.namedReactions || []).length} Named Rxns &amp; 27 Tests</span>
         </button>
         <button type="button" class="c100-qcard is-vis" data-c100-jump="gallery">
           <b>Full Visual Gallery</b>
-          <span>31 HD WebP Diagrams + 29 Vault SVGs + ${totalGuideFigs} Study Guide Figs (Zoomable!)</span>
+          <span>31 HD WebP Diagrams + 29 Chapter SVGs + ${totalGuideFigs} Study Guide Figs (Zoomable!)</span>
         </button>
-        <button type="button" class="c100-qcard is-inorg" data-c100-jump="vault">
-          <b>One-Shot Vault &amp; CBT Papers</b>
-          <span>780 Original Qs · 2,391 NTA PYQs · 58 Shift Papers · Pattern Matrix · Error Log &amp; Retest</span>
+        <button type="button" class="c100-qcard is-inorg" data-c100-open-bank="all">
+          <b>PYQ Bank &amp; Study Questions</b>
+          <span>3,171 Chem Qs (2,391 NTA PYQs + 780 Original Study Qs) — Practice in PYQ Bank →</span>
         </button>
       </div>
 
@@ -579,7 +580,7 @@
             </button>
           `).join("") || `<div class="c100-muted" style="padding:12px">No chapters match.</div>`}
         </aside>
-        <div class="c100-article" id="c100ChBody"><div class="c100-loading">Loading complete chapter pack (Vault + Diagrams + Formulas + Master Notes + NCERT + Labs)…</div></div>
+        <div class="c100-article" id="c100ChBody"><div class="c100-loading">Loading complete chapter pack (Theory + Diagrams + Formulas + Master Notes + NCERT + Labs)…</div></div>
       </div>
     `;
   }
@@ -658,7 +659,7 @@
 
       ${(ch.formulas || []).length ? `
         <section class="c100-box">
-          <h3>📐 Vault KaTeX Formulas (${ch.formulas.length})</h3>
+          <h3>📐 Study KaTeX Formulas (${ch.formulas.length})</h3>
           <div class="c100-form-grid">
             ${ch.formulas.map((f) => `
               <div class="c100-form-card">
@@ -800,7 +801,7 @@
         <input type="search" class="c100-search" id="c100FSearch" placeholder="Search Nernst, CFSE, Arrhenius, Raoult, Bohr, pH…" value="${esc(state.fSearch)}"/>
         <button type="button" class="c100-btn" data-c100-open-ref-fs="1">Full PYQ Formula Sheet (223 KB)</button>
       </div>
-      <div id="c100FormBody"><div class="c100-loading">Compiling all 92 Vault + NCERT-77 Chemistry formulas…</div></div>
+      <div id="c100FormBody"><div class="c100-loading">Compiling all 92 Study + NCERT-77 Chemistry formulas…</div></div>
     `;
   }
 
@@ -841,7 +842,7 @@
         </section>
       ` : ""}
       <section class="c100-box">
-        <h3>📐 Vault Master Formulas (${vaultRows.length})</h3>
+        <h3>📐 Study Master Formulas (${vaultRows.length})</h3>
         <div class="c100-form-grid">
           ${vaultRows.map((f) => `
             <div class="c100-form-card">
@@ -875,7 +876,7 @@
     return `
       <div class="c100-toolbar-sub">
         <div class="c100-pills">
-          ${[["All", "All Visuals (60)"], ["webp", "31 HD WebP & RDKit"], ["svg", "29 Vault SVGs"], ["guides", "530 Guide SVGs"]].map(([id, l]) =>
+          ${[["All", "All Visuals (60)"], ["webp", "31 HD WebP & RDKit"], ["svg", "29 Inline SVGs"], ["guides", "530 Guide SVGs"]].map(([id, l]) =>
             `<button type="button" class="c100-pill ${state.gFilter === id ? "is-on" : ""}" data-c100-gf="${id}">${l}</button>`
           ).join("")}
         </div>
@@ -1279,10 +1280,6 @@
     `;
   }
 
-  function renderVaultHost() {
-    return `<div id="view-vault" class="c100-vault-mount active"><div class="c100-loading">Loading One-Shot Vault (780 Original Qs · 2,391 NTA PYQs · 58 Shift Papers · Pattern Matrix)…</div></div>`;
-  }
-
   function renderPyqHost() {
     return `<div id="view-chem-pyq" class="c100-pyq-mount"><div class="c100-loading">Loading 25-chapter KaTeX + mhchem PYQ Notes (1,721 items)…</div></div>`;
   }
@@ -1291,7 +1288,7 @@
     return `
       <div class="c100-box">
         <h3>🖨️ Printable 100 Percentile Chemistry Master Pack</h3>
-        <p class="c100-muted">Loads all 26 Revision Cards, 92 Vault Formulas, 12 Inorganic Orders, ${(hqRef?.organicReagents || []).length} Reagents, ${(hqRef?.namedReactions || []).length} Named Reactions, 27 Lab Tests, 21 Exceptions, 13 Heating Effects, VSEPR, Coordination Isomerism, Oxoacids, Biomolecules, and all Vector Atlases into one clean print layout.</p>
+        <p class="c100-muted">Loads all 26 Revision Cards, 92 Study Formulas, 12 Inorganic Orders, ${(hqRef?.organicReagents || []).length} Reagents, ${(hqRef?.namedReactions || []).length} Named Reactions, 27 Lab Tests, 21 Exceptions, 13 Heating Effects, VSEPR, Coordination Isomerism, Oxoacids, Biomolecules, and all Vector Atlases into one clean print layout.</p>
         <div class="c100-pills">
           <button type="button" class="c100-btn is-primary" id="c100BuildPrintBtn">Build Full Print Pack</button>
           <button type="button" class="c100-btn" onclick="window.print()">Print / Save PDF</button>
@@ -1308,7 +1305,7 @@
     const chs = await ensureAllVaultChapters();
     host.innerHTML = `
       <section class="c100-box"><h2>100 Percentile Chemistry — Complete Master Revision Pack (JEE Main 2027)</h2>
-      <p class="c100-muted">26 Chapters · 92 Vault Formulas · 563 Vector SVGs · 31 HD WebP + 41 RDKit SVGs · 37 Interactive Labs · ${(hqRef?.organicReagents || []).length} Reagents · ${(hqRef?.namedReactions || []).length} Named Reactions · 27 Lab Tests · 21 Exceptions</p></section>
+      <p class="c100-muted">26 Chapters · 92 Study Formulas · 563 Vector SVGs · 31 HD WebP + 41 RDKit SVGs · 37 Interactive Labs · ${(hqRef?.organicReagents || []).length} Reagents · ${(hqRef?.namedReactions || []).length} Named Reactions · 27 Lab Tests · 21 Exceptions</p></section>
       ${chs.map((ch) => `
         <section class="c100-box c100-print-break">
           <h3>${esc(ch.handbookId || "")} · ${esc(ch.title)} <small class="c100-muted">(${esc(ch.branch)})</small></h3>
@@ -1328,7 +1325,6 @@
     ["overview", "Overview & Atlases"],
     ["msmaster", "Organic Mastery (15 Ch)"],
     ["chapters", "All 26 Chapters"],
-    ["vault", "Vault Practice (780 Qs + Papers)"],
     ["formulas", "Formula Sheet"],
     ["gallery", "Diagrams & Images (60+530)"],
     ["labs", "Interactive Labs (37)"],
@@ -1343,7 +1339,7 @@
     const view = document.getElementById("view-chem100");
     if (!view) return;
     if (!vaultIndex || !hqRef) {
-      view.innerHTML = `<div class="c100-wrap"><div class="c100-loading">Loading Chem &amp; Vault HQ…</div></div>`;
+      view.innerHTML = `<div class="c100-wrap"><div class="c100-loading">Loading Chemistry Master HQ…</div></div>`;
       await ensureCoreData();
     }
 
@@ -1351,7 +1347,6 @@
     if (state.tab === "overview") bodyHtml = renderOverview();
     else if (state.tab === "msmaster") bodyHtml = `<div id="c100OmHost"><div class="c100-loading">Loading Full-Depth Organic Mastery…</div></div>`;
     else if (state.tab === "chapters") bodyHtml = renderChaptersShell();
-    else if (state.tab === "vault") bodyHtml = renderVaultHost();
     else if (state.tab === "formulas") bodyHtml = renderFormulasShell();
     else if (state.tab === "gallery") bodyHtml = renderGalleryShell();
     else if (state.tab === "labs") bodyHtml = renderLabsShell();
@@ -1365,18 +1360,18 @@
       <div class="c100-wrap">
         <header class="c100-hero">
           <div>
-            <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · ONE-SHOT VAULT · 15-CH ORGANIC MASTERY</div>
-            <h1>Chemistry &amp; Vault HQ</h1>
-            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP + 41 RDKit SVGs, 563 vector SVGs (+3 Atlases!), 37 interactive labs, ${(hqRef?.organicReagents || []).length} reagents, ${(hqRef?.namedReactions || []).length} named reactions, 19 full-depth Organic Mastery modules, 76 worked archetypes, 40-cell SN/E matrix, 18 verified errata alerts, 27 tests, 21 exceptions, 780 Vault Qs, 2,391 NTA PYQs &amp; 58 shift papers.</p>
+            <div class="c100-eyebrow">100 PERCENTILE CHEMISTRY · STUDY &amp; PYQ BANK · 15-CH ORGANIC MASTERY</div>
+            <h1>Chemistry Master HQ</h1>
+            <p class="c100-lead">Everything in one hub: 26 chapters, 185 KaTeX formulas, 31 WebP + 41 RDKit SVGs, 563 vector SVGs (+3 Atlases!), 37 interactive labs, ${(hqRef?.organicReagents || []).length} reagents, ${(hqRef?.namedReactions || []).length} named reactions, 19 full-depth Organic Mastery modules, 76 worked archetypes, 40-cell SN/E matrix, 18 verified errata alerts, 27 tests, 21 exceptions &amp; 3,171 Chemistry Qs in PYQ Bank.</p>
           </div>
           <div class="c100-hero-btns">
             <button type="button" class="c100-btn is-primary" data-c100-tab="msmaster">Organic Mastery (15 Ch)</button>
-            <button type="button" class="c100-btn" data-c100-tab="vault">Vault Practice</button>
+            <button type="button" class="c100-btn" data-c100-open-bank="all">PYQ Bank (3,171 Qs)</button>
             <button type="button" class="c100-btn" data-c100-tab="print">Print / PDF</button>
           </div>
         </header>
 
-        <nav class="c100-tabs" aria-label="Chemistry & Vault HQ sections">
+        <nav class="c100-tabs" aria-label="Chemistry Master HQ sections">
           ${TABS.map(([id, lbl]) => `<button type="button" class="c100-tab ${state.tab === id ? "is-active" : ""}" data-c100-tab="${id}">${lbl}</button>`).join("")}
         </nav>
 
@@ -1391,6 +1386,12 @@
         saveState();
         renderShell();
         window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    });
+    view.querySelectorAll("[data-c100-open-bank]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const val = b.dataset.c100OpenBank;
+        hooks?.openPyqBank?.(val === "all" ? null : Number(val));
       });
     });
     view.querySelectorAll("[data-c100-jump]").forEach((b) => {
@@ -1459,7 +1460,6 @@
       if (omHost && window.JEE_ORGANIC_MASTERY) window.JEE_ORGANIC_MASTERY.renderInto(omHost, hooks);
     }
     if (state.tab === "chapters") populateChapterBody(state.chId);
-    if (state.tab === "vault" && hooks?.mountVault) hooks.mountVault();
     if (state.tab === "formulas") populateFormulasBody();
     if (state.tab === "gallery") populateGalleryBody();
     if (state.tab === "labs") populateLabsBody();

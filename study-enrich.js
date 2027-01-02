@@ -4,7 +4,7 @@
  * (P1–P27, C1–C26, M1–M21) — zero extra tabs, zero extra subtabs, one place for everything.
  */
 (() => {
-  const cache = { phy: null, chem: null, math: null };
+  const cache = { phy: null, chem: null, math: null, chemVault: null, omKb: null };
   const inflight = {};
 
   const esc = (s) =>
@@ -14,11 +14,11 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
 
-  function texOnly(tex) {
+  function texOnly(tex, displayMode = false) {
     if (!tex) return "";
     if (!window.katex) return esc(tex);
     try {
-      return window.katex.renderToString(String(tex), { throwOnError: false, strict: false });
+      return window.katex.renderToString(String(tex), { throwOnError: false, strict: false, displayMode });
     } catch {
       return esc(tex);
     }
@@ -26,24 +26,40 @@
 
   function richMath(text) {
     if (text == null) return "";
-    return String(text).split(/(\$[^$]+\$)/g).map((part) => {
+    return String(text).split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g).map((part) => {
+      if (part.startsWith("$$") && part.endsWith("$$") && part.length > 4) {
+        return texOnly(part.slice(2, -2));
+      }
       if (part.startsWith("$") && part.endsWith("$") && part.length > 2) {
         return texOnly(part.slice(1, -1));
       }
-      return esc(part).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return esc(part)
+        .replace(/&lt;(\/?)(strong|b|em|i|code|br|small)&gt;/gi, "<$1$2>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     }).join("");
   }
 
   function loadJson(subj) {
     if (cache[subj]) return Promise.resolve(cache[subj]);
     if (!inflight[subj]) {
-      const file = `./vault/${subj}-hq-reference.json`;
+      const file = `./data/${subj}-hq-reference.json`;
       inflight[subj] = fetch(file)
         .then((r) => (r.ok ? r.json() : {}))
         .then((d) => { cache[subj] = d; return d; })
         .catch(() => { cache[subj] = {}; return {}; });
     }
     return inflight[subj];
+  }
+
+  function loadChemExtra(key, url) {
+    if (cache[key]) return Promise.resolve(cache[key]);
+    if (!inflight[key]) {
+      inflight[key] = fetch(url)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { cache[key] = d; return d; })
+        .catch(() => { cache[key] = null; return null; });
+    }
+    return inflight[key];
   }
 
   function tbl(title, headers, rowsHtml, subtitle = "") {
@@ -1629,8 +1645,322 @@
     return { quick, body: `${svgs}${fgHtml}${extra}${trapHtml}` };
   }
 
-  function buildChemistry(data, code) {
+  const WEBP_LABELS = {
+    "ch01-concept-map.webp": "Mole Concept Complete Concept Map",
+    "ch01-concentration-bridge.webp": "Concentration Terms Conversion Bridge",
+    "ch01-stoichiometry-workflow.webp": "Stoichiometry & Limiting Reagent Workflow",
+    "ch01-atomicity-scaling.webp": "Atomicity Scaling Bar Chart",
+    "ch01-monolayer-concept.webp": "Fatty Acid Monolayer Cross-Section",
+    "ch01-molecular-structures.webp": "Key Molecular Structures (RDKit)",
+    "ch01-thyroxine-rdkit.webp": "Thyroxine Structure (RDKit)",
+    "ch02-bohr-spectrum.webp": "Bohr Energy Levels & Hydrogen Spectrum",
+    "ch03-periodic-trends.webp": "Periodic Trends & Anomalies Map",
+    "ch04-mot-bond-order.webp": "MOT Energy Diagram & Bond Order Map",
+    "ch05-thermo-pv.webp": "Thermodynamics P–V Processes & Work Map",
+    "ch06-equilibrium-map.webp": "Chemical Equilibrium & Le Chatelier Map",
+    "ch07-ionic-map.webp": "Ionic Equilibrium, Buffers & Ksp Map",
+    "ch08-redox-map.webp": "Redox Reactions & n-Factor Master Map",
+    "ch09-raoult-deviations.webp": "Raoult's Law Ideal / +ve / −ve Deviations",
+    "ch10-electrochem-map.webp": "Electrochemistry & Nernst Master Map",
+    "ch11-kinetics-plots.webp": "Chemical Kinetics Order & Arrhenius Plots",
+    "ch12-pblock1314-map.webp": "p-Block Groups 13 & 14 Master Map",
+    "ch13-pblock1518-map.webp": "p-Block Groups 15–18 Master Map",
+    "ch14-dfblock-map.webp": "d- and f-Block Elements Master Map",
+    "ch15-cft-splitting.webp": "Crystal Field Splitting (Octahedral & Tetrahedral)",
+    "ch16-goc-map.webp": "General Organic Chemistry (GOC) Concept Map",
+    "ch17-isomerism-map.webp": "Structural & Stereoisomerism Flowchart",
+    "ch18-poc-map.webp": "Purification & Elemental Analysis (POC) Map",
+    "ch19-hydrocarbons-map.webp": "Hydrocarbons Reactions Master Map",
+    "ch20-halides-map.webp": "Haloalkanes & Haloarenes Mechanism Map",
+    "ch21-alcohols-map.webp": "Alcohols, Phenols & Ethers Map",
+    "ch22-carbonyls-map.webp": "Aldehydes & Ketones Reactions Map",
+    "ch23-acids-map.webp": "Carboxylic Acids & Derivatives Map",
+    "ch24-amines-map.webp": "Amines & Diazonium Salts Map",
+    "ch25-biomolecules-rdkit.webp": "Biomolecules Structures (RDKit)",
+  };
+
+  const OM_ERRATA_BY_CODE = {
+    C14: ["Ch 2"],
+    C15: ["Ch 1"],
+    C16: ["Ch 4A", "Ch 4B", "Ch 4C"],
+    C17: ["Ch 3", "Ch 5A", "Ch 5B", "Ch 5C"],
+    C18: ["Ch 6", "Ch 12"],
+    C19: ["Ch 7", "Ch 8", "Ch 9"],
+    C20: ["Ch 10", "Ch 11"],
+    C21: ["Ch 14"],
+    C22: ["Ch 13"],
+  };
+
+  const OM_ORDER_CATS_BY_CODE = {
+    C14: ["Stereo & Conform.", "IUPAC"],
+    C15: ["GOC & Acidity", "GOC & Basicity", "GOC & Electronic", "GOC & Stability", "GOC & Energetics"],
+    C16: ["Radical / Alkene"],
+    C17: ["SN / E", "Carbonyl & Acid"],
+    C18: ["Rearrangements", "Aromatic"],
+    C19: ["Carbonyl & Acid"],
+    C20: ["GOC & Basicity", "Aromatic"],
+    C21: ["Bio & POC"],
+    C22: ["Bio & POC"],
+  };
+
+  const MATRIX_CELL_COLORS = {
+    "1": "#64748b",
+    "2": "#2563eb",
+    "3": "#dc2626",
+    "4": "#d97706",
+    "5": "#0d9488",
+    "6": "#7c3aed",
+  };
+
+  function safeHref(url) {
+    const u = String(url || "").trim();
+    return /^https?:\/\//i.test(u) ? esc(u) : "";
+  }
+
+  function tsLink(url, ts) {
+    const h = safeHref(url);
+    if (!h) return "";
+    const lbl = ts ? esc(ts) : "Video ↗";
+    return ` <a href="${h}" target="_blank" rel="noopener noreferrer" class="chr-vault-ts">${lbl}</a>`;
+  }
+
+  function openInlineLightbox(title, sub, htmlContent) {
+    document.getElementById("chrEnrichLb")?.remove();
+    const wrap = document.createElement("div");
+    wrap.id = "chrEnrichLb";
+    wrap.className = "c100-lb";
+    wrap.innerHTML = `<div class="c100-lb-inner" role="dialog" aria-modal="true" aria-label="${esc(title)}">`
+      + `<div class="c100-lb-head"><div><strong>${esc(title)}</strong><span>${esc(sub || "")}</span></div>`
+      + `<div class="c100-lb-actions"><button type="button" class="c100-btn" data-lb-close="1">Close ✕</button></div></div>`
+      + `<div class="c100-lb-stage">${htmlContent}</div></div>`;
+    const close = () => { wrap.remove(); document.removeEventListener("keydown", onKey); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    wrap.addEventListener("click", (e) => {
+      if (e.target === wrap || e.target.closest("[data-lb-close]")) close();
+    });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(wrap);
+  }
+
+  function renderMatrix40Html(matrix40) {
+    if (!matrix40 || !Array.isArray(matrix40.rows) || !matrix40.rows.length) return "";
+    const legend = matrix40.legend || {};
+    const reagents = matrix40.reagents || [];
+    return `<div class="c100-box" style="margin-top:12px">`
+      + `<h3 style="margin:0 0 6px">🧩 ${esc(matrix40.title || "40-Cell SN / E Reagent × Substrate Matrix")}</h3>`
+      + `<div class="chr-vault-legend">${Object.entries(legend).map(([k, v]) => `<span class="chr-vault-leg-item" style="border-color:${MATRIX_CELL_COLORS[k] || "#64748b"}"><b style="color:${MATRIX_CELL_COLORS[k] || "#64748b"}">${esc(k)}</b> ${esc(v)}</span>`).join("")}</div>`
+      + `<div class="c100-table-wrap"><table class="c100-table chr-vault-matrix">`
+      + `<thead><tr><th>Substrate</th>${reagents.map((r) => `<th>${esc(r)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${matrix40.rows.map((row) => `<tr><td><b>${esc(row.code)}</b> · ${esc(row.sub)}</td>`
+        + (row.cells || []).map(([code, why]) => {
+          const col = MATRIX_CELL_COLORS[String(code)] || "#64748b";
+          return `<td class="chr-mcell" style="border-top:2px solid ${col}"><span class="chr-mcode" style="color:${col}">${esc(code)}</span><div class="chr-mwhy">${esc(why)}</div></td>`;
+        }).join("") + `</tr>`).join("")}</tbody>`
+      + `</table></div></div>`;
+  }
+
+  function buildChemistryVaultHtml(chemVault, code) {
+    if (!chemVault) return { quick: "", html: "", bankBtns: "" };
+    const chIds = chemVault.byStudyCode?.[code] || [];
+    const vChs = chIds.map((id) => chemVault.chapters?.[id]).filter(Boolean);
+    const webps = chemVault.webpByStudyCode?.[code] || [];
+
+    const bankBtns = vChs
+      .filter((vc) => Number.isInteger(vc.bankCh))
+      .map((vc) => {
+        const lbl = vChs.length > 1 ? `Practice ${esc(vc.title)} (${vc.questionCount || 0} Qs) →` : `Practice in PYQ Bank (${vc.questionCount || 0} Study Qs + NTA PYQs) →`;
+        return `<button type="button" class="c100-btn is-primary" data-c100-open-bank="${vc.bankCh}">${lbl}</button>`;
+      }).join(" ");
+
+    const totalFormulas = vChs.reduce((s, c) => s + (c.formulas?.length || 0), 0);
+    const totalNotes = vChs.reduce((s, c) => s + (c.coreNotes?.length || 0), 0);
+    const totalDiags = vChs.reduce((s, c) => s + (c.diagrams?.length || 0), 0) + webps.length;
+    const totalTricks = vChs.reduce((s, c) => s + (c.tricks?.length || 0), 0);
+
+    let quick = "";
+    const firstRev = vChs.find((c) => c.revisionCard)?.revisionCard;
+    if (vChs.length || webps.length) {
+      const mustBullets = (firstRev?.mustKnow || []).slice(0, 2).map((x) => `<li>${richMath(x)}</li>`).join("");
+      const firstTrap = (firstRev?.trapKillers || [])[0];
+      quick = `<div class="chr-enrich-quick">`
+        + `<div class="chr-enrich-qhead"><span class="chr-enrich-tag">${esc(code)} Complete Theory Pack</span>`
+        + `<span class="chr-sec-sub">${totalNotes} note sec · ${totalFormulas} formulas · ${totalDiags} visuals · ${totalTricks} tricks</span></div>`
+        + (mustBullets ? `<ul class="chr-vault-quick-ul">${mustBullets}</ul>` : "")
+        + (firstTrap ? `<p style="margin:6px 0 8px;font-size:12.5px;color:var(--accent)"><b>#1 Trap Killer:</b> ${richMath(firstTrap)}</p>` : "")
+        + `<div class="chr-vault-btn-row">${bankBtns || `<button type="button" class="c100-btn is-primary" data-c100-open-bank="all">Practice All 3,171 Chem Qs in PYQ Bank →</button>`}</div>`
+        + `</div>`;
+    }
+
+    const parts = [];
+
+    if (webps.length) {
+      parts.push(`<div class="c100-box" style="margin-top:12px">`
+        + `<h3 style="margin:0 0 8px">🖼️ HD Concept Maps &amp; RDKit Diagrams (${webps.length}) <small class="c100-muted">Tap any visual to zoom</small></h3>`
+        + `<div class="c100-diag-grid">${webps.map((file) => {
+          const title = WEBP_LABELS[file] || file.replace(/\.webp$/, "").replace(/[-_]/g, " ");
+          const src = `./assets/chem-diagrams/${file}`;
+          return `<button type="button" class="c100-diag-card" data-chr-lb-img="${esc(src)}" data-chr-lb-title="${esc(title)}" data-chr-lb-sub="${esc(code)} · HD Concept Map">`
+            + `<div class="c100-diag-frame"><img src="${esc(src)}" alt="${esc(title)}" loading="lazy"/></div>`
+            + `<div class="c100-diag-cap"><strong>${esc(title)}</strong><span>${esc(code)} · Click to zoom</span></div>`
+            + `</button>`;
+        }).join("")}</div></div>`);
+    }
+
+    vChs.forEach((vc) => {
+      const metaBits = [
+        vc.branch,
+        vc.ntaUnit,
+        vc.teacher ? `Mentor: ${vc.teacher}` : "",
+        vc.duration ? `Duration: ${vc.duration}` : "",
+        vc.questionCount ? `${vc.questionCount} Study Qs moved to PYQ Bank` : "",
+      ].filter(Boolean).map((x) => esc(x)).join(" · ");
+
+      const mainVid = safeHref(vc.videoUrl);
+      const altVids = (vc.altVideos || []).filter((v) => v && safeHref(v.url)).map((v) =>
+        `<a class="c100-btn" href="${safeHref(v.url)}" target="_blank" rel="noopener noreferrer">${esc(v.title || v.teacher || "Alt Lecture")} ↗</a>`
+      ).join(" ");
+
+      const rev = vc.revisionCard;
+      const revHtml = rev ? `<div class="c100-box is-rev" style="margin-top:10px">`
+        + `<h4 style="margin:0 0 8px">⚡ ${esc(rev.title || `10-Minute Revision Card — ${vc.title}`)}</h4>`
+        + `<div class="c100-rev-cols">`
+        + `<div><div class="chr-vault-subh">Must-Know Facts</div><ul>${(rev.mustKnow || []).map((x) => `<li>${richMath(x)}</li>`).join("")}</ul></div>`
+        + `<div><div class="chr-vault-subh">Trap Killers</div><ul>${(rev.trapKillers || []).map((x) => `<li>${richMath(x)}</li>`).join("")}</ul></div>`
+        + `</div>`
+        + ((rev.formulas || []).length ? `<div class="chr-vault-revf"><b>Key Formulas:</b> ${(rev.formulas || []).map((f) => `<span class="chr-vault-pill">${richMath(f)}</span>`).join(" ")}</div>` : "")
+        + `</div>` : "";
+
+      const diagHtml = (vc.diagrams || []).length ? `<div class="c100-box" style="margin-top:10px">`
+        + `<h4 style="margin:0 0 8px">📊 Inline Vector Diagrams (${vc.diagrams.length}) <small class="c100-muted">Tap to zoom</small></h4>`
+        + `<div class="c100-diag-grid">${vc.diagrams.map((d, i) => `
+          <div class="c100-diag-card chr-vault-svg-card">
+            <button type="button" class="chr-vault-svg-btn" data-chr-lb-svg="1" data-chr-lb-title="${esc(d.title || `Diagram ${i + 1}`)}" data-chr-lb-sub="${esc(vc.title)} · Vector SVG">
+              <div class="c100-diag-frame">${d.svg || ""}</div>
+            </button>
+            <div class="c100-diag-cap"><strong>${esc(d.title || `Diagram ${i + 1}`)}</strong><span>${esc(vc.title)}${tsLink(d.url, "Video ↗")}</span></div>
+          </div>`).join("")}</div></div>` : "";
+
+      const formHtml = (vc.formulas || []).length ? `<div class="c100-box" style="margin-top:10px">`
+        + `<h4 style="margin:0 0 8px">📐 KaTeX Formula Sheet (${vc.formulas.length})</h4>`
+        + `<div class="c100-form-grid">${vc.formulas.map((f) => `<div class="c100-form-card">`
+          + `<div class="c100-form-name">${esc(f.name || "")}${tsLink(f.url, "↗")}</div>`
+          + `<div class="c100-form-eq">${texOnly(f.latex, true)}</div>`
+          + (f.units ? `<div class="c100-form-meta"><b>Units:</b> ${richMath(f.units)}</div>` : "")
+          + (f.condition ? `<div class="c100-form-meta"><b>Validity:</b> ${richMath(f.condition)}</div>` : "")
+          + (f.status ? `<div class="c100-form-meta"><span class="c100-badge">${esc(f.status)}</span></div>` : "")
+          + `</div>`).join("")}</div></div>` : "";
+
+      const notesHtml = (vc.coreNotes || []).length ? `<div class="c100-box" style="margin-top:10px">`
+        + `<h4 style="margin:0 0 8px">📘 Core Theory &amp; Pattern Notes (${vc.coreNotes.length} sections)</h4>`
+        + vc.coreNotes.map((sec) => `<div class="c100-note-sec">`
+          + `<h5>${esc(sec.title || "")}${tsLink(sec.url, sec.ts || "Video ↗")}</h5>`
+          + `<ul>${(sec.points || []).map((pt) => {
+            const text = typeof pt === "string" ? pt : pt.text;
+            const link = typeof pt === "object" && pt ? tsLink(pt.url, pt.ts) : "";
+            return `<li>${richMath(text || "")}${link}</li>`;
+          }).join("")}</ul></div>`).join("") + `</div>` : "";
+
+      const tricksHtml = (vc.tricks || []).length ? `<div class="c100-box is-tricks" style="margin-top:10px">`
+        + `<h4 style="margin:0 0 8px">🧠 Shortcuts &amp; Where They Fail (${vc.tricks.length})</h4>`
+        + `<div class="c100-trick-grid">${vc.tricks.map((tr) => `<div class="c100-trick-card">`
+          + `<strong>${esc(tr.name || "")}${tsLink(tr.url, "↗")}</strong>`
+          + `<p>${richMath(tr.trick || "")}</p>`
+          + (tr.fails ? `<div class="c100-fail"><b>⚠️ Fails:</b> ${richMath(tr.fails)}</div>` : "")
+          + `</div>`).join("")}</div></div>` : "";
+
+      parts.push(`<div class="chr-vault-chapter" style="margin-top:14px">`
+        + `<div class="chr-vault-ch-head">`
+        + `<div><h3 style="margin:0">${esc(vc.title)}</h3><div class="c100-muted" style="font-size:12px">${metaBits}</div></div>`
+        + `<div class="chr-vault-btn-row">`
+        + (Number.isInteger(vc.bankCh) ? `<button type="button" class="c100-btn is-primary" data-c100-open-bank="${vc.bankCh}">PYQ Bank (${vc.questionCount || 0} Qs) →</button>` : "")
+        + (mainVid ? `<a class="c100-btn" href="${mainVid}" target="_blank" rel="noopener noreferrer">${esc(vc.videoTitle ? "Full Lecture ↗" : "Watch Lecture ↗")}</a>` : "")
+        + altVids
+        + `</div></div>`
+        + `${revHtml}${diagHtml}${formHtml}${notesHtml}${tricksHtml}`
+        + `</div>`);
+    });
+
+    return { quick, html: parts.join(""), bankBtns };
+  }
+
+  function buildOrganicMasteryHtml(omKb, code) {
+    if (!omKb) return "";
+    const mods = (omKb.modules || []).filter((m) => m.hb === code);
+    const errPrefixes = OM_ERRATA_BY_CODE[code] || [];
+    const showAllOM = code === "C23" || code === "C26";
+    const errata = showAllOM
+      ? (omKb.errata || [])
+      : (errPrefixes.length ? (omKb.errata || []).filter((e) => errPrefixes.some((p) => String(e.loc || "").startsWith(p))) : []);
+    const orderCats = OM_ORDER_CATS_BY_CODE[code] || [];
+    const orders = showAllOM
+      ? (omKb.orders || [])
+      : (orderCats.length ? (omKb.orders || []).filter((o) => orderCats.includes(o.cat)) : []);
+    const showMatrix = code === "C17" || code === "C23" || code === "C26";
+
+    if (!mods.length && !errata.length && !orders.length && !showMatrix) return "";
+    const parts = [];
+
+    mods.forEach((m) => {
+      const svgs = (m.diagrams || []).map((k) => ({ key: k, svg: omKb.rdkitSvgs?.[k] })).filter((x) => x.svg);
+      const archs = (omKb.archetypes || []).filter((a) => a.ch === m.id);
+      parts.push(`<div class="c100-box chr-om-mod" style="margin-top:12px">`
+        + `<div class="chr-vault-ch-head"><div><span class="c100-badge is-organic">Organic Mastery · Ch ${esc(m.num)}</span>`
+        + (m.counts ? ` <span class="c100-badge">${esc(m.counts)}</span>` : "")
+        + `<h3 style="margin:6px 0 4px">${esc(m.title)}</h3>`
+        + `<p class="c100-muted" style="margin:0">${esc(m.focus || "")}</p></div></div>`
+        + (svgs.length ? `<div class="c100-diag-grid" style="margin-top:10px">${svgs.map((d) => `
+          <button type="button" class="c100-diag-card" data-chr-lb-svg="1" data-chr-lb-title="${esc(d.key.replace(/_/g, " "))}" data-chr-lb-sub="${esc(m.title)} · RDKit SVG">
+            <div class="c100-diag-frame">${d.svg}</div>
+            <div class="c100-diag-cap"><strong>${esc(d.key.replace(/_/g, " "))}</strong><span>RDKit Vector Structure · Zoom</span></div>
+          </button>`).join("")}</div>` : "")
+        + ((m.archetypes || []).length ? `<div class="c100-note-sec" style="margin-top:10px"><h5>🎯 Problem Archetypes (${m.archetypes.length})</h5><ul>${m.archetypes.map((x) => `<li>${richMath(x)}</li>`).join("")}</ul></div>` : "")
+        + ((m.algorithms || []).length ? `<div class="c100-note-sec" style="margin-top:8px"><h5>🧭 Step-by-Step Solving Algorithms (${m.algorithms.length})</h5><ul>${m.algorithms.map((x) => `<li>${richMath(x)}</li>`).join("")}</ul></div>` : "")
+        + ((m.traps || []).length ? `<div class="c100-fail" style="margin-top:8px"><b>⚠️ Key Traps &amp; Exceptions (${m.traps.length}):</b><ul style="margin:6px 0 0 18px;padding:0">${m.traps.map((x) => `<li>${richMath(x)}</li>`).join("")}</ul></div>` : "")
+        + (archs.length ? `<div class="c100-note-sec" style="margin-top:10px"><h5>🧪 Worked Archetypes (${archs.length}) — Click to Reveal Steps &amp; Answer</h5>`
+          + archs.map((a) => {
+            const aSvg = a.svg && omKb.rdkitSvgs?.[a.svg] ? `<div class="chr-om-arch-svg">${omKb.rdkitSvgs[a.svg]}</div>` : "";
+            return `<details class="chr-om-arch"><summary><span class="c100-badge is-organic">${esc(a.lvl || "L1")}</span> <b>${esc(a.title || "")}</b></summary>`
+              + `<div class="chr-om-arch-body"><p><b>Q:</b> ${richMath(a.q || "")}</p>${aSvg}`
+              + ((a.steps || []).length ? `<ol>${a.steps.map((s) => `<li>${richMath(s)}</li>`).join("")}</ol>` : "")
+              + `<p class="chr-om-ans"><b>Answer:</b> ${richMath(a.ans || "")}</p>`
+              + (a.trap ? `<div class="c100-fail"><b>Trap:</b> ${richMath(a.trap)}</div>` : "")
+              + `</div></details>`;
+          }).join("") + `</div>` : "")
+        + `</div>`);
+    });
+
+    if (code === "C15" && omKb.rdkitSvgs) {
+      const extraSvgs = ["cp_anion", "cot"].map((k) => ({ key: k, svg: omKb.rdkitSvgs[k] })).filter((x) => x.svg);
+      if (extraSvgs.length) {
+        parts.push(`<div class="c100-box" style="margin-top:12px"><h3 style="margin:0 0 8px">⬡ Aromaticity Reference Structures (RDKit)</h3>`
+          + `<div class="c100-diag-grid">${extraSvgs.map((d) => `
+          <button type="button" class="c100-diag-card" data-chr-lb-svg="1" data-chr-lb-title="${esc(d.key.replace(/_/g, " "))}" data-chr-lb-sub="C15 · GOC Aromaticity · RDKit SVG">
+            <div class="c100-diag-frame">${d.svg}</div>
+            <div class="c100-diag-cap"><strong>${esc(d.key.replace(/_/g, " "))}</strong><span>RDKit Vector Structure · Zoom</span></div>
+          </button>`).join("")}</div></div>`);
+      }
+    }
+    if (showMatrix && omKb.matrix40) {
+      parts.push(renderMatrix40Html(omKb.matrix40));
+    }
+    if (orders.length) {
+      parts.push(tbl(`📊 Quantitative Orders &amp; pKₐ Anchors (${orders.length})`,
+        ["Category", "Order / Scale", "Ranking", "Key Note"],
+        orders.map((o) => `<tr><td><span class="c100-badge is-organic">${esc(o.cat)}</span></td><td><b>${esc(o.title)}</b></td><td>${richMath(o.order)}</td><td>${richMath(o.note)}</td></tr>`).join("")));
+    }
+    if (errata.length) {
+      parts.push(tbl(`🚨 Verified Textbook Errata &amp; Real-Chemistry Alerts (${errata.length})`,
+        ["Location", "Printed Key", "Real Chemistry", "Note"],
+        errata.map((e) => `<tr><td><b>${esc(e.loc)}</b></td><td>${richMath(e.printed)}</td><td style="color:#16a34a;font-weight:700">${richMath(e.real)}</td><td>${richMath(e.note)}</td></tr>`).join("")));
+    }
+
+    return parts.join("");
+  }
+
+  function buildChemistry(data, code, chemVault, omKb) {
     const svgs = (CHEM_SVGS[code] || []).map((fn) => fn()).join("");
+    const vaultBuilt = buildChemistryVaultHtml(chemVault, code);
+    const omHtml = buildOrganicMasteryHtml(omKb, code);
     let extra = "";
 
     // Physical Chemistry constants & speed tricks
@@ -1726,30 +2056,58 @@
         (data.exceptions || []).map((x) => `<tr><td><span class="c100-badge is-physical">${esc(x.area)}</span></td><td><strong>${esc(x.title)}</strong></td><td>${richMath(x.rule)}</td><td>${richMath(x.why)}</td></tr>`).join(""));
     }
 
-    return { quick: "", body: `${svgs}${extra}` };
+    let quick = vaultBuilt.quick;
+    if (!quick && ["C23", "C24", "C25", "C26"].includes(code)) {
+      quick = `<div class="chr-enrich-quick">`
+        + `<div class="chr-enrich-qhead"><span class="chr-enrich-tag">${esc(code)} Organic Mastery Toolkit</span><span class="chr-sec-sub">Reagents · Named Rxns · Orders · 40-Cell Matrix · Errata</span></div>`
+        + `<div class="chr-vault-btn-row" style="margin-top:8px"><button type="button" class="c100-btn is-primary" data-c100-open-bank="all">Practice All 3,171 Chem Qs in PYQ Bank →</button></div>`
+        + `</div>`;
+    }
+
+    return { quick, body: `${vaultBuilt.html}${omHtml}${svgs}${extra}` };
   }
 
   async function renderInto(hostEl, quickEl, ch, hooks) {
     if (!hostEl || !ch) return;
     const code = ch.code || ch.id;
     const subj = code.startsWith("P") ? "phy" : code.startsWith("M") ? "math" : "chem";
-    const data = await loadJson(subj);
+    let data, chemVault = null, omKb = null;
+    if (subj === "chem") {
+      [data, chemVault, omKb] = await Promise.all([
+        loadJson("chem"),
+        loadChemExtra("chemVault", "./data/chem-study-vault.json"),
+        loadChemExtra("omKb", "./data/organic-mastery-kb.json"),
+      ]);
+    } else {
+      data = await loadJson(subj);
+    }
     if (!hostEl.isConnected) return;
 
     const built = subj === "phy" ? buildPhysics(data, code)
       : subj === "math" ? buildMaths(data, code)
-      : buildChemistry(data, code);
+      : buildChemistry(data, code, chemVault, omKb);
 
-    if (quickEl) quickEl.innerHTML = built.quick || "";
+    if (quickEl) {
+      quickEl.innerHTML = built.quick || "";
+      quickEl.querySelectorAll("[data-c100-open-bank]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.c100OpenBank;
+          hooks?.openPyqBank?.(val === "all" ? null : Number(val));
+        });
+      });
+    }
     if (!built.body) {
       hostEl.innerHTML = "";
       return;
     }
     const subjLabel = subj === "phy" ? "Physics" : subj === "math" ? "Maths" : "Chemistry";
+    const secTitle = subj === "chem"
+      ? "Complete Chemistry Notes, Pattern Rules, Diagrams &amp; Reference Tables"
+      : `${subjLabel} Drive Notes, Visual Diagrams &amp; Reference Tables`;
     hostEl.innerHTML = `<section class="chr-section" id="chr-sec-drive">`
       + `<div class="chr-sec-head">`
-      + `<div><h2 class="chr-sec-title">${subjLabel} Drive Notes, Visual Diagrams &amp; Reference Tables</h2>`
-      + `<div class="chr-sec-sub">Merged inline for ${esc(code)} — SVGs, formulas, shortcuts, reference matrices &amp; traps in one place</div></div>`
+      + `<div><h2 class="chr-sec-title">${secTitle}</h2>`
+      + `<div class="chr-sec-sub">Merged inline for ${esc(code)} — revision cards, theory notes, formulas, HD maps, SVGs, tricks, worked archetypes &amp; traps in one place</div></div>`
       + `</div>`
       + `${built.body}`
       + `</section>`;
@@ -1763,6 +2121,35 @@
         } else {
           hooks?.openLabInExplorer?.(k);
         }
+      });
+    });
+
+    hostEl.querySelectorAll("[data-c100-open-bank]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.c100OpenBank;
+        hooks?.openPyqBank?.(val === "all" ? null : Number(val));
+      });
+    });
+
+    hostEl.querySelectorAll("[data-chr-lb-img]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openInlineLightbox(
+          btn.dataset.chrLbTitle || "Diagram",
+          btn.dataset.chrLbSub || "",
+          `<img src="${esc(btn.dataset.chrLbImg)}" alt="${esc(btn.dataset.chrLbTitle || "Diagram")}"/>`
+        );
+      });
+    });
+
+    hostEl.querySelectorAll("[data-chr-lb-svg]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const svgEl = btn.querySelector("svg");
+        if (!svgEl) return;
+        openInlineLightbox(
+          btn.dataset.chrLbTitle || "Vector Diagram",
+          btn.dataset.chrLbSub || "",
+          svgEl.outerHTML
+        );
       });
     });
   }

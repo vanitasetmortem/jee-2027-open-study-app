@@ -1,5 +1,5 @@
 /* JEE Main 2027 — Full-Depth Organic Mastery Engine (15 Chapters · 19 Modules · L1 + L2)
- * Clean-room UI renderer for vault/organic-mastery-kb.json
+ * Clean-room UI renderer for data/organic-mastery-kb.json
  * Features: 19 Deep Chapter Guides · 76 Worked Archetypes (w/ progress tracker) ·
  *           62 Master Reagents · 71 Named Rxns · 34 Quantitative Orders/pKa ·
  *           Interactive 40-Cell SN/E Matrix · Aliphatic & Aromatic Vector Atlases ·
@@ -52,7 +52,7 @@
   function ensureKb() {
     if (kb) return Promise.resolve(kb);
     if (!kbPromise) {
-      kbPromise = fetch("./vault/organic-mastery-kb.json", { cache: "no-cache" })
+      kbPromise = fetch("./data/organic-mastery-kb.json", { cache: "no-cache" })
         .then((r) => { if (!r.ok) throw new Error("Failed to load organic-mastery-kb.json"); return r.json(); })
         .then((d) => { kb = d; return d; });
     }
@@ -444,7 +444,7 @@
     if (!kb) {
       host.innerHTML = `<div class="c100-loading">Loading Full-Depth Organic Mastery KB (19 modules · 62 reagents · 71 named rxns · 76 archetypes · 41 RDKit SVGs)…</div>`;
       try { await ensureKb(); } catch (err) {
-        host.innerHTML = `<div class="c100-box">Could not load <code>vault/organic-mastery-kb.json</code>: ${esc(err.message)}</div>`;
+        host.innerHTML = `<div class="c100-box">Could not load <code>data/organic-mastery-kb.json</code>: ${esc(err.message)}</div>`;
         return;
       }
     }

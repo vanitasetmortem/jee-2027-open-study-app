@@ -28,7 +28,7 @@ function ensureInteractiveLabs(onReady) {
     return Promise.resolve(window.JEE_LABS);
   }
   if (!labsPromise) {
-    labsPromise = loadScriptOnce("./labs/engine.js?v=83")
+    labsPromise = loadScriptOnce("./labs/engine.js?v=84")
       .then(() => Promise.all([
         loadScriptOnce("./labs/challenges.js?v=66"),
         loadScriptOnce("./labs/physics.js?v=66"),
@@ -36,7 +36,7 @@ function ensureInteractiveLabs(onReady) {
         loadScriptOnce("./labs/chemistry.js?v=66"),
         loadScriptOnce("./labs/inorganic.js?v=80"),
         loadScriptOnce("./labs/chem-drive.js?v=75"),
-        loadScriptOnce("./labs/organic-master.js?v=83"),
+        loadScriptOnce("./labs/organic-master.js?v=84"),
         loadScriptOnce("./labs/maths.js?v=82"),
         loadScriptOnce("./labs/math-drive.js?v=77"),
         loadScriptOnce("./labs/favorites.js?v=81"),
@@ -53,7 +53,7 @@ function ensureStudyEnrich(onReady) {
     return Promise.resolve(window.JEE_STUDY_ENRICH);
   }
   if (!studyEnrichPromise) {
-    studyEnrichPromise = loadScriptOnce("./study-enrich.js?v=83").then(() => window.JEE_STUDY_ENRICH);
+    studyEnrichPromise = loadScriptOnce("./study-enrich.js?v=84").then(() => window.JEE_STUDY_ENRICH);
   }
   if (onReady) studyEnrichPromise.then(onReady).catch(() => {});
   return studyEnrichPromise;
@@ -89,7 +89,7 @@ function ensureChem100(onReady) {
     return Promise.resolve(window.JEE_CHEM100);
   }
   if (!chem100Promise) {
-    chem100Promise = loadScriptOnce("./chem100.js?v=83").then(() => window.JEE_CHEM100);
+    chem100Promise = loadScriptOnce("./chem100.js?v=84").then(() => window.JEE_CHEM100);
   }
   if (onReady) chem100Promise.then(onReady).catch(() => {});
   return chem100Promise;
@@ -620,7 +620,7 @@ const marState = {
 };
 
 const RESUME_KEY = "jee2027_resume_v1";
-const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "phy100", "chem100", "math100", "basics", "library", "plan", "practice", "marathon", "vault", "daily129", "solved2026", "analysis", "saved"]);
+const VALID_RESUME_VIEWS = new Set(["hub", "reader", "labs", "phy100", "chem100", "math100", "basics", "library", "plan", "practice", "marathon", "daily129", "solved2026", "analysis", "saved"]);
 let resumeScrollTimer = 0;
 let resumeRestoringUntil = 0;
 let pendingReaderRestore = null; // { chId, y, mode }
@@ -737,7 +737,8 @@ function switchView(name, opts = {}) {
     name = "reader";
     readerMode = "chapter";
   } else if (name === "vault") {
-    pracState.tab = "vault";
+    pracState.tab = "pyqbank";
+    qbState.subj = "c";
     name = "practice";
   } else if (name === "marathon") {
     pracState.tab = "sprint";
@@ -771,7 +772,6 @@ function switchView(name, opts = {}) {
   if (name === "solved2026") renderSolved2026();
   if (name === "analysis") window.JEE_ANALYSIS_APP?.render();
   if (name === "saved") renderSaved();
-  if (name === "vault") renderVault();
   if (name === "reader") {
     if (opts.restoring && Number.isFinite(opts.scrollY) && opts.scrollY > 0) {
       pendingReaderRestore = { chId: currentChapterId, y: opts.scrollY, mode: readerMode };
@@ -1596,6 +1596,14 @@ function renderChapterReader(ch, scrollSecIdx = null) {
         }
         switchView("labs");
       },
+      openPyqBank: (chIdx) => {
+        pracState.tab = "pyqbank";
+        qbState.subj = "c";
+        if (Number.isInteger(chIdx)) qbState.ch = chIdx;
+        qbState.idx = 0;
+        qbState.kind = "all";
+        switchView("practice");
+      },
     })).then(() => {
       const jumpBtn = document.getElementById("chrJumpDriveBtn");
       if (jumpBtn) jumpBtn.style.display = document.getElementById("chr-sec-drive") ? "" : "none";
@@ -2005,21 +2013,21 @@ function renderHub() {
             <div class="hero-eyebrow">Google Synced · Chrome, Phone &amp; iPad</div>
             <h1 class="hero-title">JEE Main 2027 Study Studio</h1>
             <p class="hero-desc">
-              Everything unified inside <strong>Study</strong> — 474-page Master Handbook, <strong>54 unit notes</strong>, <strong>77 NCERT chapter notes</strong>, <strong>20 inline Drive SVGs &amp; tables</strong>, <strong>25 Chem PYQ guides (1,721 items)</strong>, <strong>93 illustrated visual guides</strong> &amp; <strong>125 interactive labs</strong> — plus <strong>Vault (780 Qs + 58 papers)</strong> inside Practice.
+              Everything unified inside <strong>Study</strong> — 474-page Master Handbook, <strong>54 unit notes</strong>, <strong>77 NCERT chapter notes</strong>, <strong>26 Chemistry deep theory packs</strong>, <strong>19 Organic Mastery modules</strong>, <strong>25 Chem PYQ guides (1,721 items)</strong>, <strong>93 illustrated visual guides</strong> &amp; <strong>125 interactive labs</strong> — plus <strong>8,432 PYQs &amp; practice Qs</strong> inside Practice.
             </p>
           </div>
           <div class="hero-actions">
             <button class="btn-primary" id="hubResumeBtn">
               <span>Resume ${lastCh.code}: ${esc(lastCh.title)} <span style="opacity:0.78;font-weight:500;white-space:nowrap">· p.${state.lastPage || 3}</span> →</span>
             </button>
-            <button class="btn-subtle" data-go="practice">Test Series (20), Vault &amp; Practice</button>
+            <button class="btn-subtle" data-go="practice">Test Series (20) &amp; PYQ Bank</button>
             <button class="btn-subtle" data-go="plan">Plan &amp; Weightage</button>
             <button class="btn-subtle" data-go="library">Theory PDFs (${DRIVE_DATA.meta.driveFiles || 83})</button>
           </div>
           <div class="hero-meta-strip tabular">
             <span><strong>74</strong> Unified Chapters</span>
             <span><strong>125</strong> Interactive Labs</span>
-            <span><strong>7,652</strong> PYQs &amp; practice Qs</span>
+            <span><strong>8,432</strong> PYQs &amp; practice Qs</span>
             <span><strong>75-Q</strong> Open CBT mock</span>
             <span><strong>${DRIVE_DATA.meta.driveFiles || 83}</strong> Drive PDFs</span>
           </div>
@@ -2060,7 +2068,7 @@ function renderHub() {
 
           <div class="readiness-footer">
             <div class="readiness-mini"><strong>74</strong><span>Handbook Chs</span></div>
-            <div class="readiness-mini"><strong>7,652</strong><span>PYQ Bank Qs</span></div>
+            <div class="readiness-mini"><strong>8,432</strong><span>PYQ Bank Qs</span></div>
             <div class="readiness-mini"><strong>${liveFcCount}</strong><span>Flashcards</span></div>
           </div>
         </div>
@@ -3955,11 +3963,12 @@ function renderInlineWorkedSolCard(sol, keyFallback) {
 }
 const QB_META = {
   p: { name: "Physics", total: 2832, full: "Physics" },
-  c: { name: "Chemistry", total: 2391, full: "Chemistry" },
+  c: { name: "Chemistry", total: 3171, full: "Chemistry" },
   m: { name: "Maths", total: 2429, full: "Mathematics" },
 };
 const QB_KIND_LABELS = {
   pyq: "JEE Main PYQ",
+  orig: "Original Study (780)",
   boost: "99%ile Booster",
   rb: "Rank Booster",
   hcv: "HC Verma",
@@ -4214,7 +4223,7 @@ async function renderPyqBankInto(mount) {
     if (qbState.status === "ok" && state.pyqAttempts[q.id]?.ok !== true) return false;
     if (qbState.status === "bad" && state.pyqAttempts[q.id]?.ok !== false) return false;
     if (qbState.status === "bm" && !state.pyqBookmarks[q.id]) return false;
-    if (qbState.onlySolved && !q.sol && !workedSolBank?.[q.id]) return false;
+    if (qbState.onlySolved && !q.sol && !q.solText && !workedSolBank?.[q.id]) return false;
     return true;
   });
 
@@ -4311,9 +4320,17 @@ async function renderPyqBankInto(mount) {
           </div>
         </div>
 
-        <div class="qb-img-wrap ${qbState.invertDark ? "qb-invert-on" : ""}" id="qbImgWrap">
-          <span class="section-sub">Loading question image from offline pack…</span>
-        </div>
+        ${q.img ? `
+          <div class="qb-img-wrap ${qbState.invertDark ? "qb-invert-on" : ""}" id="qbImgWrap">
+            <span class="section-sub">Loading question image from offline pack…</span>
+          </div>
+        ` : `
+          <div class="qb-text-card">
+            ${q.stage || q.diff ? `<div class="qb-text-meta">${q.stage ? `<span class="tag-pill">${esc(q.stage)}</span>` : ""}${q.diff ? `<span class="tag-pill">${esc(q.diff)}</span>` : ""}${q.studyCode ? `<span class="tag-pill">${esc(q.studyCode)}</span>` : ""}</div>` : ""}
+            <div class="qb-text-body">${renderWorkedMathText(q.text || "")}</div>
+            ${Array.isArray(q.opts) && q.opts.length ? `<div class="qb-opt-list">${q.opts.map((opt) => `<div class="qb-opt-item">${renderWorkedMathText(opt)}</div>`).join("")}</div>` : ""}
+          </div>
+        `}
 
         ${q.t === "mcq" ? `
           <div class="qb-opts">
@@ -4349,13 +4366,14 @@ async function renderPyqBankInto(mount) {
           </div>
         ` : ""}
 
-        ${(q.sol || workedSolBank?.[q.id]) ? `
+        ${(q.sol || q.solText || workedSolBank?.[q.id]) ? `
           <div class="qb-sol-box">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-              <strong style="font-size:13px">${workedSolBank?.[q.id] ? "Verified Worked Solution" : "Official Solution"}</strong>
+              <strong style="font-size:13px">${workedSolBank?.[q.id] ? "Verified Worked Solution" : q.solText ? "Solution &amp; Explanation" : "Official Solution"}</strong>
               <button class="btn-xs" id="qbSolBtn">${qbState.showSol ? "Hide Solution" : "Show Solution"}</button>
             </div>
             ${qbState.showSol && workedSolBank?.[q.id] ? renderInlineWorkedSolCard(workedSolBank[q.id], q.a) : ""}
+            ${qbState.showSol && q.solText ? `<div class="qb-text-sol">${renderWorkedMathText(q.solText)}</div>` : ""}
             ${qbState.showSol && q.sol ? `<div class="qb-img-wrap ${qbState.invertDark ? "qb-invert-on" : ""}" id="qbSolWrap"><span class="section-sub">Loading solution image…</span></div>` : ""}
           </div>
         ` : ""}
@@ -4376,14 +4394,16 @@ async function renderPyqBankInto(mount) {
 
   // Lazy decode question image & optional solution image
   if (q) {
-    const imgWrap = document.getElementById("qbImgWrap");
-    qbLoadImgUrl(s, q.img).then((url) => {
-      if (!imgWrap || !document.body.contains(imgWrap)) return;
-      if (url) imgWrap.innerHTML = `<img src="${url}" alt="Question ${esc(q.id)}" />`;
-      else imgWrap.innerHTML = `<span class="section-sub">Image unavailable.</span>`;
-    }).catch(() => {
-      if (imgWrap) imgWrap.innerHTML = `<span class="section-sub">Could not load question image from pack.</span>`;
-    });
+    if (q.img) {
+      const imgWrap = document.getElementById("qbImgWrap");
+      qbLoadImgUrl(s, q.img).then((url) => {
+        if (!imgWrap || !document.body.contains(imgWrap)) return;
+        if (url) imgWrap.innerHTML = `<img src="${url}" alt="Question ${esc(q.id)}" />`;
+        else imgWrap.innerHTML = `<span class="section-sub">Image unavailable.</span>`;
+      }).catch(() => {
+        if (imgWrap) imgWrap.innerHTML = `<span class="section-sub">Could not load question image from pack.</span>`;
+      });
+    }
     if (q.sol && qbState.showSol) {
       const solWrap = document.getElementById("qbSolWrap");
       qbLoadImgUrl(s, q.sol).then((url) => {
@@ -4499,6 +4519,7 @@ const ctState = {
 };
 
 function ctMatchesFilters(q) {
+  if (!q.img) return false; // CBT simulator renders image-backed PYQs
   if (!ctState.types.has(q.t)) return false; // excludes subjective "self"
   if (q.k && !ctState.sources.has(q.k)) return false;
   if (ctState.years.size > 0 && !ctState.years.has(String(q.y || ""))) return false;
@@ -4521,7 +4542,7 @@ function ctShuffleArr(arr) {
 
 async function renderCustomTestBuilderInto(mount) {
   if (!mount) return;
-  mount.innerHTML = `<div class="card empty-state">Loading all 7,652 PYQ Bank indexes (Physics, Chemistry, Maths)…</div>`;
+  mount.innerHTML = `<div class="card empty-state">Loading all 8,432 PYQ Bank indexes (Physics, Chemistry, Maths)…</div>`;
   try {
     await Promise.all([...["p", "c", "m"].map((s) => qbLoadBank(s)), ensureWorkedSolBank()]);
   } catch (err) {
@@ -4575,7 +4596,7 @@ async function renderCustomTestBuilderInto(mount) {
       <div class="section-head" style="margin-top:0">
         <div>
           <h2 class="section-title" style="font-size:19px">Build a Customizable CBT Test</h2>
-          <div class="section-sub">Pick exact chapters, subjects, sources, years, types, timer &amp; marking scheme from all 7,652 PYQs &amp; practice questions. Auto-graded in the Open CBT simulator.</div>
+          <div class="section-sub">Pick exact chapters, subjects, sources, years, types, timer &amp; marking scheme from all 8,432 PYQs &amp; practice questions. Auto-graded in the Open CBT simulator.</div>
         </div>
         <div class="ct-chip-group">
           <button class="btn-xs" data-ct-preset="full75">Full NTA 75Q</button>
@@ -5022,7 +5043,7 @@ function tsDaysFromToday(isoDate) {
 
 function tsPickForSubject(subj, chIndices, mcqWant, numWant, seed, options = {}) {
   const bank = qbBanks[subj];
-  const valid = (q) => (q.t === "mcq" || q.t === "num") && q.a && String(q.a).trim() !== "";
+  const valid = (q) => !!q.img && (q.t === "mcq" || q.t === "num") && q.a && String(q.a).trim() !== "";
   const isAdvHard = (q) => q.k === "boost" || q.k === "rb" || q.k === "hcv" || q.k === "set";
 
   // Full mock non-overlapping deterministic slice mode
@@ -5194,7 +5215,7 @@ function buildCuratedMockPack(mockIdx, salt = 0) {
       const bank = qbBanks[s];
       const wArr = mObj.weights[s];
       const wantTotal = 25, wantMcq = 20, wantNum = 5;
-      const valid = (q) => (q.t === "mcq" || q.t === "num") && q.a && String(q.a).trim() !== "" && !usedIds.has(q.id);
+      const valid = (q) => !!q.img && (q.t === "mcq" || q.t === "num") && q.a && String(q.a).trim() !== "" && !usedIds.has(q.id);
       const rankList = (arr, sSeed) => {
         const recent = tsSeededShuffle(arr.filter((q) => Number(q.y || 0) >= 2024), sSeed + 11);
         const mid = tsSeededShuffle(arr.filter((q) => Number(q.y || 0) >= 2022 && Number(q.y || 0) < 2024), sSeed + 23);
@@ -5294,7 +5315,7 @@ function buildCuratedMockPack(mockIdx, salt = 0) {
 
 async function renderTestSeriesInto(mount) {
   if (!mount) return;
-  mount.innerHTML = `<div class="card empty-state">Loading PYQ Bank (7,652 questions) for Theta Batch 3 Practice Tests…</div>`;
+  mount.innerHTML = `<div class="card empty-state">Loading PYQ Bank (8,432 questions) for Theta Batch 3 Practice Tests…</div>`;
   try {
     await Promise.all(["p", "c", "m"].map((s) => qbLoadBank(s)));
   } catch (err) {
@@ -5418,7 +5439,7 @@ async function renderTestSeriesInto(mount) {
             Upcoming Practice Test Series (${doneCount}/20 Completed)
           </h2>
           <div class="section-sub">
-            Every remaining test from <strong>Mon, 28 Dec</strong> (T7, ADV-7, FM-2) through the final <strong>Wed, 20 Jan</strong> mocks — built from your 7,652 PYQ Bank with <strong>zero duplicate questions</strong> across all 15 full mocks.
+            Every remaining test from <strong>Mon, 28 Dec</strong> (T7, ADV-7, FM-2) through the final <strong>Wed, 20 Jan</strong> mocks — built from your 8,432 PYQ Bank with <strong>zero duplicate questions</strong> across all 15 full mocks.
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -5591,8 +5612,6 @@ function renderPractice() {
     bodyHtml = `<div id="ctMount"></div>`;
   } else if (pracState.tab === "sprint") {
     bodyHtml = `<div id="view-marathon" class="mar-embedded active"></div>`;
-  } else if (pracState.tab === "vault") {
-    bodyHtml = `<div id="view-vault" class="active"><div class="c100-loading">Loading Vault (780 Qs + 58 Shift Papers)…</div></div>`;
   } else if (pracState.tab === "cbt") {
     const cbtRuns = mocks.filter((m) => m.source === "cbt");
     bodyHtml = `
@@ -5999,10 +6018,9 @@ function renderPractice() {
 
       <nav class="plan-subnav" role="tablist" aria-label="Practice sections">
         <button class="plan-subtab ${pracState.tab === "series" ? "active" : ""}" data-prac-tab="series">Test Series (20)</button>
-        <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (7,652)</button>
+        <button class="plan-subtab ${pracState.tab === "pyqbank" ? "active" : ""}" data-prac-tab="pyqbank">PYQ Bank (8,432)</button>
         <button class="plan-subtab ${pracState.tab === "build" ? "active" : ""}" data-prac-tab="build">Build Test</button>
         <button class="plan-subtab ${pracState.tab === "sprint" ? "active" : ""}" data-prac-tab="sprint">120+ Sprint</button>
-        <button class="plan-subtab ${pracState.tab === "vault" ? "active" : ""}" data-prac-tab="vault">Vault (780 Qs)</button>
         <button class="plan-subtab ${pracState.tab === "cbt" ? "active" : ""}" data-prac-tab="cbt">CBT Mock (75Q)</button>
         <button class="plan-subtab ${pracState.tab === "mocks" ? "active" : ""}" data-prac-tab="mocks">Mock Log (${mocks.length})</button>
         <button class="plan-subtab ${pracState.tab === "mistakes" ? "active" : ""}" data-prac-tab="mistakes">Mistakes (${openMistakes})</button>
@@ -6025,9 +6043,6 @@ function renderPractice() {
   }
   if (pracState.tab === "sprint") {
     renderMarathon();
-  }
-  if (pracState.tab === "vault") {
-    renderVault();
   }
 
   // Wire Practice navigation
@@ -6592,7 +6607,7 @@ function init() {
       } catch {}
     }
     const active = document.querySelector(".view.active")?.id?.replace("view-", "") || "hub";
-    if (active === "hub" || active === "plan" || active === "practice" || active === "marathon" || active === "vault" || active === "chem100" || active === "daily129" || active === "saved") {
+    if (active === "hub" || active === "plan" || active === "practice" || active === "marathon" || active === "chem100" || active === "daily129" || active === "saved") {
       switchView(active);
     } else if (active === "reader" && slots.includes("studio")) {
       const sel = document.getElementById("chapterStatusSelect");
@@ -7412,2470 +7427,7 @@ function ovSaveJsonStore(key, val) {
     stampLocalSync(key);
   } catch {}
 }
-function ovRich(raw) {
-  const s = String(raw || "");
-  // Render $...$ using local KaTeX without CDN; escape surrounding text safely
-  const parts = s.split(/(\$[^$]+\$)/g);
-  return parts.map((p) => {
-    if (p.startsWith("$") && p.endsWith("$") && p.length > 2) {
-      const expr = p.slice(1, -1);
-      if (window.katex?.renderToString) {
-        try { return window.katex.renderToString(expr, { throwOnError: false }); } catch {}
-      }
-      return `<code>${esc(expr)}</code>`;
-    }
-    return esc(p)
-      .replace(/&lt;(\/?(?:strong|em|code)|br\s*\/?)&gt;/gi, "<$1>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
-      .replace(/\n/g, "<br>");
-  }).join("");
-}
-function ovDisplayTex(latex) {
-  if (window.katex?.renderToString) {
-    try { return window.katex.renderToString(String(latex || ""), { throwOnError: false, displayMode: true }); } catch {}
-  }
-  return `<code>${esc(String(latex || ""))}</code>`;
-}
-function ovNormNum(v) {
-  const n = Number(String(v || "").trim());
-  return Number.isFinite(n) ? n : NaN;
-}
-function ovCheckAnswer(q, userVal) {
-  if (q.type === "num") {
-    const a = ovNormNum(userVal);
-    const b = ovNormNum(q.ans);
-    return Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 0.05;
-  }
-  return String(userVal || "").trim().toUpperCase() === String(q.ans || "").trim().toUpperCase();
-}
-function ovFmtTimer(sec) {
-  const m = Math.floor(sec / 60), s = sec % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
-function ovIdbOpen() {
-  return new Promise((resolve) => {
-    if (!window.indexedDB) return resolve(null);
-    try {
-      const req = indexedDB.open("jee2027_vault_pack", 1);
-      req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains("kv")) req.result.createObjectStore("kv"); };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => resolve(null);
-    } catch { resolve(null); }
-  });
-}
-async function ovIdbGet(key) {
-  const db = await ovIdbOpen();
-  if (!db) return null;
-  return new Promise((res) => {
-    try {
-      const tx = db.transaction("kv", "readonly").objectStore("kv").get(key);
-      tx.onsuccess = () => res(tx.result ?? null);
-      tx.onerror = () => res(null);
-    } catch { res(null); }
-  });
-}
-async function ovIdbSet(key, val) {
-  const db = await ovIdbOpen();
-  if (!db) return false;
-  return new Promise((res) => {
-    try {
-      const tx = db.transaction("kv", "readwrite");
-      tx.objectStore("kv").put(val, key);
-      tx.oncomplete = () => res(true);
-      tx.onerror = () => res(false);
-    } catch { res(false); }
-  });
-}
-async function ovIdbDel(key) {
-  const db = await ovIdbOpen();
-  if (!db) return;
-  try { db.transaction("kv", "readwrite").objectStore("kv").delete(key); } catch {}
-}
-function ovTsPill(url, label) {
-  if (!url) {
-    if (!label || /^▶/.test(label)) return "";
-    return `<span class="ov-ts" style="opacity:0.65;cursor:default">${esc(label)}</span>`;
-  }
-  return `<a class="ov-ts" href="${esc(url)}" target="_blank" rel="noopener">${esc(label || "▶")}</a>`;
-}
-
-async function ovEnsureAllChapters() {
-  const allChs = ovState.index?.chapters || [];
-  if (!allChs.length || ovState.allLoaded) return true;
-  if (ovState.loadingAll) {
-    while (ovState.loadingAll) await new Promise((r) => setTimeout(r, 60));
-    return ovState.allLoaded;
-  }
-  const missing = allChs.filter((c) => !ovState.cache.has(c.id));
-  if (!missing.length) { ovState.allLoaded = true; return true; }
-  ovState.loadingAll = true;
-  try {
-    await Promise.all(missing.map(async (c) => {
-      try {
-        const r = await fetch(`./vault/ch/${c.id}.json`);
-        if (r.ok) ovState.cache.set(c.id, await r.json());
-      } catch {}
-    }));
-    ovState.allLoaded = allChs.every((c) => ovState.cache.has(c.id));
-  } finally {
-    ovState.loadingAll = false;
-  }
-  return ovState.allLoaded;
-}
-
-function ovStripTags(s) {
-  return String(s || "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\\(?:text|mathbf|mathrm|mathit|textbf)\{([^}]*)\}/g, "$1")
-    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "($1)/($2)")
-    .replace(/\\sqrt\{([^}]*)\}/g, "√$1")
-    .replace(/\\xrightarrow\{[^}]*\}/g, "→")
-    .replace(/\\xrightleftharpoons\[[^\]]*\]\{[^}]*\}/g, "⇌")
-    .replace(/\\alpha/g, "α").replace(/\\beta/g, "β").replace(/\\gamma/g, "γ")
-    .replace(/\\Delta/g, "Δ").replace(/\\lambda/g, "λ").replace(/\\mu/g, "μ").replace(/\\pi/g, "π")
-    .replace(/\\circ/g, "°").replace(/\\to|\\rightarrow/g, "→").replace(/\\Rightarrow|\\implies/g, "⇒")
-    .replace(/\\ge|\\geq/g, "≥").replace(/\\le|\\leq/g, "≤").replace(/\\approx/g, "≈")
-    .replace(/\\times/g, "×").replace(/\\cdot/g, "·").replace(/\\equiv/g, "≡").replace(/\\downarrow/g, "↓").replace(/\\uparrow/g, "↑")
-    .replace(/\\!|\\,|\\;|\\ /g, "")
-    .replace(/\$+/g, " ")
-    .replace(/[_^]\{([^}]*)\}/g, "$1")
-    .replace(/[{}]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function ovRunGlobalSearch(rawQuery) {
-  const q = String(rawQuery || "").trim().toLowerCase();
-  if (!q) return [];
-  const hits = [];
-  const add = (item) => { if (hits.length < 32) hits.push(item); };
-  const idxChs = ovState.index?.chapters || [];
-  const ref = ovState.ref || {};
-
-  for (const c of idxChs) {
-    if (`${c.title} ${c.branch} ${c.ntaUnit} ${c.handbookId}`.toLowerCase().includes(q)) {
-      add({ badge: "Chapter", title: c.title, snippet: `${c.branch} · ${c.ntaUnit} · ${c.avgQs} Qs/paper`, action: { mode: "chapter", id: c.id, tab: "notes" } });
-    }
-  }
-  for (const r of (ref.namedReactions || [])) {
-    if (`${r.name} ${r.rxn} ${r.note}`.toLowerCase().includes(q)) {
-      add({ badge: "Named Rxn", title: r.name, snippet: ovStripTags(r.note), action: { mode: "reactions", filter: "Named Rxns", search: r.name } });
-    }
-  }
-  for (const r of (ref.organicReagents || [])) {
-    if (`${r.group} ${r.reagent} ${r.transforms} ${r.spares} ${r.trap}`.toLowerCase().includes(q)) {
-      add({ badge: r.group, title: ovStripTags(r.reagent), snippet: ovStripTags(r.transforms), action: { mode: "reactions", filter: r.group, search: ovStripTags(r.reagent).split(" ")[0] } });
-    }
-  }
-  for (const t of (ref.labTests || [])) {
-    if (`${t.cat} ${t.test} ${t.detects} ${t.result} ${t.trap}`.toLowerCase().includes(q)) {
-      add({ badge: "Lab Test", title: t.test, snippet: `${t.detects} → ${t.result}`, action: { mode: "tests", filter: t.cat, search: t.test.split(" ")[0] } });
-    }
-  }
-  for (const e of (ref.exceptions || [])) {
-    if (`${e.area} ${e.title} ${e.rule} ${e.why}`.toLowerCase().includes(q)) {
-      add({ badge: "Exception", title: e.title, snippet: ovStripTags(e.rule), action: { mode: "exceptions", filter: e.area, search: e.title.split(" ")[0] } });
-    }
-  }
-  for (const c of idxChs) {
-    const d = ovState.cache.get(c.id);
-    if (!d) continue;
-    for (const f of (d.formulas || [])) {
-      if (`${f.name} ${f.latex} ${f.condition}`.toLowerCase().includes(q)) {
-        add({ badge: "Formula", title: `${f.name} (${c.title})`, snippet: ovStripTags(f.condition || f.units), action: { mode: "chapter", id: c.id, tab: "formulas" } });
-      }
-    }
-    for (const tr of (d.tricks || [])) {
-      if (`${tr.name} ${tr.trick} ${tr.fails}`.toLowerCase().includes(q)) {
-        add({ badge: "Trick/Trap", title: `${tr.name} (${c.title})`, snippet: ovStripTags(tr.trick), action: { mode: "chapter", id: c.id, tab: "tricks" } });
-      }
-    }
-    for (const sec of (d.coreNotes || [])) {
-      const secHit = sec.title.toLowerCase().includes(q)
-        ? sec.points?.[0]?.text
-        : (sec.points || []).find((p) => String(p.text || "").toLowerCase().includes(q))?.text;
-      if (secHit) {
-        add({ badge: "Note", title: `${sec.title} (${c.title})`, snippet: ovStripTags(secHit).slice(0, 120), action: { mode: "chapter", id: c.id, tab: "notes", jump: sec.id } });
-      }
-    }
-  }
-  const ncertChs = (window.JEE_NCERT_77?.chapters || []).filter((x) => x.subject === "Chemistry");
-  for (const nc of ncertChs) {
-    const matchedVault = idxChs.find((c) => (c.links?.ncertIds || []).includes(nc.id))
-      || idxChs.find((c) => (ovState.cache.get(c.id)?.links?.ncertIds || []).includes(nc.id));
-    for (const f of (nc.formulas || [])) {
-      if (`${f.name} ${f.latex} ${f.validity}`.toLowerCase().includes(q)) {
-        add({ badge: "NCERT Formula", title: `${f.name} (${nc.title})`, snippet: ovStripTags(f.validity || f.units), action: matchedVault ? { mode: "chapter", id: matchedVault.id, tab: "formulas" } : { mode: "wall", search: f.name } });
-      }
-    }
-    for (const tr of (nc.traps || [])) {
-      if (`${tr.title} ${tr.detail}`.toLowerCase().includes(q)) {
-        add({ badge: "NCERT Trap", title: `${tr.title} (${nc.title})`, snippet: ovStripTags(tr.detail).slice(0, 120), action: matchedVault ? { mode: "chapter", id: matchedVault.id, tab: "tricks" } : { mode: "wall", search: tr.title } });
-      }
-    }
-  }
-  return hits;
-}
-
-function ovRenderSearchHtml(rawQuery) {
-  const hits = ovRunGlobalSearch(rawQuery);
-  if (!rawQuery.trim()) return "";
-  if (!hits.length) {
-    return `<div class="ov-search-results"><div class="empty-state" style="padding:12px">No Chemistry HQ matches for “${esc(rawQuery)}”${!ovState.allLoaded ? " (loading remaining chapters…)" : ""}.</div></div>`;
-  }
-  return `<div class="ov-search-results">
-    ${hits.map((h, i) => `
-      <button class="ov-search-item" data-ov-srch="${i}">
-        <span class="tag-pill" style="font-size:10px;white-space:nowrap">${esc(h.badge)}</span>
-        <div style="min-width:0;flex:1">
-          <div style="font-weight:700">${esc(h.title)}</div>
-          <div class="ov-search-snippet">${esc(h.snippet || "")}</div>
-        </div>
-      </button>
-    `).join("")}
-  </div>`;
-}
-
-function ovGetLinkedAssets(ch) {
-  const lk = ch?.links || {};
-  const ncertAll = window.JEE_NCERT_77?.chapters || [];
-  const ncertChs = (lk.ncertIds || []).map((id) => ncertAll.find((x) => x.id === id)).filter(Boolean);
-  const masterUnit = lk.masterUnit != null
-    ? (window.JEE_MASTER_NOTES?.units || []).find((u) => u.subject === "Chemistry" && u.unit === lk.masterUnit) || null
-    : null;
-  if ((lk.chemPyqSlugs || []).length && !window.CHEM_PYQ_NOTES) {
-    ensureChemPyqNotes(() => {
-      if (activeView === "vault") renderVault();
-    });
-  }
-  const chemPyqAll = window.CHEM_PYQ_NOTES?.chapters || [];
-  const chemPyqChs = (lk.chemPyqSlugs || []).map((sl) => chemPyqAll.find((x) => x.slug === sl)).filter(Boolean);
-  const guideIdx = Array.isArray(window.STUDY_GUIDES_INDEX) ? window.STUDY_GUIDES_INDEX : [];
-  const guides = (lk.guideIds || []).map((gid) => guideIdx.find((g) => g.id === gid)).filter(Boolean);
-  const cardByCh = window.JEE_HANDBOOK_CARDS?.byChapter || {};
-  const cards = [];
-  for (const ck of (lk.cardKeys || [])) {
-    for (const c of (cardByCh[ck] || [])) cards.push({ ...c, deck: ck });
-  }
-  const bankChs = (lk.bankChs || []).length
-    ? lk.bankChs
-    : (ch?.priority?.bankLink ? [ch.priority.bankLink.ch] : []);
-  return { ncertChs, masterUnit, chemPyqChs, guides, cards, bankChs };
-}
-
-function ovRenderRefHtml(mode, filter, rawSearch) {
-  const ref = ovState.ref || {};
-  const q = String(rawSearch || "").trim().toLowerCase();
-  const match = (s) => !q || String(s || "").toLowerCase().includes(q);
-
-  if (mode === "reactions") {
-    const reagents = (ref.organicReagents || []).filter((r) =>
-      (filter === "All" || filter === r.group) && match(`${r.group} ${r.reagent} ${r.transforms} ${r.spares} ${r.trap}`)
-    );
-    const named = (ref.namedReactions || []).filter((r) =>
-      (filter === "All" || filter === "Named Rxns") && match(`${r.name} ${r.rxn} ${r.note}`)
-    );
-    const showReag = filter === "All" || filter === "Reduction" || filter === "Oxidation";
-    const showNamed = filter === "All" || filter === "Named Rxns";
-    return `
-      ${showReag ? `
-        <div style="margin-bottom:16px">
-          <h3 style="margin:0 0 8px;font-size:15px">Chemoselective Reduction &amp; Oxidation Reagents (${reagents.length})</h3>
-          <div class="table-scroll">
-            <table class="ov-ref-table">
-              <thead><tr><th>Group</th><th>Reagent</th><th>Transforms</th><th>Spares</th><th>Exam Trap</th></tr></thead>
-              <tbody>
-                ${reagents.length ? reagents.map((r) => `
-                  <tr>
-                    <td><span class="tag-pill">${esc(r.group)}</span></td>
-                    <td><strong>${ovRich(r.reagent)}</strong></td>
-                    <td>${ovRich(r.transforms)}</td>
-                    <td>${ovRich(r.spares)}</td>
-                    <td>${ovRich(r.trap)}</td>
-                  </tr>
-                `).join("") : `<tr><td colspan="5" class="empty-state">No reagents match “${esc(rawSearch)}”.</td></tr>`}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ` : ""}
-      ${showNamed ? `
-        <div>
-          <h3 style="margin:0 0 8px;font-size:15px">A–Z Named Organic Reactions (${named.length})</h3>
-          <div class="table-scroll">
-            <table class="ov-ref-table">
-              <thead><tr><th>Reaction</th><th>Equation</th><th>Key Condition / Failure Trap</th></tr></thead>
-              <tbody>
-                ${named.length ? named.map((r) => `
-                  <tr>
-                    <td style="white-space:nowrap"><strong>${esc(r.name)}</strong></td>
-                    <td>${ovRich(r.rxn)}</td>
-                    <td>${ovRich(r.note)}</td>
-                  </tr>
-                `).join("") : `<tr><td colspan="3" class="empty-state">No named reactions match “${esc(rawSearch)}”.</td></tr>`}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ` : ""}
-    `;
-  }
-
-  if (mode === "tests") {
-    const rows = (ref.labTests || []).filter((t) =>
-      (filter === "All" || t.cat === filter) && match(`${t.cat} ${t.test} ${t.detects} ${t.result} ${t.trap}`)
-    );
-    return `
-      <div class="table-scroll">
-        <table class="ov-ref-table">
-          <thead><tr><th>Category</th><th>Test / Ion</th><th>Detects</th><th>Result / Colour</th><th>Trap</th></tr></thead>
-          <tbody>
-            ${rows.length ? rows.map((t) => `
-              <tr>
-                <td><span class="tag-pill" style="white-space:nowrap">${esc(t.cat)}</span></td>
-                <td><strong>${esc(t.test)}</strong></td>
-                <td>${ovRich(t.detects)}</td>
-                <td>${ovRich(t.result)}</td>
-                <td>${ovRich(t.trap)}</td>
-              </tr>
-            `).join("") : `<tr><td colspan="5" class="empty-state">No lab tests match “${esc(rawSearch)}”.</td></tr>`}
-          </tbody>
-        </table>
-      </div>
-    `;
-  }
-
-  if (mode === "exceptions") {
-    const items = (ref.exceptions || []).filter((e) =>
-      (filter === "All" || e.area === filter) && match(`${e.area} ${e.title} ${e.rule} ${e.why}`)
-    );
-    return items.length ? `
-      <div class="ov-exc-grid">
-        ${items.map((e) => `
-          <div class="ov-exc-card">
-            <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-              <strong style="font-size:13.8px">${esc(e.title)}</strong>
-              <span class="tag-pill" style="font-size:10.5px">${esc(e.area)}</span>
-            </div>
-            <div style="font-size:13px;line-height:1.5">${ovRich(e.rule)}</div>
-            <div style="font-size:12.2px;color:var(--ink-soft)">${ovRich(e.why)}</div>
-          </div>
-        `).join("")}
-      </div>
-    ` : `<div class="empty-state">No exceptions match “${esc(rawSearch)}”.</div>`;
-  }
-  return "";
-}
-
-function ovRenderWallHtml(allChs, branchFilter, rawSearch) {
-  const q = String(rawSearch || "").trim().toLowerCase();
-  const list = branchFilter === "All" ? allChs : allChs.filter((c) => c.branch === branchFilter);
-  const blocks = [];
-  for (const cm of list) {
-    const d = ovState.cache.get(cm.id);
-    if (!d) continue;
-    const assets = ovGetLinkedAssets(d);
-    const vForms = (d.formulas || []).filter((f) => !q || `${cm.title} ${f.name} ${f.latex} ${f.condition}`.toLowerCase().includes(q));
-    const nForms = [];
-    for (const nc of assets.ncertChs) {
-      for (const f of (nc.formulas || [])) {
-        if (!q || `${cm.title} ${nc.title} ${f.name} ${f.latex} ${f.validity}`.toLowerCase().includes(q)) nForms.push(f);
-      }
-    }
-    const traps = (d.tricks || []).filter((tr) => !q || `${cm.title} ${tr.name} ${tr.trick} ${tr.fails}`.toLowerCase().includes(q));
-    if (q && !vForms.length && !nForms.length && !traps.length && !cm.title.toLowerCase().includes(q)) continue;
-    blocks.push(`
-      <details class="ov-wall-ch" ${q || list.length <= 7 ? "open" : ""}>
-        <summary>
-          <span>${esc(cm.title)} <span style="font-weight:500;font-size:12px;color:var(--ink-soft)">· ${esc(cm.branch)} · ${cm.avgQs} Qs/paper</span></span>
-          <span style="display:flex;gap:6px;align-items:center">
-            <span class="tag-pill">${vForms.length + nForms.length} formulas · ${traps.length} traps</span>
-            <button class="btn-xs" data-ov-opench="${esc(cm.id)}">Open HQ →</button>
-          </span>
-        </summary>
-        ${(vForms.length || nForms.length) ? `
-          <div class="ov-fgrid" style="margin-top:10px">
-            ${vForms.map((f) => `
-              <div class="ov-fcard">
-                <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-                  <strong style="font-size:12.6px">${esc(f.name)}</strong>
-                  <span class="ov-source-badge">Vault</span>
-                </div>
-                <div class="ov-f-eq">${ovDisplayTex(f.latex)}</div>
-                <div style="font-size:11.8px;color:var(--ink-soft)">${ovRich(f.condition || f.units)}</div>
-              </div>
-            `).join("")}
-            ${nForms.map((f) => `
-              <div class="ov-fcard">
-                <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-                  <strong style="font-size:12.6px">${esc(f.name)}</strong>
-                  <span class="ov-source-badge">NCERT</span>
-                </div>
-                <div class="ov-f-eq">${ncertKatex(f.latex, true)}</div>
-                <div style="font-size:11.8px;color:var(--ink-soft)">${ncertRich(f.validity || f.units)}</div>
-              </div>
-            `).join("")}
-          </div>
-        ` : ""}
-        ${traps.length ? `
-          <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
-            ${traps.map((tr) => `
-              <div class="ov-fail" style="margin:0"><strong>${esc(tr.name)}:</strong> ${ovRich(tr.trick)} <em>(Fails: ${ovRich(tr.fails)})</em></div>
-            `).join("")}
-          </div>
-        ` : ""}
-      </details>
-    `);
-  }
-  return blocks.length ? blocks.join("") : `<div class="empty-state">No formulas or traps match “${esc(rawSearch)}”.</div>`;
-}
-
-async function ovHydratePyqImages(view) {
-  view.querySelectorAll("img[data-ov-pyqimg]").forEach(async (img) => {
-    const rel = img.dataset.ovPyqimg;
-    if (!rel || img.dataset.loaded) return;
-    img.dataset.loaded = "1";
-    try {
-      const url = await qbLoadImgUrl("c", rel);
-      if (url && document.body.contains(img)) img.src = url;
-    } catch {}
-  });
-}
-
-function ovBuildChemShifts(bankC) {
-  if (!bankC?.q?.length) return [];
-  const map = new Map();
-  for (const q of bankC.q) {
-    if (!q.src || (q.y || 0) < 2024) continue;
-    const key = q.src.trim();
-    if (!/^JEE Main 202[456] · .*Shift [12]/.test(key)) continue;
-    if (!map.has(key)) map.set(key, { key, year: q.y, qs: [], mcqCount: 0, numCount: 0, solCount: 0 });
-    const entry = map.get(key);
-    entry.qs.push(q);
-    if (q.t === "mcq") entry.mcqCount++; else entry.numCount++;
-    if (q.sol) entry.solCount++;
-  }
-  const monthOrd = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7 };
-  const parseScore = (s) => {
-    const m = s.match(/20(\d\d)\s*·\s*(\d+)\s*([A-Za-z]+)\s*·\s*Shift\s*(\d)/);
-    if (!m) return 0;
-    return Number(m[1]) * 10000 + (monthOrd[m[3]] || 0) * 1000 + Number(m[2]) * 10 + Number(m[4]);
-  };
-  const out = [...map.values()].sort((a, b) => parseScore(b.key) - parseScore(a.key));
-  for (const s of out) {
-    s.qs.sort((a, b) => (a.t === "mcq" ? 0 : 1) - (b.t === "mcq" ? 0 : 1) || String(a.id).localeCompare(String(b.id)));
-    s.isFull = s.qs.length >= 24;
-  }
-  return out;
-}
-
-function ovShuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function ovGetPatternMatrix(bankC, bankAnsMap, bankErrMap) {
-  if (!bankC?.chapters?.length) return [];
-  const buckets = new Map();
-  for (let ci = 0; ci < bankC.chapters.length; ci++) {
-    const pats = bankC.chapters[ci].pats || [];
-    for (let pi = 0; pi < pats.length; pi++) {
-      buckets.set(`${ci}:${pi}`, { c: ci, pt: pi, chName: bankC.chapters[ci].n, patName: pats[pi], qs: [], recent: 0, right: 0, wrong: 0, errCount: 0 });
-    }
-  }
-  for (const q of (bankC.q || [])) {
-    const hasPat = q.pt !== undefined && q.pt !== null && bankC.chapters[q.c]?.pats?.[q.pt];
-    const key = hasPat ? `${q.c}:${q.pt}` : `${q.c}:mixed`;
-    if (!buckets.has(key)) {
-      buckets.set(key, { c: q.c, pt: -1, chName: bankC.chapters[q.c]?.n || `Ch ${q.c}`, patName: "2024–2026 Mixed / Additional Official PYQs", qs: [], recent: 0, right: 0, wrong: 0, errCount: 0 });
-    }
-    const b = buckets.get(key);
-    b.qs.push(q);
-    if ((q.y || 0) >= 2024) b.recent++;
-    const u = bankAnsMap[q.id];
-    if (u !== undefined && u !== "") {
-      if (qbCheckAnswer(q, u)) b.right++; else b.wrong++;
-    }
-    if (bankErrMap[q.id]) b.errCount++;
-  }
-  const rows = [];
-  for (const b of buckets.values()) {
-    if (!b.qs.length) continue;
-    b.total = b.qs.length;
-    b.attempted = b.right + b.wrong;
-    b.acc = b.attempted ? Math.round((b.right / b.attempted) * 100) : null;
-    if (b.attempted === 0) b.status = "new";
-    else if (b.acc >= 90 && b.errCount === 0) b.status = "master";
-    else if (b.acc >= 60 && b.errCount <= 1) b.status = "drill";
-    else b.status = "blind";
-    rows.push(b);
-  }
-  return rows;
-}
-
-function ovBuildGeneratedPaper(bankC, kind, bankAnsMap, bankErrMap) {
-  const all = bankC?.q || [];
-  const isPhys = (c) => c <= 10;
-  const isInorg = (c) => c === 11 || c === 12 || c === 13 || c === 14 || c === 25;
-  const isOrg = (c) => c >= 15 && c <= 24;
-  const scorePref = (q) => (bankAnsMap[q.id] ? 10 : 0) + ((q.y || 0) >= 2024 ? 0 : 3) + (q.sol ? 0 : 1) + Math.random();
-
-  if (kind === "mock2027") {
-    const pick = (pred, t, count, used) => {
-      const pool = all.filter((q) => !used.has(q.id) && pred(q) && q.t === t)
-        .sort((a, b) => scorePref(a) - scorePref(b));
-      const res = pool.slice(0, count);
-      res.forEach((q) => used.add(q.id));
-      return res;
-    };
-    const used = new Set();
-    const mcqs = [
-      ...pick((q) => isPhys(q.c), "mcq", 7, used),
-      ...pick((q) => isInorg(q.c), "mcq", 6, used),
-      ...pick((q) => isOrg(q.c), "mcq", 7, used),
-    ];
-    while (mcqs.length < 20) {
-      const extra = pick(() => true, "mcq", 20 - mcqs.length, used);
-      if (!extra.length) break;
-      mcqs.push(...extra);
-    }
-    const nums = [
-      ...pick((q) => isPhys(q.c), "num", 3, used),
-      ...pick((q) => isInorg(q.c), "num", 1, used),
-      ...pick((q) => isOrg(q.c), "num", 1, used),
-    ];
-    while (nums.length < 5) {
-      const extra = pick(() => true, "num", 5 - nums.length, used);
-      if (!extra.length) break;
-      nums.push(...extra);
-    }
-    return { key: `mock2027_${Date.now()}`, title: "Fresh 2027 Pattern Mock (20 MCQ + 5 Num)", qs: [...mcqs, ...nums], limitSec: 45 * 60 };
-  }
-
-  if (kind === "boss") {
-    const errQs = all.filter((q) => bankErrMap[q.id]);
-    const chStats = {};
-    for (const q of all) {
-      const u = bankAnsMap[q.id];
-      if (u === undefined || u === "") continue;
-      if (!chStats[q.c]) chStats[q.c] = { r: 0, w: 0 };
-      if (qbCheckAnswer(q, u)) chStats[q.c].r++; else chStats[q.c].w++;
-    }
-    const weakChs = new Set(Object.entries(chStats).filter(([, v]) => v.w > 0 || (v.r / (v.r + v.w)) < 0.85).map(([k]) => Number(k)));
-    const used = new Set();
-    const picked = [];
-    for (const q of ovShuffle(errQs)) {
-      if (picked.length >= 25) break;
-      if (!used.has(q.id)) { used.add(q.id); picked.push(q); }
-    }
-    const weakPool = all.filter((q) => !used.has(q.id) && weakChs.has(q.c)).sort((a, b) => scorePref(a) - scorePref(b));
-    for (const q of weakPool) { if (picked.length >= 25) break; used.add(q.id); picked.push(q); }
-    const fallback = all.filter((q) => !used.has(q.id) && (q.y || 0) >= 2024).sort((a, b) => scorePref(a) - scorePref(b));
-    for (const q of fallback) { if (picked.length >= 25) break; used.add(q.id); picked.push(q); }
-    picked.sort((a, b) => (a.t === "mcq" ? 0 : 1) - (b.t === "mcq" ? 0 : 1));
-    return { key: `boss_${Date.now()}`, title: `Weak-Spots Boss Paper (${picked.length} Qs)`, qs: picked, limitSec: 45 * 60 };
-  }
-
-  // blindspots: top 15 Qs from highest-frequency 2024-2026 non-mastered patterns
-  const matrix = ovGetPatternMatrix(bankC, bankAnsMap, bankErrMap)
-    .filter((p) => p.pt >= 0 && p.status !== "master")
-    .sort((a, b) => b.recent - a.recent);
-  const used = new Set();
-  const picked = [];
-  for (const p of matrix) {
-    if (picked.length >= 15) break;
-    const cand = p.qs.filter((q) => !used.has(q.id)).sort((a, b) => scorePref(a) - scorePref(b))[0];
-    if (cand) { used.add(cand.id); picked.push(cand); }
-  }
-  picked.sort((a, b) => (a.t === "mcq" ? 0 : 1) - (b.t === "mcq" ? 0 : 1));
-  return { key: `blind_${Date.now()}`, title: `Top ${picked.length} Blind-Spot Archetypes Drill`, qs: picked, limitSec: 0 };
-}
-
-function ovRenderCheatSheets(ref) {
-  const r = ref || {};
-  return `
-    <div class="ov-cs-sec">
-      <h3>Constants, Unit Conversions &amp; Mental Math (${(r.constants || []).length})</h3>
-      <div class="table-scroll">
-        <table class="ov-ref-table">
-          <thead><tr><th>Constant / Shortcut</th><th>Value</th><th>Speed Tip / Validity</th></tr></thead>
-          <tbody>${(r.constants || []).map((c) => `<tr><td><strong>${ovRich(c.name)}</strong></td><td>${ovRich(c.val)}</td><td>${ovRich(c.use)}</td></tr>`).join("")}</tbody>
-        </table>
-      </div>
-    </div>
-    <div class="ov-cs-sec">
-      <h3>Hybridisation &amp; VSEPR Master Chart — #1 Most-Asked 2024–2026 Pattern (${(r.vseprTable || []).length})</h3>
-      <div class="table-scroll">
-        <table class="ov-ref-table">
-          <thead><tr><th>Steric No. (bp / lp)</th><th>Hybridisation</th><th>Shape</th><th>Angle</th><th>Top JEE Examples</th></tr></thead>
-          <tbody>${(r.vseprTable || []).map((v) => `<tr><td><strong>${esc(v.sn)}</strong></td><td>${ovRich(v.hyb)}</td><td>${esc(v.shape)}</td><td>${ovRich(v.angle)}</td><td>${ovRich(v.ex)}</td></tr>`).join("")}</tbody>
-        </table>
-      </div>
-    </div>
-    <div class="ov-cs-sec">
-      <h3>Coordination Stereoisomerism Quick-Count Table (${(r.coordIsomerism || []).length})</h3>
-      <div class="table-scroll">
-        <table class="ov-ref-table">
-          <thead><tr><th>Complex Type</th><th>GI</th><th>OI Pairs</th><th>Total</th><th>Trap</th></tr></thead>
-          <tbody>${(r.coordIsomerism || []).map((c) => `<tr><td><strong>${ovRich(c.type)}</strong></td><td>${esc(c.gi)}</td><td>${esc(c.oi)}</td><td><strong>${esc(c.total)}</strong></td><td>${ovRich(c.trap)}</td></tr>`).join("")}</tbody>
-        </table>
-      </div>
-    </div>
-    <div class="ov-cs-sec">
-      <h3>Biomolecules, Vitamins, DNA/RNA &amp; 2024+ Hormones (${(r.biomoleculesSheet || []).length})</h3>
-      <div class="table-scroll">
-        <table class="ov-ref-table">
-          <thead><tr><th>Topic</th><th>High-Yield Fact</th><th>Exam Trap</th></tr></thead>
-          <tbody>${(r.biomoleculesSheet || []).map((b) => `<tr><td><strong>${esc(b.topic)}</strong></td><td>${ovRich(b.fact)}</td><td>${ovRich(b.trap)}</td></tr>`).join("")}</tbody>
-        </table>
-      </div>
-    </div>
-    <div class="ov-cs-sec" style="margin-bottom:0">
-      <h3>Oxoacids (P/S/Cl), KMnO₄ / K₂Cr₂O₇ &amp; d-Block Alloys (${(r.oxoacidsAndAlloys || []).length})</h3>
-      <div class="table-scroll">
-        <table class="ov-ref-table">
-          <thead><tr><th>Group / Compound</th><th>Formulas &amp; Structures</th><th>Key Fact / n-Factor</th></tr></thead>
-          <tbody>${(r.oxoacidsAndAlloys || []).map((o) => `<tr><td><strong>${esc(o.name)}</strong></td><td>${ovRich(o.formula)}</td><td>${ovRich(o.note)}</td></tr>`).join("")}</tbody>
-        </table>
-      </div>
-    </div>
-  `;
-}
-
-function ovStopPaperTimer() {
-  if (ovState.paperTimerId) { clearInterval(ovState.paperTimerId); ovState.paperTimerId = null; }
-}
-function ovSaveActivePaper() {
-  if (ovState.paperActive && !ovState.paperActive.submitted) ovSaveJsonStore(OV_ACTIVE_PAPER_KEY, ovState.paperActive);
-  else try { localStorage.removeItem(OV_ACTIVE_PAPER_KEY); } catch {}
-}
-function ovStartPaperTimer() {
-  ovStopPaperTimer();
-  const pa = ovState.paperActive;
-  if (!pa || pa.submitted) return;
-  ovState.paperTimerId = setInterval(() => {
-    const cur = ovState.paperActive;
-    if (!cur || cur.submitted || document.getElementById("view-vault")?.classList.contains("active") === false) {
-      ovStopPaperTimer();
-      return;
-    }
-    cur.elapsedSec = (cur.elapsedSec || 0) + 1;
-    const lbl = document.getElementById("ovPaperTimerLbl");
-    if (lbl) {
-      const rem = cur.limitSec > 0 ? Math.max(0, cur.limitSec - cur.elapsedSec) : cur.elapsedSec;
-      lbl.textContent = cur.limitSec > 0 ? `Left: ${ovFmtTimer(rem)}` : `Time: ${ovFmtTimer(rem)}`;
-    }
-    if (cur.elapsedSec % 5 === 0) ovSaveActivePaper();
-    if (cur.limitSec > 0 && cur.elapsedSec >= cur.limitSec) {
-      ovStopPaperTimer();
-      toast?.("Time's up! Submitting paper for your 100/100 diagnostic.");
-      ovSubmitPaper(qbBanks.c);
-    }
-  }, 1000);
-}
-function ovStartPaper({ key, title, qs, limitSec }) {
-  if (!qs?.length) { toast?.("No questions available for this paper."); return; }
-  ovStopPaperTimer();
-  ovState.paperActive = {
-    key, title, qIds: qs.map((q) => q.id), idx: 0,
-    ans: {}, review: {}, submitted: false, startAt: Date.now(),
-    elapsedSec: 0, limitSec: Number(limitSec || 0), resultFilter: "all",
-  };
-  ovState.hqMode = "papers";
-  ovState.globalRetest = false;
-  ovSaveActivePaper();
-  renderVault();
-  ovStartPaperTimer();
-}
-function ovSubmitPaper(bankC) {
-  const pa = ovState.paperActive;
-  if (!pa || pa.submitted || !bankC) return;
-  ovStopPaperTimer();
-  pa.submitted = true;
-  const qById = new Map((bankC.q || []).map((q) => [q.id, q]));
-  const bankAnsMap = ovLoadJsonStore(OV_BANK_ANS_KEY, {});
-  const bankErrMap = ovLoadJsonStore(OV_BANK_ERR_KEY, {});
-  let right = 0, wrong = 0, skipped = 0;
-  for (const id of pa.qIds) {
-    const q = qById.get(id);
-    if (!q) continue;
-    const u = pa.ans[id];
-    if (u === undefined || u === "") { skipped++; continue; }
-    bankAnsMap[id] = u;
-    if (qbCheckAnswer(q, u)) { right++; delete bankErrMap[id]; }
-    else { wrong++; bankErrMap[id] = { c: q.c, ts: Date.now() }; }
-  }
-  const score = right * 4 - wrong;
-  const maxMarks = pa.qIds.length * 4;
-  const perfect = pa.qIds.length > 0 && right === pa.qIds.length;
-  ovSaveJsonStore(OV_BANK_ANS_KEY, bankAnsMap);
-  ovSaveJsonStore(OV_BANK_ERR_KEY, bankErrMap);
-  if (!/^(mock2027|boss|blind|patdrill)_/.test(pa.key)) {
-    const pMap = ovLoadJsonStore(OV_PAPER_KEY, {});
-    const prev = pMap[pa.key];
-    pMap[pa.key] = {
-      bestScore: prev ? Math.max(prev.bestScore, score) : score,
-      maxMarks,
-      right: prev && prev.bestScore > score ? prev.right : right,
-      wrong: prev && prev.bestScore > score ? prev.wrong : wrong,
-      skipped: prev && prev.bestScore > score ? prev.skipped : skipped,
-      perfect: Boolean(prev?.perfect || perfect),
-      attempts: (prev?.attempts || 0) + 1,
-      lastAt: Date.now(),
-      timeSec: pa.elapsedSec || 0,
-    };
-    ovSaveJsonStore(OV_PAPER_KEY, pMap);
-  }
-  ovSaveActivePaper();
-  renderVault();
-}
-
-let ovKeyBound = false;
-function ovEnsurePaperKeys() {
-  if (ovKeyBound) return;
-  ovKeyBound = true;
-  document.addEventListener("keydown", (e) => {
-    const pa = ovState.paperActive;
-    if (!pa || pa.submitted || ovState.hqMode !== "papers") return;
-    const view = document.getElementById("view-vault");
-    if (!view || !view.classList.contains("active")) return;
-    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
-    const key = e.key.toUpperCase();
-    if (["A", "B", "C", "D"].includes(key)) {
-      const qid = pa.qIds[pa.idx];
-      const q = qbBanks.c?.q?.find((x) => x.id === qid);
-      if (q && q.t === "mcq") {
-        pa.ans[qid] = key;
-        ovSaveActivePaper();
-        renderVault();
-      }
-    } else if (e.key === "ArrowRight" && pa.idx < pa.qIds.length - 1) {
-      pa.idx++; ovSaveActivePaper(); renderVault();
-    } else if (e.key === "ArrowLeft" && pa.idx > 0) {
-      pa.idx--; ovSaveActivePaper(); renderVault();
-    } else if (key === "M") {
-      const qid = pa.qIds[pa.idx];
-      if (pa.review[qid]) delete pa.review[qid]; else pa.review[qid] = true;
-      ovSaveActivePaper(); renderVault();
-    }
-  });
-}
-
-async function renderVault() {
-  const view = document.getElementById("view-vault");
-  if (!view) return;
-  if (!ovState.index) {
-    view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading Chemistry Headquarters…</div></div>`;
-    try {
-      const [ir, rr] = await Promise.all([
-        fetch("./vault/index.json"),
-        fetch("./vault/chem-hq-reference.json").catch(() => null),
-      ]);
-      if (!ir.ok) throw new Error(`HTTP ${ir.status}`);
-      ovState.index = await ir.json();
-      if (rr && rr.ok) ovState.ref = await rr.json();
-      ovState.source = "local";
-    } catch (err) {
-      const savedPack = await ovIdbGet("pack");
-      if (savedPack?.index && savedPack?.chapters) {
-        ovState.index = savedPack.index;
-        ovState.ref = savedPack.ref || null;
-        ovState.source = "imported";
-        for (const [k, v] of Object.entries(savedPack.chapters)) ovState.cache.set(k, v);
-        ovState.allLoaded = savedPack.index.chapters.every((c) => ovState.cache.has(c.id));
-      } else {
-        view.innerHTML = `
-          <div class="page-wrap">
-            <div class="ov-hero">
-              <div class="hero-eyebrow">CHEMISTRY HEADQUARTERS · ONE-SHOT VAULT · LOCAL / OFFLINE</div>
-              <h1 class="section-title" style="font-family:var(--font-serif);margin:4px 0">Import Your Chemistry Vault Pack</h1>
-              <p class="section-sub" style="margin:6px 0 14px">
-                Import your <code>jee-2027-chem-vault-pack.json</code> once to save all <strong>26 Chemistry chapters (780 Original Qs)</strong> offline on this browser, phone, or iPad — no server needed.
-              </p>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-                <label class="btn-primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;font-size:13px">
-                  Import Vault Pack (.json)
-                  <input type="file" id="ovImportFile" accept=".json,application/json" style="display:none" />
-                </label>
-                <span style="font-size:12px;color:var(--ink-soft)">Stored locally in IndexedDB · never uploaded</span>
-              </div>
-              <div id="ovImportMsg" style="margin-top:8px;font-size:12.5px;color:var(--warn)"></div>
-            </div>
-          </div>`;
-        document.getElementById("ovImportFile")?.addEventListener("change", async (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const msgEl = document.getElementById("ovImportMsg");
-          try {
-            const pack = JSON.parse(await file.text());
-            if (!pack?.index?.chapters?.length || !pack?.chapters) throw new Error("Invalid Vault pack JSON format.");
-            await ovIdbSet("pack", pack);
-            ovState.index = pack.index;
-            ovState.ref = pack.ref || null;
-            ovState.source = "imported";
-            ovState.activeId = pack.index.chapters[0].id;
-            ovState.cache.clear();
-            for (const [k, v] of Object.entries(pack.chapters)) ovState.cache.set(k, v);
-            ovState.allLoaded = pack.index.chapters.every((c) => ovState.cache.has(c.id));
-            toast?.(`Imported ${pack.index.chapters.length} Vault chapters offline!`);
-            renderVault();
-          } catch (ex) {
-            if (msgEl) msgEl.textContent = `Could not import pack: ${ex.message}`;
-          }
-        });
-        return;
-      }
-    }
-  }
-  if (!ovState.ref && ovState.source === "local") {
-    try {
-      const rr = await fetch("./vault/chem-hq-reference.json");
-      if (rr.ok) ovState.ref = await rr.json();
-    } catch {}
-  }
-
-  const idx = ovState.index;
-  const allChs = idx.chapters || [];
-  if (!ovState.activeId && allChs.length) ovState.activeId = allChs[0].id;
-  const chMeta = allChs.find((c) => c.id === ovState.activeId) || allChs[0] || null;
-  if (chMeta) ovState.activeId = chMeta.id;
-
-  const errorsMap = ovLoadJsonStore(OV_ERR_KEY, {});
-  const ansMap = ovLoadJsonStore(OV_ANS_KEY, {});
-  const masteredMap = ovLoadJsonStore(OV_MASTERED_KEY, {});
-  const bankAnsMap = ovLoadJsonStore(OV_BANK_ANS_KEY, {});
-  const bankErrMap = ovLoadJsonStore(OV_BANK_ERR_KEY, {});
-
-  const masteredCount = allChs.filter((c) => masteredMap[c.id]).length;
-  const globalErrKeys = Object.keys(errorsMap);
-  const globalErrCount = globalErrKeys.length;
-  const totalVaultQs = allChs.reduce((s, c) => s + (c.qCount || 0), 0);
-
-  // Preload all chapters when needed for cross-chapter modes
-  if ((ovState.hqMode === "wall" || ovState.hqMode === "cram" || ovState.globalRetest) && !ovState.allLoaded) {
-    view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading all ${allChs.length} Chemistry chapters into Chemistry HQ…</div></div>`;
-    await ovEnsureAllChapters();
-  }
-
-  // Compute global score across all cached chapters (and chapter score for active chapter)
-  let globalRight = 0, globalWrong = 0;
-  for (const [cid, d] of ovState.cache.entries()) {
-    for (const q of (d.practice || [])) {
-      const u = ansMap[`${cid}:${q.n}`];
-      if (u !== undefined && u !== "") {
-        if (ovCheckAnswer(q, u)) globalRight++; else globalWrong++;
-      }
-    }
-  }
-  const globalScore = globalRight * 4 - globalWrong;
-
-  let ch = null;
-  if (ovState.hqMode === "chapter" && !ovState.globalRetest && chMeta) {
-    if (ovState.cache.has(chMeta.id)) ch = ovState.cache.get(chMeta.id);
-    else {
-      view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading ${esc(chMeta.title)}…</div></div>`;
-      try {
-        const r = await fetch(`./vault/ch/${chMeta.id}.json`);
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        ch = await r.json();
-        ovState.cache.set(chMeta.id, ch);
-      } catch (err) {
-        view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Could not load chapter (${esc(err.message)}).</div></div>`;
-        return;
-      }
-    }
-  }
-
-  // Ensure bank/c.json is loaded when viewing Official NTA PYQs, Paper Lab, or Pattern Matrix
-  let bankC = qbBanks.c || null;
-  const needsBank = (ovState.hqMode === "papers" || ovState.hqMode === "patterns" || (ovState.hqMode === "chapter" && !ovState.globalRetest && ovState.chTab === "practice" && ovState.pracSrc === "bank"));
-  if (needsBank && !bankC) {
-    view.innerHTML = `<div class="page-wrap"><div class="card empty-state">Loading 2,391 Official NTA Chemistry PYQs &amp; 58 shift papers…</div></div>`;
-    try { bankC = await qbLoadBank("c"); } catch (err) {
-      toast?.(`Could not load PYQ bank: ${err.message}`);
-      if (ovState.hqMode === "papers" || ovState.hqMode === "patterns") ovState.hqMode = "chapter";
-      ovState.pracSrc = "original";
-    }
-  }
-  const savedPapers = ovLoadJsonStore(OV_PAPER_KEY, {});
-  if (!ovState.paperActive) {
-    const savedAct = ovLoadJsonStore(OV_ACTIVE_PAPER_KEY, null);
-    if (savedAct?.qIds?.length && !savedAct.submitted) ovState.paperActive = savedAct;
-  }
-  const bankShifts = bankC ? ovBuildChemShifts(bankC) : [];
-  const patMatrixAll = bankC ? ovGetPatternMatrix(bankC, bankAnsMap, bankErrMap) : [];
-  const taggedPats = patMatrixAll.filter((p) => p.pt >= 0);
-  const patMasteredCount = taggedPats.filter((p) => p.status === "master").length;
-  const acedPaperCount = Object.values(savedPapers).filter((p) => p?.perfect).length;
-  const solvedBankCount = Object.keys(bankAnsMap).filter((k) => bankAnsMap[k] !== "" && bankAnsMap[k] !== undefined).length;
-  let paperQById = null;
-  let paperFilteredList = [];
-  let patRowsFiltered = [];
-
-  const ref = ovState.ref || {};
-  const reagCount = (ref.organicReagents || []).length + (ref.namedReactions || []).length;
-  const testCount = (ref.labTests || []).length;
-  const excCount = (ref.exceptions || []).length;
-  const bankTotalC = bankC?.q?.length || 2391;
-
-  const branches = ["All", "Inorganic", "Physical", "Organic"];
-  const branchCounts = { All: allChs.length };
-  for (const b of ["Inorganic", "Physical", "Organic"]) branchCounts[b] = allChs.filter((c) => c.branch === b).length;
-  const filteredChs = ovState.branchFilter === "All" ? allChs : allChs.filter((c) => c.branch === ovState.branchFilter);
-  const curIdx = filteredChs.findIndex((c) => c.id === ovState.activeId);
-
-  const modes = [
-    { key: "chapter", lbl: "Chapter HQ" },
-    { key: "papers", lbl: `Paper Lab (${bankShifts.length || 58})` },
-    { key: "patterns", lbl: `Pattern Matrix (${taggedPats.length || 126})` },
-    { key: "cheats", lbl: "100/100 Cheat Sheets" },
-    { key: "reactions", lbl: `Reactions & Reagents (${reagCount || 43})` },
-    { key: "tests", lbl: `Lab Tests & Colours (${testCount || 21})` },
-    { key: "exceptions", lbl: `Exceptions & Trends (${excCount || 12})` },
-    { key: "wall", lbl: "Formula & Trap Wall" },
-    { key: "cram", lbl: "26 × 10-Min Cram" },
-  ];
-
-  // Build main body HTML according to active HQ mode
-  let bodyHtml = "";
-  let chapterAssets = null;
-  let bankQsFiltered = [];
-  let bankPageSlice = [];
-  let bankPages = 1;
-
-  if (ovState.globalRetest) {
-    const errItems = [];
-    for (const key of globalErrKeys) {
-      const info = errorsMap[key];
-      const [cid, nStr] = key.split(":");
-      const chObj = ovState.cache.get(info?.ch || cid);
-      const q = chObj?.practice?.find((x) => x.n === Number(info?.n || nStr));
-      if (chObj && q) errItems.push({ ch: chObj, q, key });
-    }
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h2 class="ov-sec-title" style="margin:0">Cross-Chapter Error Log Re-test (${errItems.length} Wrong Qs)</h2>
-            <div class="section-sub">Re-answering correctly removes the question from your error log automatically.</div>
-          </div>
-          <button class="btn-subtle" id="ovExitGlobalRetestBtn">← Back to Chapter HQ</button>
-        </div>
-        ${errItems.length ? errItems.map(({ ch: ech, q, key }) => {
-          const userVal = ansMap[key];
-          const answered = userVal !== undefined && userVal !== "";
-          const isOk = answered ? ovCheckAnswer(q, userVal) : false;
-          return `
-            <article class="ov-qcard ${answered ? (isOk ? "is-right" : "is-wrong") : ""}">
-              <div class="ov-q-meta">
-                <span class="ts-pill date">${esc(ech.title)}</span>
-                <span class="tag-pill">Q${q.n} · ${esc(q.stage)}</span>
-                <span class="tag-pill">${esc(q.diff)}</span>
-                <button class="btn-xs" data-ov-opench="${esc(ech.id)}" data-ov-opench-tab="notes" style="margin-left:auto">Open Chapter Note →</button>
-              </div>
-              <div style="font-size:13.5px;line-height:1.5;color:var(--ink)">${ovRich(q.q)}</div>
-              ${q.type === "mcq" ? `
-                <div class="ov-opts">
-                  ${q.opts.map((opt) => {
-                    const letter = opt.slice(0, 3);
-                    const picked = answered && String(userVal).toUpperCase() === letter.toUpperCase();
-                    const rightOpt = answered && String(q.ans).toUpperCase() === letter.toUpperCase();
-                    return `<button class="ov-opt ${picked ? (isOk ? "is-picked-ok" : "is-picked-bad") : (rightOpt ? "is-picked-ok" : "")}" data-ov-gans="${esc(ech.id)}:${q.n}" data-ov-val="${esc(letter)}">${ovRich(opt)}</button>`;
-                  }).join("")}
-                </div>
-              ` : `
-                <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-                  <input type="text" class="search-input" style="max-width:140px;padding:6px 10px" placeholder="Answer…" value="${esc(userVal || "")}" data-ov-gnumin="${esc(ech.id)}:${q.n}" />
-                  <button class="btn-primary" style="padding:6px 12px;font-size:12px" data-ov-gnumsub="${esc(ech.id)}:${q.n}">Check (+4/−1)</button>
-                </div>
-              `}
-              <details style="margin-top:8px;font-size:12.6px">
-                <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Solution${answered ? ` (Answer: ${esc(q.ans)})` : ""}</summary>
-                <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--ink-soft)"><div><strong>Answer:</strong> ${esc(q.ans)}</div>${ovRich(q.sol)}</div>
-              </details>
-            </article>
-          `;
-        }).join("") : `<div class="empty-state">All Chemistry error logs are clear! 🎉</div>`}
-      </section>
-    `;
-  } else if (ovState.hqMode === "papers" && bankC) {
-    paperQById = new Map((bankC.q || []).map((q) => [q.id, q]));
-    const pa = ovState.paperActive;
-    if (pa && pa.qIds?.length) {
-      const qs = pa.qIds.map((id) => paperQById.get(id)).filter(Boolean);
-      if (!pa.submitted) {
-        if (pa.idx >= qs.length) pa.idx = 0;
-        const curQ = qs[pa.idx];
-        const curAns = pa.ans[curQ.id];
-        const ansCount = qs.filter((q) => pa.ans[q.id] !== undefined && pa.ans[q.id] !== "").length;
-        const revCount = qs.filter((q) => pa.review[q.id]).length;
-        const rem = pa.limitSec > 0 ? Math.max(0, pa.limitSec - (pa.elapsedSec || 0)) : (pa.elapsedSec || 0);
-        bodyHtml = `
-          <section class="ov-sec">
-            <div class="ov-runner-bar">
-              <div style="min-width:160px">
-                <strong style="font-size:13.8px">${esc(pa.title)}</strong>
-                <div style="font-size:11.6px;color:var(--ink-soft)">${ansCount}/${qs.length} answered · ${revCount} marked · Shortcuts: A/B/C/D, ←/→, M</div>
-              </div>
-              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-                <span class="tag-pill tabular" id="ovPaperTimerLbl">${pa.limitSec > 0 ? `Left: ${ovFmtTimer(rem)}` : `Time: ${ovFmtTimer(rem)}`}</span>
-                <button class="btn-primary" id="ovPaperSubmitBtn" style="padding:6px 13px;font-size:12.2px">Submit Paper</button>
-                <button class="btn-xs" id="ovPaperExitBtn">Exit</button>
-              </div>
-            </div>
-            <div class="ov-runner-layout">
-              <div class="ov-runner-main">
-                <div class="ov-q-meta">
-                  <span class="ts-pill date">Q ${pa.idx + 1} / ${qs.length}</span>
-                  <span class="tag-pill">${curQ.t === "mcq" ? "MCQ (+4/−1)" : "Numerical (+4/−1)"}</span>
-                  <span class="tag-pill">${esc(curQ.src || `JEE Main ${curQ.y || ""}`)}</span>
-                  ${pa.review[curQ.id] ? `<span class="ts-pill" style="background:rgba(124,58,237,0.16);color:#6d28d9">Marked for Review</span>` : ""}
-                </div>
-                <div class="ov-pyq-img-wrap">
-                  <img class="ov-pyq-img" alt="Question ${esc(curQ.id)}" data-ov-pyqimg="${esc(curQ.img)}" />
-                </div>
-                ${curQ.t === "mcq" ? `
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-                    ${["A", "B", "C", "D"].map((L) => `
-                      <button class="ov-opt ${curAns === L ? "is-picked-ok" : ""}" style="min-width:74px;text-align:center;font-weight:700;padding:10px 14px" data-ov-pans="${L}">(${L})</button>
-                    `).join("")}
-                  </div>
-                ` : `
-                  <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
-                    <input type="text" id="ovPaperNumInp" class="search-input" style="max-width:160px;padding:7px 11px;font-size:14px" placeholder="Enter numeric value…" value="${esc(curAns || "")}" />
-                    <button class="btn-primary" id="ovPaperNumSaveBtn" style="padding:7px 14px;font-size:12.5px">Save Answer</button>
-                  </div>
-                `}
-                <div class="ov-runner-nav">
-                  <button class="btn-xs" id="ovPaperPrevBtn" ${pa.idx <= 0 ? "disabled" : ""}>‹ Prev</button>
-                  <button class="btn-xs" id="ovPaperReviewBtn">${pa.review[curQ.id] ? "Unmark Review" : "Mark for Review"}</button>
-                  <button class="btn-xs" id="ovPaperClearBtn">Clear</button>
-                  <button class="btn-xs" id="ovPaperNextUnansBtn">Next Unanswered</button>
-                  <button class="btn-primary" id="ovPaperNextBtn" style="margin-left:auto;padding:6px 13px;font-size:12.2px" ${pa.idx >= qs.length - 1 ? "disabled" : ""}>Next ›</button>
-                </div>
-              </div>
-              <div class="ov-palette-box">
-                <strong style="font-size:12.5px">Question Palette</strong>
-                <div class="ov-palette">
-                  ${qs.map((q, i) => {
-                    const isAns = pa.ans[q.id] !== undefined && pa.ans[q.id] !== "";
-                    const cls = [
-                      i === pa.idx ? "is-cur" : "",
-                      pa.review[q.id] ? "is-rev" : (isAns ? "is-ans" : ""),
-                    ].filter(Boolean).join(" ");
-                    return `<button class="ov-pal-btn ${cls}" data-ov-pidx="${i}">${i + 1}</button>`;
-                  }).join("")}
-                </div>
-                <div style="font-size:11px;color:var(--ink-soft);margin-top:8px;line-height:1.5">
-                  Green = Answered · Purple = Review · Submit writes mistakes straight into your global Mistake Log.
-                </div>
-              </div>
-            </div>
-          </section>
-        `;
-      } else {
-        // Post-submit 100/100 Diagnostic Report
-        let right = 0, wrong = 0, skipped = 0;
-        const chMap = new Map();
-        const patMap = new Map();
-        const wrongQs = [];
-        const reviewList = [];
-        qs.forEach((q, i) => {
-          const u = pa.ans[q.id];
-          const attempted = u !== undefined && u !== "";
-          const ok = attempted && qbCheckAnswer(q, u);
-          if (!attempted) skipped++; else if (ok) right++; else { wrong++; wrongQs.push(q); }
-          if (!chMap.has(q.c)) chMap.set(q.c, { c: q.c, name: bankC.chapters[q.c]?.n || `Ch ${q.c}`, r: 0, w: 0, s: 0 });
-          const ce = chMap.get(q.c);
-          if (!attempted) ce.s++; else if (ok) ce.r++; else ce.w++;
-          if (!ok) {
-            const pName = (q.pt !== undefined && q.pt !== null && bankC.chapters[q.c]?.pats?.[q.pt]) || "Mixed / Additional Official PYQs";
-            const pk = `${q.c}:${pName}`;
-            if (!patMap.has(pk)) patMap.set(pk, { c: q.c, chName: ce.name, pName, miss: 0 });
-            patMap.get(pk).miss++;
-          }
-          const rf = pa.resultFilter || "all";
-          if (rf === "all" || (rf === "wrong" && attempted && !ok) || (rf === "skipped" && !attempted) || (rf === "right" && ok)) {
-            reviewList.push({ q, i, u, attempted, ok });
-          }
-        });
-        const score = right * 4 - wrong;
-        const maxMarks = qs.length * 4;
-        const pct = maxMarks ? Math.round((Math.max(0, score) / maxMarks) * 100) : 0;
-        const acc = (right + wrong) ? Math.round((right / (right + wrong)) * 100) : 0;
-        const perfect = qs.length > 0 && right === qs.length;
-        const avgSec = qs.length ? Math.round((pa.elapsedSec || 0) / qs.length) : 0;
-        const chRows = [...chMap.values()].sort((a, b) => (b.w * 2 + b.s) - (a.w * 2 + a.s));
-        const patRows = [...patMap.values()].sort((a, b) => b.miss - a.miss).slice(0, 12);
-
-        bodyHtml = `
-          <section class="ov-sec">
-            <div class="ov-score-banner ${perfect ? "is-perfect" : ""}">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-                <div>
-                  <div class="hero-eyebrow">${perfect ? "🏆 PERFECT PAPER ACHIEVED" : "100/100 DIAGNOSTIC REPORT"} · ${esc(pa.title)}</div>
-                  <div style="font-size:28px;font-weight:800;font-family:var(--font-serif);margin:2px 0">${score} / ${maxMarks} <span style="font-size:15px;font-weight:600;color:var(--ink-soft)">(${pct}%)</span></div>
-                  <div style="font-size:12.6px;color:var(--ink-soft)">${right}✓ Right · ${wrong}✕ Wrong · ${skipped} Skipped · Accuracy <strong>${acc}%</strong> · Time <strong>${ovFmtTimer(pa.elapsedSec || 0)}</strong> (${avgSec}s/Q) · Gap to full: <strong>${maxMarks - score} marks</strong></div>
-                </div>
-                <div style="display:flex;gap:7px;flex-wrap:wrap">
-                  ${wrongQs.length ? `<button class="btn-primary" id="ovPaperRetestWrongBtn" style="padding:6px 12px;font-size:12px">Re-test Wrong (${wrongQs.length})</button>` : ""}
-                  <button class="btn-subtle" id="ovPaperRetryBtn" style="font-size:12px">Retry Paper</button>
-                  <button class="btn-xs" id="ovPaperDoneBtn">← Back to Paper Lab</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="arch-grid-2" style="margin-bottom:14px">
-              <div class="ov-note-group" style="margin:0">
-                <h4 style="margin:0 0 8px;font-size:13.5px">Chapter-Wise Breakdown (Worst First)</h4>
-                <div class="table-scroll">
-                  <table class="ov-ref-table" style="font-size:12px">
-                    <thead><tr><th>Chapter</th><th>✓ / ✕ / –</th><th>Fix</th></tr></thead>
-                    <tbody>${chRows.map((cr) => `
-                      <tr>
-                        <td><strong>${esc(cr.name)}</strong></td>
-                        <td class="tabular">${cr.r}✓ · ${cr.w}✕ · ${cr.s}–</td>
-                        <td><button class="btn-xs" data-ov-opench="${esc(OV_BANK_TO_VAULT[cr.c] || "c13-coordination-compounds")}" data-ov-opench-tab="notes">Fix →</button></td>
-                      </tr>
-                    `).join("")}</tbody>
-                  </table>
-                </div>
-              </div>
-              <div class="ov-note-group" style="margin:0">
-                <h4 style="margin:0 0 8px;font-size:13.5px">Missed / Skipped Archetypes (${patRows.length})</h4>
-                ${patRows.length ? `
-                  <ul class="ov-points" style="font-size:12.2px">
-                    ${patRows.map((pr) => `<li><strong>${esc(pr.chName)}:</strong> ${esc(pr.pName)} <span class="tag-pill" style="font-size:10px">${pr.miss} missed</span></li>`).join("")}
-                  </ul>
-                ` : `<div style="font-size:13px;color:var(--ok);font-weight:600">Zero missed archetypes — 100/100 perfection!</div>`}
-              </div>
-            </div>
-
-            <div class="filter-group" style="margin-bottom:10px;flex-wrap:wrap">
-              ${[["all", `All (${qs.length})`], ["wrong", `Wrong (${wrong})`], ["skipped", `Skipped (${skipped})`], ["right", `Right (${right})`]].map(([k, lbl]) => `
-                <button class="chip ${(pa.resultFilter || "all") === k ? "active" : ""}" data-ov-resfilter="${k}">${lbl}</button>
-              `).join("")}
-            </div>
-
-            ${reviewList.map(({ q, i, u, attempted, ok }) => `
-              <article class="ov-qcard ${!attempted ? "" : ok ? "is-right" : "is-wrong"}">
-                <div class="ov-q-meta">
-                  <span class="ts-pill date">Q${i + 1}</span>
-                  <span class="tag-pill">${esc(bankC.chapters[q.c]?.n || "")}</span>
-                  <span class="tag-pill">${q.t === "mcq" ? "MCQ" : "Numerical"}</span>
-                  <span style="font-weight:700;color:${!attempted ? "var(--ink-soft)" : ok ? "var(--ok)" : "var(--warn)"}">${!attempted ? "Skipped (0)" : ok ? "✓ Correct (+4)" : "✕ Wrong (−1)"}</span>
-                  <span style="margin-left:auto;font-size:12px">You: <strong>${esc(attempted ? u : "—")}</strong> · Key: <strong>${esc(q.a)}</strong></span>
-                </div>
-                <div class="ov-pyq-img-wrap"><img class="ov-pyq-img" alt="Q${i + 1}" data-ov-pyqimg="${esc(q.img)}" /></div>
-                ${q.sol ? `
-                  <details style="margin-top:6px" ${!ok ? "open" : ""} class="ov-bank-sol" data-ov-solpath="${esc(q.sol)}">
-                    <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Official Solution</summary>
-                    <div class="ov-pyq-img-wrap" style="margin-top:6px"><img class="ov-pyq-img" alt="Solution ${esc(q.id)}" ${!ok ? `data-ov-pyqimg="${esc(q.sol)}"` : ""} /></div>
-                  </details>
-                ` : `<div style="font-size:12px;color:var(--ink-soft)">Official answer key: <strong>${esc(q.a)}</strong></div>`}
-              </article>
-            `).join("")}
-          </section>
-        `;
-      }
-    } else {
-      // Paper Archive + 2027 Mock Generator
-      const yearOpts = ["All", "2026", "2025", "2024"];
-      paperFilteredList = bankShifts.filter((s) => ovState.paperYearFilter === "All" || String(s.year) === ovState.paperYearFilter);
-      const triedCount = bankShifts.filter((s) => savedPapers[s.key]).length;
-      const bestArr = bankShifts.map((s) => savedPapers[s.key]).filter(Boolean);
-      const avgPct = bestArr.length ? Math.round(bestArr.reduce((acc, x) => acc + (x.maxMarks ? Math.max(0, x.bestScore) / x.maxMarks : 0), 0) / bestArr.length * 100) : 0;
-
-      bodyHtml = `
-        <section class="ov-sec">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-            <div>
-              <h2 class="ov-sec-title" style="margin:0">100/100 Paper Lab — ${bankShifts.length} Official 2024–2026 JEE Main Chemistry Papers</h2>
-              <div class="section-sub">Attempted: <strong>${triedCount}/${bankShifts.length}</strong> · Perfect (100%): <strong>${acedPaperCount}</strong>${bestArr.length ? ` · Avg Best: <strong>${avgPct}%</strong>` : ""} · Every paper has official NTA answer keys &amp; solution PNGs.</div>
-            </div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-              <span style="font-size:12px;color:var(--ink-soft)">Timer:</span>
-              ${[[45, "45m Exam"], [35, "35m Speed"], [0, "Untimed"]].map(([m, lbl]) => `
-                <button class="chip ${ovState.paperDurMin === m ? "active" : ""}" data-ov-pdur="${m}">${lbl}</button>
-              `).join("")}
-            </div>
-          </div>
-
-          <div class="arch-banner" style="margin:0 0 12px">
-            <div style="min-width:200px;flex:1">
-              <div class="hero-eyebrow" style="margin-bottom:2px">19 OFFICIAL SHIFTS · 1,424 WORKED CARDS</div>
-              <div style="font-weight:700;font-size:14px">All 19 JEE Main 2026 Shifts — Complete Step-by-Step Solutions</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn-primary" id="ovOpenJee2026Btn" type="button" style="padding:6px 12px;font-size:12px">Open 2026 Solved →</button>
-            </div>
-          </div>
-
-          <div class="ov-boss-row">
-            <div class="ov-boss-card">
-              <strong style="font-size:14px">Fresh 2027 Pattern Mock</strong>
-              <span style="font-size:12.2px;color:var(--ink-soft)">Balanced <strong>20 MCQ + 5 Numerical (100 marks)</strong> weighted across Physical, Inorganic &amp; Organic — prioritizes unseen 2024–2026 PYQs.</span>
-              <button class="btn-primary" id="ovGenMockBtn" style="align-self:flex-start;margin-top:auto;padding:7px 13px;font-size:12.2px">Start 2027 Mock →</button>
-            </div>
-            <div class="ov-boss-card" style="border-top-color:var(--warn)">
-              <strong style="font-size:14px">Weak-Spots Boss Paper</strong>
-              <span style="font-size:12.2px;color:var(--ink-soft)">Pulls your Mistake Log + lowest-accuracy chapters into a 25-Q pressure test to kill every recurring error.</span>
-              <button class="btn-primary" id="ovGenBossBtn" style="align-self:flex-start;margin-top:auto;padding:7px 13px;font-size:12.2px">Launch Boss Paper →</button>
-            </div>
-            <div class="ov-boss-card" style="border-top-color:var(--ok)">
-              <strong style="font-size:14px">Top 15 Blind-Spot Archetypes</strong>
-              <span style="font-size:12.2px;color:var(--ink-soft)">Untimed surgical drill from the #1–#15 highest-frequency 2024–2026 question patterns not yet mastered.</span>
-              <button class="btn-subtle" id="ovGenBlindBtn" style="align-self:flex-start;margin-top:auto;font-size:12.2px">Drill Blind Spots →</button>
-            </div>
-          </div>
-
-          <div class="filter-group" style="margin-bottom:10px;flex-wrap:wrap">
-            ${yearOpts.map((y) => `<button class="chip ${ovState.paperYearFilter === y ? "active" : ""}" data-ov-pyear="${y}">${y === "All" ? `All (${bankShifts.length})` : y}</button>`).join("")}
-          </div>
-
-          <div class="ov-paper-grid">
-            ${paperFilteredList.map((sh) => {
-              const rec = savedPapers[sh.key];
-              const cls = rec?.perfect ? "is-perfect" : rec ? "is-tried" : "";
-              return `
-                <article class="ov-paper-card ${cls}">
-                  <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start">
-                    <strong style="font-size:13px">${esc(sh.key.replace(/^JEE Main /, ""))}</strong>
-                    ${rec?.perfect ? `<span class="ov-perfect-badge">PERFECT</span>` : (!sh.isFull ? `<span class="ov-source-badge">Partial</span>` : "")}
-                  </div>
-                  <div style="font-size:11.8px;color:var(--ink-soft)">${sh.qs.length} Qs (${sh.mcqCount} MCQ · ${sh.numCount} Num) · ${sh.solCount} w/ solutions</div>
-                  ${rec ? `<div style="font-size:12px">Best: <strong>${rec.bestScore}/${rec.maxMarks}</strong> (${rec.right}✓ · ${rec.wrong}✕ · ${rec.attempts} try)</div>` : `<div style="font-size:11.8px;color:var(--ink-soft)">Not attempted yet</div>`}
-                  <button class="btn-xs" data-ov-startshift="${esc(sh.key)}" style="align-self:flex-start;margin-top:auto">${rec ? "Retake for 100%" : "Solve Paper →"}</button>
-                </article>
-              `;
-            }).join("")}
-          </div>
-        </section>
-      `;
-    }
-  } else if (ovState.hqMode === "patterns" && bankC) {
-    const chOpts = [["All", "All 26 Chapters"], ...bankC.chapters.map((c, i) => [String(i), c.n])];
-    patRowsFiltered = patMatrixAll.filter((p) => {
-      if (ovState.patChFilter !== "All" && String(p.c) !== ovState.patChFilter) return false;
-      if (ovState.patStatusFilter !== "All" && p.status !== ovState.patStatusFilter) return false;
-      return true;
-    });
-    if (ovState.patSort === "freq") patRowsFiltered.sort((a, b) => b.recent - a.recent || b.total - a.total);
-    else if (ovState.patSort === "acc") patRowsFiltered.sort((a, b) => (a.acc ?? -1) - (b.acc ?? -1) || b.recent - a.recent);
-    else patRowsFiltered.sort((a, b) => a.c - b.c || a.pt - b.pt);
-
-    const statusCounts = { master: 0, drill: 0, blind: 0, new: 0 };
-    for (const p of taggedPats) statusCounts[p.status]++;
-    const statusLbl = { master: "Mastered", drill: "Needs Drill", blind: "Blind Spot", new: "Untouched" };
-
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h2 class="ov-sec-title" style="margin:0">100/100 Pattern Mastery Matrix (${taggedPats.length} Official Archetypes)</h2>
-            <div class="section-sub">Master every recurring NTA 2024–2026 Chemistry question template (≥90% accuracy, 0 active errors) to eliminate surprises.</div>
-          </div>
-          <button class="btn-primary" id="ovPatBlindBtn" style="padding:7px 13px;font-size:12.2px">Drill Top 15 Blind Spots →</button>
-        </div>
-
-        <div class="plan-kpi-grid" style="margin-bottom:12px">
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Mastered (≥90%)</span><span class="plan-kpi-val tabular" style="color:var(--ok)">${statusCounts.master}/${taggedPats.length}</span></div>
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Blind Spots</span><span class="plan-kpi-val tabular" style="color:var(--warn)">${statusCounts.blind}</span></div>
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Needs Drill</span><span class="plan-kpi-val tabular">${statusCounts.drill}</span></div>
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Untouched</span><span class="plan-kpi-val tabular">${statusCounts.new}</span></div>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-          <select id="ovPatChSel" class="search-input" style="max-width:260px;padding:6px 10px;font-size:12.5px">
-            ${chOpts.map(([v, lbl]) => `<option value="${esc(v)}" ${ovState.patChFilter === v ? "selected" : ""}>${esc(lbl)}</option>`).join("")}
-          </select>
-          <select id="ovPatSortSel" class="search-input" style="max-width:190px;padding:6px 10px;font-size:12.5px">
-            <option value="freq" ${ovState.patSort === "freq" ? "selected" : ""}>Sort: 2024–26 Frequency</option>
-            <option value="acc" ${ovState.patSort === "acc" ? "selected" : ""}>Sort: Lowest Accuracy</option>
-            <option value="ch" ${ovState.patSort === "ch" ? "selected" : ""}>Sort: Chapter Order</option>
-          </select>
-          <div class="filter-group" style="flex-wrap:wrap">
-            ${[["All", "All"], ["blind", "Blind Spots"], ["drill", "Needs Drill"], ["new", "Untouched"], ["master", "Mastered"]].map(([k, lbl]) => `
-              <button class="chip ${ovState.patStatusFilter === k ? "active" : ""}" data-ov-pstat="${k}">${lbl}</button>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="table-scroll">
-          <table class="ov-ref-table">
-            <thead><tr><th>Chapter</th><th>Official NTA Question Pattern</th><th>2024–26 / All</th><th>Your Accuracy</th><th>Status</th><th>Action</th></tr></thead>
-            <tbody>
-              ${patRowsFiltered.map((p) => `
-                <tr>
-                  <td><strong style="font-size:12px">${esc(p.chName)}</strong></td>
-                  <td>${esc(p.patName)}</td>
-                  <td class="tabular" style="white-space:nowrap"><strong>${p.recent}</strong> / ${p.total}</td>
-                  <td class="tabular" style="white-space:nowrap">${p.attempted ? `${p.acc}% (${p.right}/${p.attempted})` : "—"}</td>
-                  <td><span class="ov-pat-status is-${p.status}">${statusLbl[p.status]}</span></td>
-                  <td style="white-space:nowrap">
-                    <button class="btn-xs" data-ov-drillpat="${p.c}:${p.pt}">Drill (${p.total})</button>
-                    <button class="btn-xs" data-ov-opench="${esc(OV_BANK_TO_VAULT[p.c] || "c13-coordination-compounds")}" data-ov-opench-tab="notes">Note</button>
-                  </td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      </section>
-    `;
-  } else if (ovState.hqMode === "cheats") {
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="margin-bottom:12px">
-          <h2 class="ov-sec-title" style="margin:0">100/100 Free-4-Mark Cheat Sheets</h2>
-          <div class="section-sub">The exact high-frequency recall tables tested in every JEE Main Chemistry paper: constants, VSEPR SN 2–7 (#1 pattern), stereoisomer counts, biomolecules/vitamins/hormones &amp; oxoacids/alloys.</div>
-        </div>
-        ${ovRenderCheatSheets(ref)}
-      </section>
-    `;
-  } else if (ovState.hqMode === "reactions") {
-    const fOpts = ["All", "Reduction", "Oxidation", "Named Rxns"];
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h2 class="ov-sec-title" style="margin:0">Organic Reactions &amp; Chemoselective Reagents</h2>
-            <div class="section-sub">17 Reduction/Oxidation selectivity matrix + 26 Named Reactions A–Z with failure traps.</div>
-          </div>
-          <input type="search" id="ovRefSearch" class="search-input" style="max-width:260px;padding:6px 10px;font-size:12.5px" placeholder="Filter reagents / named rxns…" value="${esc(ovState.refSearch)}" />
-        </div>
-        <div class="filter-group" style="margin-bottom:12px;flex-wrap:wrap">
-          ${fOpts.map((f) => `<button class="chip ${ovState.refFilter === f ? "active" : ""}" data-ov-rfilter="${esc(f)}">${esc(f)}</button>`).join("")}
-        </div>
-        <div id="ovRefBody">${ovRenderRefHtml("reactions", ovState.refFilter, ovState.refSearch)}</div>
-      </section>
-    `;
-  } else if (ovState.hqMode === "tests") {
-    const fOpts = ["All", "Organic", "Inorganic — Cations", "Inorganic — Anions", "Inorganic — d-Block"];
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h2 class="ov-sec-title" style="margin:0">Lab Tests, Cation Groups &amp; Aqueous Ion Colours</h2>
-            <div class="section-sub">Complete Organic distinction tests, Salt Analysis Groups 0–V, Anions, Flame tests &amp; 3d ion colours.</div>
-          </div>
-          <input type="search" id="ovRefSearch" class="search-input" style="max-width:260px;padding:6px 10px;font-size:12.5px" placeholder="Filter tests / ions / colours…" value="${esc(ovState.refSearch)}" />
-        </div>
-        <div class="filter-group" style="margin-bottom:12px;flex-wrap:wrap">
-          ${fOpts.map((f) => `<button class="chip ${ovState.refFilter === f ? "active" : ""}" data-ov-rfilter="${esc(f)}">${esc(f)}</button>`).join("")}
-        </div>
-        <div id="ovRefBody">${ovRenderRefHtml("tests", ovState.refFilter, ovState.refSearch)}</div>
-      </section>
-    `;
-  } else if (ovState.hqMode === "exceptions") {
-    const fOpts = ["All", "Periodicity", "Bonding"];
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h2 class="ov-sec-title" style="margin:0">Periodic &amp; Chemical Bonding Exceptions</h2>
-            <div class="section-sub">The highest-trap IE, ΔegH, oxide nature, Drago's rule, Bent's rule, MOT &amp; back-bonding flips.</div>
-          </div>
-          <input type="search" id="ovRefSearch" class="search-input" style="max-width:260px;padding:6px 10px;font-size:12.5px" placeholder="Filter exceptions…" value="${esc(ovState.refSearch)}" />
-        </div>
-        <div class="filter-group" style="margin-bottom:12px;flex-wrap:wrap">
-          ${fOpts.map((f) => `<button class="chip ${ovState.refFilter === f ? "active" : ""}" data-ov-rfilter="${esc(f)}">${esc(f)}</button>`).join("")}
-        </div>
-        <div id="ovRefBody">${ovRenderRefHtml("exceptions", ovState.refFilter, ovState.refSearch)}</div>
-      </section>
-    `;
-  } else if (ovState.hqMode === "wall") {
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h2 class="ov-sec-title" style="margin:0">All-Chemistry Formula &amp; Trap Wall (26 Chapters)</h2>
-            <div class="section-sub">Every Vault formula + merged NCERT-77 formula + trap across all 20 NTA 2027 units in one searchable sheet.</div>
-          </div>
-          <input type="search" id="ovWallSearch" class="search-input" style="max-width:260px;padding:6px 10px;font-size:12.5px" placeholder="Search formula / trap / ch…" value="${esc(ovState.wallSearch)}" />
-        </div>
-        <div class="filter-group" style="margin-bottom:12px;flex-wrap:wrap">
-          ${branches.map((b) => `<button class="chip ${ovState.branchFilter === b ? "active" : ""}" data-ov-branch="${esc(b)}">${esc(b)} (${branchCounts[b] || 0})</button>`).join("")}
-        </div>
-        <div id="ovWallBody">${ovRenderWallHtml(allChs, ovState.branchFilter, ovState.wallSearch)}</div>
-      </section>
-    `;
-  } else if (ovState.hqMode === "cram") {
-    const cramList = ovState.branchFilter === "All" ? allChs : allChs.filter((c) => c.branch === ovState.branchFilter);
-    bodyHtml = `
-      <section class="ov-sec">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-          <div>
-            <h2 class="ov-sec-title" style="margin:0">26 × 10-Minute Rapid Cram Sheet</h2>
-            <div class="section-sub">Print-ready night-before-mock pack: must-know truths, core formulas &amp; trap killers for every chapter.</div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn-subtle" id="ovPrintCramBtn" style="font-size:12px">Print Cram Sheet</button>
-          </div>
-        </div>
-        <div class="filter-group" style="margin-bottom:12px;flex-wrap:wrap">
-          ${branches.map((b) => `<button class="chip ${ovState.branchFilter === b ? "active" : ""}" data-ov-branch="${esc(b)}">${esc(b)} (${branchCounts[b] || 0})</button>`).join("")}
-        </div>
-        <div class="ov-cram-grid">
-          ${cramList.map((cm) => {
-            const d = ovState.cache.get(cm.id);
-            if (!d?.revisionCard) return "";
-            const rc = d.revisionCard;
-            return `
-              <article class="ov-cram-item">
-                <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start;margin-bottom:6px">
-                  <strong style="font-size:13.8px">${esc(cm.title)}</strong>
-                  <span class="tag-pill" style="font-size:10px;white-space:nowrap">${esc(cm.branch)} · ${cm.avgQs}Q</span>
-                </div>
-                <div style="font-size:11.6px;font-weight:700;color:var(--accent);margin-top:4px">Must-Know</div>
-                <ul class="arch-list" style="font-size:12px;margin:2px 0 6px">${(rc.mustKnow || []).map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
-                <div style="font-size:11.6px;font-weight:700;color:var(--accent)">Formulas</div>
-                <ul class="arch-list" style="font-size:11.8px;margin:2px 0 6px">${(rc.formulas || []).map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
-                <div style="font-size:11.6px;font-weight:700;color:var(--warn)">Trap Killers</div>
-                <ul class="arch-list" style="font-size:11.8px;margin:2px 0 0">${(rc.trapKillers || []).map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
-              </article>
-            `;
-          }).join("")}
-        </div>
-      </section>
-    `;
-  } else if (ch) {
-    chapterAssets = ovGetLinkedAssets(ch);
-    const { ncertChs, masterUnit, chemPyqChs, guides, cards, bankChs } = chapterAssets;
-    const isMastered = Boolean(masteredMap[ch.id]);
-
-    let right = 0, wrong = 0, chErrCount = 0;
-    for (const q of (ch.practice || [])) {
-      const k = `${ch.id}:${q.n}`;
-      if (errorsMap[k]) chErrCount++;
-      const u = ansMap[k];
-      if (u !== undefined && u !== "") {
-        if (ovCheckAnswer(q, u)) right++; else wrong++;
-      }
-    }
-    const score = right * 4 - wrong;
-    const chBankCount = bankC
-      ? bankChs.reduce((s, ci) => s + (bankC.byCh?.[ci]?.length || 0), 0)
-      : (ch.priority?.bankPyqCount || 0);
-    const ncertFormCount = ncertChs.reduce((s, x) => s + (x.formulas?.length || 0), 0);
-    const ncertTrapCount = ncertChs.reduce((s, x) => s + (x.traps?.length || 0), 0);
-    const pyqItemCount = chemPyqChs.reduce((s, x) => s + (x.total || 0), 0);
-
-    const chTabs = [
-      { key: "notes", lbl: `Notes & NCERT (${ch.coreNotes.length + ncertChs.reduce((s,x)=>s+(x.concepts?.length||0),0) + (masterUnit?.bullets?.length||0)})` },
-      { key: "formulas", lbl: `Formulas & SVGs (${ch.formulas.length + ncertFormCount} + ${ch.diagrams.length})` },
-      { key: "tricks", lbl: `Tricks & Traps (${ch.tricks.length + ncertTrapCount})` },
-      { key: "pyq", lbl: `PYQ Patterns (${pyqItemCount})` },
-      { key: "practice", lbl: `Practice (${ch.practice.length} + ${chBankCount})` },
-      { key: "guides", lbl: `Guides & Cards (${guides.length} + ${cards.length})` },
-      { key: "card", lbl: "10-Min Card" },
-    ];
-
-    let tabBody = "";
-    if (ovState.chTab === "notes") {
-      tabBody = `
-        <section class="ov-sec">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <h2 class="ov-sec-title" style="margin:0">Core One-Shot Notes (${ch.videoUrl ? "Timestamp-Linked, Own Words" : "NCERT + PYQ Structured Reference"})</h2>
-            ${ch.videoUrl ? `<a class="btn-xs" href="${esc(ch.videoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">Primary Video ↗</a>` : `<span class="tag-pill" style="font-size:11px">NCERT Supplement (No Video)</span>`}
-          </div>
-          ${(ch.altVideos || []).length ? `
-            <div class="ov-alt-videos">
-              <strong style="font-size:12px;color:var(--ink)">Alternate One-Shot Lecture${ch.altVideos.length > 1 ? "s" : ""}:</strong>
-              ${ch.altVideos.map((v) => `<a class="ov-alt-link" href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.teacher)} (${esc(v.duration)}) ↗</a>`).join("")}
-            </div>
-          ` : ""}
-          ${ch.coreNotes.map((sec) => `
-            <div class="ov-note-group" id="${esc(sec.id)}">
-              <div class="ov-note-head">
-                <h4>${esc(sec.title)}</h4>
-                ${ovTsPill(sec.url, sec.url ? `▶ ${sec.ts}` : sec.ts)}
-              </div>
-              <ul class="ov-points">
-                ${sec.points.map((pt) => `<li>${ovRich(pt.text)} ${ovTsPill(pt.url, pt.ts)}</li>`).join("")}
-              </ul>
-            </div>
-          `).join("")}
-        </section>
-
-        ${ncertChs.length ? `
-          <section class="ov-sec">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-              <h2 class="ov-sec-title" style="margin:0">Merged NCERT-77 Chapter Theory</h2>
-              <span class="ov-source-badge">NCERT Official Aligned</span>
-            </div>
-            ${ncertChs.map((nc) => `
-              <div class="chr-ncert-group" style="margin-bottom:12px">
-                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
-                  <strong style="font-size:14.2px">${esc(nc.title)} <span style="font-weight:500;font-size:12px;color:var(--ink-soft)">· Class ${esc(String(nc.class))}</span></strong>
-                  ${nc.ncertUrl ? `<a class="btn-xs" href="${esc(nc.ncertUrl)}" target="_blank" rel="noopener" style="text-decoration:none">NCERT PDF ↗</a>` : ""}
-                </div>
-                ${nc.summary ? `<p style="font-size:13px;color:var(--ink-soft);margin:0 0 8px">${ncertRich(nc.summary)}</p>` : ""}
-                ${nc.scopeNote ? `<div class="ov-fail" style="margin:0 0 8px"><strong>2027 Scope Note:</strong> ${ncertRich(nc.scopeNote)}</div>` : ""}
-                ${(nc.concepts || []).map((con) => `
-                  <div class="ov-note-group">
-                    <div class="ov-note-head"><h4>${esc(con.heading)}</h4></div>
-                    <ul class="ov-points">${(con.points || []).map((pt) => `<li>${ncertRich(pt)}</li>`).join("")}</ul>
-                  </div>
-                `).join("")}
-              </div>
-            `).join("")}
-          </section>
-        ` : ""}
-
-        ${masterUnit ? `
-          <section class="ov-sec">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-              <h2 class="ov-sec-title" style="margin:0">Merged Master Revision Notes — Unit ${masterUnit.unit}: ${esc(masterUnit.title)}</h2>
-              <span class="ov-source-badge">Master Notes</span>
-            </div>
-            ${(masterUnit.bullets || []).length ? `<ul class="chr-bullet-list">${masterUnit.bullets.map((b) => `<li>${b.html || esc(b.text || "")}</li>`).join("")}</ul>` : ""}
-            ${masterUnit.guardrail ? `<div class="chr-guardrail" style="margin-top:8px"><strong>Exam Guardrail:</strong> ${masterUnit.guardrail}</div>` : ""}
-            ${masterUnit.accuracyCheck ? `<div class="chr-accuracy" style="margin-top:6px">✓ ${masterUnit.accuracyCheck}</div>` : ""}
-          </section>
-        ` : ""}
-      `;
-    } else if (ovState.chTab === "formulas") {
-      tabBody = `
-        <section class="ov-sec">
-          <h2 class="ov-sec-title">Vault Formula Sheet (${ch.formulas.length})</h2>
-          <div class="ov-fgrid">
-            ${ch.formulas.map((f) => `
-              <div class="ov-fcard">
-                <div style="display:flex;justify-content:space-between;gap:6px;align-items:center">
-                  <strong style="font-size:13px">${esc(f.name)}</strong>
-                  <span class="tag-pill" style="font-size:10.5px">${esc(f.status)}</span>
-                </div>
-                <div class="ov-f-eq">${ovDisplayTex(f.latex)}</div>
-                <div style="font-size:12px;color:var(--ink-soft)"><strong>Units:</strong> ${ovRich(f.units)}</div>
-                <div style="font-size:12px;color:var(--ink-soft)"><strong>Conditions:</strong> ${ovRich(f.condition)} ${ovTsPill(f.url, "▶")}</div>
-              </div>
-            `).join("")}
-          </div>
-        </section>
-
-        ${ncertFormCount ? `
-          <section class="ov-sec">
-            <h2 class="ov-sec-title">Merged NCERT-77 Formulas (${ncertFormCount})</h2>
-            ${ncertChs.map((nc) => (nc.formulas || []).length ? `
-              <div class="chr-ncert-group">
-                <h4 style="margin:0 0 8px;font-size:13.5px">${esc(nc.title)} <span style="font-weight:400;color:var(--ink-soft)">· Class ${esc(String(nc.class))}</span></h4>
-                <div class="ncert-formula-grid">
-                  ${nc.formulas.map((f) => `
-                    <div class="ncert-formula-card ${(f.latex || "").length > 135 ? "ncert-formula-wide" : ""}">
-                      <div class="ncert-f-head">
-                        <span class="ncert-f-name">${esc(f.name)}</span>
-                        ${f.section ? `<span class="ncert-f-sec">${esc(f.section)}</span>` : ""}
-                      </div>
-                      <div class="ncert-f-eq">${ncertKatex(f.latex, true)}</div>
-                      ${f.symbols ? `<div class="ncert-f-meta"><strong>Symbols:</strong> ${ncertRich(f.symbols)}</div>` : ""}
-                      ${f.units ? `<div class="ncert-f-meta"><strong>Units:</strong> ${ncertRich(f.units)}</div>` : ""}
-                      ${f.validity ? `<div class="ncert-f-meta"><strong>Validity:</strong> ${ncertRich(f.validity)}</div>` : ""}
-                    </div>
-                  `).join("")}
-                </div>
-              </div>
-            ` : "").join("")}
-          </section>
-        ` : ""}
-
-        ${ncertChs.some((nc) => (nc.subjectSpecific?.items || []).length) ? `
-          <section class="ov-sec">
-            <h2 class="ov-sec-title">High-Yield Benchmarks, Trends &amp; Tables (NCERT)</h2>
-            ${ncertChs.map((nc) => nc.subjectSpecific?.items?.length ? `
-              <div class="chr-ncert-group">
-                <h4 style="margin:0 0 6px;font-size:13.5px">${esc(nc.subjectSpecific.title || nc.title)}</h4>
-                <div class="table-scroll">
-                  <table class="ov-ref-table">
-                    <thead><tr><th style="width:28%">Topic / Series</th><th>Key Fact / Benchmark</th></tr></thead>
-                    <tbody>
-                      ${nc.subjectSpecific.items.map((it) => `<tr><td><strong>${esc(it.label)}</strong></td><td>${ncertRich(it.detail)}</td></tr>`).join("")}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            ` : "").join("")}
-          </section>
-        ` : ""}
-
-        <section class="ov-sec">
-          <h2 class="ov-sec-title">Redrawn Inline SVG Diagrams (${ch.diagrams.length})</h2>
-          <div class="ov-svg-grid">
-            ${ch.diagrams.map((d) => `
-              <div class="ov-svg-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px">
-                  <strong style="font-size:12.6px">${esc(d.title)}</strong>
-                  ${ovTsPill(d.url, "▶")}
-                </div>
-                ${d.svg}
-              </div>
-            `).join("")}
-          </div>
-        </section>
-      `;
-    } else if (ovState.chTab === "tricks") {
-      tabBody = `
-        <section class="ov-sec">
-          <h2 class="ov-sec-title">Vault Tricks, Traps &amp; When Shortcuts FAIL (${ch.tricks.length})</h2>
-          ${ch.tricks.map((tr) => `
-            <div class="ov-trick-card">
-              <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
-                <strong style="font-size:13.8px">${esc(tr.name)}</strong>
-                ${ovTsPill(tr.url, "▶ timestamp")}
-              </div>
-              <div style="font-size:13px;color:var(--ink-soft)">${ovRich(tr.trick)}</div>
-              <div class="ov-fail"><strong>When it fails / trap:</strong> ${ovRich(tr.fails)}</div>
-            </div>
-          `).join("")}
-        </section>
-
-        ${ncertTrapCount ? `
-          <section class="ov-sec">
-            <h2 class="ov-sec-title">Merged NCERT-77 Exam Traps (${ncertTrapCount})</h2>
-            ${ncertChs.map((nc) => (nc.traps || []).map((tr) => `
-              <div class="ov-trick-card">
-                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
-                  <strong style="font-size:13.5px">${esc(tr.title)}</strong>
-                  <span class="ov-source-badge">${esc(nc.title)}</span>
-                </div>
-                <div style="font-size:12.8px;color:var(--ink-soft)">${ncertRich(tr.detail)}</div>
-              </div>
-            `).join("")).join("")}
-          </section>
-        ` : ""}
-      `;
-    } else if (ovState.chTab === "pyq") {
-      tabBody = `
-        <section class="ov-sec">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <div>
-              <h2 class="ov-sec-title" style="margin:0">Chemistry PYQ Patterns &amp; Diagrams (${pyqItemCount} analyzed items)</h2>
-              <div class="section-sub">Deep pattern breakdowns, reaction flows &amp; recurring NTA question templates.</div>
-            </div>
-            <button class="btn-xs" id="ovJumpBankFromPatBtn">Solve Official NTA PYQs →</button>
-          </div>
-          ${chemPyqChs.length ? chemPyqChs.map((cm, i) => `
-            <details class="chr-chempyq-acc" ${i === 0 ? "open" : ""}>
-              <summary>
-                <span>Ch ${esc(String(cm.no))}: ${esc(cm.title)} <span class="chr-sec-sub">· ${esc(cm.branch || "Chemistry")}</span></span>
-                <span class="tag-pill tabular">${esc(String(cm.total || 0))} items</span>
-              </summary>
-              <div class="chr-chempyq-body chem-pyq-article">${sanitizeChemPyqHtml(cm.html)}</div>
-            </details>
-          `).join("") : `<div class="empty-state">No PYQ pattern sheet linked for this chapter.</div>`}
-        </section>
-      `;
-    } else if (ovState.chTab === "practice") {
-      const stages = ["All", "Concept Check", "Single-Step", "Multi-Concept", "PYQ Level", "Timed Mixed Set"];
-      if (ovState.pracSrc === "original") {
-        const visibleQs = (ch.practice || []).filter((q) => {
-          const k = `${ch.id}:${q.n}`;
-          if (ovState.retestOnly && !errorsMap[k]) return false;
-          if (ovState.stageFilter !== "All" && q.stage !== ovState.stageFilter) return false;
-          return true;
-        });
-        tabBody = `
-          <section class="ov-sec">
-            <div class="ov-prac-switch">
-              <button class="ov-mode-btn active" data-ov-pracsrc="original">30 Original (Double-Verified)</button>
-              <button class="ov-mode-btn" data-ov-pracsrc="bank">Official NTA PYQs (${chBankCount})</button>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px">
-              <div>
-                <h2 class="ov-sec-title" style="margin:0">${ch.practice.length} Double-Verified Original Questions (+4 / −1)</h2>
-                <div class="section-sub">Your chapter score: <strong>${score}</strong> (${right}✓ · ${wrong}✕ · ${ch.practice.length - right - wrong} left)</div>
-              </div>
-              <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
-                <span class="tag-pill tabular" id="ovTimerLbl">Timed Set: ${ovFmtTimer(ovState.timerSec)}</span>
-                <button class="btn-xs" id="ovTimerBtn">${ovState.timerId ? "Pause" : "Start 12m"}</button>
-                ${chErrCount ? `<button class="btn-xs" id="ovErrToggleBtn">${ovState.retestOnly ? "Show All" : `Errors (${chErrCount})`}</button>` : ""}
-                <button class="btn-xs" id="ovResetChBtn">Reset Score</button>
-              </div>
-            </div>
-            <div class="filter-group" style="margin-bottom:10px;flex-wrap:wrap">
-              ${stages.map((st) => `<button class="chip ${ovState.stageFilter === st && !ovState.retestOnly ? "active" : ""}" data-ov-stage="${esc(st)}">${esc(st)}</button>`).join("")}
-            </div>
-            ${visibleQs.length ? visibleQs.map((q) => {
-              const qk = `${ch.id}:${q.n}`;
-              const userVal = ansMap[qk];
-              const answered = userVal !== undefined && userVal !== "";
-              const isOk = answered ? ovCheckAnswer(q, userVal) : false;
-              return `
-                <article class="ov-qcard ${answered ? (isOk ? "is-right" : "is-wrong") : ""}" data-ov-q="${q.n}">
-                  <div class="ov-q-meta">
-                    <span class="ts-pill date">Q${q.n}</span>
-                    <span class="tag-pill">${esc(q.stage)}</span>
-                    <span class="tag-pill">${esc(q.type === "num" ? "Numerical" : "MCQ")}</span>
-                    <span class="tag-pill">${esc(q.diff)}</span>
-                    <span class="tag-pill">${esc(q.source)}</span>
-                    ${errorsMap[qk] ? `<span class="ts-pill" style="background:rgba(185,65,50,0.14);color:var(--warn)">Error Log</span>` : ""}
-                    <button class="btn-xs" data-ov-notejump="${esc(q.noteId)}" style="margin-left:auto">Related Note ↑</button>
-                  </div>
-                  <div style="font-size:13.6px;line-height:1.5;color:var(--ink)">${ovRich(q.q)}</div>
-                  ${q.type === "mcq" ? `
-                    <div class="ov-opts">
-                      ${q.opts.map((opt) => {
-                        const letter = opt.slice(0, 3);
-                        const picked = answered && String(userVal).toUpperCase() === letter.toUpperCase();
-                        const rightOpt = answered && String(q.ans).toUpperCase() === letter.toUpperCase();
-                        return `<button class="ov-opt ${picked ? (isOk ? "is-picked-ok" : "is-picked-bad") : (rightOpt ? "is-picked-ok" : "")}" data-ov-ans="${q.n}" data-ov-val="${esc(letter)}">${ovRich(opt)}</button>`;
-                      }).join("")}
-                    </div>
-                  ` : `
-                    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-                      <input type="text" class="search-input" style="max-width:140px;padding:6px 10px" placeholder="Answer…" value="${esc(userVal || "")}" data-ov-numin="${q.n}" />
-                      <button class="btn-primary" style="padding:6px 12px;font-size:12px" data-ov-numsub="${q.n}">Check (+4/−1)</button>
-                      ${answered ? `<span style="font-weight:700;font-size:12.5px;color:${isOk ? "var(--ok)" : "var(--warn)"}">${isOk ? "✓ Correct (+4)" : `✕ Wrong (−1) · Ans: ${esc(q.ans)}`}</span>` : ""}
-                    </div>
-                  `}
-                  <details style="margin-top:8px;font-size:12.8px">
-                    <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Solution${answered ? ` (Answer: ${esc(q.ans)})` : ""}</summary>
-                    <div style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle);color:var(--ink-soft)"><div><strong>Answer:</strong> ${esc(q.ans)}</div>${ovRich(q.sol)}</div>
-                  </details>
-                </article>
-              `;
-            }).join("") : `<div class="empty-state">No questions match this filter.${ovState.retestOnly ? " Error log is clear!" : ""}</div>`}
-          </section>
-        `;
-      } else {
-        // Official NTA PYQs from bank/c.json
-        const allBankQs = [];
-        for (const ci of bankChs) {
-          for (const q of (bankC?.byCh?.[ci] || [])) allBankQs.push(q);
-        }
-        const patOptsMap = new Map();
-        for (const q of allBankQs) {
-          const pName = (q.pt !== undefined && q.pt !== null && bankC?.chapters?.[q.c]?.pats?.[q.pt]) || null;
-          if (pName) {
-            const pk = `${q.c}:${q.pt}`;
-            patOptsMap.set(pk, (patOptsMap.get(pk)?.count || 0) ? { label: pName, count: patOptsMap.get(pk).count + 1 } : { label: pName, count: 1 });
-          }
-        }
-        const years = ["All", "2026", "2025", "2024", "2023", "2022", "2019–2021"];
-        const kinds = ["All", "Unseen", "MCQ", "Numerical", "Errors Only"];
-        bankQsFiltered = allBankQs.filter((q) => {
-          if (ovState.bankFilterYear !== "All") {
-            if (ovState.bankFilterYear === "2019–2021") { if ((q.y || 0) > 2021) return false; }
-            else if (String(q.y) !== ovState.bankFilterYear) return false;
-          }
-          if (ovState.bankFilterPat !== "All" && `${q.c}:${q.pt}` !== ovState.bankFilterPat) return false;
-          if (ovState.bankFilterKind === "Unseen" && bankAnsMap[q.id] !== undefined && bankAnsMap[q.id] !== "") return false;
-          if (ovState.bankFilterKind === "MCQ" && q.t !== "mcq") return false;
-          if (ovState.bankFilterKind === "Numerical" && q.t === "mcq") return false;
-          if (ovState.bankFilterKind === "Errors Only" && !bankErrMap[q.id]) return false;
-          return true;
-        });
-        const PAGE_SIZE = 15;
-        bankPages = Math.max(1, Math.ceil(bankQsFiltered.length / PAGE_SIZE));
-        if (ovState.bankPage >= bankPages) ovState.bankPage = 0;
-        bankPageSlice = bankQsFiltered.slice(ovState.bankPage * PAGE_SIZE, (ovState.bankPage + 1) * PAGE_SIZE);
-
-        let bRight = 0, bWrong = 0;
-        for (const q of allBankQs) {
-          const u = bankAnsMap[q.id];
-          if (u !== undefined && u !== "") { if (qbCheckAnswer(q, u)) bRight++; else bWrong++; }
-        }
-        tabBody = `
-          <section class="ov-sec">
-            <div class="ov-prac-switch">
-              <button class="ov-mode-btn" data-ov-pracsrc="original">30 Original (Double-Verified)</button>
-              <button class="ov-mode-btn active" data-ov-pracsrc="bank">Official NTA PYQs (${allBankQs.length})</button>
-            </div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-              <div>
-                <h2 class="ov-sec-title" style="margin:0">Official NTA Chemistry PYQs (2027-Syllabus Filtered)</h2>
-                <div class="section-sub">Bank score: <strong>${bRight * 4 - bWrong}</strong> (${bRight}✓ · ${bWrong}✕ · ${allBankQs.length - bRight - bWrong} left) · Showing ${bankQsFiltered.length} matching</div>
-              </div>
-              <button class="btn-xs" id="ovOpenFullBankBtn">Open in Full PYQ Bank →</button>
-            </div>
-            <div class="filter-group" style="margin-bottom:6px;flex-wrap:wrap">
-              ${years.map((y) => `<button class="chip ${ovState.bankFilterYear === y ? "active" : ""}" data-ov-byear="${esc(y)}">${esc(y)}</button>`).join("")}
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
-              <div class="filter-group" style="flex-wrap:wrap">
-                ${kinds.map((k) => `<button class="chip ${ovState.bankFilterKind === k ? "active" : ""}" data-ov-bkind="${esc(k)}">${esc(k)}</button>`).join("")}
-              </div>
-              ${patOptsMap.size ? `
-                <select id="ovBankPatSelect" class="search-input" style="max-width:300px;padding:5px 9px;font-size:12px">
-                  <option value="All">All Question Patterns</option>
-                  ${[...patOptsMap.entries()].map(([pk, info]) => `<option value="${esc(pk)}" ${ovState.bankFilterPat === pk ? "selected" : ""}>${esc(info.label)} (${info.count})</option>`).join("")}
-                </select>
-              ` : ""}
-            </div>
-            ${bankPageSlice.length ? bankPageSlice.map((q, i) => {
-              const userVal = bankAnsMap[q.id];
-              const answered = userVal !== undefined && userVal !== "";
-              const isOk = answered ? qbCheckAnswer(q, userVal) : false;
-              const numLabel = ovState.bankPage * PAGE_SIZE + i + 1;
-              return `
-                <article class="ov-qcard ${answered ? (isOk ? "is-right" : "is-wrong") : ""}">
-                  <div class="ov-q-meta">
-                    <span class="ts-pill date">#${numLabel}</span>
-                    <span class="tag-pill">${esc(q.src || `JEE Main ${q.y || ""}`)}</span>
-                    <span class="tag-pill">${q.t === "mcq" ? "MCQ" : "Numerical"}</span>
-                    ${bankChs.length > 1 ? `<span class="ov-source-badge">${esc(bankC.chapters[q.c]?.n || "")}</span>` : ""}
-                    ${bankErrMap[q.id] ? `<span class="ts-pill" style="background:rgba(185,65,50,0.14);color:var(--warn)">Error Log</span>` : ""}
-                  </div>
-                  <div class="ov-pyq-img-wrap">
-                    <img class="ov-pyq-img" alt="PYQ ${esc(q.id)}" data-ov-pyqimg="${esc(q.img)}" />
-                  </div>
-                  ${q.t === "mcq" ? `
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-                      ${["A", "B", "C", "D"].map((L) => {
-                        const picked = answered && qbNormMcq(userVal) === L;
-                        const rightOpt = answered && qbCheckAnswer(q, L);
-                        return `<button class="ov-opt ${picked ? (isOk ? "is-picked-ok" : "is-picked-bad") : (rightOpt ? "is-picked-ok" : "")}" style="min-width:64px;text-align:center;font-weight:700" data-ov-bans="${esc(q.id)}" data-ov-bval="${L}">(${L})</button>`;
-                      }).join("")}
-                      ${answered ? `<span style="align-self:center;font-weight:700;font-size:12.5px;color:${isOk ? "var(--ok)" : "var(--warn)"}">${isOk ? "✓ +4" : `✕ −1 · Ans: ${esc(q.a)}`}</span>` : ""}
-                    </div>
-                  ` : `
-                    <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
-                      <input type="text" class="search-input" style="max-width:140px;padding:6px 10px" placeholder="Numeric ans…" value="${esc(userVal || "")}" data-ov-bnumin="${esc(q.id)}" />
-                      <button class="btn-primary" style="padding:6px 12px;font-size:12px" data-ov-bnumsub="${esc(q.id)}">Check (+4/−1)</button>
-                      ${answered ? `<span style="font-weight:700;font-size:12.5px;color:${isOk ? "var(--ok)" : "var(--warn)"}">${isOk ? "✓ +4" : `✕ −1 · Ans: ${esc(q.a)}`}</span>` : ""}
-                    </div>
-                  `}
-                  ${q.sol ? `
-                    <details class="ov-bank-sol" style="margin-top:8px;font-size:12.6px" data-ov-solpath="${esc(q.sol)}">
-                      <summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Official Solution${answered ? ` (Ans: ${esc(q.a)})` : ""}</summary>
-                      <div style="margin-top:6px;font-size:12px;color:var(--ink-soft)"><strong>Official Answer Key:</strong> ${esc(q.a)}</div>
-                      <div class="ov-pyq-img-wrap" style="margin-top:6px"><img class="ov-pyq-img" alt="Solution ${esc(q.id)}" /></div>
-                    </details>
-                  ` : (answered
-                    ? `<div style="margin-top:6px;font-size:12px;color:var(--ink-soft)">Official answer key: <strong>${esc(q.a)}</strong></div>`
-                    : `<details style="margin-top:8px;font-size:12.4px"><summary style="cursor:pointer;font-weight:600;color:var(--accent)">Show Official Answer Key</summary><div style="margin-top:6px;color:var(--ink-soft)">Official answer key: <strong>${esc(q.a)}</strong></div></details>`
-                  )}
-                </article>
-              `;
-            }).join("") : `<div class="empty-state">No official PYQs match this filter.</div>`}
-            ${bankPages > 1 ? `
-              <div style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;flex-wrap:wrap">
-                <button class="btn-xs" id="ovBankPrevBtn" ${ovState.bankPage <= 0 ? "disabled" : ""}>‹ Prev 15</button>
-                <span class="tag-pill tabular">Page ${ovState.bankPage + 1} / ${bankPages}</span>
-                <button class="btn-xs" id="ovBankNextBtn" ${ovState.bankPage >= bankPages - 1 ? "disabled" : ""}>Next 15 ›</button>
-              </div>
-            ` : ""}
-          </section>
-        `;
-      }
-    } else if (ovState.chTab === "guides") {
-      const selGuide = guides.find((g) => g.id === ovState.guideId) || guides[0] || null;
-      if (selGuide) ovState.guideId = selGuide.id;
-      tabBody = `
-        ${guides.length ? `
-          <section class="ov-sec">
-            <h2 class="ov-sec-title">Interactive Visual Study Guides (${guides.length})</h2>
-            <div class="filter-group" style="flex-wrap:wrap;margin-bottom:8px">
-              ${guides.map((g) => `<button class="chip ${selGuide?.id === g.id ? "active" : ""}" data-ov-guide="${esc(g.id)}">${esc(g.t)} (${g.fc}F · ${g.rc}R)</button>`).join("")}
-            </div>
-            <div id="ovGuideMount" class="ov-inline-guide"></div>
-          </section>
-        ` : `<section class="ov-sec"><div class="empty-state">No separate Visual Guide for this chapter — see Notes &amp; Formulas tabs.</div></section>`}
-
-        <section class="ov-sec">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <div>
-              <h2 class="ov-sec-title" style="margin:0">Handbook Vector Card Decks (${cards.length} Cards)</h2>
-              <div class="section-sub">Tap <strong>Preview</strong> to render crisp vector crops inline directly from the Master Handbook PDF.</div>
-            </div>
-          </div>
-          ${cards.length ? `
-            <div class="ov-cards-grid">
-              ${cards.map((c, i) => `
-                <div class="chr-card" style="padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)">
-                  <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:4px">
-                    <span class="chr-card-badge k-${esc(c.k || "concept")}" style="font-size:10px">${esc(c.t || c.k)}</span>
-                    <span class="ov-source-badge">${esc(c.deck)} · p.${c.p}</span>
-                  </div>
-                  <div style="font-size:12.6px;font-weight:600;color:var(--ink);margin-bottom:6px">${esc(c.h || `Card p.${c.p}`)}</div>
-                  <div style="display:flex;gap:6px;flex-wrap:wrap">
-                    <button class="btn-xs" data-ov-card-preview="${i}">Preview</button>
-                    <button class="btn-xs" data-ov-pdfpg="${c.p}">PDF p.${c.p}</button>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          ` : `<div class="empty-state">No Handbook cards mapped for this chapter.</div>`}
-        </section>
-      `;
-    } else if (ovState.chTab === "card") {
-      tabBody = `
-        <section class="ov-sec">
-          <div class="ov-rev-card">
-            <h2 class="ov-sec-title">${esc(ch.revisionCard.title)}</h2>
-            <div class="arch-grid-2">
-              <div>
-                <h4 style="margin:0 0 6px;font-size:13px">${ch.revisionCard.mustKnow.length} Must-Know Truths</h4>
-                <ul class="arch-list">${ch.revisionCard.mustKnow.map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
-              </div>
-              <div>
-                <h4 style="margin:0 0 6px;font-size:13px">Core Formulas</h4>
-                <ul class="arch-list" style="margin-bottom:10px">${ch.revisionCard.formulas.map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
-                <h4 style="margin:0 0 6px;font-size:13px">${ch.revisionCard.trapKillers.length} Trap Killers</h4>
-                <ul class="arch-list">${ch.revisionCard.trapKillers.map((x) => `<li>${ovRich(x)}</li>`).join("")}</ul>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="ov-sec">
-          <div class="ov-audit">
-            <strong style="color:var(--ink)">Extraction &amp; UNVERIFIED Audit</strong>
-            <div><strong>Transcript:</strong> ${esc(ch.extractionAudit.transcript)}</div>
-            <div><strong>Board Frames:</strong> ${esc(ch.extractionAudit.boardFrames)}</div>
-            <ul style="margin:6px 0 0;padding-left:18px">${ch.extractionAudit.unverifiedItems.map((u) => `<li><strong>UNVERIFIED:</strong> ${ovRich(u)}</li>`).join("")}</ul>
-          </div>
-        </section>
-        <section class="ov-sec">
-          <details>
-            <summary style="cursor:pointer;font-weight:700;font-size:14px">25-Day Empirical Chemistry Order (26 Dec → 19 Jan 2027) &amp; Syllabus Gaps</summary>
-            <div class="table-scroll" style="margin-top:10px">
-              <table class="data-table" style="font-size:12.5px">
-                <thead><tr><th>Date</th><th>Focus (58-Shift PYQ Frequency &amp; Prerequisites)</th><th>Type</th></tr></thead>
-                <tbody>
-                  ${(idx.schedule || []).map((row) => `<tr><td class="tabular" style="white-space:nowrap"><strong>${esc(row.day)}</strong></td><td>${esc(row.focus)}</td><td><span class="tag-pill">${esc(row.type)}</span></td></tr>`).join("")}
-                </tbody>
-              </table>
-            </div>
-            ${(idx.gaps || []).length ? `
-              <div class="ov-audit" style="margin-top:10px">
-                <strong style="color:var(--ink)">Syllabus Coverage Gaps &amp; Skipped Videos</strong>
-                <ul style="margin:6px 0 0;padding-left:18px">${idx.gaps.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
-              </div>
-            ` : ""}
-          </details>
-        </section>
-      `;
-    }
-
-    bodyHtml = `
-      <div class="ov-hero" style="padding:14px 16px">
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <div class="filter-group" style="flex-wrap:wrap">
-            ${branches.map((b) => `<button class="chip ${ovState.branchFilter === b ? "active" : ""}" data-ov-branch="${esc(b)}">${esc(b)} (${branchCounts[b] || 0})</button>`).join("")}
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;flex:1;min-width:230px">
-            <button class="btn-xs" id="ovPrevBtn" ${curIdx <= 0 ? "disabled" : ""} title="Previous chapter">‹ Prev</button>
-            <select id="ovChSelect" class="search-input" style="flex:1;min-width:150px;padding:6px 10px;font-size:12.5px">
-              ${filteredChs.map((c, i) => `<option value="${esc(c.id)}" ${c.id === ovState.activeId ? "selected" : ""}>${masteredMap[c.id] ? "✓ " : ""}${i + 1}. ${esc(c.handbookId)} · ${esc(c.title)} (${c.avgQs} Qs · ${esc(c.branch)})</option>`).join("")}
-            </select>
-            <button class="btn-xs" id="ovNextBtn" ${curIdx < 0 || curIdx >= filteredChs.length - 1 ? "disabled" : ""} title="Next chapter">Next ›</button>
-          </div>
-          <button class="btn-xs ov-master-btn ${isMastered ? "is-done" : ""}" id="ovMasterBtn">${isMastered ? "✓ Mastered" : "Mark Mastered"}</button>
-        </div>
-
-        <div class="plan-kpi-grid" style="margin-top:10px">
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Rank</span><span class="plan-kpi-val" style="font-size:15px">${esc(ch.priority.rank)}</span></div>
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Avg Qs / Paper</span><span class="plan-kpi-val tabular">${ch.priority.avgQs}</span><span class="plan-kpi-sub">${esc(ch.priority.trend)}</span></div>
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Consistency</span><span class="plan-kpi-val tabular">${esc(ch.priority.shiftsSeen)}</span><span class="plan-kpi-sub">58 post-cut shifts</span></div>
-          <div class="plan-kpi"><span class="plan-kpi-lbl">Vault Score (+4/−1)</span><span class="plan-kpi-val tabular">${score}</span><span class="plan-kpi-sub">${right}✓ · ${wrong}✕ · ${ch.practice.length - right - wrong} left</span></div>
-        </div>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.2px;color:var(--ink-soft)">
-          <span><strong>Prereqs:</strong> ${esc((ch.priority.prerequisites || []).join(", "))}</span>
-          <span>·</span>
-          <span><strong>Official PYQs:</strong> ${chBankCount}</span>
-          ${(ch.altVideos || []).length ? `<span class="tag-pill" style="font-size:10.5px">+${ch.altVideos.length} Alt One-Shot</span>` : ""}
-          <button class="btn-xs" id="ovOpenStudyBtn" style="margin-left:auto">Open in Study (${esc(ch.priority.studyLink)}) →</button>
-        </div>
-      </div>
-
-      <div class="ov-subtabs" role="tablist">
-        ${chTabs.map((t) => `<button class="ov-subtab ${ovState.chTab === t.key ? "active" : ""}" data-ov-chtab="${t.key}" role="tab">${esc(t.lbl)}</button>`).join("")}
-      </div>
-
-      ${tabBody}
-    `;
-  }
-
-  view.innerHTML = `
-    <div class="page-wrap">
-      <div class="ov-shell">
-        <div class="ov-hero">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
-            <div style="min-width:220px;flex:1">
-              <div class="hero-eyebrow">CHEMISTRY HEADQUARTERS · 26 CH · 20/20 NTA 2027 UNITS · ${totalVaultQs} ORIGINAL + ${bankTotalC.toLocaleString()} OFFICIAL PYQS</div>
-              <h1 class="section-title" style="font-size:22px;font-family:var(--font-serif);margin:2px 0 3px">${ovState.hqMode === "chapter" && !ovState.globalRetest && ch ? esc(ch.title) : "Chemistry Study Vault (HQ)"}</h1>
-              <div class="section-sub">${ovState.hqMode === "chapter" && !ovState.globalRetest && ch
-                ? `${esc(ch.branch)} · ${esc(ch.ntaUnit)} · ${esc(ch.teacher)} (${esc(ch.duration)})`
-                : "One-Shot Vault + NCERT-77 + Master Notes + PYQ Patterns + Visual Guides + 368 Cards + Official NTA PYQs"}</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-              ${globalErrCount ? `<button class="btn-subtle" id="ovGlobalRetestBtn" style="font-size:12px">${ovState.globalRetest ? "Exit Global Re-test" : `Re-test ALL Errors (${globalErrCount})`}</button>` : ""}
-              <button class="btn-xs" id="ovExportPackBtn" title="Download single portable offline Chemistry HQ JSON">Export Pack</button>
-              ${ovState.source === "imported" ? `<button class="btn-xs" id="ovClearPackBtn" title="Remove imported pack from this browser">Clear Pack</button>` : ""}
-            </div>
-          </div>
-
-          <div class="ov-prog-row">
-            <strong>Mastery: ${masteredCount}/${allChs.length} chapters</strong>
-            <div class="ov-prog-track"><div class="ov-prog-fill" style="width:${allChs.length ? Math.round((masteredCount / allChs.length) * 100) : 0}%"></div></div>
-            <span class="tabular">Global Vault Original Score: <strong>${globalScore}</strong> (${globalRight}✓ · ${globalWrong}✕)</span>
-          </div>
-          <div class="ov-ready-pills">
-            <span class="ov-ready-pill ${acedPaperCount ? "is-gold" : ""}">🏆 Papers Aced (100%): <strong>${acedPaperCount}/${bankShifts.length || 58}</strong></span>
-            <span class="ov-ready-pill">Patterns Mastered: <strong>${bankC ? `${patMasteredCount}/${taggedPats.length}` : "open Matrix"}</strong></span>
-            <span class="ov-ready-pill">Official PYQs Solved: <strong>${solvedBankCount}/${bankTotalC.toLocaleString()}</strong></span>
-            <span class="ov-ready-pill">Errors Pending: <strong>${Object.keys(bankErrMap).length + globalErrCount}</strong></span>
-          </div>
-
-          <div class="ov-search-wrap">
-            <input type="search" id="ovGlobalSearch" class="search-input" style="width:100%;padding:8px 12px;font-size:13px" placeholder="Search ALL Chemistry HQ (formulas, named reactions, lab tests, exceptions, traps, chapters)…" value="${esc(ovState.globalSearch)}" />
-            <div id="ovSearchResults">${ovRenderSearchHtml(ovState.globalSearch)}</div>
-          </div>
-
-          <div class="ov-hq-bar" role="tablist">
-            ${modes.map((m) => `<button class="ov-mode-btn ${ovState.hqMode === m.key && !ovState.globalRetest ? "active" : ""}" data-ov-mode="${m.key}">${esc(m.lbl)}</button>`).join("")}
-          </div>
-        </div>
-
-        ${bodyHtml}
-      </div>
-    </div>
-  `;
-
-  // Wire global search (no full re-render on keystroke)
-  const wireSearchClicks = () => {
-    const resWrap = document.getElementById("ovSearchResults");
-    if (!resWrap) return;
-    const hits = ovRunGlobalSearch(ovState.globalSearch);
-    resWrap.querySelectorAll("[data-ov-srch]").forEach((btn) => btn.addEventListener("click", () => {
-      const h = hits[Number(btn.dataset.ovSrch)];
-      if (!h) return;
-      const a = h.action;
-      ovState.globalSearch = "";
-      ovState.globalRetest = false;
-      ovState.hqMode = a.mode;
-      if (a.id) { ovState.activeId = a.id; ovState.branchFilter = "All"; }
-      if (a.tab) ovState.chTab = a.tab;
-      if (a.filter) ovState.refFilter = a.filter;
-      if (a.search !== undefined) {
-        if (a.mode === "wall") ovState.wallSearch = a.search;
-        else ovState.refSearch = a.search;
-      }
-      renderVault().then(() => {
-        if (a.jump) setTimeout(() => document.getElementById(a.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-      });
-    }));
-  };
-  wireSearchClicks();
-
-  const gsInp = document.getElementById("ovGlobalSearch");
-  gsInp?.addEventListener("focus", () => {
-    if (!ovState.allLoaded && !ovState.loadingAll) {
-      ovEnsureAllChapters().then(() => {
-        if (ovState.globalSearch.trim()) {
-          const rw = document.getElementById("ovSearchResults");
-          if (rw) { rw.innerHTML = ovRenderSearchHtml(ovState.globalSearch); wireSearchClicks(); }
-        }
-      });
-    }
-  });
-  gsInp?.addEventListener("input", (e) => {
-    ovState.globalSearch = e.target.value;
-    const rw = document.getElementById("ovSearchResults");
-    if (rw) { rw.innerHTML = ovRenderSearchHtml(ovState.globalSearch); wireSearchClicks(); }
-  });
-
-  // Top mode buttons
-  view.querySelectorAll("[data-ov-mode]").forEach((b) => b.addEventListener("click", () => {
-    ovState.hqMode = b.dataset.ovMode;
-    ovState.globalRetest = false;
-    ovState.refFilter = "All";
-    ovState.refSearch = "";
-    renderVault();
-  }));
-  document.getElementById("ovGlobalRetestBtn")?.addEventListener("click", () => {
-    ovState.globalRetest = !ovState.globalRetest;
-    renderVault();
-  });
-  document.getElementById("ovExitGlobalRetestBtn")?.addEventListener("click", () => {
-    ovState.globalRetest = false;
-    renderVault();
-  });
-
-  // Reference filter & search (update body in place so input never loses focus)
-  view.querySelectorAll("[data-ov-rfilter]").forEach((b) => b.addEventListener("click", () => {
-    ovState.refFilter = b.dataset.ovRfilter;
-    renderVault();
-  }));
-  document.getElementById("ovRefSearch")?.addEventListener("input", (e) => {
-    ovState.refSearch = e.target.value;
-    const rb = document.getElementById("ovRefBody");
-    if (rb) rb.innerHTML = ovRenderRefHtml(ovState.hqMode, ovState.refFilter, ovState.refSearch);
-  });
-
-  // Wall live search
-  const wireOpenCh = () => {
-    view.querySelectorAll("[data-ov-opench]").forEach((b) => b.addEventListener("click", (e) => {
-      e.preventDefault(); e.stopPropagation();
-      ovState.activeId = b.dataset.ovOpench;
-      ovState.hqMode = "chapter";
-      ovState.globalRetest = false;
-      ovState.chTab = b.dataset.ovOpenchTab || "notes";
-      ovState.branchFilter = "All";
-      renderVault();
-    }));
-  };
-  wireOpenCh();
-  document.getElementById("ovWallSearch")?.addEventListener("input", (e) => {
-    ovState.wallSearch = e.target.value;
-    const wb = document.getElementById("ovWallBody");
-    if (wb) { wb.innerHTML = ovRenderWallHtml(allChs, ovState.branchFilter, ovState.wallSearch); wireOpenCh(); }
-  });
-  document.getElementById("ovPrintCramBtn")?.addEventListener("click", () => window.print());
-
-  // Chapter navigation & mastery
-  view.querySelectorAll("[data-ov-branch]").forEach((b) => b.addEventListener("click", () => {
-    ovState.branchFilter = b.dataset.ovBranch;
-    const nextList = ovState.branchFilter === "All" ? allChs : allChs.filter((c) => c.branch === ovState.branchFilter);
-    if (ovState.hqMode === "chapter" && nextList.length && !nextList.some((c) => c.id === ovState.activeId)) ovState.activeId = nextList[0].id;
-    ovState.retestOnly = false;
-    ovState.bankPage = 0;
-    renderVault();
-  }));
-  document.getElementById("ovChSelect")?.addEventListener("change", (e) => {
-    ovState.activeId = e.target.value;
-    ovState.retestOnly = false;
-    ovState.bankPage = 0;
-    ovState.bankFilterPat = "All";
-    ovState.guideId = null;
-    renderVault();
-  });
-  document.getElementById("ovPrevBtn")?.addEventListener("click", () => {
-    if (curIdx > 0) { ovState.activeId = filteredChs[curIdx - 1].id; ovState.retestOnly = false; ovState.bankPage = 0; ovState.bankFilterPat = "All"; ovState.guideId = null; renderVault(); }
-  });
-  document.getElementById("ovNextBtn")?.addEventListener("click", () => {
-    if (curIdx >= 0 && curIdx < filteredChs.length - 1) { ovState.activeId = filteredChs[curIdx + 1].id; ovState.retestOnly = false; ovState.bankPage = 0; ovState.bankFilterPat = "All"; ovState.guideId = null; renderVault(); }
-  });
-  document.getElementById("ovMasterBtn")?.addEventListener("click", () => {
-    if (!ch) return;
-    if (masteredMap[ch.id]) delete masteredMap[ch.id];
-    else masteredMap[ch.id] = true;
-    ovSaveJsonStore(OV_MASTERED_KEY, masteredMap);
-    renderVault();
-  });
-
-  // Inner chapter tabs
-  view.querySelectorAll("[data-ov-chtab]").forEach((b) => b.addEventListener("click", () => {
-    ovState.chTab = b.dataset.ovChtab;
-    ovState.retestOnly = false;
-    renderVault();
-  }));
-  view.querySelectorAll("[data-ov-notejump]").forEach((b) => b.addEventListener("click", () => {
-    const targetId = b.dataset.ovNotejump;
-    ovState.chTab = "notes";
-    renderVault().then(() => setTimeout(() => document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" }), 60));
-  }));
-  document.getElementById("ovJumpBankFromPatBtn")?.addEventListener("click", () => {
-    ovState.chTab = "practice";
-    ovState.pracSrc = "bank";
-    renderVault();
-  });
-  view.querySelectorAll("[data-ov-pracsrc]").forEach((b) => b.addEventListener("click", () => {
-    ovState.pracSrc = b.dataset.ovPracsrc;
-    ovState.retestOnly = false;
-    renderVault();
-  }));
-
-  // Export / Clear Pack
-  document.getElementById("ovExportPackBtn")?.addEventListener("click", async () => {
-    try {
-      await ovEnsureAllChapters();
-      const chapters = {};
-      for (const c of allChs) if (ovState.cache.has(c.id)) chapters[c.id] = ovState.cache.get(c.id);
-      const pack = { format: "jee-2027-vault-pack-v2", updatedAt: idx.updatedAt || "", index: idx, ref: ovState.ref, chapters };
-      const blob = new Blob([JSON.stringify(pack)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "jee-2027-chem-vault-pack.json";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-      toast?.(`Exported ${Object.keys(chapters).length} chapters + HQ reference (~${Math.round(blob.size / 1024)} KB)`);
-    } catch (ex) {
-      toast?.(`Export failed: ${ex.message}`);
-    }
-  });
-  document.getElementById("ovClearPackBtn")?.addEventListener("click", async () => {
-    await ovIdbDel("pack");
-    ovState.index = null; ovState.ref = null; ovState.source = null; ovState.activeId = null;
-    ovState.cache.clear(); ovState.allLoaded = false;
-    toast?.("Cleared imported Vault pack from this browser.");
-    renderVault();
-  });
-
-  // External Study / PYQ Bank jumps
-  document.getElementById("ovOpenStudyBtn")?.addEventListener("click", () => {
-    if (!ch) return;
-    const tCh = chapterById.get(ch.priority.studyLink);
-    if (tCh) { currentChapterId = tCh.id; readerMode = "chapter"; switchView("reader"); }
-  });
-  document.getElementById("ovOpenFullBankBtn")?.addEventListener("click", () => {
-    if (!ch) return;
-    const firstCh = chapterAssets?.bankChs?.[0] ?? ch.priority?.bankLink?.ch ?? 0;
-    qbState.subj = "c"; qbState.ch = firstCh; qbState.idx = 0; pracState.tab = "pyqbank";
-    switchView("practice");
-  });
-
-  // Original Practice scoring
-  view.querySelectorAll("[data-ov-stage]").forEach((b) => b.addEventListener("click", () => {
-    ovState.stageFilter = b.dataset.ovStage;
-    ovState.retestOnly = false;
-    renderVault();
-  }));
-  document.getElementById("ovErrToggleBtn")?.addEventListener("click", () => {
-    ovState.retestOnly = !ovState.retestOnly;
-    renderVault();
-  });
-  const recordVaultAnswer = (cid, qNum, val) => {
-    const tCh = ovState.cache.get(cid);
-    const q = tCh?.practice?.find((x) => x.n === Number(qNum));
-    if (!q) return;
-    const k = `${cid}:${q.n}`;
-    ansMap[k] = val;
-    if (ovCheckAnswer(q, val)) delete errorsMap[k];
-    else errorsMap[k] = { ch: cid, n: q.n, ts: Date.now() };
-    ovSaveJsonStore(OV_ANS_KEY, ansMap);
-    ovSaveJsonStore(OV_ERR_KEY, errorsMap);
-    renderVault();
-  };
-  view.querySelectorAll("[data-ov-ans]").forEach((b) => b.addEventListener("click", () => {
-    if (ch) recordVaultAnswer(ch.id, b.dataset.ovAns, b.dataset.ovVal);
-  }));
-  view.querySelectorAll("[data-ov-numsub]").forEach((b) => b.addEventListener("click", () => {
-    const n = b.dataset.ovNumsub;
-    const inp = view.querySelector(`[data-ov-numin="${n}"]`);
-    if (ch && inp && inp.value.trim() !== "") recordVaultAnswer(ch.id, n, inp.value.trim());
-  }));
-  view.querySelectorAll("[data-ov-gans]").forEach((b) => b.addEventListener("click", () => {
-    const [cid, n] = b.dataset.ovGans.split(":");
-    recordVaultAnswer(cid, n, b.dataset.ovVal);
-  }));
-  view.querySelectorAll("[data-ov-gnumsub]").forEach((b) => b.addEventListener("click", () => {
-    const key = b.dataset.ovGnumsub;
-    const [cid, n] = key.split(":");
-    const inp = view.querySelector(`[data-ov-gnumin="${key}"]`);
-    if (inp && inp.value.trim() !== "") recordVaultAnswer(cid, n, inp.value.trim());
-  }));
-  document.getElementById("ovResetChBtn")?.addEventListener("click", () => {
-    if (!ch) return;
-    for (const q of ch.practice) {
-      const k = `${ch.id}:${q.n}`;
-      delete ansMap[k]; delete errorsMap[k];
-    }
-    ovSaveJsonStore(OV_ANS_KEY, ansMap);
-    ovSaveJsonStore(OV_ERR_KEY, errorsMap);
-    ovState.retestOnly = false;
-    renderVault();
-  });
-  document.getElementById("ovTimerBtn")?.addEventListener("click", () => {
-    if (ovState.timerId) {
-      clearInterval(ovState.timerId); ovState.timerId = null;
-    } else {
-      ovState.timerId = setInterval(() => {
-        if (ovState.timerSec > 0) ovState.timerSec--;
-        else { clearInterval(ovState.timerId); ovState.timerId = null; toast("12-minute Timed Mixed Set finished!"); }
-        const lbl = document.getElementById("ovTimerLbl");
-        if (lbl) lbl.textContent = `Timed Set: ${ovFmtTimer(ovState.timerSec)}`;
-      }, 1000);
-    }
-    renderVault();
-  });
-
-  // Official NTA PYQs handlers & lazy image hydration
-  view.querySelectorAll("[data-ov-byear]").forEach((b) => b.addEventListener("click", () => {
-    ovState.bankFilterYear = b.dataset.ovByear; ovState.bankPage = 0; renderVault();
-  }));
-  view.querySelectorAll("[data-ov-bkind]").forEach((b) => b.addEventListener("click", () => {
-    ovState.bankFilterKind = b.dataset.ovBkind; ovState.bankPage = 0; renderVault();
-  }));
-  document.getElementById("ovBankPatSelect")?.addEventListener("change", (e) => {
-    ovState.bankFilterPat = e.target.value; ovState.bankPage = 0; renderVault();
-  });
-  document.getElementById("ovBankPrevBtn")?.addEventListener("click", () => {
-    if (ovState.bankPage > 0) { ovState.bankPage--; renderVault(); }
-  });
-  document.getElementById("ovBankNextBtn")?.addEventListener("click", () => {
-    if (ovState.bankPage < bankPages - 1) { ovState.bankPage++; renderVault(); }
-  });
-  const recordBankAnswer = (qid, val) => {
-    const q = bankQsFiltered.find((x) => x.id === qid) || bankC?.q?.find((x) => x.id === qid);
-    if (!q) return;
-    bankAnsMap[qid] = val;
-    if (qbCheckAnswer(q, val)) delete bankErrMap[qid];
-    else bankErrMap[qid] = { c: q.c, ts: Date.now() };
-    ovSaveJsonStore(OV_BANK_ANS_KEY, bankAnsMap);
-    ovSaveJsonStore(OV_BANK_ERR_KEY, bankErrMap);
-    renderVault();
-  };
-  view.querySelectorAll("[data-ov-bans]").forEach((b) => b.addEventListener("click", () => {
-    recordBankAnswer(b.dataset.ovBans, b.dataset.ovBval);
-  }));
-  view.querySelectorAll("[data-ov-bnumsub]").forEach((b) => b.addEventListener("click", () => {
-    const qid = b.dataset.ovBnumsub;
-    const inp = view.querySelector(`[data-ov-bnumin="${qid}"]`);
-    if (inp && inp.value.trim() !== "") recordBankAnswer(qid, inp.value.trim());
-  }));
-  const wireBankSolutions = () => {
-    ovHydratePyqImages(view);
-    view.querySelectorAll("details.ov-bank-sol").forEach((det) => det.addEventListener("toggle", async () => {
-      if (!det.open) return;
-      const img = det.querySelector("img");
-      const rel = det.dataset.ovSolpath;
-      if (!img || !rel || img.dataset.loaded) return;
-      img.dataset.loaded = "1";
-      try {
-        const url = await qbLoadImgUrl("c", rel);
-        if (url && document.body.contains(img)) img.src = url;
-      } catch {}
-    }));
-  };
-  if ((ovState.hqMode === "chapter" && ovState.chTab === "practice" && ovState.pracSrc === "bank") || ovState.hqMode === "papers") {
-    wireBankSolutions();
-  }
-
-  // Paper Lab handlers
-  if (ovState.hqMode === "papers" && bankC) {
-    document.getElementById("ovOpenJee2026Btn")?.addEventListener("click", () => {
-      solved2026State.subTab = "papers";
-      switchView("solved2026");
-    });
-    ovEnsurePaperKeys();
-    const pa = ovState.paperActive;
-    if (pa && !pa.submitted) {
-      ovStartPaperTimer();
-      const qid = pa.qIds[pa.idx];
-      view.querySelectorAll("[data-ov-pans]").forEach((b) => b.addEventListener("click", () => {
-        pa.ans[qid] = b.dataset.ovPans;
-        ovSaveActivePaper();
-        renderVault();
-      }));
-      document.getElementById("ovPaperNumSaveBtn")?.addEventListener("click", () => {
-        const v = document.getElementById("ovPaperNumInp")?.value?.trim() || "";
-        if (v !== "") pa.ans[qid] = v; else delete pa.ans[qid];
-        ovSaveActivePaper();
-        renderVault();
-      });
-      document.getElementById("ovPaperPrevBtn")?.addEventListener("click", () => {
-        if (pa.idx > 0) { pa.idx--; ovSaveActivePaper(); renderVault(); }
-      });
-      document.getElementById("ovPaperNextBtn")?.addEventListener("click", () => {
-        if (pa.idx < pa.qIds.length - 1) { pa.idx++; ovSaveActivePaper(); renderVault(); }
-      });
-      document.getElementById("ovPaperNextUnansBtn")?.addEventListener("click", () => {
-        const n = pa.qIds.length;
-        for (let step = 1; step <= n; step++) {
-          const j = (pa.idx + step) % n;
-          const v = pa.ans[pa.qIds[j]];
-          if (v === undefined || v === "") { pa.idx = j; ovSaveActivePaper(); renderVault(); return; }
-        }
-        toast?.("Every question has an answer! Ready to submit.");
-      });
-      document.getElementById("ovPaperReviewBtn")?.addEventListener("click", () => {
-        if (pa.review[qid]) delete pa.review[qid]; else pa.review[qid] = true;
-        ovSaveActivePaper(); renderVault();
-      });
-      document.getElementById("ovPaperClearBtn")?.addEventListener("click", () => {
-        delete pa.ans[qid]; ovSaveActivePaper(); renderVault();
-      });
-      view.querySelectorAll("[data-ov-pidx]").forEach((b) => b.addEventListener("click", () => {
-        pa.idx = Number(b.dataset.ovPidx); ovSaveActivePaper(); renderVault();
-      }));
-      document.getElementById("ovPaperSubmitBtn")?.addEventListener("click", () => {
-        ovSubmitPaper(bankC);
-      });
-      document.getElementById("ovPaperExitBtn")?.addEventListener("click", () => {
-        ovStopPaperTimer(); ovSaveActivePaper(); ovState.paperActive = null;
-        try { localStorage.removeItem(OV_ACTIVE_PAPER_KEY); } catch {}
-        renderVault();
-      });
-    } else if (pa && pa.submitted) {
-      view.querySelectorAll("[data-ov-resfilter]").forEach((b) => b.addEventListener("click", () => {
-        pa.resultFilter = b.dataset.ovResfilter; renderVault();
-      }));
-      document.getElementById("ovPaperDoneBtn")?.addEventListener("click", () => {
-        ovState.paperActive = null; renderVault();
-      });
-      document.getElementById("ovPaperRetryBtn")?.addEventListener("click", () => {
-        const qs = pa.qIds.map((id) => paperQById?.get(id)).filter(Boolean);
-        ovStartPaper({ key: pa.key, title: pa.title, qs, limitSec: pa.limitSec });
-      });
-      document.getElementById("ovPaperRetestWrongBtn")?.addEventListener("click", () => {
-        const wrongQs = pa.qIds.map((id) => paperQById?.get(id)).filter((q) => {
-          if (!q) return false;
-          const u = pa.ans[q.id];
-          return u !== undefined && u !== "" && !qbCheckAnswer(q, u);
-        });
-        ovStartPaper({ key: `patdrill_wrong_${Date.now()}`, title: `Re-test Wrong (${wrongQs.length} Qs)`, qs: wrongQs, limitSec: 0 });
-      });
-    } else {
-      view.querySelectorAll("[data-ov-pyear]").forEach((b) => b.addEventListener("click", () => {
-        ovState.paperYearFilter = b.dataset.ovPyear; renderVault();
-      }));
-      view.querySelectorAll("[data-ov-pdur]").forEach((b) => b.addEventListener("click", () => {
-        ovState.paperDurMin = Number(b.dataset.ovPdur); renderVault();
-      }));
-      view.querySelectorAll("[data-ov-startshift]").forEach((b) => b.addEventListener("click", () => {
-        const sh = bankShifts.find((x) => x.key === b.dataset.ovStartshift);
-        if (sh) ovStartPaper({ key: sh.key, title: sh.key, qs: sh.qs, limitSec: ovState.paperDurMin * 60 });
-      }));
-      document.getElementById("ovGenMockBtn")?.addEventListener("click", () => {
-        ovStartPaper(ovBuildGeneratedPaper(bankC, "mock2027", bankAnsMap, bankErrMap));
-      });
-      document.getElementById("ovGenBossBtn")?.addEventListener("click", () => {
-        ovStartPaper(ovBuildGeneratedPaper(bankC, "boss", bankAnsMap, bankErrMap));
-      });
-      document.getElementById("ovGenBlindBtn")?.addEventListener("click", () => {
-        ovStartPaper(ovBuildGeneratedPaper(bankC, "blindspots", bankAnsMap, bankErrMap));
-      });
-    }
-  }
-
-  // Pattern Matrix handlers
-  if (ovState.hqMode === "patterns" && bankC) {
-    document.getElementById("ovPatChSel")?.addEventListener("change", (e) => {
-      ovState.patChFilter = e.target.value; renderVault();
-    });
-    document.getElementById("ovPatSortSel")?.addEventListener("change", (e) => {
-      ovState.patSort = e.target.value; renderVault();
-    });
-    view.querySelectorAll("[data-ov-pstat]").forEach((b) => b.addEventListener("click", () => {
-      ovState.patStatusFilter = b.dataset.ovPstat; renderVault();
-    }));
-    document.getElementById("ovPatBlindBtn")?.addEventListener("click", () => {
-      ovStartPaper(ovBuildGeneratedPaper(bankC, "blindspots", bankAnsMap, bankErrMap));
-    });
-    view.querySelectorAll("[data-ov-drillpat]").forEach((b) => b.addEventListener("click", () => {
-      const [ciStr, piStr] = b.dataset.ovDrillpat.split(":");
-      const ci = Number(ciStr), pi = Number(piStr);
-      const row = patMatrixAll.find((x) => x.c === ci && x.pt === pi);
-      if (row) ovStartPaper({ key: `patdrill_${ci}_${pi}_${Date.now()}`, title: `${row.chName} · ${row.patName}`, qs: row.qs, limitSec: 0 });
-    }));
-  }
-
-  // Guides & Cards handlers
-  if (ovState.hqMode === "chapter" && ovState.chTab === "guides" && ch) {
-    view.querySelectorAll("[data-ov-guide]").forEach((b) => b.addEventListener("click", () => {
-      ovState.guideId = b.dataset.ovGuide;
-      renderVault();
-    }));
-    const mount = document.getElementById("ovGuideMount");
-    if (mount && ovState.guideId) renderInlineStudyGuideInto(mount, ovState.guideId, ch.id);
-    view.querySelectorAll("[data-ov-card-preview]").forEach((b) => b.addEventListener("click", () => {
-      const card = chapterAssets?.cards?.[Number(b.dataset.ovCardPreview)];
-      if (card) toggleCardPreview(b, card.p, card.b);
-    }));
-    view.querySelectorAll("[data-ov-pdfpg]").forEach((b) => b.addEventListener("click", () => {
-      activeSearchHighlight = "";
-      switchView("reader");
-      renderPdfPage(Number(b.dataset.ovPdfpg), "handbook");
-    }));
-  }
-}
+// (One-Shot Vault content extracted into Study C1-C26 + data/ + bank/c.json)
 
 // ==================== CROSS-SUBJECT HIGH-WEIGHTAGE MARATHON (120+ ENGINE) ====================
 
@@ -9997,7 +7549,8 @@ async function marBuildMixedPyqSet(forceNew = false) {
         const pool = [];
         for (const chIdx of m.bankCh) {
           for (const q of (bank.byCh[chIdx] || [])) {
-            pool.push({ ...q, _chTitle: m.title, _studyId: m.studyId, _vaultId: m.vaultId || null, _avgQs: m.avgQs });
+            if (!q.img) continue;
+            pool.push({ ...q, _chTitle: m.title, _studyId: m.studyId, _avgQs: m.avgQs });
           }
         }
         const recent = marShuffle(pool.filter((q) => (q.y || 0) >= 2024));
@@ -10177,7 +7730,6 @@ function renderMarathon() {
                   <div style="display:flex;gap:6px;flex-wrap:wrap">
                     <button class="btn-subtle" id="marGotItBtn" style="font-size:12px;padding:6px 11px;border-color:var(--ok);color:var(--ok)">${masteredCards[curCard.id] ? "Mastered ✓" : "Got It ✓"}</button>
                     <button class="btn-xs" id="marOpenStudyCardBtn">Study ${esc(curCard.studyId)} →</button>
-                    ${curCard.vaultId ? `<button class="btn-xs" id="marOpenVaultCardBtn">Vault →</button>` : ""}
                   </div>
                 </div>
               </div>
@@ -10311,7 +7863,6 @@ function renderMarathon() {
                       <td style="white-space:nowrap;display:flex;gap:4px">
                         <button class="btn-xs" data-mar-openstudy="${esc(m.studyId)}">Study</button>
                         <button class="btn-xs" data-mar-openpyq="${esc(m.s)}:${m.bankCh[0]}">PYQs</button>
-                        ${m.vaultId ? `<button class="btn-xs" data-mar-openvault="${esc(m.vaultId)}">Vault</button>` : ""}
                       </td>
                     </tr>
                   `).join("")}
@@ -10381,16 +7932,6 @@ function renderMarathon() {
     if (!curCard) return;
     const tCh = chapterById.get(curCard.studyId);
     if (tCh) { currentChapterId = tCh.id; readerMode = "chapter"; switchView("reader"); }
-  });
-  document.getElementById("marOpenVaultCardBtn")?.addEventListener("click", () => {
-    if (!curCard?.vaultId) return;
-    ovState.activeId = curCard.vaultId;
-    ovState.branchFilter = "All";
-    ovState.hqMode = "chapter";
-    ovState.globalRetest = false;
-    ovState.guideId = null;
-    ovState.bankPage = 0;
-    switchView("vault");
   });
 
   // Stopwatch
@@ -10502,15 +8043,6 @@ function renderMarathon() {
     const [s, chIdx] = b.dataset.marOpenpyq.split(":");
     qbState.subj = s; qbState.ch = Number(chIdx); qbState.idx = 0; pracState.tab = "pyqbank";
     switchView("practice");
-  }));
-  view.querySelectorAll("[data-mar-openvault]").forEach((b) => b.addEventListener("click", () => {
-    ovState.activeId = b.dataset.marOpenvault;
-    ovState.branchFilter = "All";
-    ovState.hqMode = "chapter";
-    ovState.globalRetest = false;
-    ovState.guideId = null;
-    ovState.bankPage = 0;
-    switchView("vault");
   }));
 }
 
@@ -10991,7 +8523,7 @@ async function s26EnsureChemRef() {
   if (s26ChemRef || s26ChemRefLoading) return;
   s26ChemRefLoading = true;
   try {
-    const r = await fetch("./vault/chem-hq-reference.json");
+    const r = await fetch("./data/chem-hq-reference.json");
     if (r.ok) {
       s26ChemRef = await r.json();
       if (activeView === "solved2026" && solved2026State.subTab === "formulas" && solved2026State.formulaSubj === "Chemistry") {
@@ -11007,7 +8539,7 @@ function s26BuildFormulasHtml() {
   return `
     <div class="s26-jump-hub">
       <div class="s26-note" style="margin-bottom:0">
-        No duplicate formula tables here — every formula, trap, and Chemistry recall sheet opens directly from its single source of truth inside <strong>Study</strong> and <strong>Vault</strong>.
+        No duplicate formula tables here — every formula, trap, and Chemistry recall sheet opens directly from its single source of truth inside <strong>Study</strong>.
       </div>
       <div class="s26-jump-grid">
         <button type="button" class="s26-jump-card" data-s26-open-study="P1">
@@ -11020,25 +8552,25 @@ function s26BuildFormulasHtml() {
           <strong>Mathematics Formulas &amp; Shortcuts</strong>
           <span class="section-sub">All 27 chapters, standard forms, identities &amp; exam traps</span>
         </button>
-        <button type="button" class="s26-jump-card" data-s26-open-vault="cheats">
-          <span class="hero-eyebrow" style="margin:0">VAULT · CHEMISTRY</span>
-          <strong>Cheat Sheets &amp; 9 Recall Tables</strong>
+        <button type="button" class="s26-jump-card" data-s26-open-study="C10">
+          <span class="hero-eyebrow" style="margin:0">STUDY · CHEMISTRY</span>
+          <strong>Cheat Sheets &amp; Recall Tables</strong>
           <span class="section-sub">VSEPR, Coordination Isomerism, Biomolecules, Oxoacids, Alloys &amp; Constants</span>
         </button>
-        <button type="button" class="s26-jump-card" data-s26-open-vault="reactions">
-          <span class="hero-eyebrow" style="margin:0">VAULT · ORGANIC</span>
+        <button type="button" class="s26-jump-card" data-s26-open-study="C18">
+          <span class="hero-eyebrow" style="margin:0">STUDY · ORGANIC</span>
           <strong>Named Reactions &amp; Reagents</strong>
-          <span class="section-sub">All 26 A–Z Named Reactions + 17 Organic Reagent Cards</span>
+          <span class="section-sub">All 82 Named Reactions, 62 Reagents &amp; 19 Organic Mastery Modules</span>
         </button>
-        <button type="button" class="s26-jump-card" data-s26-open-vault="tests">
-          <span class="hero-eyebrow" style="margin:0">VAULT · LAB &amp; SALT</span>
+        <button type="button" class="s26-jump-card" data-s26-open-study="C22">
+          <span class="hero-eyebrow" style="margin:0">STUDY · LAB &amp; SALT</span>
           <strong>Confirmatory Lab &amp; Salt Tests</strong>
-          <span class="section-sub">All 21 qualitative analysis &amp; organic functional-group tests</span>
+          <span class="section-sub">All 27 qualitative analysis &amp; organic functional-group tests</span>
         </button>
-        <button type="button" class="s26-jump-card" data-s26-open-vault="exceptions">
-          <span class="hero-eyebrow" style="margin:0">VAULT · EXCEPTIONS</span>
+        <button type="button" class="s26-jump-card" data-s26-open-study="C11">
+          <span class="hero-eyebrow" style="margin:0">STUDY · EXCEPTIONS</span>
           <strong>Inorganic &amp; Trend Exceptions</strong>
-          <span class="section-sub">All 12 high-frequency NTA exception traps</span>
+          <span class="section-sub">All 21 high-frequency NTA exception traps &amp; heating effects</span>
         </button>
       </div>
     </div>
@@ -11272,8 +8804,8 @@ function renderSolved2026() {
     });
     document.getElementById("s26JumpFormulasBtn")?.addEventListener("click", () => {
       if (formulaSubjFromViewer === "Chemistry") {
-        ovState.hqMode = "cheats";
-        switchView("vault");
+        const ch = chapterById.get("C10") || DATA.chapters[0];
+        openInReader(ch ? ch.startPage : 3, "handbook", "", "chapter");
       } else {
         const targetCode = formulaSubjFromViewer === "Mathematics" ? "M1" : "P1";
         const ch = chapterById.get(targetCode) || DATA.chapters[0];
@@ -11401,12 +8933,6 @@ function renderSolved2026() {
       b.addEventListener("click", () => {
         const ch = chapterById.get(b.dataset.s26OpenStudy) || DATA.chapters[0];
         if (ch) openInReader(ch.startPage, "handbook", "", "chapter");
-      });
-    });
-    view.querySelectorAll("[data-s26-open-vault]").forEach((b) => {
-      b.addEventListener("click", () => {
-        ovState.hqMode = b.dataset.s26OpenVault;
-        switchView("vault");
       });
     });
     view.querySelectorAll("[data-s26-fsubj]").forEach((b) => {
@@ -11683,8 +9209,13 @@ function renderChem100View(forceTab = null) {
         chemPyqState.mode = "ref";
         chemPyqState.selectedRef = "formula-sheet";
       },
-      mountVault: () => {
-        if (document.getElementById("view-vault")) renderVault();
+      openPyqBank: (chIdx) => {
+        pracState.tab = "pyqbank";
+        qbState.subj = "c";
+        if (Number.isInteger(chIdx)) qbState.ch = chIdx;
+        qbState.idx = 0;
+        qbState.kind = "all";
+        switchView("practice");
       },
       mountPyqNotes: () => {
         ensureChemPyqNotes(() => {

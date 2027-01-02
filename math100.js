@@ -46,7 +46,7 @@
   function loadRef() {
     if (refData) return Promise.resolve(refData);
     if (!refPromise) {
-      refPromise = fetch("./vault/math-hq-reference.json")
+      refPromise = fetch("./data/math-hq-reference.json")
         .then((r) => r.json())
         .then((d) => { refData = d; return d; })
         .catch(() => ({ chapters: [], formulaGroups: [], matrixTypesTable: [], itfTable: [], conicsTable: [], areaShortcuts: [], limitsAndExpansions: [], defIntProperties: [], trapsAndShortcuts: [] }));
